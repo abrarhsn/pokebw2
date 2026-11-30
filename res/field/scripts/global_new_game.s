@@ -10,7 +10,18 @@ NewGame_Global_Start:
     VMCall L_0324
     FieldSetTeleportZone 18
     MoneyAdd 3000
+    VMCall NewGame_Global_GauntletStartingState
     VMHalt
+
+// Gauntlet's starting state, a placeholder until the real starting party is designed: the three Unova starters at
+// level 5, the Running Shoes and the menu's Pokémon entry. The Pokédex entry stays off.
+NewGame_Global_GauntletStartingState:
+    PokemonPartyAdd 0x8010, SPECIES_SNIVY, 0, 5
+    PokemonPartyAdd 0x8010, SPECIES_TEPIG, 0, 5
+    PokemonPartyAdd 0x8010, SPECIES_OSHAWOTT, 0, 5
+    GiveRunningShoes
+    FlagSet EVENT_FLAG_FIELD_MENU_HAS_POKEMON
+    VMReturn
 
 L_0024:
     FlagSet EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER

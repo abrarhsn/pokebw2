@@ -241,12 +241,12 @@ enum {
     FIRST_LOAD_ZONE = 0,
     FIRST_CHANGE_BGM = 1,
     FIRST_OPEN_FIELD = 2,
-    FIRST_RUN_OPEN_SCRIPT = 3,
-    FIRST_FADE_IN = 4,
-    FIRST_RUN_POST_FADE_SCRIPT = 5,
-    FIRST_DONE = 6,
+    FIRST_FADE_IN = 3,
+    FIRST_DONE = 4,
 };
 
+// Gauntlet: a new game gives the player control in Aspertia once the field fades in, without Aspertia's two opening
+// scripts and the hiding of the player that they needed
 GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void *data) {
     EventFieldFirst *work = data;
     GameSystem *gsys = work->gsys;
@@ -272,18 +272,9 @@ GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void 
         GameEvent_ChainNext(event, EventFieldOpen_Create(gsys));
         (*state)++;
         break;
-    case FIRST_RUN_OPEN_SCRIPT:
-        SetActorFlag(FieldPlayer_GetActor(Field_GetPlayer(GSYS_GetField(gsys))), 4);
-        EventScriptCall_Start(event, 0x1d, NULL, 0, HEAPID_USER);
-        (*state)++;
-        break;
     case FIRST_FADE_IN:
         GameEvent_ChainNext(event, CallFieldMapEntranceInTransition(gsys, GSYS_GetField(gsys),
                                                                     FIELD_TRANSITION_FADE_BLACK, 0, 1, 0, 0));
-        (*state)++;
-        break;
-    case FIRST_RUN_POST_FADE_SCRIPT:
-        EventScriptCall_Start(event, 0x1e, NULL, 0, HEAPID_USER);
         (*state)++;
         break;
     case FIRST_DONE:

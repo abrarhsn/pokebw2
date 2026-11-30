@@ -61,7 +61,11 @@ decompilation. The work in progress is under `.scratch/` (`.scratch/blank-canvas
 - **Build:** `python3 configure.py && ninja` builds `build/pokeblack2_us.nds`, and every change ends with it building
   with no compiler warnings (`.venv/bin/python tools/decomp/compile_all.py --version b2_us -j 6 | tail -3` checks every
   file). `./melon-run.sh` builds the ROM and opens it in melonDS at a new game, with no save beside it (`--keep-save`
-  continues the last Gauntlet game).
+  continues the last Gauntlet game). The build needs the Nintendo DS ARM7 BIOS at `orig/bios7.bin`, dumped from the
+  user's own console and never committed: a code change moves ARM9 main's compressed size, which its secure area
+  holds, and dsd needs the BIOS to compute the secure area's digests again (`docs/configs.md`, DSi specifics).
+  `configure.py` passes it to dsd when the file is there (run `configure.py` again after adding or removing it);
+  without it, `dsd rom build` stops on the changed secure area.
 - **Publish every commit to `origin gauntlet`:** commit, build, then `git push origin HEAD:gauntlet`. Merge `main`
   regularly, at least before starting a ticket: `git fetch origin && git merge origin/main`, then build. A rename on
   `main` can break Gauntlet code that uses the old name without a conflict; `config/names.txt` gives the new name.

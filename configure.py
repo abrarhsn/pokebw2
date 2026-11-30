@@ -37,6 +37,11 @@ VERSIONS = {
 # Gauntlet is a hack of Black 2 alone (docs/adr/0001-gauntlet-on-a-long-lived-branch.md). White 2 stays in VERSIONS,
 # whose configs the tools still share, but the gauntlet branch never builds it
 GAUNTLET_VERSIONS = ["b2_us"]
+# The Nintendo DS ARM7 BIOS, dumped from the user's own console and never committed. Gauntlet's code changes ARM9
+# main's compressed size, which its secure area holds, and dsd can only compute the secure area's DSi digests again
+# with the BIOS's Blowfish key (docs/configs.md, DSi specifics). Without it, a ROM whose secure area changed fails
+# to build
+ARM7_BIOS = ROOT / "orig" / "bios7.bin"
 
 # Upstream 1.2.0 predates the guest x87 initialization in decompals/wibo e8f4795. The fork's main is upstream
 # 420a75b, which has it, plus the imports that sjiswrap needs to load the compiler
@@ -862,7 +867,9 @@ def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) ->
 
     rom_config = build_dir / "build" / "rom_config.yaml"
     n.build([rom_config], "rom_config", [arm9_o], variables={"config": str(arm9_config)})
-    n.build([rom], "rom_build", [rom_config], implicit=[files_ok, *archives])
+    bios = [ARM7_BIOS] if ARM7_BIOS.exists() else []
+    n.build([rom], "rom_build", [rom_config], implicit=[files_ok, *archives, *bios],
+            variables={"bios": " ".join(f"--arm7-bios {shlex.quote(str(path))}" for path in bios)})
 
     modules_ok = stamp_dir / "modules.ok"
     rom_ok = stamp_dir / "rom.ok"
@@ -1007,7 +1014,7 @@ def main():
     # needs a backup suffix after -i, which GNU sed also takes
     n.rule("rom_config", "$dsd rom config --elf $in --config $config && sed -i.bak "
            "'s|^files_dir: .*|files_dir: ../files|' $out && rm $out.bak", "Configuring ROM for $config")
-    n.rule("rom_build", "$dsd rom build --config $in --rom $out", "Building $out")
+    n.rule("rom_build", "$dsd rom build --config $in --rom $out $bios", "Building $out")
     n.rule("check_modules", "$dsd check modules --config-path $config --fail && touch $out", "Checking modules")
     n.rule("sha1", "sha1sum --quiet -c $in && touch $out", "Checking $rom")
     # The context stays UTF-8, for decomp.me
