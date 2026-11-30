@@ -12,13 +12,16 @@ from pathlib import Path
 from tools.gauntlet import stage_check
 
 # A made-up stage, Small Town: the town, a house and a gate whose second warp, to Route 1, is the exit. It is a blank
-# canvas: the town's NPC runs an entry of its Gauntlet script file and the house's the allowed nurse. The vanilla
-# script files are there too, as the game's stay in the tree.
+# canvas: the town's NPC runs an entry of its Gauntlet script file and the house's the allowed nurse. Route 1, outside
+# every stage, is a blank canvas too, and no zone names an encounter table. The vanilla script files are there too, as
+# the game's stay in the tree.
 SCRIPT_FILES = {
     "gauntlet_small_town.s": ["GauntletSmallTown_Npc_Guard", "GauntletSmallTown_Init_Empty"],
     "gauntlet_small_town_house.s": [],
     "gauntlet_small_town_gate.s": [],
+    "gauntlet_route_1.s": ["GauntletRoute1_Npc_Ferry"],
     "small_town.s": ["SmallTown_Npc_Mayor"],
+    "route_1.s": ["Route1_Npc_Hiker"],
     "global_pokemon_center.s": ["PokemonCenter_Global_Nurse", "PokemonCenter_Global_Breeder"],
 }
 
@@ -37,7 +40,7 @@ def events(npcs=(), warps=()):
 
 def header(zone):
     stem = zone.removeprefix("ZONE_")
-    return {"scripts": f"SCRIPTS_GAUNTLET_{stem}", "text": f"SCRIPT_TEXT_GAUNTLET_{stem}"}
+    return {"scripts": f"SCRIPTS_GAUNTLET_{stem}", "text": f"SCRIPT_TEXT_GAUNTLET_{stem}", "encounters": None}
 
 
 ZONES = {
@@ -97,7 +100,7 @@ class StageCheckTests(unittest.TestCase):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
             self.assertEqual(stage_check.run(self.root), 0)
-        self.assertEqual(output.getvalue(), "Every stage is a blank canvas (1 stage)\n")
+        self.assertEqual(output.getvalue(), "Every zone is a blank canvas (4 zones, 1 stage)\n")
 
     def test_a_header_naming_a_vanilla_script_file_fails(self):
         self.edit("res/field/zones/small_town_house.json", lambda data: data.update(scripts="SCRIPTS_SMALL_TOWN_HOUSE"))
@@ -215,6 +218,51 @@ class StageCheckTests(unittest.TestCase):
             self.assertEqual(stage_check.run(self.root, stamp), 1)
         self.assertFalse(stamp.exists())
         self.assertIn("vanilla text bank", output.getvalue())
+
+    def test_a_zone_outside_any_stage_naming_a_vanilla_script_file_fails(self):
+        self.edit("res/field/zones/route_1.json", lambda data: data.update(scripts="SCRIPTS_ROUTE_1"))
+        self.assert_one_problem("ZONE_ROUTE_1", stage_check.SCRIPT_FILE,
+                                "names SCRIPTS_ROUTE_1, not SCRIPTS_GAUNTLET_ROUTE_1")
+
+    def test_a_zone_outside_any_stage_naming_a_vanilla_text_bank_fails(self):
+        self.edit("res/field/zones/route_1.json", lambda data: data.update(text="SCRIPT_TEXT_ROUTE_1"))
+        self.assert_one_problem("ZONE_ROUTE_1", stage_check.TEXT_BANK,
+                                "names SCRIPT_TEXT_ROUTE_1, not SCRIPT_TEXT_GAUNTLET_ROUTE_1")
+
+    def test_a_zone_outside_any_stage_with_an_event_running_a_vanilla_script_fails(self):
+        self.edit("res/field/events/route_1.json", lambda data: data["npcs"].append(npc("Route1_Npc_Hiker")))
+        self.assert_one_problem("ZONE_ROUTE_1", stage_check.EVENT_SCRIPT, "npcs[0] (OBJ_CODE_POLICEMAN) at x 4, z 2 "
+                                "runs Route1_Npc_Hiker, which is neither an entry of gauntlet_route_1.s")
+
+    def test_a_zone_outside_any_stage_with_an_event_running_its_gauntlet_script_passes(self):
+        self.edit("res/field/events/route_1.json", lambda data: data["npcs"].append(npc("GauntletRoute1_Npc_Ferry")))
+        self.assertEqual(self.problems(), [])
+
+    def test_a_zone_outside_any_stage_may_warp_anywhere(self):
+        self.edit("res/field/events/route_1.json", lambda data: data["warps"].append(warp("ZONE_SMALL_TOWN_HOUSE")))
+        self.assertEqual(self.problems(), [])
+
+    def test_a_zone_outside_any_stage_naming_an_encounter_table_fails(self):
+        self.edit("res/field/zones/route_1.json", lambda data: data.update(encounters="ENCOUNTERS_ROUTE_1"))
+        self.assert_one_problem("ZONE_ROUTE_1", stage_check.ENCOUNTERS, "the header names ENCOUNTERS_ROUTE_1")
+
+    def test_a_zone_of_a_stage_naming_an_encounter_table_fails(self):
+        self.edit("res/field/zones/small_town.json", lambda data: data.update(encounters="ENCOUNTERS_SMALL_TOWN"))
+        self.assert_one_problem("ZONE_SMALL_TOWN", stage_check.ENCOUNTERS, "the header names ENCOUNTERS_SMALL_TOWN")
+
+    def test_zones_outside_any_stage_are_reported_after_the_stages_under_their_own_name(self):
+        self.edit("res/field/zones/route_1.json", lambda data: data.update(encounters="ENCOUNTERS_ROUTE_1"))
+        self.edit("res/field/zones/small_town.json", lambda data: data.update(text="SCRIPT_TEXT_SMALL_TOWN"))
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(stage_check.run(self.root), 1)
+        self.assertEqual(output.getvalue().splitlines(), [
+            "Small Town, ZONE_SMALL_TOWN:",
+            "    vanilla text bank: the header names SCRIPT_TEXT_SMALL_TOWN, not SCRIPT_TEXT_GAUNTLET_SMALL_TOWN",
+            "Outside any stage, ZONE_ROUTE_1:",
+            "    encounter table: the header names ENCOUNTERS_ROUTE_1, whose wild Pokémon would appear",
+            "2 problems in 2 zones",
+        ])
 
     def test_a_stage_definition_without_an_exit_is_refused(self):
         self.edit("res/gauntlet/stages/small_town.json", lambda data: data.pop("exit"))
