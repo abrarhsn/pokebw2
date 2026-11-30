@@ -197,6 +197,25 @@ class StageCheckTests(unittest.TestCase):
             "2 problems in 2 zones",
         ])
 
+    def test_a_blank_canvas_in_the_build_writes_the_stamp_and_prints_nothing(self):
+        stamp = self.root / "build/stages.ok"
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(stage_check.run(self.root, stamp), 0)
+        self.assertTrue(stamp.exists())
+        self.assertEqual(output.getvalue(), "")
+
+    def test_a_failing_stage_in_the_build_removes_the_stamp_and_lists_the_problems(self):
+        stamp = self.root / "build/stages.ok"
+        stamp.parent.mkdir()
+        stamp.touch()
+        self.edit("res/field/zones/small_town.json", lambda data: data.update(text="SCRIPT_TEXT_SMALL_TOWN"))
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(stage_check.run(self.root, stamp), 1)
+        self.assertFalse(stamp.exists())
+        self.assertIn("vanilla text bank", output.getvalue())
+
     def test_a_stage_definition_without_an_exit_is_refused(self):
         self.edit("res/gauntlet/stages/small_town.json", lambda data: data.pop("exit"))
         with self.assertRaisesRegex(stage_check.DataError, "small_town.json: exit is missing"):

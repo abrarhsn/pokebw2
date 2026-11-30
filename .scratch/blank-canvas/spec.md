@@ -220,25 +220,46 @@ What comes after the blank canvas is set by the user when it is done.
 
 ## Further Notes
 
-Not confirmed, to be settled while building:
+Not confirmed when the spec was written, and settled while building. Ticket 09 went through each of them; what is
+still open is marked so. The steps that made Stage 1 a blank canvas, for the next stage to follow, are in
+`docs/stages.md`.
 
 - **Appending a script file and a text bank works.** Settled in ticket 03, whose comments have the details. The
   packers follow the lists of script files and script text banks, new constants at the end build, and the vanilla
   members keep their numbers and bytes. A zone's map script file stays the entry right after its script file,
   though the game loads none of them: the map scripts that run are in the zone's events. The events packer was
-  changed to take a zone's scripts from the file its header names. A file that no list names is still left out
-  without a word, which story 30 asks to change.
-- **The border with Route 19.** In the overworld's matrix Route 19 is directly north of Aspertia City, the engine
-  changes zones across a border on foot, and the gate's door is a little south of that border. Whether the terrain's
-  collision walls it off was not checked.
-- **Other script calls by number.** The post-credits ending starts another of Aspertia's scripts by number. It cannot
-  be reached from the blank canvas, but it will run the wrong script once it can, and other C code may do the same for
-  other zones.
-- **The player's actor flag** that the first-field event sets just before the two removed calls. What clears it was
-  not traced; if the opening scripts did, the player may start unable to move.
-- **The nurse and the PC.** Whether they are global scripts or entries of the Pokémon Center's own script file. The
-  Pokémon Centers also load a script plugin for the Medal Rally.
-- **The hide flags.** The new-game setup script sets about 190 flags that hide vanilla NPCs. They do nothing in a zone
-  whose events are rewritten, and can be left alone.
-- **Vanilla state that still exists.** The story's variables and flags are not reset or removed. The blank canvas
-  works because nothing reads them in the twelve zones, not because they are gone.
+  changed to take a zone's scripts from the file its header names. **Still open: story 30.** A file that no list
+  names is still left out without a word. No ticket of this spec built the check. `disconnect_zone.py` always lists
+  the files it creates, so only a file written by hand can be missed.
+- **The border with Route 19.** Settled in ticket 06: collision closes it, so no map changed. A flood fill of Aspertia
+  City's terrain from the fly position reaches no tile north of z 709, and the gate's door is the only way north. The
+  user confirmed in the emulator that Route 19 cannot be reached around the gate.
+- **Other script calls by number.** Settled in ticket 06, which lists every C call that starts a zone's own script by
+  number. None can run from inside Stage 1. **Carried forward:** the post-credits ending (`event_game_clear.c`,
+  `GAME_CLEAR_STATE_SCRIPT_ENDING_B`) starts Aspertia City's script 0x20. Once a stage after the League exists, the
+  Gauntlet file needs a script at that position, or the call has to move. A later stage's zones need the same search,
+  which is step 6 of `docs/stages.md`.
+- **The player's actor flag.** Settled in ticket 02. The flag is the hidden flag, not one that stops movement, and
+  nothing in the two opening scripts cleared it. It went with the removed calls, so the player is never hidden. The
+  user confirmed free control after the fly-over.
+- **The nurse and the PC.** Settled in ticket 07. Both are global scripts. The nurse is an NPC of the events running
+  `PokemonCenter_Global_Nurse`, put back with id 0. The PC has no event: its map tile starts `PcAccess_Global_UsePc`.
+  The Medal Rally's plugin is loaded by zone number on every map load, and only scripts run its commands. The user
+  kept it.
+- **The hide flags.** Settled: left alone. Every zone's events are rewritten, so no flag hides anything there. The
+  user found no vanilla NPC in any of the twelve zones (tickets 06 to 08).
+- **Vanilla state that still exists.** Settled for Stage 1, and still open beyond it. The story's variables and flags
+  are not reset or removed, and nothing in the twelve zones reads them. They matter again only if a Gauntlet script
+  reuses one, or a stage runs a vanilla script that reads one. The stage check forbids a zone's vanilla scripts, so
+  only the allowed global scripts (`res/gauntlet/global_scripts.json`) can bring one back, and each new one added to
+  that list is worth reading for the flags it tests.
+
+Found while building, beyond the notes above:
+
+- **Aspertia City's gimmick (53).** Still open, and the user's to decide (ticket 06). It loads four seasonal models
+  and a BG picture, hidden, and only vanilla scripts show them. So it draws nothing in the blank canvas, and Gauntlet
+  could use it in a cutscene. The gate's gimmick, which drew its news board by itself, was removed (ticket 03).
+- **The maps' tiles start global scripts.** Decided by the user (tickets 07 and 08): the furniture lines, the TVs'
+  channel menu and the player's house's PC stay. The stage check sees events, not tiles.
+- **The placeholder starters.** Known and left as is (ticket 02). They are registered in the Pokédex as seen and
+  caught, and their met place may not be Aspertia City. Both go when the real starting party is designed.

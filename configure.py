@@ -42,6 +42,9 @@ GAUNTLET_VERSIONS = ["b2_us"]
 # with the BIOS's Blowfish key (docs/configs.md, DSi specifics). Without it, a ROM whose secure area changed fails
 # to build
 ARM7_BIOS = ROOT / "orig" / "bios7.bin"
+# Written when every Gauntlet stage is a blank canvas (tools/gauntlet/stage_check.py). The ROM depends on it, so a stage
+# that leaks or keeps vanilla content stops the build
+STAGES_OK = Path("build") / "stages.ok"
 
 # Upstream 1.2.0 predates the guest x87 initialization in decompals/wibo e8f4795. The fork's main is upstream
 # 420a75b, which has it, plus the imports that sjiswrap needs to load the compiler
@@ -870,7 +873,7 @@ def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) ->
     rom_config = build_dir / "build" / "rom_config.yaml"
     n.build([rom_config], "rom_config", [arm9_o], variables={"config": str(arm9_config)})
     bios = [ARM7_BIOS] if ARM7_BIOS.exists() else []
-    n.build([rom], "rom_build", [rom_config], implicit=[files_ok, *archives, *bios],
+    n.build([rom], "rom_build", [rom_config], implicit=[files_ok, *archives, *bios, STAGES_OK],
             variables={"bios": " ".join(f"--arm7-bios {shlex.quote(str(path))}" for path in bios)})
 
     modules_ok = stamp_dir / "modules.ok"
@@ -1100,6 +1103,16 @@ def main():
             constant_headers.append(output)
     n.build(["constants_headers"], "phony", constant_headers)
 
+    # The stage check reads the stages, the allowed global scripts, every zone's header and events (a stage may list
+    # any zone), the Gauntlet and global script files, and the lists that name the constants
+    n.rule("stage_check", "$python tools/gauntlet/stage_check.py --stamp $out", "Checking the Gauntlet stages")
+    stage_inputs = [*(ROOT / "res/gauntlet").rglob("*.json"), *(ROOT / "res/field/zones").glob("*.json"),
+                    *(ROOT / "res/field/events").glob("*.json"), *(ROOT / "res/field/scripts").glob("gauntlet_*.s"),
+                    *(ROOT / "res/field/scripts").glob("global_*.s"), *(ROOT / "generated").glob("*.txt")]
+    n.build([STAGES_OK], "stage_check", sorted(str(p.relative_to(ROOT)) for p in stage_inputs),
+            implicit=["tools/gauntlet/stage_check.py", "tools/data/datajson.py", "tools/data/event_data.py",
+                      "tools/data/gen_constants.py", "tools/data/narc.py", "tools/script/script_ids.py"])
+
     checks, configs = [], []
     for version in versions:
         version_checks, version_configs = add_version(n, version, dsd, args.bugfix, args.shift)
@@ -1117,7 +1130,7 @@ def main():
     # The data directories too: adding, removing or renaming a file changes its directory's time, so the build lists
     # the data files again
     source_dirs = [d for _, d, *_ in DATA_PACKS] + list(ARCHIVES.values())
-    source_dirs += list(TEXT_ARCHIVES.values()) + ["generated"]
+    source_dirs += list(TEXT_ARCHIVES.values()) + ["generated", "res/gauntlet"]
     data_dirs = sorted({str(p.relative_to(ROOT)) for d in source_dirs for p in [ROOT / d, *(ROOT / d).rglob("*")]
                         if p.is_dir()})
     n.build(["build.ninja"], "configure", ["configure.py"],

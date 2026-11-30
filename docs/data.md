@@ -1486,7 +1486,8 @@ events.
 
 On the `gauntlet` branch, `tools/gauntlet/disconnect_zone.py ZONE` empties a zone's events but for its warps and points
 its header at its own Gauntlet script file and text bank, which it creates and lists where they are missing, leaving
-the vanilla ones as they are; use it to make a zone of a stage a blank canvas (see [Scripts](scripts.md)).
+the vanilla ones as they are; use it to make a zone of a stage a blank canvas (see [Scripts](scripts.md) and
+[Gauntlet's stages](stages.md)).
 
 ## 2D graphics
 

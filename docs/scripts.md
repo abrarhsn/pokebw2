@@ -284,6 +284,6 @@ A Gauntlet stage is declared in `res/gauntlet/stages/<stage>.json`: its name, it
 reads the stages and lists, by zone and reason, what keeps each stage from being a blank canvas: a header naming a
 script file or text bank other than the zone's Gauntlet ones, an event running a script that is neither an entry of
 the zone's `gauntlet_<zone>.s` nor one of the global scripts that `res/gauntlet/global_scripts.json` allows, a warp
-out of the stage that is not its exit, and a zone listed in two stages. It exits with 1 when anything is listed. The
-build does not run it yet, since Stage 1 is not finished; its tests are `.venv/bin/python -m unittest
-tools.gauntlet.test_stage_check`.
+out of the stage that is not its exit, and a zone listed in two stages. It exits with 1 when anything is listed, and
+the build runs it before the ROM, so a stage that fails stops the build. [Gauntlet's stages](stages.md) has the steps
+that make a stage a blank canvas, and the check's details.

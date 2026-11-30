@@ -2,7 +2,7 @@
 """Gauntlet's stage check: whether every stage is a blank canvas, from the stages' definitions (res/gauntlet/stages/)
 and their zones' source data.
 
-    stage_check.py [--root ROOT]
+    stage_check.py [--root ROOT] [--stamp STAMP]
 
 A stage is a blank canvas when each of its zones meets these:
 - its header (res/field/zones/<zone>.json) names its Gauntlet script file and text bank, SCRIPTS_GAUNTLET_<ZONE> and
@@ -15,7 +15,9 @@ A stage is a blank canvas when each of its zones meets these:
 The stage's exit must be one of its zones' warps and lead outside it.
 
 The check prints what fails, by stage, zone and reason, and exits with 1; it prints one line and exits with 0 when
-nothing does. ROOT, the repository by default, is the tree it reads, so that the tests run it on made-up stages.
+nothing does. ROOT, the repository by default, is the tree it reads, so that the tests run it on made-up stages. The
+build runs it with --stamp before it builds the ROM (configure.py), so a stage that fails stops the build: a pass then
+writes STAMP and prints nothing, and a failure removes STAMP.
 """
 import argparse
 import json
@@ -29,6 +31,8 @@ from tools.data.datajson import DataError, load, load_schema  # noqa: E402
 from tools.data.event_data import NO_ZONE  # noqa: E402
 from tools.script.script_ids import ENTRY  # noqa: E402
 
+# What the check reads. The build's edge for it (configure.py, stage_check) lists the same files and this tool's
+# imports as its inputs, so a file read here that is not listed there leaves the build's stamp stale
 STAGES = Path("res/gauntlet/stages")
 GLOBAL_SCRIPTS = Path("res/gauntlet/global_scripts.json")
 ZONES = Path("res/field/zones")
@@ -194,20 +198,33 @@ def report(problems: list[Problem], stages: int) -> str:
     return "\n".join(lines)
 
 
-def run(root: Path) -> int:
+def run(root: Path, stamp: Path | None = None) -> int:
+    """Checks the tree at root and prints the report. With a stamp, as the build runs it, a pass writes the stamp and
+    prints nothing, and a failure removes it, so that the ROM is not built until the stages pass again."""
+    if stamp:
+        stamp.unlink(missing_ok=True)
     try:
         problems, stages = check(root)
     except DataError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
-    print(report(problems, stages))
-    return 1 if problems else 0
+    if problems or not stamp:
+        print(report(problems, stages))
+    if problems:
+        return 1
+    if stamp:
+        stamp.parent.mkdir(parents=True, exist_ok=True)
+        stamp.touch()
+    return 0
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", type=Path, default=REPOSITORY, help="the tree to check, the repository by default")
-    sys.exit(run(parser.parse_args().root))
+    parser.add_argument("--stamp", type=Path, help="the file to write when every stage passes, as the build does, "
+                                                   "which prints nothing then")
+    args = parser.parse_args()
+    sys.exit(run(args.root, args.stamp))
 
 
 if __name__ == "__main__":
