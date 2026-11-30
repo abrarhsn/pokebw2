@@ -11,7 +11,7 @@ switch the main checkout's branch.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] A `gauntlet` branch exists, cut from `main`, and is pushed to `origin gauntlet`.
 - [x] On the branch, the build compiles Black 2 only and has no SHA1 or module matching checks.
@@ -27,8 +27,8 @@ switch the main checkout's branch.
 
 **For the user to confirm in the emulator:**
 
-- [ ] The command opens the ROM at the title screen, with New Game and no Continue.
-- [ ] A new game plays the vanilla opening, as before.
+- [x] The command opens the ROM at the title screen, with New Game and no Continue.
+- [x] A new game plays the vanilla opening, as before.
 
 ## Comments
 
@@ -53,3 +53,6 @@ checkout were first checked to be byte-identical to `a9786a2f66` on `origin/gaun
 `BRAINSTORM.md` were restored to `main`'s commit there, and the untracked copies (`.scratch/`, `GLOSSARY.md`,
 `docs/adr/`, `docs/agents/`) were removed. The main checkout is clean on `main` at `dc6238e020`. `./melon-run.sh` opened
 the ROM in melonDS with no save beside it.
+
+**2026-11-30, user.** Confirmed in the emulator: the ROM opens at New Game with no Continue, and a new game plays the
+vanilla opening.
