@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Generates build.ninja for the Pokémon Black 2 decompilation.
+"""Generates build.ninja for Gauntlet, the ROM hack of Pokémon Black 2 built on the decompilation.
 
-Run this once after cloning (and again after adding source files), then run `ninja`.
+Run this once after cloning (and again after adding source files), then run `ninja`. On the gauntlet branch the build
+makes Black 2 only and compares nothing with the original ROM, since Gauntlet changes the game.
 """
 import argparse
 import ast
@@ -33,6 +34,9 @@ VERSIONS = {
     "b2_us": {"sha1": "e51e6dfb8678a3d19dcd2a10691b96a569ca0abb", "rom": "pokeblack2_us.nds", "defines": ["BLACK2"]},
     "w2_us": {"sha1": "b5d7490be7b415b8f1e672a53e978a9cc667e56a", "rom": "pokewhite2_us.nds", "defines": ["WHITE2"]},
 }
+# Gauntlet is a hack of Black 2 alone (docs/adr/0001-gauntlet-on-a-long-lived-branch.md). White 2 stays in VERSIONS,
+# whose configs the tools still share, but the gauntlet branch never builds it
+GAUNTLET_VERSIONS = ["b2_us"]
 
 # Upstream 1.2.0 predates the guest x87 initialization in decompals/wibo e8f4795. The fork's main is upstream
 # 420a75b, which has it, plus the imports that sjiswrap needs to load the compiler
@@ -642,9 +646,10 @@ def get_dsd(tools_dir: Path, from_source: bool) -> Path:
 
 
 def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) -> tuple[list[Path], list[str]]:
-    """Adds the build steps of one version. Returns its check targets and dsd config files. A build with the bugs fixed
-    or with its code shifted does not match, so its only targets are the ROM and its archives."""
-    matching = not bugfix and not shift
+    """Adds the build steps of one version. Returns its check targets and dsd config files. Gauntlet's ROM does not
+    match the original, so its only targets are the ROM, its archives and the compiled objects, with no SHA1 or module
+    check."""
+    matching = False
     baserom = Path("orig") / f"baserom_{version}.nds"
     extract_dir = Path("extract") / version
     config_dir = Path("config") / version
@@ -859,9 +864,10 @@ def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) ->
     n.build([rom], "rom_build", [rom_config], implicit=[files_ok, *archives])
 
     modules_ok = stamp_dir / "modules.ok"
-    n.build([modules_ok], "check_modules", [rom_config], variables={"config": str(arm9_config)})
     rom_ok = stamp_dir / "rom.ok"
-    n.build([rom_ok], "sha1", [sha1_file], implicit=[rom], variables={"rom": str(rom)})
+    if matching:
+        n.build([modules_ok], "check_modules", [rom_config], variables={"config": str(arm9_config)})
+        n.build([rom_ok], "sha1", [sha1_file], implicit=[rom], variables={"rom": str(rom)})
     n.build([version], "phony", [modules_ok, rom_ok] if matching else [rom])
 
     # Context files for decomp.me scratches, made by objdiff
@@ -895,8 +901,8 @@ def write_compile_flags():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("versions", nargs="*", choices=[[], *VERSIONS],
-                        help="versions to build, defaults to every version with a base ROM in orig/")
+    parser.add_argument("versions", nargs="*", choices=[[], *GAUNTLET_VERSIONS],
+                        help="versions to build, defaults to Black 2, the only one Gauntlet has")
     parser.add_argument("--dsd", type=Path, default=None,
                         help="path to the dsd executable, defaults to tools/dsd, downloaded as DSD_VERSION")
     parser.add_argument("--dsd-from-source", action="store_true",
@@ -910,9 +916,10 @@ def main():
                         help="fix the game's bugs that are marked with BUGFIX in the source; the ROMs no longer match")
     args = parser.parse_args()
 
-    versions = args.versions or [v for v in VERSIONS if (ROOT / "orig" / f"baserom_{v}.nds").exists()]
-    if not versions:
-        sys.exit("no base ROMs found in orig/, see README.md")
+    versions = args.versions or GAUNTLET_VERSIONS
+    missing = [v for v in versions if not (ROOT / "orig" / f"baserom_{v}.nds").exists()]
+    if missing:
+        sys.exit(f"no base ROM for {', '.join(missing)} in orig/, see README.md")
 
     tools_dir = ROOT / "tools"
     if not args.no_download:

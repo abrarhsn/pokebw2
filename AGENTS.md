@@ -1,8 +1,9 @@
 # pokebw2: Gauntlet
 
 This repository holds two things: a matching decompilation of Pokémon Black 2 and White 2, and Gauntlet, the ROM hack
-being built on top of it. The Gauntlet section says what the hack is and where its design lives; the sections after
-it are the decompilation's rules, which apply to all work here.
+being built on top of it. This is the `gauntlet` branch, where Gauntlet is built. The Gauntlet section says what the
+hack is and where its design lives, and the next one says which of the repository's rules apply on this branch; the
+sections after them are the decompilation's rules, which apply here only as far as that section says.
 
 ## Gauntlet
 
@@ -41,7 +42,37 @@ decision. Fly's free flight builds on the `flight` branch's existing work.
 | Story | The comatose champion, the memories, how the mechanics map to the story, the twist, the NPCs' betrayal | [Story](BRAINSTORM.md#story) |
 | Still open | Every decision not yet made | [Open questions](BRAINSTORM.md#open-questions) |
 
+## The gauntlet branch
+
+Gauntlet lives on the long-lived `gauntlet` branch, which changes the game's files in place, builds Black 2 only and
+merges `main` in regularly (`docs/adr/0001-gauntlet-on-a-long-lived-branch.md`). `main` stays the matching
+decompilation. The work in progress is under `.scratch/` (`.scratch/blank-canvas/` for Stage 1).
+
+- **The matching rules do not apply here.** The build has no SHA1 or module check, and Gauntlet's ROM no longer
+  matches, so the rule that both ROMs stay byte for byte, the White 2 build, the nonmatching-functions bookkeeping and
+  the probing against the ROM are `main`'s, not this branch's. There are no overlay claims: the `[Decomp]` and
+  `[Names]` issues are `main`'s work, done on `main` and brought here by a merge. Nothing is pushed to `main` from this
+  branch.
+- **The code rules do apply.** `docs/code-standards.md` and `tools/decomp/check_style.py`, English names under the
+  naming rules below, clang-format, and `// BUG:` with an `#ifdef BUGFIX` fix for a bug of the original game. Gauntlet's
+  own C goes in its own files, with thin hooks in the game's code, so that merges from `main` touch little.
+- **Build:** `python3 configure.py && ninja` builds `build/pokeblack2_us.nds`, and every change ends with it building
+  with no compiler warnings. `./melon-run.sh` builds the ROM and opens it in melonDS at a new game, with no save
+  beside it (`--keep-save` continues the last Gauntlet game).
+- **Publish every commit to `origin gauntlet`:** commit, build, then `git push origin HEAD:gauntlet`. Merge `main`
+  regularly, at least before starting a ticket: `git fetch origin && git merge origin/main`, then build. A rename on
+  `main` can break Gauntlet code that uses the old name without a conflict; `config/names.txt` gives the new name.
+  Never force-push.
+- **Gauntlet's design documents** (`BRAINSTORM.md`, `GLOSSARY.md`, `docs/adr/`, `.scratch/`) are edited only on this
+  branch.
+- **Work in the branch's worktree**, `.claude/worktrees/gauntlet`, never by switching the main checkout's branch:
+  other sessions work in the main checkout on `main`.
+
 # Decompilation
+
+> On the `gauntlet` branch, [The gauntlet branch](#the-gauntlet-branch) overrides this part: the rules on both ROMs
+> staying byte for byte, White 2, claiming and recording overlays, and publishing to `main` are `main`'s only, and
+> commits push to `origin gauntlet`.
 
 A matching decompilation of Pokémon Black 2 and White 2 (NDS/DSi, MWCC `dsi/1.1p1`), aiming at 100% C like
 pokeemerald and then a native PC port. **The README and `docs/` are the source of truth**: setup in the README,
