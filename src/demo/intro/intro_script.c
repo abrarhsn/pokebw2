@@ -17,13 +17,13 @@ static const IntroCommandEntry sScriptBegin[] = {
     { INTRO_COMMAND_GOTO_MODE_SCRIPT },
 };
 
-// Gauntlet: the new game opening fades in straight to the gender selector. Juniper's greeting, the Pokémon and "tell
-// me about yourself" are no longer reached
+// Gauntlet: the new game opening fades in straight to the gender selector, which opens during the fade. Juniper's
+// greeting, the Pokémon and "tell me about yourself" are no longer reached
 static const IntroCommandEntry sScriptStart[] = {
     { INTRO_COMMAND_SAVE_START },
     { INTRO_COMMAND_BGM_PLAY, { SEQ_BGM_STARTING2 }, TRUE },
     { INTRO_COMMAND_BGM_FADE_IN, { 90 }, TRUE },
-    { INTRO_COMMAND_FADE, { FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 2 } },
+    { INTRO_COMMAND_FADE, { FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 2 }, TRUE },
     { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_GENDER } },
 };
 
@@ -103,10 +103,11 @@ static const IntroCommandEntry sScriptAskName[] = {
 static const IntroCommandEntry sScriptPlayerNamed[] = {
     { INTRO_COMMAND_SET_RESULT, { INTRO_RESULT_DONE } },
     { INTRO_COMMAND_SAVE_RESUME },
+    // The IF starts the NOP when the save data is created and the GOTO when not, then goes on past both
     { INTRO_COMMAND_IF, { INTRO_COND_SAVE_DONE } },
     { INTRO_COMMAND_NOP },
     { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_CREATING_SAVE } },
-    // Lets the music fade out before ov162 unloads it
+    // Lets the music fade out before the new game's proc unloads it
     { INTRO_COMMAND_BGM_FADE_OUT, { 60 }, TRUE },
     { INTRO_COMMAND_WAIT, { 60 } },
     { INTRO_COMMAND_END },
