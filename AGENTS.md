@@ -66,9 +66,9 @@ decompilation. The work in progress is under `.scratch/` (`.scratch/blank-canvas
   holds, and dsd needs the BIOS to compute the secure area's digests again (`docs/configs.md`, DSi specifics).
   `configure.py` passes it to dsd when the file is there (run `configure.py` again after adding or removing it);
   without it, `dsd rom build` stops on the changed secure area.
-- **Stages are blank canvases before Gauntlet builds on them.** The build runs the stage check
-  (`tools/gauntlet/stage_check.py`) before the ROM, so a stage that leaks or keeps vanilla content stops it.
-  `docs/stages.md` has the steps that make a stage a blank canvas, which every new stage follows.
+- **Every zone is a blank canvas before Gauntlet builds on it.** The build runs the stage check
+  (`tools/gauntlet/stage_check.py`) before the ROM, so any zone that regains vanilla content, or a stage that leaks,
+  stops it. `docs/stages.md` has the steps that make a stage, which every new stage follows.
 - **Publish every commit to `origin gauntlet`:** commit, build, then `git push origin HEAD:gauntlet`. Merge `main`
   regularly, at least before starting a ticket: `git fetch origin && git merge origin/main`, then build. A rename on
   `main` can break Gauntlet code that uses the old name without a conflict; `config/names.txt` gives the new name.

@@ -258,8 +258,8 @@ the actor action tables of `field/actor/actor_move_data.c`: `Move MOVEMENT_WALK_
 first runs it and the actor it moves (`Player`, `Follower`, the NPC's model, or `Npc<id>` for a model without a
 name), numbered when there are several: `Route4_Movement_ColressBattle_Player_2`.
 
-Gauntlet's files follow the game's in the lists, so that no file of the game changes its number. A zone that Gauntlet
-disconnects gets a script file `gauntlet_<zone>.s` (`SCRIPTS_GAUNTLET_<ZONE>`), its map script file right after it,
+Gauntlet's files follow the game's in the lists, so that no file of the game changes its number. Every zone of the
+game is disconnected, and has a script file `gauntlet_<zone>.s` (`SCRIPTS_GAUNTLET_<ZONE>`), its map script file right after it,
 `init_gauntlet_<zone>.s` (`SCRIPTS_INIT_GAUNTLET_<ZONE>`), and a text bank `res/text/script/gauntlet_<zone>.txt`
 (`SCRIPT_TEXT_GAUNTLET_<ZONE>`), and its header names them in place of the vanilla ones, which stay as they are. Their
 entries and messages are named as the game's are, after the file: `GauntletAspertiaGate_Npc_ExitGuard` and
@@ -267,8 +267,8 @@ entries and messages are named as the game's are, after the file: `GauntletAsper
 `MapScriptsEnd`, and an empty text bank a file with no line.
 
 `tools/gauntlet/disconnect_zone.py ZONE...` disconnects zones (`ZONE_ASPERTIA_CITY_2` or `aspertia_city_2`), and
-`disconnect_zone.py --all` every zone of the game; it is how a zone becomes a blank canvas: run it once on each zone
-before writing the zone's Gauntlet scripts. For each zone it creates the three Gauntlet files where they are missing,
+`disconnect_zone.py --all` every zone of the game; it is how a zone becomes a blank canvas. Every zone of the game was
+disconnected with `--all` on 2026-11-30, so it is for a zone that comes back vanilla, as from a merge. For each zone it creates the three Gauntlet files where they are missing,
 empty, and lists them where they are not listed, at the end of the lists with the map script file right after the
 script file; it points the header at the Gauntlet script file and text bank, and sets its `encounters` to `null`,
 leaving the encounter table's file as it is; and it empties the zone's events but for its warps and the NPCs and
@@ -288,9 +288,11 @@ and a warp out of the stage is left for the stage check below to list. Its tests
 
 A Gauntlet stage is declared in `res/gauntlet/stages/<stage>.json`: its name, its zones and its exit, the one warp
 (a zone and its index in the zone's `warps`) that leaves it (`stage.schema.json`). `tools/gauntlet/stage_check.py`
-reads the stages and lists, by zone and reason, what keeps each stage from being a blank canvas: a header naming a
-script file or text bank other than the zone's Gauntlet ones, an event running a script that is neither an entry of
-the zone's `gauntlet_<zone>.s` nor one of the global scripts that `res/gauntlet/global_scripts.json` allows, a warp
-out of the stage that is not its exit, and a zone listed in two stages. It exits with 1 when anything is listed, and
-the build runs it before the ROM, so a stage that fails stops the build. [Gauntlet's stages](stages.md) has the steps
-that make a stage a blank canvas, and the check's details.
+lists, by stage or "Outside any stage", zone and reason, what keeps any zone of the game from being a blank canvas: a
+header naming a script file or text bank other than the zone's Gauntlet ones, or an encounter table, and an event
+running a script that is neither an entry of the zone's `gauntlet_<zone>.s` nor one of the global scripts that
+`res/gauntlet/global_scripts.json` allows; and, for a stage's zones, a warp out of the stage that is not its exit and a
+zone listed in two stages. It exits with 1 when anything is listed, and the build runs it before the ROM, so a zone
+that regains vanilla content stops the build. [Gauntlet's stages](stages.md) has the steps that make a stage, and the
+check's details. `tools/gauntlet/events_census.py` reads the built events archive back and counts every zone's events
+by the script each runs (`--zones` lists them zone by zone), to see what the ROM holds.
