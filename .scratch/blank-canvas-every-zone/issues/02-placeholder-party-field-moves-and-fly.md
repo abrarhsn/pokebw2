@@ -17,7 +17,7 @@ Until ticket 05 lands, flying out of Aspertia puts the player in zones that are 
 **Status:** ready-for-agent
 
 - [x] On a new game the party's three starters know Fly, Surf, Waterfall, Strength and Dive between them.
-- [ ] All 24 Fly destinations can be chosen on the town map from the first step.
+- [x] All 24 Fly destinations can be chosen on the town map from the first step.
 - [x] The flags are set by name in the placeholder starting state, with a comment saying what they are for and that
       they are a placeholder.
 - [x] Nothing else of the new game changes: the starters, their level, the Running Shoes, the money.
@@ -31,8 +31,9 @@ Until ticket 05 lands, flying out of Aspertia puts the player in zones that are 
 
 ## Comments
 
-**2026-11-30, agent.** Built on `bce-02`. All 24 arrival flags are set, but only 23 destinations can be chosen on a
-new game: Unity Tower stays hidden (below). That box is left open for the user's decision.
+**2026-11-30, agent.** Built on `bce-02`. All 24 arrival flags are set. Unity Tower was still hidden on a new
+game (below), so the "All 24" box first stayed open. The user then decided to show it on every save, which is now
+done, and the box is ticked.
 
 - `res/field/scripts/global_new_game.s`: `NewGame_Global_GauntletStartingState` now calls two new routines after the
   three `PokemonPartyAdd`s, before the Running Shoes. Each has a comment that marks it as a placeholder and names what
@@ -64,17 +65,23 @@ new game: Unity Tower stays hidden (below). That box is left open for the user's
 - **Unity Tower can't be chosen.** Its place has `"shown_by": "TOWNMAP_FLAG_UNITY_TOWER_VISITED"`. `TownMap_CheckFlag`
   answers that one with `UnityTower_GetCountryCountForPlayer(...) >= 1`, which counts countries met over Wi-Fi, and
   that count is 0 on a new save. A hidden place can't be hit (`TownMapPlace_IsHit`, `TownMapPlace_GetDistance`), so
-  it can't be flown to even with its arrival flag set. No flag fixes this. Clearing the place's `shown_by` in
-  `res/town_map/unity_tower.json` would make it selectable for every save, which is a change to the town map's data
-  and not to the starting state, so it is left for the user to decide. The spec's open question about Unity Tower's
-  floors depends on the same survey data.
+  it can't be flown to even with its arrival flag set. No flag fixes this. The spec's open question about Unity
+  Tower's floors depends on the same survey data.
+- **The user's decision, 2026-11-30: drop the condition.** `res/town_map/unity_tower.json`'s `shown_by` is now `null`,
+  so Unity Tower is on the town map and can be flown to on every save, as a Gauntlet change. The place files are JSON
+  whose schema allows no extra field, so the file can't carry a comment. The decision is recorded here, in the commit
+  message and in the new-game script's comment. Two other readers of that field change with it: the Pokédex's
+  habitat map no longer treats Unity Tower as a place it may hide, and a beacon from Unity Tower now gets a marker in
+  the beacon details. Unity Tower's elevator floors are not touched; they are the spec's open question.
 - **Other readers of the arrival flags.** The Pokédex's habitat lists read some of them. Vanilla scripts of the six
   script-set cities test theirs (`castelia_city.s`, `virbank_city.s`, `victory_road.s` and others), and those scripts
   go out of play with the blank canvas.
 - **Tests.** `tools/gauntlet/test_new_game_start.py` decodes the built `global_new_game.bin` from
-  `NewGame_Global_Start`, following its calls. It checks that the five moves go to the starters' free slots, that
-  every arrival flag of a place with `fly: true` in `res/town_map/` is set (24 flags), and that the starters, their
-  level, the money and the Running Shoes are unchanged. It failed before the change on the moves and the flags, and
+  `NewGame_Global_Start`, following its calls, and reads the built town map archive (`build/b2_us/files/a/0/8/5`).
+  It checks that the five moves go to the starters' free slots, and that every place the built town map marks for
+  Fly (24 distinct flags) has its arrival flag set and is shown: no `shown_by`, or one the script sets. It also
+  checks that the starters, their level, the money and the Running Shoes are unchanged. It failed before the change
+  on the moves and the flags, and on Unity Tower's `shown_by` alone before the user's decision was applied. It
   passes after (`.venv/bin/python -m unittest tools.gauntlet.test_new_game_start`). It skips without a build.
 - **The build.** `python3 configure.py && ninja` builds `build/pokeblack2_us.nds` with no warnings, and the stage
   check passes. No C changed.

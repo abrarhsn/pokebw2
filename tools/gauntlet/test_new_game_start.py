@@ -1,18 +1,23 @@
-"""The new game's placeholder starting state, read back from the built new-game setup script: what a new game gives
-the player from its first step. It needs a build (`ninja`) and skips without one.
+"""The new game's placeholder starting state, read back from the built new-game setup script and town map: what a new
+game gives the player from its first step. It needs a build (`ninja`) and skips without one.
 
     .venv/bin/python -m unittest tools.gauntlet.test_new_game_start
 """
-import json
 import unittest
 from pathlib import Path
 
 from tools.data.datajson import value
+from tools.data.town_map_data import NONE, read_places
 from tools.script.field_script import ScriptFile, load_commands, script_header
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "build/b2_us/res/field/scripts/global_new_game.bin"
-TOWN_MAP = ROOT / "res/town_map"
+FILES = ROOT / "build/b2_us/files"
+# A town map place's fields that say whether it can be flown to (TOWNMAP_PARAM_*)
+PLACE_ZONE = 0
+PLACE_FLY = 12
+PLACE_ARRIVAL_FLAG = 15
+PLACE_SHOWN_BY = 16
 
 # The field moves the three starters know between them, which the blank canvas's spec gives them
 FIELD_MOVES = ["MOVE_FLY", "MOVE_SURF", "MOVE_WATERFALL", "MOVE_STRENGTH", "MOVE_DIVE"]
@@ -23,19 +28,7 @@ MONEY = 3000
 FREE_MOVE_SLOTS = {2, 3}
 
 
-def fly_destination_flags() -> set[int]:
-    """The arrival flags of the town map's places that can be flown to."""
-    flags = set()
-    for path in TOWN_MAP.glob("*.json"):
-        if path.name == "order.json" or path.name.endswith(".schema.json"):
-            continue
-        place = json.loads(path.read_text())
-        if place["fly"]:
-            flags.add(value(place["arrival_flag"], path.name))
-    return flags
-
-
-@unittest.skipUnless(SCRIPT.exists(), "needs a build of the Black 2 ROM")
+@unittest.skipUnless(SCRIPT.exists() and (FILES / "a/0/8/5").exists(), "needs a build of the Black 2 ROM")
 class NewGameStart(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -59,11 +52,17 @@ class NewGameStart(unittest.TestCase):
             taught[(party_index, slot)] = move
         self.assertEqual(sorted(taught.values()), sorted(value(move, "FIELD_MOVES") for move in FIELD_MOVES))
 
-    def test_every_fly_destination_is_unlocked(self):
-        flags = fly_destination_flags()
-        self.assertEqual(len(flags), 24)
+    def test_every_fly_destination_can_be_chosen(self):
+        # The town map can fly to a place marked for Fly once its arrival flag is set, unless it is hidden: a place
+        # with a flag that shows it stays off the map until that flag is set
         set_flags = {args[0] for args in self.run_of("FlagSet")}
-        self.assertEqual(flags - set_flags, set())
+        destinations = [place for place in read_places(FILES) if place[PLACE_FLY]]
+        self.assertEqual(len({place[PLACE_ARRIVAL_FLAG] for place in destinations}), 24)
+        for place in destinations:
+            with self.subTest(zone=place[PLACE_ZONE]):
+                self.assertIn(place[PLACE_ARRIVAL_FLAG], set_flags, "the place is arrived at")
+                self.assertTrue(place[PLACE_SHOWN_BY] == NONE or place[PLACE_SHOWN_BY] in set_flags,
+                                "the place is shown")
 
     def test_the_rest_of_the_new_game_is_unchanged(self):
         added = [(args[1], args[2], args[3]) for args in self.run_of("PokemonPartyAdd")]

@@ -39,8 +39,8 @@ NewGame_Global_GauntletFieldMoves:
 // A placeholder until the free-flight Fly replaces the town map's: every Fly destination of the town map is unlocked
 // from the first step, by the flag that marks it arrived at. The engine sets eighteen of them when the player arrives,
 // and only scripts set the other six (Castelia City, Driftveil City, Opelucid City, Lacunosa Town, Virbank City and
-// Victory Road). Black City and White Forest share one flag. Unity Tower stays hidden until the player has met someone
-// from another country over Wi-Fi, which a new game has not.
+// Victory Road). Black City and White Forest share one flag. Unity Tower was hidden until the player had met someone
+// from another country over Wi-Fi; for Gauntlet, res/town_map/unity_tower.json shows it on every save.
 NewGame_Global_GauntletFlyDestinations:
     FlagSet EVENT_FLAG_ARRIVED_ASPERTIA_CITY
     FlagSet EVENT_FLAG_ARRIVED_FLOCCESY_TOWN
