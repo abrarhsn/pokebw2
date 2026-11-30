@@ -40,6 +40,13 @@ A **Stage** whose **Vanilla** content has been taken out of play, leaving its ma
 NPCs, scripts and dialogue.
 _Avoid_: Empty stage, wiped zone
 
+### Starting a game
+
+**New game opening**:
+Everything a player sees between choosing New Game and first taking control in the first **Stage**: choosing a
+gender, entering a name, and the fade into the stage.
+_Avoid_: Intro, prologue, opening demo
+
 ### Trainers
 
 **Fodder trainer**:
