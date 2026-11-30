@@ -5654,17 +5654,16 @@ BOOL ServerControl_CheckExpGain(BattleServerFlow *flow) {
     return result;
 }
 
+// Gauntlet: a knockout gives no EXP and no EVs, since levels come only from Rare Candies and EVs only from vitamins
+// and Wings. The C-Gear's defeat beacon is still sent.
 BOOL ServerControl_GainExpFromFainted(BattleServerFlow *flow, BattleMon *mon) {
     if (GetSideFromMonID(GetMonID(mon)) == 1) {
-        BattleParty *party = GetPartyData(flow->pokemonCon, GetPlayerClientID(flow->mainModule));
-        AddExpAndEVs(flow, party, mon, flow->expEntries);
         if (BattleSetup_GetBattleType(flow->mainModule) == BTL_TYPE_WILD) {
             u16 species = GetBattleMonSpecies(mon);
             GameBeaconSystem_SendDefeatMission(
                 species, BattleSetup_IsBattleType(flow->mainModule, BATTLE_SETUP_FLAG_EFFECT_ENCOUNTER),
                 BattleSetup_IsBattleType(flow->mainModule, BATTLE_SETUP_FLAG_DISGUISED));
         }
-        return ServerControl_GiveExp(flow, party, flow->expEntries);
     }
     return FALSE;
 }
