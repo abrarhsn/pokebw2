@@ -19,8 +19,53 @@ NewGame_Global_GauntletStartingState:
     PokemonPartyAdd 0x8010, SPECIES_SNIVY, 0, 5
     PokemonPartyAdd 0x8010, SPECIES_TEPIG, 0, 5
     PokemonPartyAdd 0x8010, SPECIES_OSHAWOTT, 0, 5
+    VMCall NewGame_Global_GauntletFieldMoves
+    VMCall NewGame_Global_GauntletFlyDestinations
     GiveRunningShoes
     FlagSet EVENT_FLAG_FIELD_MENU_HAS_POKEMON
+    VMReturn
+
+// A placeholder until the key-item field moves replace them: the starters know Fly, Surf, Waterfall, Strength and
+// Dive between them, so that every zone can be reached from the first step. A field move needs only a party Pokémon
+// that knows it. Each starter knows two moves at level 5, so these go in the third and fourth slots.
+NewGame_Global_GauntletFieldMoves:
+    PokemonPartyLearnMove 0, 2, MOVE_FLY
+    PokemonPartyLearnMove 0, 3, MOVE_DIVE
+    PokemonPartyLearnMove 1, 2, MOVE_STRENGTH
+    PokemonPartyLearnMove 2, 2, MOVE_SURF
+    PokemonPartyLearnMove 2, 3, MOVE_WATERFALL
+    VMReturn
+
+// A placeholder until the free-flight Fly replaces the town map's: every Fly destination of the town map is unlocked
+// from the first step, by the flag that marks it arrived at. The engine sets eighteen of them when the player arrives,
+// and only scripts set the other six (Castelia City, Driftveil City, Opelucid City, Lacunosa Town, Virbank City and
+// Victory Road). Black City and White Forest share one flag. Unity Tower stays hidden until the player has met someone
+// from another country over Wi-Fi, which a new game has not.
+NewGame_Global_GauntletFlyDestinations:
+    FlagSet EVENT_FLAG_ARRIVED_ASPERTIA_CITY
+    FlagSet EVENT_FLAG_ARRIVED_FLOCCESY_TOWN
+    FlagSet EVENT_FLAG_ARRIVED_VIRBANK_CITY
+    FlagSet EVENT_FLAG_ARRIVED_POKESTAR_STUDIOS
+    FlagSet EVENT_FLAG_ARRIVED_CASTELIA_CITY
+    FlagSet EVENT_FLAG_ARRIVED_JOIN_AVENUE
+    FlagSet EVENT_FLAG_ARRIVED_NIMBASA_CITY
+    FlagSet EVENT_FLAG_ARRIVED_DRIFTVEIL_CITY
+    FlagSet EVENT_FLAG_ARRIVED_PWT
+    FlagSet EVENT_FLAG_ARRIVED_MISTRALTON_CITY
+    FlagSet EVENT_FLAG_ARRIVED_LENTIMAS_TOWN
+    FlagSet EVENT_FLAG_ARRIVED_UNDELLA_TOWN
+    FlagSet EVENT_FLAG_ARRIVED_LACUNOSA_TOWN
+    FlagSet EVENT_FLAG_ARRIVED_OPELUCID_CITY
+    FlagSet EVENT_FLAG_ARRIVED_HUMILAU_CITY
+    FlagSet EVENT_FLAG_ARRIVED_ICIRRUS_CITY
+    FlagSet EVENT_FLAG_ARRIVED_BLACK_CITY_WHITE_FOREST
+    FlagSet EVENT_FLAG_ARRIVED_VICTORY_ROAD
+    FlagSet EVENT_FLAG_ARRIVED_POKEMON_LEAGUE
+    FlagSet EVENT_FLAG_ARRIVED_NUVEMA_TOWN
+    FlagSet EVENT_FLAG_ARRIVED_ACCUMULA_TOWN
+    FlagSet EVENT_FLAG_ARRIVED_STRIATON_CITY
+    FlagSet EVENT_FLAG_ARRIVED_NACRENE_CITY
+    FlagSet EVENT_FLAG_ARRIVED_UNITY_TOWER
     VMReturn
 
 L_0024:
