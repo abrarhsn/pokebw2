@@ -6,10 +6,28 @@ Status: ideation. A stage-based ROM hack of Pokemon Black 2, inspired by Super M
 
 | Rule | Decision |
 | --- | --- |
-| Structure | Stage-based, not a roguelike. Every town, route and area is one fixed, hand-built stage, cleared in turn towards the finale |
-| Failure | Whiting out restarts the current stage, not the whole game |
-| Clearing a stage | Beat every trainer in the stage before moving on |
+| Structure | Stage-based, not a roguelike. Every town, route and cave is one fixed, hand-built stage, cleared in turn towards the finale |
+| Failure | Whiting out restarts the current stage, not the whole game, and rolls everything back to the moment the stage was entered |
+| Clearing a stage | Earn the stage's Memory Shard, which opens its exit (see Clearing a stage) |
 | Philosophy | Pokemon are the player's tools; upgrading and levelling them is the core fun |
+
+### Clearing a stage
+
+Each stage has one Memory Shard. Earning it clears the stage and opens its exit.
+
+| Stage | How the Memory Shard is earned |
+| --- | --- |
+| With a boss | Beat the boss. The boss stays locked until 80% of the stage's required trainers are beaten |
+| Without a boss | Beat 80% of the stage's required trainers |
+
+- **Required trainers:** the fodder and elite trainers. The boss and the hidden challenge trainers are outside the count.
+- **80%:** rounded up, so ten required trainers means eight to beat.
+- **Skipped trainers:** stay in place and can be fought on a later visit.
+- **The shard is kept, not spent.** The exit checks that the stage's shard has been earned and stays open from then on. The shards collected are the player's progress count.
+
+### Whiting out
+
+A whiteout puts the player back at the stage's entrance with everything as it was on entering: party, items, currencies, trainers beaten and secrets found. Nothing gained during a failed attempt is kept, so losing on purpose to fight trainers again for Heart Scales gains nothing.
 
 ## Progression currencies
 
@@ -29,7 +47,7 @@ Status: ideation. A stage-based ROM hack of Pokemon Black 2, inspired by Super M
 | Routes | Their own separate stages, shorter and more combat-heavy than cities |
 | Caves and dungeons | Some are required for main progression; many are individual optional stages |
 
-- **Navigation:** walk between stages as normal; exits are gated until the stage is cleared.
+- **Navigation:** walk between stages as normal; a stage's exit is gated until its Memory Shard is earned.
 - **Stage select:** opening the map lets players revisit cleared stages to hunt secrets.
 
 ### Bosses
@@ -174,6 +192,8 @@ Trainers are sorted into explicit tiers, each strictly above the one before it.
 | 4 | Bosses | Gym leaders, rival battles and story bosses, each built around a theme or gimmick |
 | 5 | Mini bosses | The evil service NPCs at the end, scaled by how many Heart Scales the player spent with them |
 
+Tiers 1 and 2 are a stage's required trainers, the ones that count towards its Memory Shard (see Clearing a stage).
+
 ### Trainer variants
 
 Alongside tiers, trainers come in variants defined by how they fight, like Ultrakill's enemy types: each has one recognisable behaviour and one way to beat it. Type themes sit on top as flavour (for example, a Fisherman as a Water-flavoured Rusher).
@@ -253,8 +273,9 @@ A completely original story uncovered stage by stage. Direction agreed; details 
 | Mechanic | Story meaning |
 | --- | --- |
 | Stages | Each stage is one of the champion's memories of a place |
-| Beating every trainer | Each trainer is a broken memory fragment; beating them all restores it |
-| Whiting out | The memory collapses and resets |
+| Beating trainers | Each trainer is a broken memory fragment; beating enough of them restores the memory |
+| Memory Shard | The restored memory of a place, one for each stage |
+| Whiting out | The memory collapses and resets to how it was on entering |
 | Level caps | How much he remembers at that point in life; early memories hazy and weak, later ones sharper |
 | Safe havens | His happiest memories, calm and protected |
 | Story fragments | Buried memories that contradict the story he told the world |
@@ -283,3 +304,5 @@ A completely original story uncovered stage by stage. Direction agreed; details 
 - The item NPC's final name (Item Investor or Item Importer)
 - Lore justification for bench recovery
 - Whether Dive gets special repeatable content
+- The starting party (the three Unova starters at level 5 are a placeholder)
+- What money, the Pokedex, the X-Transceiver and the Pal Pad are for in Gauntlet, if anything

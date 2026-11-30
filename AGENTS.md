@@ -7,17 +7,18 @@ it are the decompilation's rules, which apply to all work here.
 ## Gauntlet
 
 Gauntlet is a stage-based ROM hack of Pokémon Black 2, in the spirit of Super Mario World and Ultrakill. Every town,
-route and cave is one fixed, hand-built stage, cleared by beating all of its trainers, and whiting out restarts only
-that stage. Pokémon are the player's tools, and upgrading them is the core fun. The designer controls every upgrade:
-EXP is off, so levels come only from Rare Candies; EVs come only from vitamins and Wings; IVs are maxed. Strong moves,
-move variants, abilities and natures are bought with Heart Scales from service NPCs whose tiers unlock with the story.
-Healing items are gone, so healing comes from playing well: bench recovery after wins, berries and hidden safe havens.
-HMs become key items, and Fly becomes free flight within a stage. Trainers come in strict tiers (fodder, elite, hidden
-challenge, boss, mini boss) and in Ultrakill-style variants, each with one behaviour and one counter. Exploration pays
-off through secrets: collectibles, secret exits, switch puzzles, ability-gated returns, safe havens, challenge battles,
-rule challenges and story fragments, with reward Pokémon found only there. The story frames all of it: the player walks
-through the memories of Unova's comatose former champion to restore them and wipe their family's debt. As the stages
-go on, those memories show that he lied, and the service NPCs turn out to be the villains.
+route and cave is one fixed, hand-built stage, cleared by earning its Memory Shard (from its boss, or from beating
+80% of its required trainers where it has no boss), and whiting out restarts only that stage, rolled back to how the
+player entered it. Pokémon are the player's tools, and upgrading them is the core fun. The designer controls every
+upgrade: EXP is off, so levels come only from Rare Candies; EVs come only from vitamins and Wings; IVs are maxed.
+Strong moves, move variants, abilities and natures are bought with Heart Scales from service NPCs whose tiers unlock
+with the story. Healing items are gone, so healing comes from playing well: bench recovery after wins, berries and
+hidden safe havens. HMs become key items, and Fly becomes free flight within a stage. Trainers come in strict tiers
+(fodder, elite, hidden challenge, boss, mini boss) and in Ultrakill-style variants, each with one behaviour and one
+counter. Exploration pays off through secrets: collectibles, secret exits, switch puzzles, ability-gated returns, safe
+havens, challenge battles, rule challenges and story fragments, with reward Pokémon found only there. The story frames
+all of it: the player walks through the memories of Unova's comatose former champion to restore them and wipe their
+family's debt. As the stages go on, those memories show that he lied, and the service NPCs turn out to be the villains.
 
 **`BRAINSTORM.md` is the guiding philosophy, not a specification.** It records the intent, the feel and the decisions
 taken so far, and it marks plenty as undecided. When implementing, follow its spirit, treat anything marked "to be
@@ -26,7 +27,7 @@ decision. Fly's free flight builds on the `flight` branch's existing work.
 
 | Topic | What it covers | Where in `BRAINSTORM.md` |
 | --- | --- | --- |
-| Core rules | Stages instead of a roguelike, whiting out restarts the stage, clearing a stage, the philosophy | [Core rules](BRAINSTORM.md#core-rules) |
+| Core rules | Stages instead of a roguelike, the Memory Shard that clears a stage, what a whiteout rolls back, the philosophy | [Core rules](BRAINSTORM.md#core-rules) |
 | Currencies | Rare Candies (levels, no EXP), Heart Scales (moves), vitamins and Wings (EVs), level caps up to 150 | [Progression currencies](BRAINSTORM.md#progression-currencies) |
 | Stages | Cities, routes, caves; gated exits; stage select from the map; each stage's boss | [Stages](BRAINSTORM.md#stages), [Bosses](BRAINSTORM.md#bosses) |
 | Field moves | HMs as key items: Surf, reworked Fly, Dive, Strength, Rock Smash; Waterfall and Cut dropped | [Overworld abilities](BRAINSTORM.md#overworld-abilities) |
@@ -213,3 +214,18 @@ The `.codex/hooks.json` hooks run `.codex/hooks/guard.py` before a tool (the rep
 protected-path rules), `.codex/hooks/post_edit.py` after an edit (the code standards and clang-format), and
 `.codex/hooks/audit_stop.py` at the end of a turn (the code-audit loop). Keep `.claude/` and these Codex copies
 synchronized when either configuration changes; CI checks the skills and the hooks.
+
+## Agent skills
+
+### Issue tracker
+
+Gauntlet work is tracked as local markdown under `.scratch/<feature>/`, not on GitHub (the decompilation's
+`[Decomp]`/`[Names]` issues stay on the upstream repository). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels, as a `Status:` line in each issue file. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the root. See `docs/agents/domain.md`.

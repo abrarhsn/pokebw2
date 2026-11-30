@@ -1,0 +1,65 @@
+# Gauntlet
+
+The language of Gauntlet, the stage-based ROM hack of Pokémon Black 2 built on this decompilation. It names the hack's
+own concepts and keeps them apart from the engine's words for similar things.
+
+## Language
+
+### Stages
+
+**Stage**:
+One fixed, hand-built unit of play: a city, a route or a cave, made of one or more **Zones**. It has one entrance, one
+**Memory Shard** and a gated exit.
+_Avoid_: Level, area (the engine's word for a set of map textures and models), memory (the story's word for it)
+
+**Zone**:
+The engine's unit of map: one place with its own header, events, scripts and text. A **Stage** groups the zones that
+belong together, such as a city with its interiors.
+_Avoid_: Map, area, room
+
+**Memory Shard**:
+The proof that a **Stage** is **Cleared**. Each stage has exactly one; it is kept for good and never spent, and the
+shards held are the player's progress count.
+_Avoid_: Key, badge, clear flag
+
+**Cleared**:
+The state of a **Stage** whose **Memory Shard** has been earned. Its exit stays open from then on.
+_Avoid_: Completed, finished, beaten
+
+**Whiteout**:
+Losing a battle with no Pokémon left. It returns the player to the entrance of the **Stage** with everything as it was
+on entering.
+_Avoid_: Blackout, game over, death
+
+**Vanilla**:
+Anything that is the original game's and not Gauntlet's: a script, an NPC, a rule.
+_Avoid_: Stock, original, base game
+
+**Blank canvas**:
+A **Stage** whose **Vanilla** content has been taken out of play, leaving its maps and doors ready for Gauntlet's own
+NPCs, scripts and dialogue.
+_Avoid_: Empty stage, wiped zone
+
+### Trainers
+
+**Fodder trainer**:
+A regular trainer with a simple team of one to three Pokémon. The lowest tier.
+_Avoid_: Route trainer, grunt, mook
+
+**Elite trainer**:
+A tougher trainer with a full, planned team. The tier above the **Fodder trainer**.
+_Avoid_: Ace, veteran (trainer classes, not tiers)
+
+**Required trainer**:
+A **Fodder trainer** or an **Elite trainer** of a **Stage**. Beating 80% of them, rounded up, is what the stage's
+**Memory Shard** depends on.
+_Avoid_: Mandatory trainer, main trainer
+
+**Boss**:
+The trainer at the end of a **Stage** that has one, such as a gym leader. Beating it earns the **Memory Shard**; it
+is not a **Required trainer** and cannot be fought until enough of them are beaten.
+_Avoid_: Gym leader (one kind of boss), final trainer
+
+**Hidden challenge trainer**:
+A secret trainer, harder than the rest of the **Stage**, who guards a reward. Never a **Required trainer**.
+_Avoid_: Secret boss, optional trainer
