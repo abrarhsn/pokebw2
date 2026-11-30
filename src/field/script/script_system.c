@@ -13,6 +13,7 @@
 #include "field/script/script_event.h"
 #include "field/script/script_plugin.h"
 #include "field/script/script_supervisor.h"
+#include "gauntlet/gauntlet_script.h"
 #include "gfl/archive/archive_arc_tool.h"
 #include "gfl/archive/archive_arc_util.h"
 #include "gfl/gfl_gf_standard.h"
@@ -574,8 +575,13 @@ VM *FieldScript_CreateVM(HeapID heapId, ScriptWork *work, u16 zoneId, u16 script
         SetFieldScriptEnvMessageData(env, messageArcId, messageFileNumber);
     }
     VM_LoadScript(vm, (void *)vm->scriptData);
-    vm->pc += scriptOffset * 4;
-    vm->pc += VM_Read32(vm);
+    // Gauntlet: a script that the file doesn't have runs nothing, where the original jumps by whatever bytes it reads
+    if (GauntletScript_HasEntry(fileId, (const void *)vm->scriptData, scriptOffset)) {
+        vm->pc += scriptOffset * 4;
+        vm->pc += VM_Read32(vm);
+    } else {
+        VM_Halt(vm);
+    }
     FieldScript_AttachOpcodeGuard(vm);
     return vm;
 }
