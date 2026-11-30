@@ -9,7 +9,7 @@ The same mechanical change nine times, with the command of ticket 05.
 
 **Blocked by:** 05.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] Each of the nine zones is disconnected: its header names its Gauntlet script file and text bank, and its vanilla
       ones are unchanged.
@@ -21,9 +21,9 @@ The same mechanical change nine times, with the command of ticket 05.
 
 **For the user to confirm in the emulator:**
 
-- [ ] Each of the eight interiors can be reached, entered and left by the door it was entered by.
-- [ ] The gym can be entered and left.
-- [ ] All nine are empty, and walking around in them starts nothing.
+- [x] Each of the eight interiors can be reached, entered and left by the door it was entered by.
+- [x] The gym can be entered and left.
+- [x] All nine are empty, and walking around in them starts nothing.
 
 ## Comments
 
@@ -76,3 +76,8 @@ here, and are for the user to decide:
   allowed is a design question (user story 9).
 - **The TVs** (zones 2, 4, 6 and 8) start `Television_Global_ChooseChannel` (`global_television.s`): a channel menu
   that shows vanilla programs and commercials and records the activity for Join Avenue. Nothing starts it by walking.
+
+**2026-11-30, user.** Confirmed in the emulator, on the ROM of `a1284584a2`, that everything works as intended: each
+interior and its upstairs can be entered and left by the door it was entered by, the gym can be entered through zone 9
+and left, and all nine are empty with nothing starting on walking. Decided: simple one-off interactions in the maps,
+such as furniture lines, the TVs and the house's PC, stay as they are and are not to be changed.
