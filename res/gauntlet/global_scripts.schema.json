@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "The global scripts that a stage's events may run: res/gauntlet/global_scripts.json",
-    "description": "tools/gauntlet/stage_check.py accepts an event of a stage's zone that runs one of these, besides the entries of the zone's Gauntlet script file. Every other global script is vanilla to the check. Each is a ScriptEntry of a global script file (res/field/scripts/global_*.s), with what Gauntlet keeps it for.",
+    "description": "tools/gauntlet/stage_check.py accepts an event of a zone that runs one of these, besides the entries of the zone's Gauntlet script file. Every other global script is vanilla to the check. Each is a ScriptEntry of a global script file (res/field/scripts/global_*.s), with what Gauntlet keeps it for. tools/gauntlet/disconnect_zone.py keeps the NPCs and background events that run a script marked with keep, and removes every other event but the warps.",
     "type": "object",
     "additionalProperties": false,
     "required": [ "scripts" ],
@@ -13,7 +13,11 @@
                 "type": "object", "additionalProperties": false, "required": [ "script", "for" ],
                 "properties": {
                     "script": { "type": "string", "pattern": "^[A-Za-z]\\w*_Global_\\w+$", "description": "The entry's label" },
-                    "for": { "type": "string", "pattern": "^\\S", "description": "What Gauntlet keeps it for" }
+                    "for": { "type": "string", "pattern": "^\\S", "description": "What Gauntlet keeps it for" },
+                    "keep": {
+                        "type": "string", "enum": [ "as vanilla", "with id 0" ],
+                        "description": "That disconnect_zone.py keeps the events that run it: as vanilla has them, or with the NPC's id set to 0 and nothing else changed. Without it, the command removes them"
+                    }
                 }
             }
         }

@@ -1484,9 +1484,11 @@ in `res/field/zones/`), and `tools/data/event_data.py pack` puts each zone's eve
 `res/field/events/placeholders.json`, which no zone uses, hold the game's 4-byte placeholder. Both versions have the same
 events.
 
-On the `gauntlet` branch, `tools/gauntlet/disconnect_zone.py ZONE` empties a zone's events but for its warps and points
-its header at its own Gauntlet script file and text bank, which it creates and lists where they are missing, leaving
-the vanilla ones as they are; use it to make a zone of a stage a blank canvas (see [Scripts](scripts.md) and
+On the `gauntlet` branch, `tools/gauntlet/disconnect_zone.py ZONE` empties a zone's events but for its warps and the
+events that run a global script `res/gauntlet/global_scripts.json` marks as kept (the nurse, the Strength boulders, the
+elevators and the Hidden Grottoes' entrances), sets its header's encounters to none, and points the header at its own
+Gauntlet script file and text bank, which it creates and lists where they are missing, leaving the vanilla files and
+the encounter table as they are; use it to make a zone a blank canvas (see [Scripts](scripts.md) and
 [Gauntlet's stages](stages.md)).
 
 ## 2D graphics

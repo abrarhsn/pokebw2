@@ -15,7 +15,8 @@ belongs to one stage only:
   `SCRIPTS_GAUNTLET_<ZONE>` and `SCRIPT_TEXT_GAUNTLET_<ZONE>`. The vanilla ones stay in the tree, unchanged, as
   reference and so that merges from `main` never conflict on them.
 - Its events (`res/field/events/<zone>.json`) run only entries of its Gauntlet script file, or global scripts that
-  `res/gauntlet/global_scripts.json` allows, each with what it is kept for.
+  `res/gauntlet/global_scripts.json` allows, each with what it is kept for. Those of them marked `keep` are the ones
+  whose events the disconnect command keeps.
 - Its warps lead to zones of the stage, except the one warp that is the stage's exit.
 - Its gimmick, if it has one, has been decided (below).
 - No C code starts a script of the zone by number from inside the stage (below).
@@ -46,8 +47,12 @@ use; and the story's flags and variables, which nothing in a blank canvas reads.
 
    For each zone it creates `gauntlet_<zone>.s`, `init_gauntlet_<zone>.s` and `gauntlet_<zone>.txt` where they are
    missing, lists them at the end of `generated/field_scripts.txt` and `generated/script_text_banks.txt` with the map
-   script file right after the script file, points the header at them, and empties the events but for the warps. It
-   leaves a zone that is already disconnected alone, so it is safe to run again. [Scripts](scripts.md) has the rest.
+   script file right after the script file, points the header at them, sets the header's `encounters` to `null`
+   (the encounter table's file stays), and empties the events but for the warps and the NPCs and background events
+   that run a global script `res/gauntlet/global_scripts.json` marks with `keep`: the nurse, given id 0 at her own
+   tile, and the Strength boulders, building elevators and Hidden Grotto entrances, exactly as vanilla has them. It
+   leaves a zone that is already disconnected alone, so it is safe to run again. `--all` in place of the zones runs it
+   on every zone of the game. [Scripts](scripts.md) has the rest.
 
    The command prints a line for each zone that has a gimmick (`res/field/zone_gimmicks/zone_gimmicks.json`). A
    gimmick is not an event, so it stays until it is decided with the user. One that draws or plays vanilla content
@@ -55,11 +60,11 @@ use; and the story's flags and variables, which nothing in a blank canvas reads.
    One that does nothing unless a script asks draws nothing in a blank canvas, and Gauntlet may want it later:
    Aspertia City's seasonal models, gimmick 53, are still in place, with the decision open.
 
-4. **Keep what a Pokémon Center needs.** The command leaves the Pokémon Center with only its warps. Put the nurse
-   back as an NPC of its events whose `script` is `PokemonCenter_Global_Nurse`, copied from the vanilla events
-   (`git show main:res/field/events/<zone>.json`), with `id` 0: the script moves only the actor talked to and the
-   player. She stands behind the reception counter, which is in the map. The PC needs no event: its map tile starts
-   `PcAccess_Global_UsePc`. The mart clerks, the Medal Rally's, Wi-Fi and Mystery Gift NPCs and the tutorial stay out.
+4. **Check what a Pokémon Center keeps.** The command keeps the nurse, the NPC whose `script` is
+   `PokemonCenter_Global_Nurse`, with `id` 0 at her vanilla tile and facing: the script moves only the actor talked
+   to and the player, and the whiteout's healing scene finds her by position. She stands behind the reception counter,
+   which is in the map. The PC needs no event: its map tile starts `PcAccess_Global_UsePc`. The mart clerks, the Medal
+   Rally's, Wi-Fi and Mystery Gift NPCs and the tutorial go with the rest.
 
 5. **Block the exit** until the Memory Shard's check replaces the block. Put NPCs on every tile in front of the
    exit's door, which may be several tiles wide, each running one entry of the zone's Gauntlet script file that says

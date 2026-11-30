@@ -3,11 +3,227 @@
     "scripts": [
         {
             "script": "PokemonCenter_Global_Nurse",
-            "for": "The Pokémon Center's nurse, who heals the party: the script of her NPC"
+            "for": "The Pokémon Center's nurse, who heals the party: the script of her NPC, which the disconnect command keeps with id 0, at the tile and facing where the whiteout's healing scene finds her",
+            "keep": "with id 0"
         },
         {
             "script": "PcAccess_Global_UsePc",
             "for": "The Pokémon Center's PC. No event runs it: the PC's map tile starts it (SCRID_PC in field/map/map_event.c)"
+        },
+        {
+            "script": "FieldMove_Global_StrengthBoulder",
+            "for": "Travel: the Strength boulders, NPCs kept where vanilla put them, so that the holes they fill can be crossed. Each keeps its id, since its saved position is found by its zone and NPC id (RELOADABLE_STRENGTH_ROCKS, field/actor/actor.c)",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaTable1",
+            "for": "Travel: the first panel tile of the building elevator of castelia_city_15, _16 and _17, Castelia's set 1, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaTable2",
+            "for": "Travel: the first panel tile of the building elevator of castelia_city_18 and _19, Castelia's set 2, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaTable3",
+            "for": "Travel: the first panel tile of the building elevator of castelia_city_20 and _21, Castelia's set 3, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaTable4",
+            "for": "Travel: the first panel tile of the building elevator of castelia_city_23 and _24, Castelia's set 4, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaTable5",
+            "for": "Travel: the first panel tile of the building elevator of castelia_city_25, castelia_city_30 and medal_office, Castelia's set 5, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaTable6",
+            "for": "Travel: the first panel tile of the building elevator of castelia_city_26 and _27, Castelia's set 6, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaTable7",
+            "for": "Travel: the first panel tile of the building elevator of castelia_city_28 and _29, Castelia's set 7, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaMenu1",
+            "for": "Travel: the second panel tile of the building elevator of castelia_city_15, _16 and _17, Castelia's set 1, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaMenu2",
+            "for": "Travel: the second panel tile of the building elevator of castelia_city_18 and _19, Castelia's set 2, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaMenu3",
+            "for": "Travel: the second panel tile of the building elevator of castelia_city_20 and _21, Castelia's set 3, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaMenu4",
+            "for": "Travel: the second panel tile of the building elevator of castelia_city_23 and _24, Castelia's set 4, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaMenu5",
+            "for": "Travel: the second panel tile of the building elevator of castelia_city_25, castelia_city_30 and medal_office, Castelia's set 5, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaMenu6",
+            "for": "Travel: the second panel tile of the building elevator of castelia_city_26 and _27, Castelia's set 6, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_CasteliaMenu7",
+            "for": "Travel: the second panel tile of the building elevator of castelia_city_28 and _29, Castelia's set 7, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_DriftveilTable1",
+            "for": "Travel: the first panel tile of the building elevator of driftveil_city_2, _9 and _10, Driftveil's set 1, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_DriftveilTable2",
+            "for": "Travel: the first panel tile of the building elevator of driftveil_city_3, _11 and _12, Driftveil's set 2, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_DriftveilTable3",
+            "for": "Travel: the first panel tile of the building elevator of driftveil_city_4, _13 and _14, Driftveil's set 3, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_DriftveilTable4",
+            "for": "Travel: the first panel tile of the building elevator of driftveil_city_5, _15 and _16, Driftveil's set 4, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_DriftveilMenu1",
+            "for": "Travel: the second panel tile of the building elevator of driftveil_city_2, _9 and _10, Driftveil's set 1, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_DriftveilMenu2",
+            "for": "Travel: the second panel tile of the building elevator of driftveil_city_3, _11 and _12, Driftveil's set 2, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_DriftveilMenu3",
+            "for": "Travel: the second panel tile of the building elevator of driftveil_city_4, _13 and _14, Driftveil's set 3, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "Elevator_Global_DriftveilMenu4",
+            "for": "Travel: the second panel tile of the building elevator of driftveil_city_5, _15 and _16, Driftveil's set 4, a background event that takes the player to the floor chosen",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_FloccesyRanch",
+            "for": "Travel: the way into a Hidden Grotto from floccesy_ranch_2, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_Route5",
+            "for": "Travel: the way into a Hidden Grotto from route_5, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_LostlornForest",
+            "for": "Travel: the way into a Hidden Grotto from lostlorn_forest, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_Route6A",
+            "for": "Travel: the way into a Hidden Grotto from route_6, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_Route6B",
+            "for": "Travel: the way into a Hidden Grotto from route_6, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_Route7",
+            "for": "Travel: the way into a Hidden Grotto from route_7, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_Route13A",
+            "for": "Travel: the way into a Hidden Grotto from route_13, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_Route13B",
+            "for": "Travel: the way into a Hidden Grotto from route_13, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_Route9",
+            "for": "Travel: the way into a Hidden Grotto from route_9, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_GiantChasm",
+            "for": "Travel: the way into a Hidden Grotto from giant_chasm_3, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_Route22",
+            "for": "Travel: the way into a Hidden Grotto from route_22, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_Route23",
+            "for": "Travel: the way into a Hidden Grotto from route_23, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_AbundantShrineA",
+            "for": "Travel: the way into a Hidden Grotto from abundant_shrine, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_AbundantShrineB",
+            "for": "Travel: the way into a Hidden Grotto from abundant_shrine, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_PinwheelForest2",
+            "for": "Travel: the way into a Hidden Grotto from pinwheel_forest_2, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_PinwheelForest",
+            "for": "Travel: the way into a Hidden Grotto from pinwheel_forest, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_Route3A",
+            "for": "Travel: the way into a Hidden Grotto from route_3, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_Route3B",
+            "for": "Travel: the way into a Hidden Grotto from route_3, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_Route2",
+            "for": "Travel: the way into a Hidden Grotto from route_2, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
+        },
+        {
+            "script": "ExamineFlag_Global_Route18",
+            "for": "Travel: the way into a Hidden Grotto from route_18, a background event that asks and warps the player in; the grotto's trigger leads out",
+            "keep": "as vanilla"
         }
     ]
 }
