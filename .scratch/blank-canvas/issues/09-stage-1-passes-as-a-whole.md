@@ -7,7 +7,7 @@ the next stage follows them. Each open note of the spec is settled or carried fo
 
 **Blocked by:** 04, 06, 07, 08.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] The build runs the stage check, and it passes for Stage 1.
 - [x] A stage that fails the check stops the build.
@@ -18,14 +18,14 @@ the next stage follows them. Each open note of the spec is settled or carried fo
 
 **For the user to confirm in the emulator**, from a new game on the `gauntlet` branch:
 
-- [ ] A new game reaches free control standing in Aspertia, with no cutscene after the fly-over.
-- [ ] The party holds the three starters, the player can run, and the menu shows the Pokémon entry.
-- [ ] Every building of the stage can be entered and left.
-- [ ] Walking the whole of each of the twelve zones starts nothing vanilla.
-- [ ] The nurse heals the party and the PC works.
-- [ ] The gate's NPC blocks the door to Route 19 and says its line.
-- [ ] Route 19 cannot be reached on foot around the gate.
-- [ ] Saving, resetting and continuing returns to the same place.
+- [x] A new game reaches free control standing in Aspertia, with no cutscene after the fly-over.
+- [x] The party holds the three starters, the player can run, and the menu shows the Pokémon entry.
+- [x] Every building of the stage can be entered and left.
+- [x] Walking the whole of each of the twelve zones starts nothing vanilla.
+- [x] The nurse heals the party and the PC works.
+- [x] The gate's NPC blocks the door to Route 19 and says its line.
+- [x] Route 19 cannot be reached on foot around the gate.
+- [x] Saving, resetting and continuing returns to the same place.
 
 ## Comments
 
@@ -72,3 +72,6 @@ import from the repository's root because it imports its module by bare name. It
 `tools/build/`, no workflow runs it, and this ticket doesn't touch it.
 
 Left for the user: the emulator checklist above, played through in one sitting from a new game.
+
+**2026-11-30, user.** Confirmed in the emulator, on the ROM of `7b30807397`, from a new game, that Stage 1 works as
+intended: the whole checklist above passes.

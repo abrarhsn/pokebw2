@@ -1,6 +1,6 @@
 # Blank canvas: Stage 1, Aspertia
 
-Status: ready-for-agent
+Status: resolved
 
 Agreed with the user on 2026-11-30. Terms are those of `GLOSSARY.md`. The branch is decided in
 `docs/adr/0001-gauntlet-on-a-long-lived-branch.md`.
