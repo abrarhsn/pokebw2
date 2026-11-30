@@ -4,15 +4,15 @@
     "npc_cache": 18,
     "area": "AREA_ROUTE_19",
     "matrix": "MAP_MATRIX_OVERWORLD",
-    "scripts": "SCRIPTS_FLOCCESY_RANCH",
-    "text": "SCRIPT_TEXT_FLOCCESY_RANCH",
+    "scripts": "SCRIPTS_GAUNTLET_FLOCCESY_RANCH",
+    "text": "SCRIPT_TEXT_GAUNTLET_FLOCCESY_RANCH",
     "bgm": {
         "spring": "SEQ_BGM_SW_R_19_SP",
         "summer": "SEQ_BGM_SW_R_19_SU",
         "autumn": "SEQ_BGM_SW_R_19_AU",
         "winter": "SEQ_BGM_SW_R_19_WI"
     },
-    "encounters": "ENCOUNTERS_FLOCCESY_RANCH",
+    "encounters": null,
     "enc_slot": 6,
     "parent": "ZONE_FLOCCESY_RANCH",
     "place": "PLACE_FLOCCESY_RANCH",

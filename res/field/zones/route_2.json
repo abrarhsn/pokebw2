@@ -4,15 +4,15 @@
     "npc_cache": 1,
     "area": "AREA_STRIATON_CITY",
     "matrix": "MAP_MATRIX_OVERWORLD",
-    "scripts": "SCRIPTS_ROUTE_2",
-    "text": "SCRIPT_TEXT_ROUTE_2",
+    "scripts": "SCRIPTS_GAUNTLET_ROUTE_2",
+    "text": "SCRIPT_TEXT_GAUNTLET_ROUTE_2",
     "bgm": {
         "spring": "SEQ_BGM_R_B_SP",
         "summer": "SEQ_BGM_R_B_SU",
         "autumn": "SEQ_BGM_R_B_AU",
         "winter": "SEQ_BGM_R_B_WI"
     },
-    "encounters": "ENCOUNTERS_ROUTE_2",
+    "encounters": null,
     "enc_slot": 1,
     "parent": "ZONE_ROUTE_2",
     "place": "PLACE_ROUTE_2",

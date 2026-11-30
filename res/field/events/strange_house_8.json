@@ -1,29 +1,7 @@
 {
     "$schema": "events.schema.json",
     "bg_events": [],
-    "npcs": [
-        {
-            "id": 0,
-            "model": "OBJ_CODE_BACKPACKER_M",
-            "movement": "MOVE_CODE_FACE_DOWN",
-            "type": "ACTOR_EVENT_TYPE_TRAINER",
-            "flag": 0,
-            "script": {
-                "trainer": "TRAINER_BACKPACKER_BOONE"
-            },
-            "direction": "DIR_DOWN",
-            "params": [ 5, 0, 0 ],
-            "area": {
-                "width": 3,
-                "height": 2
-            },
-            "grid": {
-                "x": 7,
-                "z": 6,
-                "y": 0
-            }
-        }
-    ],
+    "npcs": [],
     "warps": [
         {
             "zone": "ZONE_STRANGE_HOUSE_3",

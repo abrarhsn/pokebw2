@@ -4,8 +4,8 @@
     "npc_cache": 24,
     "area": "AREA_BRIDGE_GATE",
     "matrix": "MAP_MATRIX_BRIDGE_GATE",
-    "scripts": "SCRIPTS_BRIDGE_GATE",
-    "text": "SCRIPT_TEXT_BRIDGE_GATE",
+    "scripts": "SCRIPTS_GAUNTLET_BRIDGE_GATE",
+    "text": "SCRIPT_TEXT_GAUNTLET_BRIDGE_GATE",
     "bgm": {
         "spring": "SEQ_BGM_R_B_SP",
         "summer": "SEQ_BGM_R_B_SU",

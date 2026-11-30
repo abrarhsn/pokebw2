@@ -4,15 +4,15 @@
     "npc_cache": 16,
     "area": "AREA_P2_LABORATORY",
     "matrix": "MAP_MATRIX_OVERWORLD",
-    "scripts": "SCRIPTS_ROUTE_17",
-    "text": "SCRIPT_TEXT_ROUTE_17",
+    "scripts": "SCRIPTS_GAUNTLET_ROUTE_17",
+    "text": "SCRIPT_TEXT_GAUNTLET_ROUTE_17",
     "bgm": {
         "spring": "SEQ_BGM_R_D_SP",
         "summer": "SEQ_BGM_R_D_SU",
         "autumn": "SEQ_BGM_R_D_AU",
         "winter": "SEQ_BGM_R_D_WI"
     },
-    "encounters": "ENCOUNTERS_ROUTE_17",
+    "encounters": null,
     "enc_slot": 3,
     "parent": "ZONE_ROUTE_17",
     "place": "PLACE_ROUTE_17",

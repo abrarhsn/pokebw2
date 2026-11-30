@@ -1,29 +1,7 @@
 {
     "$schema": "events.schema.json",
     "bg_events": [],
-    "npcs": [
-        {
-            "id": 0,
-            "model": "OBJ_CODE_PSYCHIC_F",
-            "movement": "MOVE_CODE_WALK_RANDOM",
-            "type": "ACTOR_EVENT_TYPE_TRAINER",
-            "flag": 0,
-            "script": {
-                "trainer": "TRAINER_PSYCHIC_LYNETTE"
-            },
-            "direction": "DIR_UP",
-            "params": [ 3, 0, 0 ],
-            "area": {
-                "width": 0,
-                "height": 0
-            },
-            "grid": {
-                "x": 7,
-                "z": 6,
-                "y": 0
-            }
-        }
-    ],
+    "npcs": [],
     "warps": [
         {
             "zone": "ZONE_STRANGE_HOUSE_6",

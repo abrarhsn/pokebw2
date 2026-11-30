@@ -4,15 +4,15 @@
     "npc_cache": 18,
     "area": "AREA_ROUTE_19",
     "matrix": "MAP_MATRIX_OVERWORLD",
-    "scripts": "SCRIPTS_ROUTE_19",
-    "text": "SCRIPT_TEXT_ROUTE_19",
+    "scripts": "SCRIPTS_GAUNTLET_ROUTE_19",
+    "text": "SCRIPT_TEXT_GAUNTLET_ROUTE_19",
     "bgm": {
         "spring": "SEQ_BGM_SW_R_19_SP",
         "summer": "SEQ_BGM_SW_R_19_SU",
         "autumn": "SEQ_BGM_SW_R_19_AU",
         "winter": "SEQ_BGM_SW_R_19_WI"
     },
-    "encounters": "ENCOUNTERS_ROUTE_19",
+    "encounters": null,
     "enc_slot": 1,
     "parent": "ZONE_ROUTE_19",
     "place": "PLACE_ROUTE_19",

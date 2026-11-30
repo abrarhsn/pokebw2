@@ -4,8 +4,8 @@
     "npc_cache": 15,
     "area": "AREA_UNITY_TOWER",
     "matrix": "MAP_MATRIX_OVERWORLD",
-    "scripts": "SCRIPTS_UNITY_TOWER",
-    "text": "SCRIPT_TEXT_UNITY_TOWER",
+    "scripts": "SCRIPTS_GAUNTLET_UNITY_TOWER",
+    "text": "SCRIPT_TEXT_GAUNTLET_UNITY_TOWER",
     "bgm": {
         "spring": "SEQ_BGM_R_C_SP",
         "summer": "SEQ_BGM_R_C_SU",

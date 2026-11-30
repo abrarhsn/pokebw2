@@ -4,15 +4,15 @@
     "npc_cache": 16,
     "area": "AREA_P2_LABORATORY",
     "matrix": "MAP_MATRIX_OVERWORLD",
-    "scripts": "SCRIPTS_P2_LABORATORY",
-    "text": "SCRIPT_TEXT_P2_LABORATORY",
+    "scripts": "SCRIPTS_GAUNTLET_P2_LABORATORY",
+    "text": "SCRIPT_TEXT_GAUNTLET_P2_LABORATORY",
     "bgm": {
         "spring": "SEQ_BGM_R_D_SP",
         "summer": "SEQ_BGM_R_D_SU",
         "autumn": "SEQ_BGM_R_D_AU",
         "winter": "SEQ_BGM_R_D_WI"
     },
-    "encounters": "ENCOUNTERS_P2_LABORATORY",
+    "encounters": null,
     "enc_slot": 6,
     "parent": "ZONE_P2_LABORATORY",
     "place": "PLACE_P2_LABORATORY",

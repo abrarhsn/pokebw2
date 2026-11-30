@@ -1,57 +1,7 @@
 {
     "$schema": "events.schema.json",
-    "bg_events": [
-        {
-            "script": "AccumulaGate_Bg_GateBoard",
-            "condition": 1,
-            "direction": 0,
-            "grid": {
-                "x": 8,
-                "y": 3,
-                "z": 0
-            }
-        }
-    ],
-    "npcs": [
-        {
-            "id": 0,
-            "model": "OBJ_CODE_76",
-            "movement": "MOVE_CODE_FACE_DOWN",
-            "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": 0,
-            "script": "AccumulaGate_Npc_GateAttendant",
-            "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
-            "area": {
-                "width": 0,
-                "height": 0
-            },
-            "grid": {
-                "x": 13,
-                "z": 2,
-                "y": 0
-            }
-        },
-        {
-            "id": 1,
-            "model": "OBJ_CODE_21",
-            "movement": "MOVE_CODE_FACE_UP",
-            "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": 0,
-            "script": "AccumulaGate_Npc_LoveImaginingWhat",
-            "direction": "DIR_UP",
-            "params": [ 0, 0, 0 ],
-            "area": {
-                "width": 0,
-                "height": 0
-            },
-            "grid": {
-                "x": 7,
-                "z": 7,
-                "y": 0
-            }
-        }
-    ],
+    "bg_events": [],
+    "npcs": [],
     "warps": [
         {
             "zone": "ZONE_ACCUMULA_TOWN",

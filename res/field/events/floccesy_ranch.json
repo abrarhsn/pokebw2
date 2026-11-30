@@ -1,17 +1,6 @@
 {
     "$schema": "events.schema.json",
-    "bg_events": [
-        {
-            "script": "FloccesyRanch_Sign_FloccesyRanch",
-            "condition": 0,
-            "direction": 0,
-            "grid": {
-                "x": 145,
-                "y": 630,
-                "z": 32
-            }
-        }
-    ],
+    "bg_events": [],
     "npcs": [],
     "warps": [
         {

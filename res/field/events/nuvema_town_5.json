@@ -1,17 +1,6 @@
 {
     "$schema": "events.schema.json",
-    "bg_events": [
-        {
-            "script": "NuvemaTown5_Bg_Empty",
-            "condition": 0,
-            "direction": 4,
-            "grid": {
-                "x": 1,
-                "y": 8,
-                "z": 0
-            }
-        }
-    ],
+    "bg_events": [],
     "npcs": [],
     "warps": [
         {

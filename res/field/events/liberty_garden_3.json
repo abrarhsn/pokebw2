@@ -18,26 +18,6 @@
             }
         }
     ],
-    "triggers": [
-        {
-            "script": "LibertyGarden3_Trigger_VictiniEncounter",
-            "var": "EVENT_WORK_LOCAL_0A",
-            "value": 1,
-            "type": 0,
-            "grid": {
-                "x": 3,
-                "z": 9,
-                "width": 3,
-                "height": 1,
-                "y": 0
-            },
-            "unk14": 0
-        }
-    ],
-    "init_scripts": [
-        {
-            "type": 2,
-            "script": "LibertyGarden3_Init_VictiniCheck"
-        }
-    ]
+    "triggers": [],
+    "init_scripts": []
 }

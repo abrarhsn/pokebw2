@@ -32,35 +32,6 @@
             }
         }
     ],
-    "triggers": [
-        {
-            "script": "System_Global_Passerby",
-            "var": 6,
-            "value": 0,
-            "type": 6,
-            "grid": {
-                "x": 7,
-                "z": 159,
-                "width": 18,
-                "height": 1,
-                "y": 0
-            },
-            "unk14": 0
-        },
-        {
-            "script": "System_Global_Passerby",
-            "var": 6,
-            "value": 0,
-            "type": 6,
-            "grid": {
-                "x": 7,
-                "z": 32,
-                "width": 18,
-                "height": 1,
-                "y": 0
-            },
-            "unk14": 0
-        }
-    ],
+    "triggers": [],
     "init_scripts": []
 }

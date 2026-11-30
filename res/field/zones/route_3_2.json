@@ -4,8 +4,8 @@
     "npc_cache": 24,
     "area": "AREA_BLACK_CITY_3",
     "matrix": "MAP_MATRIX_ROUTE_3_2",
-    "scripts": "SCRIPTS_ROUTE_3_2",
-    "text": "SCRIPT_TEXT_ROUTE_3_2",
+    "scripts": "SCRIPTS_GAUNTLET_ROUTE_3_2",
+    "text": "SCRIPT_TEXT_GAUNTLET_ROUTE_3_2",
     "bgm": {
         "spring": "SEQ_BGM_R_B_SP",
         "summer": "SEQ_BGM_R_B_SU",

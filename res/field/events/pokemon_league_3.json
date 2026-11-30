@@ -1,17 +1,6 @@
 {
     "$schema": "events.schema.json",
-    "bg_events": [
-        {
-            "script": "PokemonLeague3_Bg_NothingHappens",
-            "condition": 0,
-            "direction": 0,
-            "grid": {
-                "x": 30,
-                "y": 82,
-                "z": 0
-            }
-        }
-    ],
+    "bg_events": [],
     "npcs": [],
     "warps": [
         {
@@ -30,10 +19,5 @@
         }
     ],
     "triggers": [],
-    "init_scripts": [
-        {
-            "type": 2,
-            "script": "PokemonLeague3_Init_Empty"
-        }
-    ]
+    "init_scripts": []
 }

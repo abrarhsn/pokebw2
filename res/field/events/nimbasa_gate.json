@@ -4,18 +4,5 @@
     "npcs": [],
     "warps": [],
     "triggers": [],
-    "init_scripts": [
-        {
-            "type": 2,
-            "script": "NimbasaGate_Init_Setup"
-        },
-        {
-            "type": 4,
-            "script": "NimbasaGate_Init_PlaceNpcs"
-        },
-        {
-            "type": 1,
-            "conditions": []
-        }
-    ]
+    "init_scripts": []
 }
