@@ -449,8 +449,10 @@ DATA_PACKS = [
     ("tools/data/facility_data.py", "res/trainers/facilities/pwt_masters", ["a/2/5/5", "a/2/5/6", "a/2/5/4"], False,
      ["res/trainers/facilities"]),
     ("tools/data/facility_data.py", "res/trainers/facilities/pwt_rental", ["a/2/5/7"], False, ["res/trainers/facilities"]),
-    # The zones' events, in the order of res/field/events/order.json
-    ("tools/data/event_data.py", "res/field/events", ["a/1/2/6"], False, ["res/field/scripts", "tools/script"]),
+    # The zones' events, in the order of res/field/events/order.json; a zone's header names the script file whose
+    # entries its events run
+    ("tools/data/event_data.py", "res/field/events", ["a/1/2/6"], False,
+     ["res/field/scripts", "res/field/zones", "tools/script"]),
     # The debug screens' 2D graphics at the root, a software keyboard's and a sound status screen's, which nothing loads
     ("tools/data/debug_graphics_data.py", "res/debug/skb", ["skb.narc"], True),
     ("tools/data/debug_graphics_data.py", "res/debug/soundstatus", ["soundstatus.narc"], True),

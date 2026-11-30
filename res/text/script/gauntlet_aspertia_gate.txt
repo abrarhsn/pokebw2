@@ -1,0 +1,1 @@
+GauntletAspertiaGate_Text_WayClosed = The way to Route 19 is closed.

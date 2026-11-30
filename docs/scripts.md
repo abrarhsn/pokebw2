@@ -257,3 +257,11 @@ is that zone's, and the few that no warp follows keep their numbers. The map scr
 the actor action tables of `field/actor/actor_move_data.c`: `Move MOVEMENT_WALK_UP_8F, 2` walks two tiles up. A movement is `<Zone>_Movement_<What>_<Actor>`, after the entry that
 first runs it and the actor it moves (`Player`, `Follower`, the NPC's model, or `Npc<id>` for a model without a
 name), numbered when there are several: `Route4_Movement_ColressBattle_Player_2`.
+
+Gauntlet's files follow the game's in the lists, so that no file of the game changes its number. A zone that Gauntlet
+disconnects gets a script file `gauntlet_<zone>.s` (`SCRIPTS_GAUNTLET_<ZONE>`), its map script file right after it,
+`init_gauntlet_<zone>.s` (`SCRIPTS_INIT_GAUNTLET_<ZONE>`), and a text bank `res/text/script/gauntlet_<zone>.txt`
+(`SCRIPT_TEXT_GAUNTLET_<ZONE>`), and its header names them in place of the vanilla ones, which stay as they are. Their
+entries and messages are named as the game's are, after the file: `GauntletAspertiaGate_Npc_ExitGuard` and
+`GauntletAspertiaGate_Text_WayClosed`. An empty script file is `ScriptEntriesEnd` alone, an empty map script file
+`MapScriptsEnd`, and an empty text bank a file with no line.

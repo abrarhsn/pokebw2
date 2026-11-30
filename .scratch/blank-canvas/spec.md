@@ -130,6 +130,8 @@ Disconnect, not delete:
 - A Gauntlet script file and text bank are named after their zone with a Gauntlet prefix, so that entry labels and
   message names say at a glance whose they are. The exact prefix is the implementer's choice, used the same way for
   every stage.
+- Chosen in ticket 03: `gauntlet_<zone>.s`, `init_gauntlet_<zone>.s` and `gauntlet_<zone>.txt`, whose entries and
+  messages start with `Gauntlet<Zone>_`.
 
 - One command does the disconnect for a zone: it creates and lists the Gauntlet files where they are missing, points
   the header at them and rewrites the events to keep only the warps. The gate is done by hand first, to prove the
@@ -141,11 +143,16 @@ What the wipe removes and keeps:
   script. That includes the mart clerks, the gate's attendant and health check, and the gym's trainers and leader.
 - Kept: the maps, every warp between the twelve zones, and the Pokémon Center's nurse and PC, re-declared in the
   Gauntlet files.
+- Added on 2026-11-30, in ticket 03: a zone's gimmick is not an event, so the wipe does not reach it. The gate's,
+  which drew its news board and scrolled vanilla news on it, is removed. The other zones' are decided in their own
+  tickets.
 
 The exit:
 
 - One placeholder NPC stands in the gate so that the door to Route 19 cannot be reached, and says that the way is
   closed. It is the first Gauntlet NPC, script and message. The Memory Shard's check replaces it later.
+- Changed on 2026-11-30, in ticket 03: the door is three tiles wide, so the placeholder is three guards side by
+  side, with one script and one message.
 
 The opening:
 
@@ -215,9 +222,12 @@ What comes after the blank canvas is set by the user when it is done.
 
 Not confirmed, to be settled while building:
 
-- **Appending a script file and a text bank has not been tried.** The packers follow the lists of script files and
-  script text banks, so new entries at the end should build. A zone's map script file must stay the entry right after
-  its script file. The whole disconnect depends on this, so it is the first thing to prove.
+- **Appending a script file and a text bank works.** Settled in ticket 03, whose comments have the details. The
+  packers follow the lists of script files and script text banks, new constants at the end build, and the vanilla
+  members keep their numbers and bytes. A zone's map script file stays the entry right after its script file,
+  though the game loads none of them: the map scripts that run are in the zone's events. The events packer was
+  changed to take a zone's scripts from the file its header names. A file that no list names is still left out
+  without a word, which story 30 asks to change.
 - **The border with Route 19.** In the overworld's matrix Route 19 is directly north of Aspertia City, the engine
   changes zones across a border on foot, and the gate's door is a little south of that border. Whether the terrain's
   collision walls it off was not checked.
