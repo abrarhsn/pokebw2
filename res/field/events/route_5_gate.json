@@ -1,57 +1,7 @@
 {
     "$schema": "events.schema.json",
-    "bg_events": [
-        {
-            "script": "HiddenItem_Route5Gate_PassOrb",
-            "condition": 2,
-            "direction": 4,
-            "grid": {
-                "x": 370,
-                "y": 437,
-                "z": 0
-            }
-        }
-    ],
-    "npcs": [
-        {
-            "id": 0,
-            "model": "OBJ_CODE_185",
-            "movement": "MOVE_CODE_NONE",
-            "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": 0,
-            "script": "System_Global_Passerby",
-            "direction": "DIR_DOWN",
-            "params": [ 1, 5, 0 ],
-            "area": {
-                "width": 0,
-                "height": 0
-            },
-            "grid": {
-                "x": 376,
-                "z": 440,
-                "y": 0
-            }
-        },
-        {
-            "id": 1,
-            "model": "OBJ_CODE_185",
-            "movement": "MOVE_CODE_NONE",
-            "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": 0,
-            "script": "System_Global_Passerby",
-            "direction": "DIR_DOWN",
-            "params": [ 1, 5, 0 ],
-            "area": {
-                "width": 0,
-                "height": 0
-            },
-            "grid": {
-                "x": 330,
-                "z": 435,
-                "y": 0
-            }
-        }
-    ],
+    "bg_events": [],
+    "npcs": [],
     "warps": [
         {
             "zone": "ZONE_NIMBASA_CITY_GATE",
@@ -82,49 +32,6 @@
             }
         }
     ],
-    "triggers": [
-        {
-            "script": "System_Global_Passerby",
-            "var": 6,
-            "value": 0,
-            "type": 6,
-            "grid": {
-                "x": 330,
-                "z": 431,
-                "width": 1,
-                "height": 5,
-                "y": 0
-            },
-            "unk14": 0
-        },
-        {
-            "script": "System_Global_Passerby",
-            "var": 6,
-            "value": 0,
-            "type": 6,
-            "grid": {
-                "x": 376,
-                "z": 436,
-                "width": 1,
-                "height": 5,
-                "y": 0
-            },
-            "unk14": 0
-        },
-        {
-            "script": "System_Global_Passerby",
-            "var": 6,
-            "value": 0,
-            "type": 6,
-            "grid": {
-                "x": 365,
-                "z": 434,
-                "width": 1,
-                "height": 1,
-                "y": 0
-            },
-            "unk14": 0
-        }
-    ],
+    "triggers": [],
     "init_scripts": []
 }

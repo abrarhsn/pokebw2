@@ -22,65 +22,7 @@
             }
         }
     ],
-    "npcs": [
-        {
-            "id": 0,
-            "model": "OBJ_CODE_LADY",
-            "movement": "MOVE_CODE_FACE_DOWN",
-            "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": 0,
-            "script": "DriftveilCity4_Npc_LadyGiveTM",
-            "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
-            "area": {
-                "width": 0,
-                "height": 0
-            },
-            "grid": {
-                "x": 12,
-                "z": 6,
-                "y": 0
-            }
-        },
-        {
-            "id": 1,
-            "model": "OBJ_CODE_76",
-            "movement": "MOVE_CODE_FACE_DOWN",
-            "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": 0,
-            "script": "DriftveilCity4_Npc_Receptionist",
-            "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
-            "area": {
-                "width": 0,
-                "height": 0
-            },
-            "grid": {
-                "x": 7,
-                "z": 2,
-                "y": 0
-            }
-        },
-        {
-            "id": 2,
-            "model": "OBJ_CODE_GENTLEMAN",
-            "movement": "MOVE_CODE_NONE",
-            "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": 0,
-            "script": "DriftveilCity4_Npc_Gentleman",
-            "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
-            "area": {
-                "width": 0,
-                "height": 0
-            },
-            "grid": {
-                "x": 5,
-                "z": 7,
-                "y": 0
-            }
-        }
-    ],
+    "npcs": [],
     "warps": [
         {
             "zone": "ZONE_DRIFTVEIL_CITY",

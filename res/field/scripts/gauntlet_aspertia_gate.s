@@ -4,8 +4,9 @@
     ScriptEntry GauntletAspertiaGate_Npc_ExitGuard
     ScriptEntriesEnd
 
-// A placeholder for the exit of Stage 1, until the Memory Shard's check replaces it: the door to Route 19 is three
-// tiles wide, so three guards stand in front of it, and each runs this script
+// The pattern for the block of Stage 1's exit, which comes back with the Memory Shard's check: the door to Route 19 is
+// three tiles wide, so three guards stood in front of it, and each ran this script. No event runs it now: the guards
+// left the gate's events when every zone was made a blank canvas, so that the player walks on to Route 19
 GauntletAspertiaGate_Npc_ExitGuard:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE

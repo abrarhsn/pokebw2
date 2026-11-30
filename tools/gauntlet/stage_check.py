@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""Gauntlet's stage check: whether every stage is a blank canvas, from the stages' definitions (res/gauntlet/stages/)
-and their zones' source data.
+"""Gauntlet's stage check: whether every zone of the game is a blank canvas, and every stage closed but for its exit,
+from the zones' source data and the stages' definitions (res/gauntlet/stages/).
 
     stage_check.py [--root ROOT] [--stamp STAMP]
 
-A stage is a blank canvas when each of its zones meets these:
+Every zone (each header of res/field/zones/), in a stage or not, is a blank canvas when it meets these:
 - its header (res/field/zones/<zone>.json) names its Gauntlet script file and text bank, SCRIPTS_GAUNTLET_<ZONE> and
-  SCRIPT_TEXT_GAUNTLET_<ZONE>, and not the vanilla ones;
+  SCRIPT_TEXT_GAUNTLET_<ZONE>, and not the vanilla ones, and names no encounter table;
 - each of its events (res/field/events/<zone>.json: background events, NPCs, triggers and map scripts) runs no script,
   an entry of its Gauntlet script file (res/field/scripts/gauntlet_<zone>.s), or one of the global scripts that
-  res/gauntlet/global_scripts.json allows;
+  res/gauntlet/global_scripts.json allows.
+Each zone of a stage also meets these:
 - each of its warps leads to a zone of the stage, or is the stage's exit;
 - it belongs to no other stage.
 The stage's exit must be one of its zones' warps and lead outside it.
 
-The check prints what fails, by stage, zone and reason, and exits with 1; it prints one line and exits with 0 when
-nothing does. ROOT, the repository by default, is the tree it reads, so that the tests run it on made-up stages. The
-build runs it with --stamp before it builds the ROM (configure.py), so a stage that fails stops the build: a pass then
-writes STAMP and prints nothing, and a failure removes STAMP.
+The check prints what fails, by stage (or "Outside any stage"), zone and reason, and exits with 1; it prints one line
+and exits with 0 when nothing does. ROOT, the repository by default, is the tree it reads, so that the tests run it on
+made-up trees. The build runs it with --stamp before it builds the ROM (configure.py), so a zone or stage that fails
+stops the build: a pass then writes STAMP and prints nothing, and a failure removes STAMP.
 """
 import argparse
 import json
@@ -42,16 +43,19 @@ SCRIPTS = Path("res/field/scripts")
 STAGE_SCHEMA = REPOSITORY / STAGES / "stage.schema.json"
 GLOBAL_SCRIPTS_SCHEMA = REPOSITORY / "res/gauntlet/global_scripts.schema.json"
 
+# The heading of a zone that no stage lists
+OUTSIDE = "Outside any stage"
 # The reasons, in the order that a zone's are listed
 NOT_A_ZONE = "not a zone"
 IN_TWO_STAGES = "in two stages"
 SCRIPT_FILE = "vanilla script file"
 TEXT_BANK = "vanilla text bank"
+ENCOUNTERS = "encounter table"
 EVENT_SCRIPT = "vanilla script"
 WARP_OUT = "warp out of the stage"
 EXIT = "exit not a way out"
 ALLOWED_SCRIPT = "allowed script not global"
-REASONS = (NOT_A_ZONE, IN_TWO_STAGES, SCRIPT_FILE, TEXT_BANK, EVENT_SCRIPT, WARP_OUT, EXIT, ALLOWED_SCRIPT)
+REASONS = (NOT_A_ZONE, IN_TWO_STAGES, SCRIPT_FILE, TEXT_BANK, ENCOUNTERS, EVENT_SCRIPT, WARP_OUT, EXIT, ALLOWED_SCRIPT)
 
 
 @dataclass(frozen=True)
@@ -114,8 +118,8 @@ def script_name(script) -> str:
     return script
 
 
-def check_zone(root: Path, stage: dict, zone: str, allowed: set[str]) -> list[tuple[str, str]]:
-    """What in one zone keeps its stage from being a blank canvas, as (reason, detail)"""
+def check_zone(root: Path, zone: str, allowed: set[str]) -> list[tuple[str, str]]:
+    """What keeps one zone, in a stage or not, from being a blank canvas, as (reason, detail)"""
     header = json.loads((root / ZONES / f"{zone_stem(zone)}.json").read_text())
     events = json.loads((root / EVENTS / f"{zone_stem(zone)}.json").read_text())
     problems = []
@@ -124,6 +128,8 @@ def check_zone(root: Path, stage: dict, zone: str, allowed: set[str]) -> list[tu
         problems.append((SCRIPT_FILE, f"the header names {header['scripts']}, not {scripts}"))
     if header["text"] != text:
         problems.append((TEXT_BANK, f"the header names {header['text']}, not {text}"))
+    if header["encounters"] is not None:
+        problems.append((ENCOUNTERS, f"the header names {header['encounters']}, whose wild Pokémon would appear"))
     script_file = f"gauntlet_{zone_stem(zone)}.s"
     own = set(entries(root / SCRIPTS / script_file))
     for what, script in event_scripts(events):
@@ -131,6 +137,13 @@ def check_zone(root: Path, stage: dict, zone: str, allowed: set[str]) -> list[tu
             continue
         problems.append((EVENT_SCRIPT, f"{what} runs {script_name(script)}, which is neither an entry of "
                                        f"{script_file} nor an allowed global script"))
+    return problems
+
+
+def check_stage_zone(root: Path, stage: dict, zone: str) -> list[tuple[str, str]]:
+    """What in one zone of a stage keeps the stage from closing at its exit, as (reason, detail)"""
+    events = json.loads((root / EVENTS / f"{zone_stem(zone)}.json").read_text())
+    problems = []
     exit_zone, exit_warp = stage["exit"]["zone"], stage["exit"]["warp"]
     for i, warp in enumerate(events["warps"]):
         if warp["zone"] in stage["zones"] or (zone == exit_zone and i == exit_warp):
@@ -147,7 +160,8 @@ def check_zone(root: Path, stage: dict, zone: str, allowed: set[str]) -> list[tu
 
 
 def check(root: Path) -> tuple[list[Problem], int]:
-    """Everything that keeps the stages of the tree at root from being blank canvases, and how many stages there are"""
+    """Everything that keeps the zones of the tree at root from being blank canvases and its stages from being closed,
+    the stages' zones first, and how many stages there are"""
     allowed = allowed_scripts(root)
     global_entries = set()
     for path in sorted((root / SCRIPTS).glob("global_*.s")):
@@ -173,24 +187,37 @@ def check(root: Path) -> tuple[list[Problem], int]:
             if not (root / ZONES / f"{zone_stem(zone)}.json").exists():
                 stage_problems.append(Problem(name, zone, NOT_A_ZONE, f"{ZONES}/{zone_stem(zone)}.json does not exist"))
                 continue
-            stage_problems += [Problem(name, zone, reason, detail)
-                               for reason, detail in check_zone(root, stage, zone, allowed)]
+            found = check_zone(root, zone, allowed) + check_stage_zone(root, stage, zone)
+            stage_problems += [Problem(name, zone, reason, detail) for reason, detail in found]
         order = {zone: i for i, zone in enumerate(stage["zones"])}
         stage_problems.sort(key=lambda problem: (order.get(problem.zone, -1), REASONS.index(problem.reason)))
         problems += stage_problems
+    for zone in every_zone(root):
+        if zone not in owners:
+            problems += [Problem("", zone, reason, detail) for reason, detail in check_zone(root, zone, allowed)]
     return problems, len(stages)
 
 
-def report(problems: list[Problem], stages: int) -> str:
+def every_zone(root: Path) -> list[str]:
+    """Every zone of the tree, by its header's file"""
+    return ["ZONE_" + path.stem.upper() for path in sorted((root / ZONES).glob("*.json"))
+            if not path.name.endswith(".schema.json")]
+
+
+def report(problems: list[Problem], stages: int, zones: int) -> str:
     """The problems by stage and zone, one line each with its reason, and a total"""
     if not problems:
-        return f"Every stage is a blank canvas ({stages} stage{'s' if stages != 1 else ''})"
+        return (f"Every zone is a blank canvas ({zones} zone{'s' if zones != 1 else ''}, "
+                f"{stages} stage{'s' if stages != 1 else ''})")
     lines = []
     heading = None
     for problem in problems:
         if (problem.stage, problem.zone) != heading:
             heading = (problem.stage, problem.zone)
-            lines.append(f"{problem.stage}, {problem.zone}:" if problem.zone else f"{GLOBAL_SCRIPTS}:")
+            if not problem.zone:
+                lines.append(f"{GLOBAL_SCRIPTS}:")
+            else:
+                lines.append(f"{problem.stage or OUTSIDE}, {problem.zone}:")
         lines.append(f"    {problem.reason}: {problem.detail}")
     zones = len({(problem.stage, problem.zone) for problem in problems if problem.zone})
     lines.append(f"{len(problems)} problem{'s' if len(problems) != 1 else ''} in {zones} "
@@ -209,7 +236,7 @@ def run(root: Path, stamp: Path | None = None) -> int:
         print(f"error: {error}", file=sys.stderr)
         return 1
     if problems or not stamp:
-        print(report(problems, stages))
+        print(report(problems, stages, len(every_zone(root))))
     if problems:
         return 1
     if stamp:

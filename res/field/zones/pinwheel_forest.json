@@ -4,15 +4,15 @@
     "npc_cache": 2,
     "area": "AREA_NACRENE_CITY",
     "matrix": "MAP_MATRIX_OVERWORLD",
-    "scripts": "SCRIPTS_PINWHEEL_FOREST",
-    "text": "SCRIPT_TEXT_PINWHEEL_FOREST",
+    "scripts": "SCRIPTS_GAUNTLET_PINWHEEL_FOREST",
+    "text": "SCRIPT_TEXT_GAUNTLET_PINWHEEL_FOREST",
     "bgm": {
         "spring": "SEQ_BGM_R_B_SP",
         "summer": "SEQ_BGM_R_B_SU",
         "autumn": "SEQ_BGM_R_B_AU",
         "winter": "SEQ_BGM_R_B_WI"
     },
-    "encounters": "ENCOUNTERS_PINWHEEL_FOREST",
+    "encounters": null,
     "enc_slot": 3,
     "parent": "ZONE_PINWHEEL_FOREST",
     "place": "PLACE_PINWHEEL_FOREST",

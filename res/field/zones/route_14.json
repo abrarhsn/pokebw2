@@ -4,15 +4,15 @@
     "npc_cache": 13,
     "area": "AREA_UNDELLA_BAY",
     "matrix": "MAP_MATRIX_OVERWORLD",
-    "scripts": "SCRIPTS_ROUTE_14",
-    "text": "SCRIPT_TEXT_ROUTE_14",
+    "scripts": "SCRIPTS_GAUNTLET_ROUTE_14",
+    "text": "SCRIPT_TEXT_GAUNTLET_ROUTE_14",
     "bgm": {
         "spring": "SEQ_BGM_R_E_SP",
         "summer": "SEQ_BGM_R_E_SU",
         "autumn": "SEQ_BGM_R_E_AU",
         "winter": "SEQ_BGM_R_E_WI"
     },
-    "encounters": "ENCOUNTERS_ROUTE_14",
+    "encounters": null,
     "enc_slot": 3,
     "parent": "ZONE_ROUTE_14",
     "place": "PLACE_ROUTE_14",

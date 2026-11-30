@@ -1,27 +1,7 @@
 {
     "$schema": "events.schema.json",
     "bg_events": [],
-    "npcs": [
-        {
-            "id": 0,
-            "model": "OBJ_CODE_185",
-            "movement": "MOVE_CODE_NONE",
-            "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": 0,
-            "script": "System_Global_Passerby",
-            "direction": "DIR_DOWN",
-            "params": [ 1, 1, 0 ],
-            "area": {
-                "width": 0,
-                "height": 0
-            },
-            "grid": {
-                "x": 107,
-                "z": 340,
-                "y": 65536
-            }
-        }
-    ],
+    "npcs": [],
     "warps": [
         {
             "zone": "ZONE_MISTRALTON_CITY_GATE",
@@ -38,21 +18,6 @@
             }
         }
     ],
-    "triggers": [
-        {
-            "script": "System_Global_Passerby",
-            "var": 6,
-            "value": 0,
-            "type": 6,
-            "grid": {
-                "x": 107,
-                "z": 340,
-                "width": 1,
-                "height": 1,
-                "y": 16
-            },
-            "unk14": 0
-        }
-    ],
+    "triggers": [],
     "init_scripts": []
 }

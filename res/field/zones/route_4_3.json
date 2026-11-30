@@ -4,8 +4,8 @@
     "npc_cache": 24,
     "area": "AREA_TWIST_MOUNTAIN_7",
     "matrix": "MAP_MATRIX_TWIST_MOUNTAIN_7",
-    "scripts": "SCRIPTS_ROUTE_4_3",
-    "text": "SCRIPT_TEXT_ROUTE_4_3",
+    "scripts": "SCRIPTS_GAUNTLET_ROUTE_4_3",
+    "text": "SCRIPT_TEXT_GAUNTLET_ROUTE_4_3",
     "bgm": {
         "spring": "SEQ_BGM_R_C_SP",
         "summer": "SEQ_BGM_R_C_SU",

@@ -32,21 +32,6 @@
             }
         }
     ],
-    "triggers": [
-        {
-            "script": "VictoryRoad16_Trigger_RivalBattle",
-            "var": "EVENT_WORK_VICTORY_ROAD_16_RIVAL_BATTLE_STATE",
-            "value": 0,
-            "type": 0,
-            "grid": {
-                "x": 12,
-                "z": 6,
-                "width": 1,
-                "height": 3,
-                "y": 0
-            },
-            "unk14": 0
-        }
-    ],
+    "triggers": [],
     "init_scripts": []
 }

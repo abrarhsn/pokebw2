@@ -4,8 +4,8 @@
     "npc_cache": 24,
     "area": "AREA_RELIC_CASTLE",
     "matrix": "MAP_MATRIX_ROUTE_4_11",
-    "scripts": "SCRIPTS_ROUTE_4_15",
-    "text": "SCRIPT_TEXT_ROUTE_4_15",
+    "scripts": "SCRIPTS_GAUNTLET_ROUTE_4_15",
+    "text": "SCRIPT_TEXT_GAUNTLET_ROUTE_4_15",
     "bgm": {
         "spring": "SEQ_BGM_R_C_SP",
         "summer": "SEQ_BGM_R_C_SU",

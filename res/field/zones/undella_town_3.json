@@ -4,8 +4,8 @@
     "npc_cache": 24,
     "area": "AREA_BLACK_CITY_3",
     "matrix": "MAP_MATRIX_BLACK_CITY_3",
-    "scripts": "SCRIPTS_UNDELLA_TOWN_3",
-    "text": "SCRIPT_TEXT_UNDELLA_TOWN_3",
+    "scripts": "SCRIPTS_GAUNTLET_UNDELLA_TOWN_3",
+    "text": "SCRIPT_TEXT_GAUNTLET_UNDELLA_TOWN_3",
     "bgm": {
         "spring": "SEQ_BGM_T_05_SP",
         "summer": "SEQ_BGM_T_05_SU",

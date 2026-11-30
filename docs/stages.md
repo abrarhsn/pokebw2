@@ -2,25 +2,38 @@
 
 This document is the `gauntlet` branch's own. It says how a stage is declared and made a blank canvas, the state a
 stage is in before Gauntlet's own NPCs, scripts and dialogue are added to it: the maps and every door between its zones
-are there, the Pokémon Center's nurse and PC work, the exit is blocked, and nothing vanilla is left in play. Stage 1,
-Aspertia, was done this way (`.scratch/blank-canvas/`, whose tickets have the details), and each later stage follows
-the same steps. The terms are those of `GLOSSARY.md`, and the Gauntlet files' naming is in [Scripts](scripts.md).
+are there, the Pokémon Center's nurse and PC work, and nothing vanilla is left in play. Stage 1, Aspertia, was done this
+way (`.scratch/blank-canvas/`, whose tickets have the details). Then every zone of the game was made a blank canvas at
+once (`.scratch/blank-canvas-every-zone/`, 2026-11-30), so a later stage starts from zones that are already clean and
+follows only the steps that are a stage's own. The terms are those of `GLOSSARY.md`, and the Gauntlet files' naming is
+in [Scripts](scripts.md).
 
 ## What a blank canvas is
 
-Each zone of the stage meets these. The stage check (below) tests the first three, and that the zone exists and
-belongs to one stage only:
+Every zone of the game, in a stage or not, meets these, and the stage check (below) tests them on every build:
 
 - Its header (`res/field/zones/<zone>.json`) names its own Gauntlet script file and text bank,
-  `SCRIPTS_GAUNTLET_<ZONE>` and `SCRIPT_TEXT_GAUNTLET_<ZONE>`. The vanilla ones stay in the tree, unchanged, as
-  reference and so that merges from `main` never conflict on them.
+  `SCRIPTS_GAUNTLET_<ZONE>` and `SCRIPT_TEXT_GAUNTLET_<ZONE>`, and no encounter table (`encounters` is `null`). The
+  vanilla files and the encounter tables stay in the tree, unchanged, as reference and so that merges from `main` never
+  conflict on them.
 - Its events (`res/field/events/<zone>.json`) run only entries of its Gauntlet script file, or global scripts that
   `res/gauntlet/global_scripts.json` allows, each with what it is kept for. Those of them marked `keep` are the ones
-  whose events the disconnect command keeps.
+  whose events the disconnect command keeps: the 20 nurses, the 65 Strength boulders, the building elevators' panels and
+  the Hidden Grottoes' entrances.
+
+Each zone of a declared stage also meets these. The stage check tests the first, and that the zone exists and belongs
+to one stage only:
+
 - Its warps lead to zones of the stage, except the one warp that is the stage's exit.
 - Its gimmick, if it has one, has been decided (below).
 - No C code starts a script of the zone by number from inside the stage (below).
 - The player cannot walk out of the stage across a border, which no warp shows (below).
+
+Nothing physical marks a stage's edge in a blank canvas. Blocking a stage's exit until it is cleared belongs to the
+stage loop, with the Memory Shard's check, and not to making a blank canvas: the three guards that blocked Stage 1's
+exit left the gate's events when every zone was made a blank canvas, and their script and message stay in the gate's
+Gauntlet files (`gauntlet_aspertia_gate.s`, `GauntletAspertiaGate_Npc_ExitGuard`, and `gauntlet_aspertia_gate.txt`) as
+the pattern for the exit's block.
 
 What a blank canvas keeps on purpose: the maps, unchanged, with the scripts their tiles start (furniture lines, TVs, a
 house's PC), which the user chose to keep on 2026-11-30; the Pokémon Centers' Medal Rally plugin, which only scripts
@@ -41,7 +54,9 @@ use; and the story's flags and variables, which nothing in a blank canvas reads.
    The build runs it too, and stops with the whole list when any stage fails. So a stage's declaration and its
    disconnected zones go in the same commit, or the declaration last.
 
-3. **Disconnect its zones** with one command, given every zone of the stage:
+3. **Disconnect its zones.** This is done for every zone of the game, which `disconnect_zone.py --all` disconnected
+   on 2026-11-30, so a new stage skips it; it is for a zone that comes back vanilla, as from a merge from `main`, which
+   the stage check lists. The command, given the zones:
 
        .venv/bin/python tools/gauntlet/disconnect_zone.py ZONE_A ZONE_B ...
 
@@ -60,18 +75,13 @@ use; and the story's flags and variables, which nothing in a blank canvas reads.
    One that does nothing unless a script asks draws nothing in a blank canvas, and Gauntlet may want it later:
    Aspertia City's seasonal models, gimmick 53, are still in place, with the decision open.
 
-4. **Check what a Pokémon Center keeps.** The command keeps the nurse, the NPC whose `script` is
+4. **Check what a Pokémon Center keeps.** This too is done for every zone. The command keeps the nurse, the NPC whose `script` is
    `PokemonCenter_Global_Nurse`, with `id` 0 at her vanilla tile and facing: the script moves only the actor talked
    to and the player, and the whiteout's healing scene finds her by position. She stands behind the reception counter,
    which is in the map. The PC needs no event: its map tile starts `PcAccess_Global_UsePc`. The mart clerks, the Medal
    Rally's, Wi-Fi and Mystery Gift NPCs and the tutorial go with the rest.
 
-5. **Block the exit** until the Memory Shard's check replaces the block. Put NPCs on every tile in front of the
-   exit's door, which may be several tiles wide, each running one entry of the zone's Gauntlet script file that says
-   the way is closed with a message of its Gauntlet text bank. The gate's three guards are the pattern to copy:
-   `gauntlet_aspertia_gate.s`, `GauntletAspertiaGate_Npc_ExitGuard`, and `gauntlet_aspertia_gate.txt`.
-
-6. **Look for scripts started by number.** A script number from 1 to 1999 means that entry of the current zone's
+5. **Look for scripts started by number.** A script number from 1 to 1999 means that entry of the current zone's
    script file (`FieldScript_ResolveSCRID`), so C code that starts a zone's script by number runs whatever the
    Gauntlet file has at that position. Grep `src/` for the stage's zone constants and their numbers, and read the
    calls to `EventScriptCall_Create`, `_Start`, `_Replace` and `FieldScript_Run` that pass a zone's own number. Ticket
@@ -79,27 +89,34 @@ use; and the story's flags and variables, which nothing in a blank canvas reads.
    that can run from inside the stage must be removed, as ticket 02 removed the new game's two, or be given a Gauntlet
    entry at that position.
 
-7. **Check the borders on foot.** The engine changes zones across a border of the map matrix
+6. **Check the borders on foot.** The engine changes zones across a border of the map matrix
    (`res/field/matrices/`) without a warp, and the stage check sees only warps. For an outdoor zone, find its chunks
    and their neighbours in the matrix, then flood-fill the walkable tiles of the chunks' `terrain_0.csv` from where
    the player enters: no tile on the edge next to a zone outside the stage may be reached. Ticket 06 did this for
    Aspertia City. A border that is open is raised with the user before any map changes.
 
-8. **Build and play it.** `python3 configure.py && ninja` runs the stage check and builds the ROM, and
+7. **Build and play it.** `python3 configure.py && ninja` runs the stage check and builds the ROM, and
    `./melon-run.sh` opens it at a new game. In the emulator, every building is entered and left, every zone is walked
-   in full with nothing vanilla starting, the nurse heals, the PC works, the exit's NPCs block the door and say their
-   line, the stage cannot be left on foot, and saving, resetting and continuing returns to the same place.
+   in full with nothing vanilla starting, the nurse heals, the PC works, the stage cannot be left on foot but by its
+   exit, and saving, resetting and continuing returns to the same place.
 
 ## The stage check
 
-`tools/gauntlet/stage_check.py` reads every stage in `res/gauntlet/stages/` and lists, by stage, zone and reason, what
-keeps each from being a blank canvas: a zone that does not exist or is in two stages, a header naming another script
-file or text bank than the zone's Gauntlet ones, an event running a script that is neither an entry of the zone's
-`gauntlet_<zone>.s` nor an allowed global script, a warp out of the stage that is not its exit, an exit that does not
-lead out, and an allowed global script that is no entry of a `global_*.s` file. It exits with 1 when it lists
-anything.
+`tools/gauntlet/stage_check.py` reads every zone header in `res/field/zones/` and every stage in
+`res/gauntlet/stages/`, and lists, by stage, zone and reason, what keeps a zone from being a blank canvas or a stage
+from being closed but for its exit. For every zone of the game: a header naming another script file or text bank than
+the zone's Gauntlet ones, a header naming an encounter table, and an event running a script that is neither an entry
+of the zone's `gauntlet_<zone>.s` nor an allowed global script. For a stage's zones: a zone that does not exist or is
+in two stages, a warp out of the stage that is not its exit, and an exit that does not lead out. And an allowed global
+script that is no entry of a `global_*.s` file. A stage's zones come first, under the stage's name, then every other
+zone under "Outside any stage". It exits with 1 when it lists anything.
 
 The build runs it as `stage_check.py --stamp build/stages.ok`, which prints nothing and writes the stamp when every
-stage passes, and the ROM depends on the stamp (`configure.py`). So a stage that leaks or keeps vanilla content stops
-the build with the check's list, and the ROM is not built. Its tests, on small made-up stages, are
-`.venv/bin/python -m unittest tools.gauntlet.test_stage_check`.
+zone and stage passes, and the ROM depends on the stamp (`configure.py`). So any zone that regains vanilla content, and
+a stage that leaks, stops the build with the check's list, and the ROM is not built. Its tests, on small made-up trees,
+are `.venv/bin/python -m unittest tools.gauntlet.test_stage_check`.
+
+`tools/gauntlet/events_census.py` checks the built data rather than the source: it reads the events archive that the
+build packed (`build/b2_us/files/a/1/2/6`, with the zone headers of `a/0/1/2`) and counts, over every zone, the NPCs,
+background events, triggers and map scripts by the script each runs, and the warps; `--zones` lists each zone's events
+but its warps. Its tests are `.venv/bin/python -m unittest tools.gauntlet.test_events_census`.

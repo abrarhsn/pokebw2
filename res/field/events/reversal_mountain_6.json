@@ -47,10 +47,5 @@
         }
     ],
     "triggers": [],
-    "init_scripts": [
-        {
-            "type": 2,
-            "script": "ReversalMountain6_Init_SetRivalValue"
-        }
-    ]
+    "init_scripts": []
 }

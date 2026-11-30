@@ -1,17 +1,6 @@
 {
     "$schema": "events.schema.json",
-    "bg_events": [
-        {
-            "script": "ChargestoneCave_Sign_ChargestoneCave",
-            "condition": 1,
-            "direction": 0,
-            "grid": {
-                "x": 103,
-                "y": 343,
-                "z": 16
-            }
-        }
-    ],
+    "bg_events": [],
     "npcs": [],
     "warps": [
         {

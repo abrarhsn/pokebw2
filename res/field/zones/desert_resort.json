@@ -4,15 +4,15 @@
     "npc_cache": 3,
     "area": "AREA_DESERT_RESORT",
     "matrix": "MAP_MATRIX_OVERWORLD",
-    "scripts": "SCRIPTS_DESERT_RESORT",
-    "text": "SCRIPT_TEXT_DESERT_RESORT",
+    "scripts": "SCRIPTS_GAUNTLET_DESERT_RESORT",
+    "text": "SCRIPT_TEXT_GAUNTLET_DESERT_RESORT",
     "bgm": {
         "spring": "SEQ_BGM_R_C_SP",
         "summer": "SEQ_BGM_R_C_SU",
         "autumn": "SEQ_BGM_R_C_AU",
         "winter": "SEQ_BGM_R_C_WI"
     },
-    "encounters": "ENCOUNTERS_DESERT_RESORT",
+    "encounters": null,
     "enc_slot": 5,
     "parent": "ZONE_DESERT_RESORT",
     "place": "PLACE_DESERT_RESORT",

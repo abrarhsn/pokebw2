@@ -1,17 +1,6 @@
 {
     "$schema": "events.schema.json",
-    "bg_events": [
-        {
-            "script": "PokemonLeague2_Bg_Statue",
-            "condition": 0,
-            "direction": 0,
-            "grid": {
-                "x": 31,
-                "y": 44,
-                "z": 0
-            }
-        }
-    ],
+    "bg_events": [],
     "npcs": [],
     "warps": [
         {
@@ -86,10 +75,5 @@
         }
     ],
     "triggers": [],
-    "init_scripts": [
-        {
-            "type": 4,
-            "script": "PokemonLeague2_Init_SetVisible"
-        }
-    ]
+    "init_scripts": []
 }
