@@ -10,14 +10,18 @@ spec is `.scratch/no-exp/spec.md` (user stories 13 to 16 and 21).
 
 **Blocked by:** none.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
-- [ ] One static helper says whether a warp leads into the Day Care, and all three lookups skip such a warp.
-- [ ] Every other warp is found exactly as before, by the same index.
-- [ ] `res/field/events/route_3.json` is unchanged.
-- [ ] The edited file passes `tools/decomp/check_style.py` and `clang-format`, and its object builds with no warning.
+- [x] One static helper says whether a warp leads into the Day Care, and all three lookups skip such a warp.
+- [x] Every other warp is found exactly as before, by the same index.
+- [x] `res/field/events/route_3.json` is unchanged.
+- [x] The edited file passes `tools/decomp/check_style.py` and `clang-format`, and its object builds with no warning.
 
 **For the user to confirm in the emulator** (on a save that reaches Route 3):
 
 - [ ] Walking into the Day Care's door bumps, with no door animation, and the player stays on Route 3.
 - [ ] Route 3's other doors (the Pokémon Preschool, the gate to Nacrene City, Wellspring Cave) still work.
+
+## Comments
+
+**2026-11-30, agent.** Built on `gauntlet` (`5846cca646`, comment reworded in `348d35d8f8`). `IsWarpIntoDayCare` beside the three lookups; Route 3's warp 2 is the only warp into `ZONE_ROUTE_3_3` in the game's events and scripts. The full build and `compile_all.py` give no warning. The emulator checks above are left for the user.

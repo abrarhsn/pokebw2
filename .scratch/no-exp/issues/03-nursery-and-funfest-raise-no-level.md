@@ -8,12 +8,16 @@ battle mission's party level boost (`FunfestMissionGimmick_BoostPartyLevels` tod
 
 **Blocked by:** none.
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] The Nursery's command reads all its arguments, so the script stays in step, sets its variable to FALSE and
+- [x] The Nursery's command reads all its arguments, so the script stays in step, sets its variable to FALSE and
       changes no Pokémon.
-- [ ] The Funfest boost changes no Pokémon.
-- [ ] What the edits leave unused still compiles with no warning.
-- [ ] The edited files pass `tools/decomp/check_style.py` and `clang-format`, and their objects build with no warning.
+- [x] The Funfest boost changes no Pokémon.
+- [x] What the edits leave unused still compiles with no warning.
+- [x] The edited files pass `tools/decomp/check_style.py` and `clang-format`, and their objects build with no warning.
 
 Checked by reading the code: reaching either in play takes too much setting up.
+
+## Comments
+
+**2026-11-30, agent.** Built on `gauntlet` (`93311fd800`, comment reworded in `348d35d8f8`). The Nursery's command reads its three arguments and sets FALSE; it no longer records the Nursery's activity either. The shop script (`global_join_avenue_shop.s`) then shows message 169, which is empty, and returns before charging the player. The Funfest boost's body is gone, with the three includes only it used. Checked by reading the code, as the ticket says; the full build and `compile_all.py` give no warning.

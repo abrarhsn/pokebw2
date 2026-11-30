@@ -10,12 +10,12 @@ music and marks each fainted Pokémon handled. An in-place edit with a `// Gaunt
 
 **Blocked by:** none.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
-- [ ] The step returns before computing or giving EXP and EVs, and still sends the defeat beacon in a wild battle.
-- [ ] `IsExpGainEnabled` and the victory music's start are unchanged.
-- [ ] The functions the cut leaves unused still compile with no warning (no unused static, no unused variable).
-- [ ] The edited file passes `tools/decomp/check_style.py` and `clang-format`, and its object builds with no warning.
+- [x] The step returns before computing or giving EXP and EVs, and still sends the defeat beacon in a wild battle.
+- [x] `IsExpGainEnabled` and the victory music's start are unchanged.
+- [x] The functions the cut leaves unused still compile with no warning (no unused static, no unused variable).
+- [x] The edited file passes `tools/decomp/check_style.py` and `clang-format`, and its object builds with no warning.
 
 **For the user to confirm in the emulator** (on the vanilla save, `./melon-run.sh --black --save ...`):
 
@@ -23,3 +23,7 @@ music and marks each fainted Pokémon handled. An in-place edit with a `// Gaunt
 - [ ] A trainer battle with an Exp. Share holder in the party gives no one EXP.
 - [ ] After both battles, the summary's EXP and EVs are unchanged.
 - [ ] A Rare Candy still raises a level.
+
+## Comments
+
+**2026-11-30, agent.** Built on `gauntlet` (`e569f18c21`, comment reworded in `348d35d8f8`). `ServerControl_GainExpFromFainted` sends the defeat beacon in a wild battle and returns FALSE; `AddExpAndEVs` and `ServerControl_GiveExp` stay in place, uncalled, so merges from `main` stay small. The full build and `compile_all.py` (1792 files) give no warning. The emulator checks above are left for the user.
