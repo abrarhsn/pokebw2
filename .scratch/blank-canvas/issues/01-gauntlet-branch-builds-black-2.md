@@ -46,4 +46,10 @@ switch the main checkout's branch.
 - The planning files were copied from the main checkout's working tree, not moved: they are still there, uncommitted,
   until the user says whether to remove them. `docs/agents/` and the "Agent skills" section of `AGENTS.md` came along,
   since they describe the `.scratch/` tracker that lives on this branch.
-- Left for the user: the two emulator checks below, and the main checkout's copies.
+- Left for the user: the two emulator checks below.
+
+**2026-11-30, agent.** As the spec says, the planning files moved with the branch. All 17 of them in the main
+checkout were first checked to be byte-identical to `a9786a2f66` on `origin/gauntlet`. Then `AGENTS.md` and
+`BRAINSTORM.md` were restored to `main`'s commit there, and the untracked copies (`.scratch/`, `GLOSSARY.md`,
+`docs/adr/`, `docs/agents/`) were removed. The main checkout is clean on `main` at `dc6238e020`. `./melon-run.sh` opened
+the ROM in melonDS with no save beside it.
