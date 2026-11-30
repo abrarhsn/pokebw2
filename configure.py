@@ -283,6 +283,10 @@ ARCHIVES = {
     "a/1/6/9": "res/trainers/ai",  # Trainer AI scripts, see tools/script/tr_ai_script.py
 }
 
+# Gauntlet's packer of an assembled archive, in place of narc.py: the field scripts', which stops on an entry that the
+# engine's check for a missing script would read as the end of the entry table
+SCRIPT_PACKS = {"a/0/5/6": "tools/gauntlet/script_pack.py"}
+
 # The constant list that names and orders each assembled archive's files, and the prefix of its constants. Members
 # past the list's end are numbered, NNN.s, and so are all of an archive without a list.
 ARCHIVE_LISTS = {"a/0/5/6": ("field_scripts", "SCRIPTS_"), "a/0/6/5": ("moves", "MOVE_"),
@@ -823,7 +827,13 @@ def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) ->
     for path, source_dir in ARCHIVES.items():
         members = [assembled(source) for source in archive_sources(path, ROOT / source_dir)]
         archive = files_dir / path
-        n.build([archive], "narc", members, implicit=["tools/data/narc.py"], order_only=[files_ok])
+        if path in SCRIPT_PACKS:
+            # It reads the members' sources, on which the members depend already
+            n.build([archive], "script_pack", members, order_only=[files_ok],
+                    implicit=["tools/data/narc.py", SCRIPT_PACKS[path]],
+                    variables={"script": SCRIPT_PACKS[path], "sources": source_dir})
+        else:
+            n.build([archive], "narc", members, implicit=["tools/data/narc.py"], order_only=[files_ok])
         archive_ok = stamp_dir / "files" / f"{path.replace('/', '_')}.ok"
         n.build([archive_ok], "check_file", [archive], implicit=[extract_dir / "config.yaml"],
                 variables={"original": str(extract_dir / "files" / path)})
@@ -1010,6 +1020,7 @@ def main():
            "-MD -MF $dep -o $out $in", "Assembling $in", depfile="$dep", deps="gcc")
     n.rule("objcopy_bin", f"{shlex.quote(llvm_objcopy)} -O binary $in $out", "Converting $in")
     n.rule("narc", "$python tools/data/narc.py pack $out $in", "Packing $out")
+    n.rule("script_pack", "$python $script --sources $sources $out $in", "Packing $out")
     n.rule("text_pack", "$python tools/text/text_data.py pack $dir $out", "Packing $out")
     n.rule("data_pack", "$python $script pack $dir $game $out $scripts", "Packing $dir")
     n.rule("check_file", "cmp $in $original && mkdir -p $$(dirname $out) && touch $out", "Checking $in")

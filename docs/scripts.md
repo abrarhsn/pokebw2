@@ -266,6 +266,17 @@ entries and messages are named as the game's are, after the file: `GauntletAsper
 `GauntletAspertiaGate_Text_WayClosed`. An empty script file is `ScriptEntriesEnd` alone, an empty map script file
 `MapScriptsEnd`, and an empty text bank a file with no line.
 
+Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
+start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes
+follow. `FieldScript_CreateVM` asks `GauntletScript_HasEntry` (`src/gauntlet/gauntlet_script.c`) first, which walks
+the file's entry table to its end mark, or to where its first script starts in a file without the mark
+(`global_hidden_item.s`), within the file's length; for a script the file doesn't have, the VM stops before its first
+command and the event that started it ends. The check reads the mark as an entry's low 16 bits, so the field scripts'
+packer, `tools/gauntlet/script_pack.py` in place of `narc.py`, stops the build with the file and the label at an entry
+whose offset has `0xFD13` as its low 16 bits; moving the script by a few bytes fixes it. Their tests are
+`.venv/bin/python -m unittest tools.gauntlet.test_script_entry tools.gauntlet.test_script_pack`; the first compiles the
+check with clang for the computer it runs on and needs a build for its test over every assembled script file.
+
 `tools/gauntlet/disconnect_zone.py ZONE...` disconnects zones (`ZONE_ASPERTIA_CITY_2` or `aspertia_city_2`), and is how
 a zone of a stage becomes a blank canvas: run it once on each zone before writing the zone's Gauntlet scripts. For each
 zone it creates the three Gauntlet files where they are missing, empty, and lists them where they are not listed, at the
