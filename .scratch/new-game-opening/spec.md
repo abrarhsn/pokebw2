@@ -1,6 +1,8 @@
 # New game opening: gender, name, Aspertia
 
-Status: ready-for-agent
+Status: resolved
+
+Built on 2026-11-30 and confirmed by the user in the emulator the same day.
 
 Agreed with the user on 2026-11-30, in a grilling session. Terms are those of `GLOSSARY.md`, where **New game
 opening** was added in the same session. It changes one decision of the blank-canvas spec (`.scratch/blank-canvas/`),
