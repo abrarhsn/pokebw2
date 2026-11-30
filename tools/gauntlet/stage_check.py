@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Gauntlet's stage check: whether every stage is a blank canvas, from the stages' definitions (res/gauntlet/stages/)
+and their zones' source data.
+
+    stage_check.py [--root ROOT]
+
+A stage is a blank canvas when each of its zones meets these:
+- its header (res/field/zones/<zone>.json) names its Gauntlet script file and text bank, SCRIPTS_GAUNTLET_<ZONE> and
+  SCRIPT_TEXT_GAUNTLET_<ZONE>, and not the vanilla ones;
+- each of its events (res/field/events/<zone>.json: background events, NPCs, triggers and map scripts) runs no script,
+  an entry of its Gauntlet script file (res/field/scripts/gauntlet_<zone>.s), or one of the global scripts that
+  res/gauntlet/global_scripts.json allows;
+- each of its warps leads to a zone of the stage, or is the stage's exit;
+- it belongs to no other stage.
+The stage's exit must be one of its zones' warps and lead outside it.
+
+The check prints what fails, by stage, zone and reason, and exits with 1; it prints one line and exits with 0 when
+nothing does. ROOT, the repository by default, is the tree it reads, so that the tests run it on made-up stages.
+"""
+import argparse
+import json
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+REPOSITORY = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPOSITORY))
+from tools.data.datajson import DataError, load, load_schema  # noqa: E402
+from tools.data.event_data import NO_ZONE  # noqa: E402
+from tools.script.script_ids import ENTRY  # noqa: E402
+
+STAGES = Path("res/gauntlet/stages")
+GLOBAL_SCRIPTS = Path("res/gauntlet/global_scripts.json")
+ZONES = Path("res/field/zones")
+EVENTS = Path("res/field/events")
+SCRIPTS = Path("res/field/scripts")
+# The schemas are the repository's, whichever tree is checked
+STAGE_SCHEMA = REPOSITORY / STAGES / "stage.schema.json"
+GLOBAL_SCRIPTS_SCHEMA = REPOSITORY / "res/gauntlet/global_scripts.schema.json"
+
+# The reasons, in the order that a zone's are listed
+NOT_A_ZONE = "not a zone"
+IN_TWO_STAGES = "in two stages"
+SCRIPT_FILE = "vanilla script file"
+TEXT_BANK = "vanilla text bank"
+EVENT_SCRIPT = "vanilla script"
+WARP_OUT = "warp out of the stage"
+EXIT = "exit not a way out"
+ALLOWED_SCRIPT = "allowed script not global"
+REASONS = (NOT_A_ZONE, IN_TWO_STAGES, SCRIPT_FILE, TEXT_BANK, EVENT_SCRIPT, WARP_OUT, EXIT, ALLOWED_SCRIPT)
+
+
+@dataclass(frozen=True)
+class Problem:
+    stage: str
+    zone: str
+    reason: str
+    detail: str
+
+
+def zone_stem(zone: str) -> str:
+    """The name of a zone's files without their extension: ZONE_ASPERTIA_GATE's are aspertia_gate.json"""
+    return zone.removeprefix("ZONE_").lower()
+
+
+def gauntlet_names(zone: str) -> tuple[str, str]:
+    """The constants of a zone's Gauntlet script file and text bank, as docs/scripts.md names them"""
+    return f"SCRIPTS_GAUNTLET_{zone.removeprefix('ZONE_')}", f"SCRIPT_TEXT_GAUNTLET_{zone.removeprefix('ZONE_')}"
+
+
+def entries(path: Path) -> list[str]:
+    """The labels of a script file's entries, none when the file does not exist"""
+    return ENTRY.findall(path.read_text()) if path.exists() else []
+
+
+def load_stages(root: Path) -> list[tuple[str, dict]]:
+    """The stages' definitions, each with the name of its file"""
+    schema = load_schema(STAGE_SCHEMA)
+    return [(path.name, load(path, schema)) for path in sorted((root / STAGES).glob("*.json"))
+            if not path.name.endswith(".schema.json")]
+
+
+def allowed_scripts(root: Path) -> list[str]:
+    return [entry["script"] for entry in load(root / GLOBAL_SCRIPTS, load_schema(GLOBAL_SCRIPTS_SCHEMA))["scripts"]]
+
+
+def event_scripts(events: dict):
+    """Each script that a zone's events run, with the event that runs it, for a message"""
+    for key in ("bg_events", "npcs", "triggers"):
+        for i, event in enumerate(events[key]):
+            what = f"{key}[{i}]"
+            if key == "npcs":
+                what += f" ({event['model']})"
+            if "grid" in event:
+                what += f" at x {event['grid']['x']}, z {event['grid']['z']}"
+            yield what, event["script"]
+    for i, script in enumerate(events["init_scripts"]):
+        if "conditions" in script:
+            for j, condition in enumerate(script["conditions"]):
+                yield f"init_scripts[{i}].conditions[{j}]", condition["script"]
+        else:
+            yield f"init_scripts[{i}] (type {script['type']})", script["script"]
+
+
+def script_name(script) -> str:
+    if isinstance(script, dict):
+        return f"the battle script of {script['trainer']}"
+    if isinstance(script, int):
+        return f"script {script}"
+    return script
+
+
+def check_zone(root: Path, stage: dict, zone: str, allowed: set[str]) -> list[tuple[str, str]]:
+    """What in one zone keeps its stage from being a blank canvas, as (reason, detail)"""
+    header = json.loads((root / ZONES / f"{zone_stem(zone)}.json").read_text())
+    events = json.loads((root / EVENTS / f"{zone_stem(zone)}.json").read_text())
+    problems = []
+    scripts, text = gauntlet_names(zone)
+    if header["scripts"] != scripts:
+        problems.append((SCRIPT_FILE, f"the header names {header['scripts']}, not {scripts}"))
+    if header["text"] != text:
+        problems.append((TEXT_BANK, f"the header names {header['text']}, not {text}"))
+    script_file = f"gauntlet_{zone_stem(zone)}.s"
+    own = set(entries(root / SCRIPTS / script_file))
+    for what, script in event_scripts(events):
+        if script == 0 or (isinstance(script, str) and (script in own or script in allowed)):
+            continue
+        problems.append((EVENT_SCRIPT, f"{what} runs {script_name(script)}, which is neither an entry of "
+                                       f"{script_file} nor an allowed global script"))
+    exit_zone, exit_warp = stage["exit"]["zone"], stage["exit"]["warp"]
+    for i, warp in enumerate(events["warps"]):
+        if warp["zone"] in stage["zones"] or (zone == exit_zone and i == exit_warp):
+            continue
+        target = "no zone" if warp["zone"] == NO_ZONE else warp["zone"]
+        problems.append((WARP_OUT, f"warps[{i}] leads to {target}, outside the stage, and is not its exit"))
+    if zone == exit_zone:
+        if exit_warp >= len(events["warps"]):
+            problems.append((EXIT, f"the stage's exit is warp {exit_warp}, and the zone has {len(events['warps'])}"))
+        elif events["warps"][exit_warp]["zone"] in stage["zones"]:
+            problems.append((EXIT, f"the stage's exit, warps[{exit_warp}], leads to "
+                                   f"{events['warps'][exit_warp]['zone']}, inside the stage"))
+    return problems
+
+
+def check(root: Path) -> tuple[list[Problem], int]:
+    """Everything that keeps the stages of the tree at root from being blank canvases, and how many stages there are"""
+    allowed = allowed_scripts(root)
+    global_entries = set()
+    for path in sorted((root / SCRIPTS).glob("global_*.s")):
+        global_entries.update(entries(path))
+    problems = [Problem("", "", ALLOWED_SCRIPT, f"{script} is no entry of a global script file "
+                                                f"({SCRIPTS}/global_*.s)")
+                for script in allowed if script not in global_entries]
+    allowed = set(allowed)
+    stages = load_stages(root)
+    owners: dict[str, str] = {}
+    for file, stage in stages:
+        name = stage["name"]
+        stage_problems = []
+        if stage["exit"]["zone"] not in stage["zones"]:
+            stage_problems.append(Problem(name, stage["exit"]["zone"], EXIT,
+                                          "the stage's exit is in a zone that is not the stage's"))
+        for zone in stage["zones"]:
+            if zone in owners:
+                stage_problems.append(Problem(name, zone, IN_TWO_STAGES,
+                                              f"{file} lists it, and so does {owners[zone]}"))
+                continue
+            owners[zone] = file
+            if not (root / ZONES / f"{zone_stem(zone)}.json").exists():
+                stage_problems.append(Problem(name, zone, NOT_A_ZONE, f"{ZONES}/{zone_stem(zone)}.json does not exist"))
+                continue
+            stage_problems += [Problem(name, zone, reason, detail)
+                               for reason, detail in check_zone(root, stage, zone, allowed)]
+        order = {zone: i for i, zone in enumerate(stage["zones"])}
+        stage_problems.sort(key=lambda problem: (order.get(problem.zone, -1), REASONS.index(problem.reason)))
+        problems += stage_problems
+    return problems, len(stages)
+
+
+def report(problems: list[Problem], stages: int) -> str:
+    """The problems by stage and zone, one line each with its reason, and a total"""
+    if not problems:
+        return f"Every stage is a blank canvas ({stages} stage{'s' if stages != 1 else ''})"
+    lines = []
+    heading = None
+    for problem in problems:
+        if (problem.stage, problem.zone) != heading:
+            heading = (problem.stage, problem.zone)
+            lines.append(f"{problem.stage}, {problem.zone}:" if problem.zone else f"{GLOBAL_SCRIPTS}:")
+        lines.append(f"    {problem.reason}: {problem.detail}")
+    zones = len({(problem.stage, problem.zone) for problem in problems if problem.zone})
+    lines.append(f"{len(problems)} problem{'s' if len(problems) != 1 else ''} in {zones} "
+                 f"zone{'s' if zones != 1 else ''}")
+    return "\n".join(lines)
+
+
+def run(root: Path) -> int:
+    try:
+        problems, stages = check(root)
+    except DataError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    print(report(problems, stages))
+    return 1 if problems else 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--root", type=Path, default=REPOSITORY, help="the tree to check, the repository by default")
+    sys.exit(run(parser.parse_args().root))
+
+
+if __name__ == "__main__":
+    main()

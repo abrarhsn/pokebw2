@@ -1,0 +1,22 @@
+{
+    "$schema": "stage.schema.json",
+    "name": "Aspertia",
+    "zones": [
+        "ZONE_ASPERTIA_CITY",
+        "ZONE_ASPERTIA_CITY_2",
+        "ZONE_ASPERTIA_CITY_3",
+        "ZONE_ASPERTIA_CITY_4",
+        "ZONE_ASPERTIA_CITY_5",
+        "ZONE_ASPERTIA_CITY_6",
+        "ZONE_ASPERTIA_CITY_7",
+        "ZONE_ASPERTIA_CITY_8",
+        "ZONE_ASPERTIA_CITY_9",
+        "ZONE_ASPERTIA_CITY_POKEMON_CENTER",
+        "ZONE_ASPERTIA_CITY_GYM",
+        "ZONE_ASPERTIA_GATE"
+    ],
+    "exit": {
+        "zone": "ZONE_ASPERTIA_GATE",
+        "warp": 1
+    }
+}

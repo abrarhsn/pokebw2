@@ -265,3 +265,12 @@ disconnects gets a script file `gauntlet_<zone>.s` (`SCRIPTS_GAUNTLET_<ZONE>`), 
 entries and messages are named as the game's are, after the file: `GauntletAspertiaGate_Npc_ExitGuard` and
 `GauntletAspertiaGate_Text_WayClosed`. An empty script file is `ScriptEntriesEnd` alone, an empty map script file
 `MapScriptsEnd`, and an empty text bank a file with no line.
+
+A Gauntlet stage is declared in `res/gauntlet/stages/<stage>.json`: its name, its zones and its exit, the one warp
+(a zone and its index in the zone's `warps`) that leaves it (`stage.schema.json`). `tools/gauntlet/stage_check.py`
+reads the stages and lists, by zone and reason, what keeps each stage from being a blank canvas: a header naming a
+script file or text bank other than the zone's Gauntlet ones, an event running a script that is neither an entry of
+the zone's `gauntlet_<zone>.s` nor one of the global scripts that `res/gauntlet/global_scripts.json` allows, a warp
+out of the stage that is not its exit, and a zone listed in two stages. It exits with 1 when anything is listed. The
+build does not run it yet, since Stage 1 is not finished; its tests are `.venv/bin/python -m unittest
+tools.gauntlet.test_stage_check`.

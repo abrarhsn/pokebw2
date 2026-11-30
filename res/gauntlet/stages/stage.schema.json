@@ -1,0 +1,31 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "A Gauntlet stage: res/gauntlet/stages/<stage>.json",
+    "description": "One stage of Gauntlet (GLOSSARY.md): the zones it is made of and the one warp that leaves it. tools/gauntlet/stage_check.py reads it and checks that every zone of the stage is a blank canvas. It holds only what that check needs; the stage loop adds its required trainers, boss and entrance.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [ "name", "zones", "exit" ],
+    "properties": {
+        "$schema": { "type": "string", "description": "This schema, for editors" },
+        "name": { "type": "string", "pattern": "^\\S", "description": "The stage's name, as the player knows it" },
+        "zones": {
+            "type": "array", "minItems": 1,
+            "description": "The stage's zones, by their constants (res/field/zones/). A zone belongs to one stage only",
+            "items": { "$ref": "#/$defs/zone" }
+        },
+        "exit": {
+            "type": "object", "additionalProperties": false, "required": [ "zone", "warp" ],
+            "description": "The warp that leaves the stage, the only one of its zones' warps that may lead outside it",
+            "properties": {
+                "zone": { "$ref": "#/$defs/zone", "description": "The zone of the stage whose events hold the warp" },
+                "warp": {
+                    "type": "integer", "minimum": 0, "maximum": 255,
+                    "description": "The warp's number in the zone: its index in the zone's warps (res/field/events/), which other zones' warps name it by"
+                }
+            }
+        }
+    },
+    "$defs": {
+        "zone": { "type": "string", "pattern": "^ZONE_[A-Z0-9_]+$" }
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "The global scripts that a stage's events may run: res/gauntlet/global_scripts.json",
+    "description": "tools/gauntlet/stage_check.py accepts an event of a stage's zone that runs one of these, besides the entries of the zone's Gauntlet script file. Every other global script is vanilla to the check. Each is a ScriptEntry of a global script file (res/field/scripts/global_*.s), with what Gauntlet keeps it for.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [ "scripts" ],
+    "properties": {
+        "$schema": { "type": "string", "description": "This schema, for editors" },
+        "scripts": {
+            "type": "array",
+            "items": {
+                "type": "object", "additionalProperties": false, "required": [ "script", "for" ],
+                "properties": {
+                    "script": { "type": "string", "pattern": "^[A-Za-z]\\w*_Global_\\w+$", "description": "The entry's label" },
+                    "for": { "type": "string", "pattern": "^\\S", "description": "What Gauntlet keeps it for" }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "$schema": "global_scripts.schema.json",
+    "scripts": [
+        {
+            "script": "PokemonCenter_Global_Nurse",
+            "for": "The Pokémon Center's nurse, who heals the party: the script of her NPC"
+        },
+        {
+            "script": "PcAccess_Global_UsePc",
+            "for": "The Pokémon Center's PC. No event runs it: the PC's map tile starts it (SCRID_PC in field/map/map_event.c)"
+        }
+    ]
+}
