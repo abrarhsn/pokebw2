@@ -11,7 +11,7 @@ Gauntlet file those numbers mean other scripts. The post-credits ending is one k
 
 **Blocked by:** 05.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] The zone is disconnected: its header names its Gauntlet script file and text bank, and its vanilla ones are
       unchanged.
@@ -27,9 +27,9 @@ Gauntlet file those numbers mean other scripts. The post-credits ending is one k
 
 **For the user to confirm in the emulator:**
 
-- [ ] Walking the whole town starts nothing vanilla, and no NPC, sign or item is in it.
-- [ ] Every door opens: the gate, the Pokémon Center and each house.
-- [ ] Route 19 cannot be reached on foot around the gate.
+- [x] Walking the whole town starts nothing vanilla, and no NPC, sign or item is in it.
+- [x] Every door opens: the gate, the Pokémon Center and each house.
+- [x] Route 19 cannot be reached on foot around the gate.
 
 ## Comments
 
@@ -79,3 +79,7 @@ reaches 622 tiles, and none north of z 709. Row 708 is solid from x 32 to 63 exc
 is the only way north. The one open strip that touches the border, x 57 from z 704 down to a small patch at z 716, is
 walled off from the town. Route 19's tile at (57, 703) is solid, so that strip connects to nothing. Where Route 19's
 bottom row is open (x 32 to 43 at z 703), Aspertia's top row is solid.
+
+**2026-11-30, user.** Confirmed in the emulator, on the ROM of `1f814ccd4c`, that the town works: walking it
+starts nothing and no NPC, sign or item is in it, every door opens, and Route 19 cannot be reached around the gate.
+The interiors' vanilla NPCs are tickets 07 and 08's. Whether to keep the gimmick is still open.
