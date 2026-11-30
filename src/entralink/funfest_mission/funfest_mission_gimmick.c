@@ -1,6 +1,5 @@
 #include "types.h"
 #include "constants/items.h"
-#include "constants/pokemon.h"
 #include "entralink/funfest_mission/funfest_mission_gimmick.h"
 #include "entralink/funfest_mission/funfest_mission_people.h"
 #include "field/actor/actor.h"
@@ -9,8 +8,6 @@
 #include "gfl/gfl_random.h"
 #include "nitro/fx.h"
 #include "nitro/mi.h"
-#include "pml/pml_pokemon_party.h"
-#include "pml/pml_pokemon_personal.h"
 #include "system/system_link_festival.h"
 #include "system/zone/zone_data.h"
 
@@ -62,33 +59,8 @@ BOOL FunfestMissionGimmick_End(FunfestGimmick *gimmick, FunfestMissionWork *work
     return result;
 }
 
+// Gauntlet: a battle mission no longer raises the party's levels, since levels come only from Rare Candies
 void FunfestMissionGimmick_BoostPartyLevels(FunfestGimmick *gimmick, PokemonParty *party) {
-    int count;
-    int bonus;
-    int i;
-    PartyPkm *pkm;
-    int level;
-    u32 species;
-
-    if (gimmick->mission->info.target == FUNFEST_MISSION_TARGET_BATTLE) {
-        count = PokemonParty_GetPkmCount(party);
-        bonus = LinkFestival_GetTotalScore(gimmick->festival);
-        if (bonus > 30) {
-            bonus = 30;
-        }
-        for (i = 0; i < count; i++) {
-            pkm = PokemonParty_GetPkm(party, i);
-            level = bonus + PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
-            if (level > 100) {
-                level = 100;
-            }
-            species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-            PokemonParty_SetParam(
-                pkm, PKM_PARAM_EXP,
-                PML_UtilGetPkmLvExp(species, PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL), level));
-            PokemonParty_RecalcStats(pkm);
-        }
-    }
 }
 
 void FunfestMissionGimmick_GetItemExchangeInfo(FunfestGimmick *gimmick, FieldActor *actor, u16 slot0, u16 slot1,

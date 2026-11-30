@@ -573,39 +573,15 @@ BOOL ScriptCommand_JoinAvenue_SetFriendship(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-// Raises a Pokémon's level, up to 100
+// Gauntlet: the Nursery raises no level, since levels come only from Rare Candies. The command still reads the
+// Pokémon's slot and the levels, to keep the script in step, and answers as it does for a Pokémon at level 100
 BOOL ScriptCommand_JoinAvenue_RaiseLevel(VM *vm, FieldScriptEnv *env) {
-    GameSystem *gsys;
-    u16 slot;
-    s16 levels;
     u16 *var;
-    PartyPkm *pkm;
 
-    FieldScriptEnv_GetScriptWork(env);
-    gsys = FieldScriptEnv_GetGameSystem(env);
-    GSYS_GetField(gsys);
-    slot = ScriptReadAny(vm, env);
-    levels = ScriptReadAny(vm, env);
+    ScriptReadAny(vm, env);
+    ScriptReadAny(vm, env);
     var = ScriptReadVar(vm, env);
-    pkm = PokemonParty_GetPkm(GameData_GetParty(GSYS_GetGameData(gsys)), slot);
-    if (PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL) < 100) {
-        u32 level = PokemonParty_GetParam(pkm, PKM_PARAM_LEVEL, NULL);
-        u32 species;
-        u32 exp;
-
-        level += levels;
-        if (level > 100) {
-            level = 100;
-        }
-        species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
-        exp = PML_UtilGetPkmLvExp(species, PokemonParty_GetParam(pkm, PKM_PARAM_FORM, NULL), level);
-        JoinAvenue_RecordActivity(9);
-        PokemonParty_SetParam(pkm, PKM_PARAM_EXP, exp);
-        PokemonParty_RecalcStats(pkm);
-        *var = TRUE;
-    } else {
-        *var = FALSE;
-    }
+    *var = FALSE;
     return FALSE;
 }
 
