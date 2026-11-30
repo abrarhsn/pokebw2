@@ -648,7 +648,8 @@ def get_dsd(tools_dir: Path, from_source: bool) -> Path:
 def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) -> tuple[list[Path], list[str]]:
     """Adds the build steps of one version. Returns its check targets and dsd config files. Gauntlet's ROM does not
     match the original, so its only targets are the ROM, its archives and the compiled objects, with no SHA1 or module
-    check."""
+    check. The bugs fixed and the code shifted change only the defines and the linker script."""
+    # The branches for a matching build are kept, unreachable, so that merges from main change as little as possible
     matching = False
     baserom = Path("orig") / f"baserom_{version}.nds"
     extract_dir = Path("extract") / version

@@ -55,10 +55,13 @@ decompilation. The work in progress is under `.scratch/` (`.scratch/blank-canvas
   branch.
 - **The code rules do apply.** `docs/code-standards.md` and `tools/decomp/check_style.py`, English names under the
   naming rules below, clang-format, and `// BUG:` with an `#ifdef BUGFIX` fix for a bug of the original game. Gauntlet's
-  own C goes in its own files, with thin hooks in the game's code, so that merges from `main` touch little.
+  own C goes in its own files, with thin hooks in the game's code, so that merges from `main` touch little. CI runs
+  only for `main` and pull requests, so on this branch the hooks and these commands are the check: `.venv/bin/python
+  tools/decomp/check_style.py FILE...` and `clang-format` on the C files changed.
 - **Build:** `python3 configure.py && ninja` builds `build/pokeblack2_us.nds`, and every change ends with it building
-  with no compiler warnings. `./melon-run.sh` builds the ROM and opens it in melonDS at a new game, with no save
-  beside it (`--keep-save` continues the last Gauntlet game).
+  with no compiler warnings (`.venv/bin/python tools/decomp/compile_all.py --version b2_us -j 6 | tail -3` checks every
+  file). `./melon-run.sh` builds the ROM and opens it in melonDS at a new game, with no save beside it (`--keep-save`
+  continues the last Gauntlet game).
 - **Publish every commit to `origin gauntlet`:** commit, build, then `git push origin HEAD:gauntlet`. Merge `main`
   regularly, at least before starting a ticket: `git fetch origin && git merge origin/main`, then build. A rename on
   `main` can break Gauntlet code that uses the old name without a conflict; `config/names.txt` gives the new name.
@@ -70,9 +73,7 @@ decompilation. The work in progress is under `.scratch/` (`.scratch/blank-canvas
 
 # Decompilation
 
-> On the `gauntlet` branch, [The gauntlet branch](#the-gauntlet-branch) overrides this part: the rules on both ROMs
-> staying byte for byte, White 2, claiming and recording overlays, and publishing to `main` are `main`'s only, and
-> commits push to `origin gauntlet`.
+> On this branch, [The gauntlet branch](#the-gauntlet-branch) says which of these rules apply, and overrides the rest.
 
 A matching decompilation of Pokémon Black 2 and White 2 (NDS/DSi, MWCC `dsi/1.1p1`), aiming at 100% C like
 pokeemerald and then a native PC port. **The README and `docs/` are the source of truth**: setup in the README,

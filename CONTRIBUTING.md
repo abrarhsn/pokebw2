@@ -4,6 +4,12 @@ Thanks for helping. This project turns Pokémon Black 2 and White 2 back into C 
 byte for byte, so that the game can be read, modded and eventually ported. This page has the rules every change
 follows; [the docs](README.md#documentation) have the details.
 
+> **This is the `gauntlet` branch**, where Gauntlet, a ROM hack of Black 2, is built on the decompilation
+> ([docs/adr/0001-gauntlet-on-a-long-lived-branch.md](docs/adr/0001-gauntlet-on-a-long-lived-branch.md)). Its build
+> makes Black 2 only and checks no SHA1, so the matching rules below (both ROMs byte for byte, White 2, overlay
+> claims, pushing to `main`) do not apply here; the code standards, English names and clang-format do. Commits go to
+> `origin gauntlet`, and decompilation work goes to `main`. [AGENTS.md](AGENTS.md#the-gauntlet-branch) has the rest.
+
 ## Getting started
 
 1. Set up the build as in the [README](README.md#setup), with your own dumps of the games, and check that `ninja`

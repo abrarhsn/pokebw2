@@ -8,9 +8,10 @@
 # configure.py takes (--bugfix, --shift 0x100...); it rejects any it doesn't know. The second form opens a ROM that is
 # already built.
 #
-# melonDS loads the .sav next to the ROM with the same base name. By default the ROM's own .sav is moved aside, to
-# .sav.bak, so that the game opens at the title with New Game and no Continue; no vanilla save is copied in. --keep-save
-# (or "-") keeps the ROM's .sav, to continue a Gauntlet game, and --save (or a second argument) copies another one.
+# melonDS loads the .sav next to the ROM with the same base name. By default the ROM's own .sav is moved aside, to a
+# dated .sav.bak, and nothing takes its place, so the game opens at the title with New Game and no Continue.
+# --keep-save (or "-") keeps the ROM's .sav, to continue a Gauntlet game, and --save (or a second argument) copies
+# another one.
 set -e
 cd "${0:A:h}"
 
@@ -27,7 +28,7 @@ else
         case "$1" in
             --keep-save) save="-" ;;
             --save) [ $# -ge 2 ] || { echo "--save needs a file" >&2; exit 1; }; save="$2"; shift ;;
-            -h|--help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+            -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
             *) flags+=("$1") ;;
         esac
         shift
@@ -50,12 +51,14 @@ if pkill -x melonDS 2>/dev/null; then
     while pgrep -x melonDS >/dev/null; do sleep 0.2; done
 fi
 target="${rom%.nds}.sav"
+# Each run keeps the save it replaces under its own name, so that no earlier game is lost
+backup="${target%.sav}-$(date +%Y%m%d-%H%M%S).sav.bak"
 if [ -z "$save" ]; then
-    # A new game: the ROM's save, if any, is kept as .sav.bak
-    [ -f "$target" ] && mv "$target" "$target.bak"
+    # A new game: the ROM starts with no save beside it
+    [ -f "$target" ] && mv "$target" "$backup" && echo "Kept the last save as $backup"
 elif [ "$save" != "-" ]; then
     [ -f "$save" ] || { echo "no save: $save" >&2; exit 1; }
-    [ -f "$target" ] && cp "$target" "$target.bak"
+    [ -f "$target" ] && cp "$target" "$backup" && echo "Kept the last save as $backup"
     cp "$save" "$target"
 fi
 echo "Opening $rom"
