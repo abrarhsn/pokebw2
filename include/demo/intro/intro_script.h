@@ -125,11 +125,15 @@ enum {
     INTRO_SCRIPT_RENAME_RIVAL,
     INTRO_SCRIPT_FAREWELL,
     INTRO_SCRIPT_FINISH,
+    // Gauntlet: shown after the name entry only while the save data is still being created
+    INTRO_SCRIPT_CREATING_SAVE,
     INTRO_SCRIPT_COUNT,
 };
 
 // INTRO_COMMAND_IF's conditions
 #define INTRO_COND_PLAYER_IS_MALE 0
+// Gauntlet: whether the save data has been created
+#define INTRO_COND_SAVE_DONE 1
 
 // INTRO_COMMAND_SET_WORD's sources
 enum {

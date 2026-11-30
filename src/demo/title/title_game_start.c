@@ -36,6 +36,7 @@
 #include "system/ui/ui_gf_font.h"
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_wipe.h"
+#include "text/system/game_start.h"
 
 // Starting the game: a new game runs the intro and the name entries while it creates the save data, and a continue
 // loads the save. Both then start the game system. A debug screen, whose questions are blank outside Japan, can set
@@ -305,7 +306,16 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *data) {
         *state = NEW_GAME_AFTER_PLAYER_NAMED;
         break;
     case NEW_GAME_AFTER_PLAYER_NAMED:
-        if (work->introParam.result == INTRO_RESULT_ENTER_RIVAL_NAME) {
+        // Gauntlet: the intro ends after the player's name, and the rival keeps the default name, Hugh, without a
+        // name entry of his own
+        if (work->introParam.result == INTRO_RESULT_DONE) {
+            messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START, HEAPID_USER);
+            name = GFL_MessageDataLoadStringBufferNew(messageData, GameStart_Text_Hugh);
+            GFL_StringBufStoreString(name, work->rivalName, NELEMS(work->rivalName));
+            GFL_StringBufFree(name);
+            GFL_MessageDataFree(messageData);
+            *state = NEW_GAME_END;
+        } else if (work->introParam.result == INTRO_RESULT_ENTER_RIVAL_NAME) {
             *state = NEW_GAME_RIVAL_NAME_ENTRY;
         } else {
             *state = NEW_GAME_NAME_ENTRY;

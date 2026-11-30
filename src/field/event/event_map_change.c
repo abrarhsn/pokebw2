@@ -11,11 +11,9 @@
 #include "entralink/entralink_intrude_work.h"
 #include "field/actor/actor.h"
 #include "field/effect/effect_go_out_effect.h"
-#include "field/event/event_3d_demo.h"
 #include "field/event/event_data.h"
 #include "field/event/event_map_change.h"
 #include "field/event/event_one_time_gifts.h"
-#include "field/event/event_season_banner.h"
 #include "field/event/event_shaymin_form.h"
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
@@ -185,16 +183,14 @@ GameEvent *CreateGameEntryPointEvent(GameSystem *gsys, GameSystemProcData *procD
 enum {
     OPENING_CLEAR_VRAM = 0,
     OPENING_SET_SEASON = 1,
-    OPENING_PLAY_DEMO = 2,
-    OPENING_START_FIELD = 3,
+    OPENING_START_FIELD = 2,
 };
 
+// Gauntlet: a new game goes from the intro straight to the field, without the season banner and the fly-over
 GameEventReturnCode EventGameOpening_Callback(GameEvent *event, u32 *state, void *data) {
     EventGameOpening *work = data;
     GameSystem *gsys = work->gsys;
     GameData *gameData = GSYS_GetGameData(gsys);
-    u32 realSeason;
-    u8 season;
 
     switch (*state) {
     case OPENING_CLEAR_VRAM:
@@ -202,14 +198,7 @@ GameEventReturnCode EventGameOpening_Callback(GameEvent *event, u32 *state, void
         (*state)++;
         break;
     case OPENING_SET_SEASON:
-        realSeason = Season_GetRealTime();
-        Season_Set(gameData, realSeason);
-        season = GameData_GetSeason(gameData);
-        GameEvent_ChainNext(event, EventSeasonBanner_CreateStandalone(gsys, season, season));
-        (*state)++;
-        break;
-    case OPENING_PLAY_DEMO:
-        GameEvent_ChainNext(event, Event3DDemo_Create(gsys, event, 5, 0, 1));
+        Season_Set(gameData, Season_GetRealTime());
         (*state)++;
         break;
     case OPENING_START_FIELD:

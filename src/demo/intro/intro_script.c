@@ -17,8 +17,14 @@ static const IntroCommandEntry sScriptBegin[] = {
     { INTRO_COMMAND_GOTO_MODE_SCRIPT },
 };
 
+// Gauntlet: the new game opening fades in straight to the gender selector. Juniper's greeting, the Pokémon and "tell
+// me about yourself" are no longer reached
 static const IntroCommandEntry sScriptStart[] = {
-    { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_GREETING } },
+    { INTRO_COMMAND_SAVE_START },
+    { INTRO_COMMAND_BGM_PLAY, { SEQ_BGM_STARTING2 }, TRUE },
+    { INTRO_COMMAND_BGM_FADE_IN, { 90 }, TRUE },
+    { INTRO_COMMAND_FADE, { FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 2 } },
+    { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_GENDER } },
 };
 
 static const IntroCommandEntry sScriptGreeting[] = {
@@ -76,50 +82,34 @@ static const IntroCommandEntry sScriptAboutYou[] = {
     { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_GENDER } },
 };
 
+// Gauntlet: the selector alone, with no question and no confirmation
 static const IntroCommandEntry sScriptGender[] = {
     { INTRO_COMMAND_SET_MODEL_VISIBLE, { TRUE }, TRUE },
     { INTRO_COMMAND_OPEN_MODEL },
-    // Are you a boy? Or a girl?
-    { INTRO_COMMAND_TALK, { GameStart_Text_BoyGirl, INTRO_SPRITE_PROFESSOR, TRUE } },
     { INTRO_COMMAND_CHOOSE_GENDER },
-    { INTRO_COMMAND_IF, { INTRO_COND_PLAYER_IS_MALE } },
-    // You're a boy, right?
-    { INTRO_COMMAND_TALK, { GameStart_Text_YoureBoyRight, INTRO_SPRITE_PROFESSOR, TRUE } },
-    // You're a girl, right?
-    { INTRO_COMMAND_TALK, { GameStart_Text_YoureGirlRight, INTRO_SPRITE_PROFESSOR, TRUE } },
-    // YES / NO
-    { INTRO_COMMAND_YES_NUMBER, { GameStart_Text_Yes, GameStart_Text_No, TRUE } },
     { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_ASK_NAME } },
-    { INTRO_COMMAND_MODEL_BACK },
-    { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_GENDER } },
 };
 
+// Gauntlet: without Juniper asking
 static const IntroCommandEntry sScriptAskName[] = {
     { INTRO_COMMAND_SET_RESULT, { INTRO_RESULT_ENTER_NAME } },
-    // I'd like to know your name. Please tell me.
-    { INTRO_COMMAND_TALK, { GameStart_Text_IdLikeKnowName, INTRO_SPRITE_PROFESSOR, TRUE } },
     { INTRO_COMMAND_SAVE_PAUSE },
     { INTRO_COMMAND_FADE, { FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 2 } },
     { INTRO_COMMAND_END },
 };
 
+// Gauntlet: the name entry has faded out, and the opening ends without a confirmation, the rival's name or the
+// farewell, which are no longer reached. The screen stays black unless the save data is still being created
 static const IntroCommandEntry sScriptPlayerNamed[] = {
-    { INTRO_COMMAND_LOAD_GRAPHICS, { TRUE }, TRUE },
-    { INTRO_COMMAND_CREATE_OBJ },
-    { INTRO_COMMAND_ADD_SPRITE, { INTRO_SPRITE_PROFESSOR, SPECIES_NONE, 0, FX32_CONST(5.628) }, TRUE },
+    { INTRO_COMMAND_SET_RESULT, { INTRO_RESULT_DONE } },
     { INTRO_COMMAND_SAVE_RESUME },
-    { INTRO_COMMAND_FADE, { FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 2 } },
-    { INTRO_COMMAND_SET_WORD, { INTRO_WORD_PLAYER_NAME, 0 }, TRUE },
-    { INTRO_COMMAND_IF, { INTRO_COND_PLAYER_IS_MALE } },
-    // Your name is {WORD 0}?
-    { INTRO_COMMAND_TALK, { GameStart_Text_Name, INTRO_SPRITE_PROFESSOR, TRUE } },
-    // Your name is {WORD 0}?
-    { INTRO_COMMAND_TALK, { GameStart_Text_Name_2, INTRO_SPRITE_PROFESSOR, TRUE } },
-    { INTRO_COMMAND_WAIT, { 1 } },
-    // YES / NO
-    { INTRO_COMMAND_YES_NUMBER, { GameStart_Text_Yes, GameStart_Text_No, TRUE } },
-    { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_ASK_RIVAL_NAME } },
-    { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_RENAME_PLAYER } },
+    { INTRO_COMMAND_IF, { INTRO_COND_SAVE_DONE } },
+    { INTRO_COMMAND_NOP },
+    { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_CREATING_SAVE } },
+    // Lets the music fade out before ov162 unloads it
+    { INTRO_COMMAND_BGM_FADE_OUT, { 60 }, TRUE },
+    { INTRO_COMMAND_WAIT, { 60 } },
+    { INTRO_COMMAND_END },
 };
 
 static const IntroCommandEntry sScriptRenamePlayer[] = {
@@ -198,6 +188,15 @@ static const IntroCommandEntry sScriptFinish[] = {
     { INTRO_COMMAND_END },
 };
 
+// Gauntlet: fades in on "Creating save data. Please wait..." until the save data is created, then fades out
+static const IntroCommandEntry sScriptCreatingSave[] = {
+    { INTRO_COMMAND_FADE, { FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 2 }, TRUE },
+    { INTRO_COMMAND_SAVE_WAIT },
+    { INTRO_COMMAND_BGM_FADE_OUT, { 60 } },
+    { INTRO_COMMAND_FADE, { FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 6 } },
+    { INTRO_COMMAND_END },
+};
+
 static const IntroCommandEntry *sScripts[INTRO_SCRIPT_COUNT] = {
     [INTRO_SCRIPT_BEGIN] = sScriptBegin,
     [INTRO_SCRIPT_START] = sScriptStart,
@@ -213,6 +212,7 @@ static const IntroCommandEntry *sScripts[INTRO_SCRIPT_COUNT] = {
     [INTRO_SCRIPT_RENAME_RIVAL] = sScriptRenameRival,
     [INTRO_SCRIPT_FAREWELL] = sScriptFarewell,
     [INTRO_SCRIPT_FINISH] = sScriptFinish,
+    [INTRO_SCRIPT_CREATING_SAVE] = sScriptCreatingSave,
 };
 
 const IntroCommandEntry *IntroScript_Get(u32 script) {

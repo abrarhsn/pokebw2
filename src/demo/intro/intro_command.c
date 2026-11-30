@@ -134,6 +134,7 @@ static BOOL IntroCommand_FreeObj(IntroCommand *cmd, IntroCommandWork *work, s32 
 static BOOL IntroCommand_ObjFadeIn(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
 static BOOL IntroCommand_ObjFadeOut(IntroCommand *cmd, IntroCommandWork *work, s32 *args);
 static BOOL IntroCond_PlayerIsMale(IntroCommand *cmd);
+static BOOL IntroCond_SaveDone(IntroCommand *cmd);
 static void IntroWord_PlayerName(IntroCommand *cmd, u32 slot);
 static void IntroWord_RivalName(IntroCommand *cmd, u32 slot);
 static BOOL IntroCommand_Start(IntroCommand *cmd, const IntroCommandEntry *entry);
@@ -156,6 +157,7 @@ static const MultiCellSpriteLoadInfo sProfessorLoadInfo = { ARCID_INTRO,
 // INTRO_COND_*
 static IntroCondFunction sConditions[] = {
     IntroCond_PlayerIsMale,
+    IntroCond_SaveDone,
 };
 
 // INTRO_WORD_*
@@ -949,6 +951,10 @@ static BOOL IntroCond_PlayerIsMale(IntroCommand *cmd) {
         return TRUE;
     }
     return FALSE;
+}
+
+static BOOL IntroCond_SaveDone(IntroCommand *cmd) {
+    return SaveControlInterrupt_IsDone(cmd->saveTask);
 }
 
 static void IntroWord_PlayerName(IntroCommand *cmd, u32 slot) {
