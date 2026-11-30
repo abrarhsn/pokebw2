@@ -26,7 +26,7 @@
     "unk13": 0,
     "unk14": 0,
     "arrival_flag": "EVENT_FLAG_ARRIVED_UNITY_TOWER",
-    "shown_by": "TOWNMAP_FLAG_UNITY_TOWER_VISITED",
+    "shown_by": null,
     "description": "TownMap_Text_SkyscraperWherePeopleFrom",
     "landmarks": [],
     "area": {
