@@ -2,6 +2,7 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "constants/directions.h"
+#include "constants/zones.h"
 #include "field/actor/actor.h"
 #include "field/encounter/encounter.h"
 #include "field/event/event_data.h"
@@ -112,11 +113,21 @@ EncounterData *GetEncounterData(EventData *data) {
     return &data->encounterData;
 }
 
+// Gauntlet: the Day Care's door is closed, since Gauntlet has no EXP and the Day Care grows Pokémon by steps. The
+// lookups skip its warp, so its door is a wall, while Route 3's warps keep their numbers, which other zones point at,
+// whatever the route becomes as a stage.
+static BOOL IsWarpIntoDayCare(const ZoneWarp *warp) {
+    return warp->destZoneId == ZONE_ROUTE_3_3;
+}
+
 s32 GetWarpAtPosition(EventData *data, const VecFx32 *position) {
     s32 index;
     ZoneWarp *warp = data->warps;
 
     for (index = 0; index < data->warpCount; index++, warp++) {
+        if (IsWarpIntoDayCare(warp)) {
+            continue;
+        }
         if (CheckWarpPositionMatch(warp, position)) {
             return index;
         }
@@ -131,6 +142,9 @@ s32 GetWarpIDByPlayerPosition(EventData *data, const VecFx32 *position, u8 direc
 
     ExpandVecInGridDirection(direction, &front, 0x10000);
     for (index = 0; index < data->warpCount; index++, warp++) {
+        if (IsWarpIntoDayCare(warp)) {
+            continue;
+        }
         if (warp->transitionType == WARP_TRANSITION_MAT) {
             if (!IsWarpZoneOrWarpID0xFFFF(warp) && CheckWarpPositionMatch(warp, position) == TRUE) {
                 return index;
@@ -149,6 +163,9 @@ s32 GetWarpIDByPlayerPositionRail(EventData *data, const RailPosition *position)
     ZoneWarp *warp = data->warps;
 
     for (index = 0; index < data->warpCount; index++, warp++) {
+        if (IsWarpIntoDayCare(warp)) {
+            continue;
+        }
         if (CheckWarpPositionMatchRail(warp, position)) {
             return index;
         }
