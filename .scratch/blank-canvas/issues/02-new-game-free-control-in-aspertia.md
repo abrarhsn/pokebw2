@@ -11,7 +11,7 @@ the new-game setup script that already runs before the first map load. The spawn
 
 **Blocked by:** 01.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] The new game's first-field event no longer starts the two opening scripts of Aspertia.
 - [x] The new-game setup script gives the three starters at level 5 and the Running Shoes, and turns on the menu's
@@ -25,11 +25,11 @@ the new-game setup script that already runs before the first map load. The spawn
 
 **For the user to confirm in the emulator:**
 
-- [ ] After the fly-over, the player stands in Aspertia and can walk, with no cutscene.
-- [ ] The party holds Snivy, Tepig and Oshawott at level 5.
-- [ ] The player can run.
-- [ ] The menu shows the Pokémon entry and no Pokédex entry.
-- [ ] Saving, resetting and continuing returns to the same place.
+- [x] After the fly-over, the player stands in Aspertia and can walk, with no cutscene.
+- [x] The party holds Snivy, Tepig and Oshawott at level 5.
+- [x] The player can run.
+- [x] The menu shows the Pokémon entry and no Pokédex entry.
+- [x] Saving, resetting and continuing returns to the same place.
 
 ## Comments
 
@@ -73,3 +73,6 @@ up in review and were left as they are:
 - `PokemonPartyAdd` registers each species in the Pokédex as seen and caught. The menu's Pokédex entry stays off.
 
 Left for the user: the emulator checks below.
+
+**2026-11-30, user.** Confirmed in the emulator: free control in Aspertia after the fly-over, the three
+starters at level 5, running, the menu's Pokémon entry with no Pokédex, and saving, resetting and continuing.
