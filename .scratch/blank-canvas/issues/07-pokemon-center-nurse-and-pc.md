@@ -11,7 +11,7 @@ Medal Rally.
 
 **Blocked by:** 05.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] The zone is disconnected: its header names its Gauntlet script file and text bank, and its vanilla ones are
       unchanged.
@@ -24,10 +24,10 @@ Medal Rally.
 
 **For the user to confirm in the emulator:**
 
-- [ ] The Pokémon Center can be entered and left.
-- [ ] Talking to the nurse plays the healing through to its end.
-- [ ] The PC opens, and a Pokémon can be deposited and withdrawn.
-- [ ] Nobody else is inside, and walking around starts nothing.
+- [x] The Pokémon Center can be entered and left.
+- [x] Talking to the nurse plays the healing through to its end.
+- [x] The PC opens, and a Pokémon can be deposited and withdrawn.
+- [x] Nobody else is inside, and walking around starts nothing.
 
 ## Comments
 
@@ -72,3 +72,7 @@ shelf tiles (`TILE_CLASS_ASSORTMENT_A`). When the player faces one and presses A
 Pokémon goods."). Walking past them does nothing. They are part of the map, not events. The spec leaves maps unchanged
 (user story 25, and "Changes to maps" under Out of Scope) and the stage check does not see them, so they stay
 unless the user decides otherwise.
+
+**2026-11-30, user.** Confirmed in the emulator, on the ROM of `afc8ff1722`, that the Pokémon Center works: it can be
+entered and left, the nurse heals the party, the PC works, and nobody else is inside. The other interiors' vanilla NPCs
+are ticket 08's. Decided: the furniture tiles' lines stay, and so does the Medal Rally's plugin.
