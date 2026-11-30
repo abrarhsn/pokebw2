@@ -573,8 +573,9 @@ BOOL ScriptCommand_JoinAvenue_SetFriendship(VM *vm, FieldScriptEnv *env) {
     return FALSE;
 }
 
-// Gauntlet: the Nursery raises no level, since levels come only from Rare Candies. The command still reads the
-// Pokémon's slot and the levels, to keep the script in step, and answers as it does for a Pokémon at level 100
+// Gauntlet: the Nursery raises no level, since levels come only from Rare Candies, so it no longer records the
+// Nursery's activity either. The command still reads the Pokémon's slot and the levels, to keep the script in step,
+// and answers as it does for a Pokémon at level 100
 BOOL ScriptCommand_JoinAvenue_RaiseLevel(VM *vm, FieldScriptEnv *env) {
     u16 *var;
 

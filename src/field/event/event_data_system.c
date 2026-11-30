@@ -113,9 +113,9 @@ EncounterData *GetEncounterData(EventData *data) {
     return &data->encounterData;
 }
 
-// Gauntlet: the Day Care's door is closed, since Gauntlet has no EXP and the Day Care grows Pokémon by steps. The
-// lookups skip its warp, so its door is a wall, while Route 3's warps keep their numbers, which other zones point at,
-// whatever the route becomes as a stage.
+// Gauntlet: the Day Care (ZONE_ROUTE_3_3) is closed, since it grows Pokémon by steps and Gauntlet has no EXP. The
+// lookups skip the warp into it, rather than Route 3's events losing it, because other zones point at Route 3's warp
+// numbers, which must stay as they are when the route becomes a stage
 static BOOL IsWarpIntoDayCare(const ZoneWarp *warp) {
     return warp->destZoneId == ZONE_ROUTE_3_3;
 }
