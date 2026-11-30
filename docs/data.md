@@ -1484,6 +1484,10 @@ in `res/field/zones/`), and `tools/data/event_data.py pack` puts each zone's eve
 `res/field/events/placeholders.json`, which no zone uses, hold the game's 4-byte placeholder. Both versions have the same
 events.
 
+On the `gauntlet` branch, `tools/gauntlet/disconnect_zone.py ZONE` empties a zone's events but for its warps and points
+its header at its own Gauntlet script file and text bank, which it creates and lists where they are missing, leaving
+the vanilla ones as they are; use it to make a zone of a stage a blank canvas (see [Scripts](scripts.md)).
+
 ## 2D graphics
 
 The menus, apps and screens keep their 2D graphics in archives of Nitro resources, an archive each: the title screen's,

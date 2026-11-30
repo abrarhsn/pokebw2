@@ -266,6 +266,19 @@ entries and messages are named as the game's are, after the file: `GauntletAsper
 `GauntletAspertiaGate_Text_WayClosed`. An empty script file is `ScriptEntriesEnd` alone, an empty map script file
 `MapScriptsEnd`, and an empty text bank a file with no line.
 
+`tools/gauntlet/disconnect_zone.py ZONE...` disconnects zones (`ZONE_ASPERTIA_CITY_2` or `aspertia_city_2`), and is how
+a zone of a stage becomes a blank canvas: run it once on each zone before writing the zone's Gauntlet scripts. For each
+zone it creates the three Gauntlet files where they are missing, empty, and lists them where they are not listed, at the
+end of the lists with the map script file right after the script file; it points the header at the Gauntlet script file
+and text bank; and it empties the zone's events but for its warps, so no background event, NPC, trigger or map script is
+left. Files that exist and are listed, as Stage 1's reserved ones, are used as they are. It never changes the vanilla
+script file or text bank. A zone whose header already names its Gauntlet files is left alone, so running it again keeps
+what Gauntlet has put in the zone. A zone's gimmick is not an event, so it is left too, and the command says so. It
+checks every zone it is given before it changes anything, and stops with a message, changing nothing, at a zone that
+does not exist, a header that names one of its two Gauntlet files, or a map script file listed apart from its script
+file. What it removed is printed per zone, and a warp out of the stage is left for the stage check below to list. Its
+tests are `.venv/bin/python -m unittest tools.gauntlet.test_disconnect_zone`.
+
 A Gauntlet stage is declared in `res/gauntlet/stages/<stage>.json`: its name, its zones and its exit, the one warp
 (a zone and its index in the zone's `warps`) that leaves it (`stage.schema.json`). `tools/gauntlet/stage_check.py`
 reads the stages and lists, by zone and reason, what keeps each stage from being a blank canvas: a header naming a
