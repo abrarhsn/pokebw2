@@ -16,7 +16,7 @@ left pointing at the vanilla files. Tickets 06 to 08 then fill them without each
 
 **Blocked by:** 02 (the gate cannot be reached in play until the opening is cut).
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] The gate has a Gauntlet script file, map script file and text bank, listed where the packers need them, and the
       branch builds with them.
@@ -33,10 +33,10 @@ left pointing at the vanilla files. Tickets 06 to 08 then fill them without each
 
 **For the user to confirm in the emulator:**
 
-- [ ] Walking into the gate starts nothing: no health check, no attendant, no news board.
-- [ ] The NPC blocks the door to Route 19, and no path leads past it.
-- [ ] Talking to the NPC shows its line.
-- [ ] The door back to Aspertia City works.
+- [x] Walking into the gate starts nothing: no health check, no attendant, no news board.
+- [x] The NPC blocks the door to Route 19, and no path leads past it.
+- [x] Talking to the NPC shows its line.
+- [x] The door back to Aspertia City works.
 
 If the vanilla town's own triggers keep the player from reaching the gate, these wait until ticket 06 is done.
 
@@ -101,3 +101,7 @@ text bank holds the one message. Every file compiles with no warnings (`compile_
 
 Left for the user: the emulator checks above. The vanilla town is still there, so its own triggers may keep the
 player from the gate until ticket 06.
+
+**2026-11-30, user.** Confirmed in the emulator, on the ROM of `9b8a7f3fb5`, that the gate works: nothing starts on
+walking in, the three guards close the door to Route 19, a guard says its line, and the door back to Aspertia City
+works.
