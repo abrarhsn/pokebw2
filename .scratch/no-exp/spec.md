@@ -1,8 +1,8 @@
 # No EXP: levels only from Rare Candies
 
-Status: ready-for-human
+Status: resolved
 
-Built on 2026-11-30. Ticket 03 is resolved; the emulator checks of tickets 01 and 02 are left for the user.
+Built on 2026-11-30 and confirmed by the user in the emulator the same day.
 
 Agreed with the user on 2026-11-30, in a grilling session. It carries out a decision `BRAINSTORM.md` already holds:
 "All EXP gain is disabled (battles and every other source)" and "no EVs from battles". Terms are those of
