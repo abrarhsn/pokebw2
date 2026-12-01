@@ -162,12 +162,14 @@ GauntletAspertiaCity_Event_RecruitmentScene:
     RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY
     VMJump GauntletAspertiaCity_RecruitmentScene_End
 
-// The refusal: each man sends out a Machamp (227 and 228, created by the script like the scene's other actors), which
-// appear on the outside, on the player's left at (36, 716) and on the Musharna's right at (39, 716). The stairs' top is
-// three tiles wide, so the second stands on its east edge, which the terrain marks as not walkable at the stairs'
-// height. The ball's opening sound is the one the field's own Poké Ball effects play (SpecialPokemonEvent_Appear),
-// played by SEPlay as any other sound effect. The player cries out, looks from one Machamp to the other and jumps,
-// the Musharna cries, and the Machamp carry the player and the Musharna off
+// The refusal: the Musharna backs away behind the player, to (37, 715), between them and the rail, and each man sends
+// out a Machamp (227 and 228, created by the script like the scene's other actors), which appear on the player's left
+// and right, (36, 716) and (38, 716). The stairs' top is three tiles wide, so the Musharna makes room: everyone stays
+// on walkable tiles. The Musharna's tile is in the rectangle of Aspertia's wide view, but the camera follows the
+// player's tile alone (FieldCameraArea_Update), so the view stays the field's usual one. The ball's opening sound is
+// the one the field's own Poké Ball effects play (SpecialPokemonEvent_Appear), played by SEPlay as any other sound
+// effect. The player cries out, looks from one Machamp to the other and jumps, the Musharna cries, and the Machamp
+// carry the player and the Musharna off
 GauntletAspertiaCity_RecruitmentScene_Refuse:
     // "...That's a shame.{be01}\nI wanted this to be pleasant.{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_ThatsAShame, 225, 1, 0
@@ -175,6 +177,8 @@ GauntletAspertiaCity_RecruitmentScene_Refuse:
     // "We weren't really asking.{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_NotReallyAsking, 226, 1, 0
     MessageWindowCloseAll
+    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_3
+    ActorCommandWait
     VMSleep 15
     // The first man's Machamp, at the player's left
     SEPlay SEQ_SE_BOWA2
@@ -183,10 +187,10 @@ GauntletAspertiaCity_RecruitmentScene_Refuse:
     PVPlay SPECIES_MACHAMP, 0
     PVWait
     VMSleep 10
-    // The second man's, at the Musharna's right
+    // The second man's, at the player's right, where the Musharna stood
     SEPlay SEQ_SE_BOWA2
-    ActorNew 39, 716, DIR_LEFT, 228, OBJ_CODE_POKEMON_MACHAMP, MOVE_CODE_NONE
-    ActorSetGPosition 228, 39, 9, 716, DIR_LEFT
+    ActorNew 38, 716, DIR_LEFT, 228, OBJ_CODE_POKEMON_MACHAMP, MOVE_CODE_NONE
+    ActorSetGPosition 228, 38, 9, 716, DIR_LEFT
     PVPlay SPECIES_MACHAMP, 0
     PVWait
     // "H-hey! Let go!{be01}"
@@ -202,14 +206,14 @@ GauntletAspertiaCity_RecruitmentScene_Refuse:
     PVWait
     MessageWaitAdvance
     InfoMessageClose
-    // The Machamp carry the player off backwards, the player's feet still, and the Musharna with them, down the way
-    // the men came, behind the men; the screen and the music fade while they move
+    // The Machamp carry the player off backwards, the player's feet still, and the Musharna with them, a step behind,
+    // down the way the men came, behind the men; the screen and the music fade while they move
     ActorCommandExec 225, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_3
     ActorCommandExec 226, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_3
     ActorCommandExec 227, GauntletAspertiaCity_Movement_RecruitmentScene_Player_9
     ActorCommandExec 228, GauntletAspertiaCity_Movement_RecruitmentScene_Player_9
     ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_11
-    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_3
+    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_4
     VMSleep 24
     FadeOutBlackQ
     BGMFadeOut 30
@@ -339,7 +343,17 @@ GauntletAspertiaCity_Movement_RecruitmentScene_Player_11:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
+// The Musharna flinches back from beside the player, still facing the men, to the tile behind the player, (37, 715),
+// by (38, 715)
 GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_3:
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_UP_4F, 1
+    Move MOVEMENT_WALK_LEFT_4F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    MoveEnd
+
+// Carried off backwards behind the player, from (37, 715) to (37, 721)
+GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_4:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 6

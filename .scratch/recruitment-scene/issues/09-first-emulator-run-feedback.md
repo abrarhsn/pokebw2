@@ -47,7 +47,8 @@ the end state, night, the designer's switch) does not change.
 - [x] Lines 14 to 33 play in the spec's order and words, the player's from unnamed balloons on the player, the men's
       from unnamed balloons on the speaker.
 - [x] On a refusal, the Machamp appear on the player's left and on the Musharna's right, and line 34 plays as they
-      appear; the look left and right, the jump and the carrying off follow as before.
+      appear; the look left and right, the jump and the carrying off follow as before. (Amended on 2026-12-01 by the
+      user: the Musharna backs away behind the player and the Machamp appear on the player's left and right.)
 - [x] Both answers still end with the right outcome, nothing of the scene left behind, and the bedroom's arrival.
 - [x] The built-data test covers what it can see of this: the new lines on each way through, both cries' messages, the
       house's music not silenced at the start, and the Musharna's tile beside the player.
@@ -82,7 +83,13 @@ the upper stairs, the first row clear of the rectangle:
 - The player shows the '!' emote, turns, and walks back 7 tiles with the Musharna, to (37, 716) and (38, 716). The
   Musharna stays directly beside the player, on the screen's right, for the whole talk.
 - The second man watches the Musharna from below it. Before line 19 he steps up to (38, 717), right under it.
-- On a refusal, the Machamp appear at (36, 716), the player's left, and at (39, 716), the Musharna's right.
+- On a refusal, after lines 32 and 33, the Musharna flinches back to (37, 715), behind the player and between them and
+  the rail, still facing the men. Then the Machamp appear at (36, 716) and (38, 716), the player's left and right.
+  This is the user's decision after the first build of this ticket, and the spec's "The answer" is amended to it: the
+  talk's row is three tiles wide, so the first build's (39, 716) stood on the stairs' side wall. (37, 715) is in the
+  rectangle of the wide view, but the camera follows the player's tile alone (`FieldCameraArea_Update(field->sceneArea,
+  &field->playerPosition)`, `field/map/map.c`), and the player stays at (37, 716), so the view stays the usual one with
+  the Musharna a tile above the player on screen.
 
 **The music.** A map change plays the destination's music only when it isn't already playing
 (`FieldSound_Control_Playing` drops a request for the track already on). `src/gauntlet/gauntlet_music.c` makes the
@@ -115,21 +122,25 @@ outcome is written, the city has its own music again.
 - **Balloons at the top.** Every balloon from line 14 on is at the top of the screen (position 1). The automatic
   position would put the men's and the player's at the bottom, near the men two tiles below.
 - **Small touches.** The player looks at the Musharna for line 20 and back at the men after it.
-- **The refusal.** The order is the balls, the Machamp, then line 34. Then the look left and right and the jump.
-  Then the Musharna's cry box, and the carrying off once it is dismissed.
+- **The refusal.** The order is the Musharna backing away, the balls, the Machamp, then line 34. Then the look left
+  and right and the jump. Then the Musharna's cry box, and the carrying off once it is dismissed, with the Musharna a
+  step behind the player.
 - **The test.** `tools/gauntlet/test_recruitment_scene.py` now follows the actors' tiles through the movement lists,
-  the music commands, the view's moves and the cry boxes. Eight new tests:
+  the music commands, the view's moves and the cry boxes. Nine new tests:
   - The city's lines match the spec's dialogue in order, speaker and words, on each way through.
   - Each of the Musharna's cries is followed by its line in a cry box, once on yes and twice on no.
   - Nothing silences the house before the first line, and the fade comes at that line.
   - The quiet track starts between the view's move and the parents' first line.
   - The city's part plays no music before the player's thought, and never the quiet track.
-  - The Musharna stands beside the player at every line of the talk.
+  - The Musharna stands beside the player at every line of the talk, up to line 34 on a refusal.
   - The player stands outside every camera rectangle of the city from line 15 on.
-  - The Machamp stand either side at line 34.
+  - At line 34, the Musharna is behind the player and the Machamp stand on the player's left and right.
+  - Every tile any actor steps onto in the city, and every actor's tile at each line, is walkable. The test reads the
+    terrain through the zone's matrix: `TILE_FLAG_COLLISION` in each `terrain_0.csv` tile's flags.
 
-  All eight failed on the old scripts for the reasons expected: diagonal Musharna, talk in the wide view, no cry box,
-  silenced house.
+  The first eight failed on the old scripts for the reasons expected: diagonal Musharna, talk in the wide view, no cry
+  box, silenced house. The last two failed on the first build of this ticket: Musharna beside the player at line 34,
+  and the Machamp on (39, 716).
 - **Checked.** `python3 configure.py && ninja` builds, and the stage check and the reachability check pass.
   `compile_all.py` compiles 1796 of 1796 with no warnings. check_style and clang-format are clean on the changed C.
   All 136 `tools/gauntlet` tests pass on the default build. With `--skip-recruitment-scene` they pass too, including
@@ -137,13 +148,7 @@ outcome is written, the city has its own music again.
 
 **Calls of mine for the user to judge:**
 
-- **The second Machamp stands on a tile the terrain marks as not walkable.** The upper stairs' top is three tiles wide
-  (x 36 to 38) everywhere outside the wide view. So four abreast (Machamp, player, Musharna, Machamp) can't all stand
-  on walkable tiles there. The Machamp on the Musharna's right is at (39, 716), the stairs' east edge, which has the
-  stairs' height but is marked as a wall, and it is carried down along that edge. If it looks like it stands in a
-  railing, the options are:
-  - Have it appear behind the Musharna.
-  - Stage the refusal on the terrace, which is six wide but sixteen tiles back from the rail.
+- **The Musharna's flinch** is a quick step up and one to the left, facing the men throughout, through (38, 715).
 - **"On their right" is the screen's right.** The Musharna is at x + 1 at the rail and in the talk, so it doesn't swap
   sides when the player turns. Facing the men, that is the player's own left.
 - **Line 14's speaker is off screen.** The first man is nine tiles below the player, and the wide view doesn't show
@@ -164,6 +169,6 @@ outcome is written, the city has its own music again.
 7. **Line 14.** It comes from off screen. Then the '!', the turn and the walk back as the camera returns to normal.
 8. **The talk.** Everyone visible, each balloon at the top and over no one, and the Musharna beside the player
    throughout.
-9. **The refusal.** The Machamp either side, especially the right one on the stairs' edge. Then "H-hey! Let go!", the
-   look and jump, the Musharna's cry box, and the carrying off.
+9. **The refusal.** The Musharna flinches back behind the player, and the Machamp appear either side of the player.
+   Then "H-hey! Let go!", the look and jump, the Musharna's cry box, and the carrying off with the Musharna behind.
 10. **Yes.** The men lead off down the stairs, and the player and the Musharna follow.

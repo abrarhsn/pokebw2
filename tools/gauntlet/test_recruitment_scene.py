@@ -16,6 +16,7 @@ the state the scene leaves. The test tells which build it reads from the way the
 build.ninja's rule that configures it again keeps. On that build the scene's scripts are still there, so the scene is
 played from its start instead, and `PastTheScene` checks that the new game leaves what the scene leaves.
 """
+import csv
 import json
 import re
 import struct
@@ -115,6 +116,12 @@ FIRST_CITY_LINE = 12
 # of tiles where the camera leaves the field's usual one (tools/data/camera_area_data.py)
 ZONE_DATA_C = ROOT / "src/system/zone/zone_data.c"
 CAMERA_AREAS = ROOT / "res/field/cameras/areas"
+# The terrain: the zones' headers, their matrices of maps, the maps' terrain, and the flag of a tile no one walks on
+ZONE_HEADERS_JSON = ROOT / "res/field/zones"
+MATRICES = ROOT / "res/field/matrices"
+MAP_MODELS = ROOT / "res/field/maps/models"
+MAP_TILES = 32
+TILE_FLAG_COLLISION = defines(ROOT / "include/field/map/map_attribute.h", "TILE_FLAG_")["COLLISION"]
 
 # The movements a movement list holds (constants/movements.h): facing, walking and walking on the spot, each four in
 # DIR_ order, and the flag that keeps the facing while walking
@@ -176,6 +183,24 @@ def text_bank(zone: str) -> list[str]:
             for line in TEXT_BANKS[zone].read_text().splitlines() if " = " in line]
 
 
+def blocked_tiles(zone: str) -> set[tuple[int, int]]:
+    """The tiles of the zone's map that the terrain marks as not walkable (TILE_FLAG_COLLISION in the flags, the upper
+    half of each tile_type of a map's terrain_0.csv), by the zone's matrix of maps, each a square of MAP_TILES tiles"""
+    header = json.loads((ZONE_HEADERS_JSON / f"{zone.removeprefix('ZONE_').lower()}.json").read_text())
+    matrix = json.loads((MATRICES / f"{header['matrix'].removeprefix('MAP_MATRIX_').lower()}.json").read_text())
+    blocked = set()
+    for row, names in enumerate(matrix["maps"]):
+        for column, name in enumerate(names):
+            if name is None:
+                continue
+            terrain = MAP_MODELS / name.removeprefix("MAP_MODEL_").lower() / "terrain_0.csv"
+            with terrain.open(newline="") as rows:
+                for tile in csv.DictReader(rows):
+                    if (int(tile["tile_type"]) >> 16) & TILE_FLAG_COLLISION:
+                        blocked.add((column * MAP_TILES + int(tile["x"]), row * MAP_TILES + int(tile["z"])))
+    return blocked
+
+
 def camera_rectangles(zone: str) -> list[tuple[int, int, int, int]]:
     """The rectangles of tiles where the zone's camera leaves the field's usual one: (x, z, width, height)"""
     match = re.search(rf"\{{ {zone}, (\d+) \}}", ZONE_DATA_C.read_text())
@@ -216,6 +241,8 @@ class Play:
     # Each line shown, with where everyone stood: (zone, kind, actor or None, text, positions), the kind being
     # "balloon" on an actor, "box" on none, or "scream" in the box of a cry
     said: tuple = ()
+    # Each tile an actor steps onto in a movement list, in order: (zone, actor, x, z)
+    steps: tuple = ()
 
     def at(self, actor: int) -> tuple | None:
         return dict(self.positions).get(actor)
@@ -401,7 +428,9 @@ class NewGame:
                     actor, x, _, z, direction = args
                     play = play.with_position(actor, (x, z, direction))
                 elif name == "ActorCommandExec":
-                    play = play.with_position(args[0], self.moved(thread.file, args[1], play.at(args[0])))
+                    position, tiles = self.moved(thread.file, args[1], play.at(args[0]))
+                    play = replace(play.with_position(args[0], position),
+                                   steps=(*play.steps, *((play.zone, args[0], x, z) for x, z in tiles)))
                 elif name == "BMCreateHandleByGPosition":
                     thread.handles = (*thread.handles, (args[0], tuple(args[1:4])))
                 elif name == "BMHndAudioVisualAnimPlay":
@@ -430,19 +459,21 @@ class NewGame:
                     raise AssertionError(f"the walk doesn't follow {name}, in {thread.file}")
         return ends
 
-    def moved(self, file: str, movement: int, position: tuple | None) -> tuple | None:
-        """Where an actor stands after the movement list at that offset of the file, from where it stood; an actor the
-        walk hasn't placed stays unplaced. A scripted movement checks no collision, so it goes where it is drawn"""
+    def moved(self, file: str, movement: int, position: tuple | None) -> tuple[tuple | None, list[tuple[int, int]]]:
+        """Where an actor stands after the movement list at that offset of the file, from where it stood, and each tile
+        it steps onto on the way; an actor the walk hasn't placed stays unplaced. A scripted movement checks no
+        collision, so it goes where it is drawn"""
         if position is None:
-            return None
+            return None, []
         data = self.files[file][0].data
         x, z, facing = position
         locked = False
+        tiles = []
         while True:
             action, count = struct.unpack_from("<HH", data, movement)
             movement += 4
             if action == MOVEMENT_END:
-                return x, z, facing
+                return (x, z, facing), tiles
             if action == MOVEMENTS["SET_FACE_DIRECTION_LOCK_FLAG"]:
                 locked = True
             elif action == MOVEMENTS["CLEAR_FACE_DIRECTION_LOCK_FLAG"]:
@@ -452,7 +483,9 @@ class NewGame:
             elif action in WALKS or action in STAYS:
                 direction = (action - (WALKS.start if action in WALKS else STAYS.start)) % len(STEPS)
                 if action in WALKS:
-                    x, z = x + STEPS[direction][0] * count, z + STEPS[direction][1] * count
+                    for _ in range(count):
+                        x, z = x + STEPS[direction][0], z + STEPS[direction][1]
+                        tiles.append((x, z))
                 if not locked:
                     facing = direction
 
@@ -685,10 +718,13 @@ class RecruitmentScene(unittest.TestCase):
                 self.assertEqual([event for event in city[:first_line] if event[0] in ("bgm", "bgm fade")], [])
 
     def test_the_musharna_stands_beside_the_player_through_the_talk(self):
-        # Directly beside the player, on their right as the screen shows them
+        # Directly beside the player, on their right as the screen shows them, until the Machamp come out on a refusal
         for end in self.ends:
             with self.subTest(answers=end.answers):
-                for actor, text, positions in self.talk(end):
+                talk = self.talk(end)
+                if end.answers == (NO,):
+                    talk = talk[:-1]
+                for actor, text, positions in talk:
                     x, z, _ = positions[PLAYER]
                     self.assertEqual(positions[CITY_MUSHARNA][:2], (x + 1, z), f"at text {text}")
 
@@ -706,14 +742,27 @@ class RecruitmentScene(unittest.TestCase):
                                          f"the player stands at ({x}, {z}) in a camera area at text {text}")
 
     def test_a_refusal_brings_the_machamp_either_side(self):
-        # As the player cries out, the Machamp stand on the outside: on the player's left and on the Musharna's right
+        # As the player cries out, the Musharna has backed away behind them, between them and the rail, and the
+        # Machamp stand on the player's left and right
         for end in self.ends:
             if end.answers == (NO,):
                 with self.subTest(answers=end.answers):
                     _, _, positions = [balloon for balloon in self.balloons(end, CITY) if balloon[0] == PLAYER][-1]
                     x, z, _ = positions[PLAYER]
+                    self.assertEqual(positions[CITY_MUSHARNA][:2], (x, z - 1))
                     self.assertEqual(positions[LEFT_MACHAMP][:2], (x - 1, z))
-                    self.assertEqual(positions[RIGHT_MACHAMP][:2], (x + 2, z))
+                    self.assertEqual(positions[RIGHT_MACHAMP][:2], (x + 1, z))
+
+    def test_everyone_in_the_city_stands_on_walkable_tiles(self):
+        # Every tile an actor steps onto, and every actor's tile at each line, is one the terrain lets people walk on
+        blocked = blocked_tiles(CITY)
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                stepped = {(actor, x, z) for zone, actor, x, z in end.steps if zone == CITY and (x, z) in blocked}
+                self.assertEqual(stepped, set())
+                for actor, text, positions in self.balloons(end, CITY):
+                    standing = {who: tile[:2] for who, tile in positions.items() if tile[:2] in blocked}
+                    self.assertEqual(standing, {}, f"at text {text}")
 
 
 @unittest.skipUnless(NEW_GAME.exists() and EVENTS.exists() and SCRIPTS.exists(), "needs a build of the Black 2 ROM")
