@@ -24,7 +24,7 @@ stand beside it.
 
 **Blocked by:** 01, 02.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [ ] At the first fade-in the Musharna is beside the player and the parents are in the kitchen; nobody appears
       after the screen is visible.
