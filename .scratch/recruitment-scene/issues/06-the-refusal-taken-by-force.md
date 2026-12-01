@@ -17,7 +17,7 @@ play from a script.
 
 **Blocked by:** 05.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [ ] On no, lines 22 and 23 play, then two Poké Balls open with their sound and each Machamp cries as it appears.
 - [ ] The Machamp stand on the tiles left and right of the player.
