@@ -19,7 +19,7 @@
 // GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene, gives the player control
 GauntletAspertiaCity_Event_RecruitmentScene:
     ActorsPauseAll
-    ActorNew 48, 762, DIR_DOWN, 224, OBJ_CODE_127, MOVE_CODE_NONE
+    ActorNew 48, 762, DIR_DOWN, 224, OBJ_CODE_MUSHARNA, MOVE_CODE_NONE
     ActorSetGPosition 224, 48, 1, 762, DIR_DOWN
     // The walk's music, one of the spec's quiet candidates
     BGMPlay SEQ_BGM_E_EMOTION

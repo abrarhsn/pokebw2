@@ -47,6 +47,7 @@
 #include "field/weather/weather.h"
 #include "field/weather/weather_fog.h"
 #include "field/weather/weather_light.h"
+#include "gauntlet/gauntlet_night.h"
 #include "gfl/archive/archive_arc_tool.h"
 #include "gfl/g3d/g3d_billboard.h"
 #include "gfl/g3d/g3d_system.h"
@@ -389,7 +390,8 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
                                     GetZoneStaticLightDataIndex(field->zoneId), TRUE);
         {
             u32 lightsId = AreaData_GetLightsID(field->areaData);
-            u32 daySeconds = RTC_ConvertDaySecondsCached();
+            // Gauntlet: the hour that the field shows, night while the Recruitment scene plays
+            u32 daySeconds = GauntletNight_DaySeconds(RTC_ConvertDaySecondsCached());
 
             field->lightSystem = FieldLight_Create(lightsId, daySeconds, GameSystem_GetSeason(gsys), field->fog,
                                                    field->g3dLights, field->heapId);
@@ -400,8 +402,10 @@ u32 FieldRoutine_MapLoad(GameSystem *gsys, Field *field) {
         SetWeatherInit(field->weatherSystem, GetNowWeather(field->gameData), HEAPID_FIELD_WEATHER);
         Field_CheckGiveDiamondDustMedal(field);
         season = GameData_GetSeason(field->gameData);
-        field->lensFlare = FieldLensFlare_Create(gsys, field->gameData, field->expObjSystem, season,
-                                                 Field_GetDayPeriod(field), field->heapId);
+        // Gauntlet: the period of the day that the field shows, night while the Recruitment scene plays
+        field->lensFlare =
+            FieldLensFlare_Create(gsys, field->gameData, field->expObjSystem, season,
+                                  GauntletNight_DayPeriod(season, Field_GetDayPeriod(field)), field->heapId);
         Field_InitGimmick(field);
         SetScriptPluginByZone(field->gameData, Field_GetPlayerStateZoneID(field));
         LoadScriptPluginOverlays(field->gameData);
@@ -966,7 +970,8 @@ void FieldG3D_Update(Field *field) {
     FieldWeather_Update(field->weatherSystem, HEAPID_FIELD_WEATHER);
     FieldLensFlare_Update(field->lensFlare, field->cameraSystem);
     FieldFog_Update(field->fog);
-    FieldLight_Update(field->lightSystem, RTC_ConvertDaySecondsCached());
+    // Gauntlet: the hour that the field shows, night while the Recruitment scene plays
+    FieldLight_Update(field->lightSystem, GauntletNight_DaySeconds(RTC_ConvertDaySecondsCached()));
     MI_SetMainMemoryPriority(MI_PROCESSOR_ARM9);
     loading = FieldG3DMapper_Update(field->g3DMapper);
     MI_SetMainMemoryPriority(MI_PROCESSOR_ARM7);

@@ -14,4 +14,7 @@
     .macro RecruitmentSceneEndState outcome
     WorkSetConst EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE, \outcome
     // The hide flags of the scene's actors follow, one FlagSet each: the house's, then the city's
+    FlagSet EVENT_FLAG_GAUNTLET_HIDE_RECRUITMENT_SCENE_MOM
+    FlagSet EVENT_FLAG_GAUNTLET_HIDE_RECRUITMENT_SCENE_DAD
+    FlagSet EVENT_FLAG_GAUNTLET_HIDE_RECRUITMENT_SCENE_HOUSE_MUSHARNA
     .endm
