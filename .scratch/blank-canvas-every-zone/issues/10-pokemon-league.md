@@ -118,11 +118,13 @@ warps 3 to 5 (to `ZONE_VICTORY_ROAD_19`); the engine is inferred to take the fir
 should change nothing, but that was not traced.
 
 **Checks.** `python3 configure.py && ninja` builds; `compile_all.py --version b2_us` compiles all 1,793 files with no
-warning; the stage check passes (615 zones, 1 stage); 70 Gauntlet tests pass. The style check and clang-format pass on
+warning; the stage check passes (615 zones, 1 stage); the 91 Gauntlet tests pass, after merging `gauntlet` with
+tickets 05 and 06. The style check and clang-format pass on
 `gimmick_league_caitlin.c`. The built archive (`events_census.py --zones`) shows every League event under its Gauntlet
 label, and the built scripts read back: Victory Road 2's departure is `RTReserveScript 1` then `MapChangeCore 136, 32,
 0, 60, 0`, script 1 of the League's file being the arrival, and the way back up `MapChangeWarpPad 137, 31, 48, 0`. The
-reachability check (ticket 06) lists no League zone (`_4` and `_10` are on its list), and `--no-fly --from
+reachability check (ticket 06) lists no League zone, where it listed `_3` and `_9` before (`_4` and `_10` are on
+its list), and `--no-fly --from
 ZONE_VICTORY_ROAD_2` reaches the League and the lift's bottom, `--from ZONE_POKEMON_LEAGUE_9` the plaza. It does not
 reach the League's outside from the plaza without Fly, since the plaza's door is a warp to wherever the player came in
 (zone 65535), which the tool doesn't follow.
