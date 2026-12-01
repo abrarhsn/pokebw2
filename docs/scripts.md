@@ -373,6 +373,18 @@ files keep each script at its number, with an entry that nothing starts where on
 which numbers are fixed. A ride between the gym and its second zone is no trip: its script changes the map with no
 reserve, and the gimmick goes on running the ride in the zone it reaches and starts that zone's end script by number.
 
+Three doorways where vanilla picked the room lead to their rooms in a fixed order instead, the next room each time and
+after the last the first again: the Underground Ruins' door (`gauntlet_underground_ruins.s`) to its five chambers, and
+the warp pads of Big Stadium's and Small Court's lobbies (`gauntlet_nimbasa_city_3.s`, `_8.s`) to their three and two
+rooms. Each remembers its next room in a work of its own, which Gauntlet renamed from an unused one in
+`generated/vars.txt`: `EVENT_WORK_GAUNTLET_UNDERGROUND_RUINS_NEXT_CHAMBER` (0x4050),
+`EVENT_WORK_GAUNTLET_BIG_STADIUM_NEXT_ROOM` (0x4051) and `EVENT_WORK_GAUNTLET_SMALL_COURT_NEXT_ROOM` (0x4052). Works from
+0x4020 are saved and survive every map change (only 0x4000 to 0x401E are cleared, by `FieldScript_ResetMapLocalEvents`),
+and a new game starts them at 0, the first room. Before Gauntlet, nothing in the game read or wrote these three: no
+script file, no events file, no data and no C, by name or by number, and none falls in a range that the code reaches
+by an index (the actors' graphics works 0x4020 to 0x402F, the Memory Link's 0x4045 to 0x404C, the Monolith's 0x404D,
+the badge gates' 0x40E4 to 0x40EC). A later Gauntlet work takes another unused one the same way, after the same search.
+
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes
 follow. `FieldScript_CreateVM` asks `GauntletScript_HasEntry` (`src/gauntlet/gauntlet_script.c`) first, which walks
