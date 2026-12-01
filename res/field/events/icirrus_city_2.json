@@ -18,6 +18,161 @@
             }
         }
     ],
-    "triggers": [],
+    "triggers": [
+        {
+            "script": "GauntletIcirrusCity2_Trigger_Switch2",
+            "var": "EVENT_WORK_LOCAL_0F",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 59,
+                "z": 41,
+                "width": 1,
+                "height": 1,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletIcirrusCity2_Trigger_Switch1",
+            "var": "EVENT_WORK_LOCAL_0F",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 23,
+                "z": 53,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletIcirrusCity2_Trigger_Switch3",
+            "var": "EVENT_WORK_LOCAL_0F",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 15,
+                "z": 29,
+                "width": 1,
+                "height": 1,
+                "y": 96
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletIcirrusCity2_Trigger_Ice1",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 1,
+            "grid": {
+                "x": 17,
+                "z": 60,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletIcirrusCity2_Trigger_Ice2",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 3,
+            "grid": {
+                "x": 22,
+                "z": 53,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletIcirrusCity2_Trigger_Ice3",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 3,
+            "grid": {
+                "x": 60,
+                "z": 44,
+                "width": 1,
+                "height": 1,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletIcirrusCity2_Trigger_Ice4",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 2,
+            "grid": {
+                "x": 54,
+                "z": 39,
+                "width": 1,
+                "height": 1,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletIcirrusCity2_Trigger_Ice5",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 1,
+            "grid": {
+                "x": 16,
+                "z": 38,
+                "width": 1,
+                "height": 1,
+                "y": 96
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletIcirrusCity2_Trigger_Ice6",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 4,
+            "grid": {
+                "x": 12,
+                "z": 34,
+                "width": 1,
+                "height": 1,
+                "y": 96
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletIcirrusCity2_Trigger_Ice7",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 3,
+            "grid": {
+                "x": 22,
+                "z": 32,
+                "width": 1,
+                "height": 1,
+                "y": 96
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletIcirrusCity2_Trigger_Ice8",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 2,
+            "grid": {
+                "x": 18,
+                "z": 29,
+                "width": 1,
+                "height": 1,
+                "y": 96
+            },
+            "unk14": 0
+        }
+    ],
     "init_scripts": []
 }
