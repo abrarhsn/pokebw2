@@ -1,6 +1,57 @@
 {
     "$schema": "events.schema.json",
-    "bg_events": [],
+    "bg_events": [
+        {
+            "script": "GauntletDriftveilCityGym_Bg_LiftSwitch",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 12,
+                "y": 86,
+                "z": 0
+            }
+        },
+        {
+            "script": "GauntletDriftveilCityGym_Bg_ElevatorSwitchA",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 17,
+                "y": 28,
+                "z": 0
+            }
+        },
+        {
+            "script": "GauntletDriftveilCityGym_Bg_ElevatorSwitchB",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 47,
+                "y": 28,
+                "z": 0
+            }
+        },
+        {
+            "script": "GauntletDriftveilCityGym_Bg_ElevatorSwitchC",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 17,
+                "y": 61,
+                "z": 0
+            }
+        },
+        {
+            "script": "GauntletDriftveilCityGym_Bg_ElevatorSwitchD",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 47,
+                "y": 61,
+                "z": 0
+            }
+        }
+    ],
     "npcs": [],
     "warps": [],
     "triggers": [],
