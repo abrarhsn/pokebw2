@@ -208,5 +208,14 @@
         }
     ],
     "triggers": [],
-    "init_scripts": []
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "GauntletVictoryRoad20_Init_HideBoulders"
+        },
+        {
+            "type": 3,
+            "script": "GauntletVictoryRoad20_Init_HideBoulders"
+        }
+    ]
 }

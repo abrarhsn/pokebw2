@@ -1,7 +1,27 @@
 {
     "$schema": "events.schema.json",
     "bg_events": [],
-    "npcs": [],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_DEPOT_AGENT",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "GauntletGearStation9_Npc_AnvilleTrain",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 12,
+                "z": 15,
+                "y": 0
+            }
+        }
+    ],
     "warps": [
         {
             "zone": "ZONE_GEAR_STATION",
@@ -18,6 +38,30 @@
             }
         }
     ],
-    "triggers": [],
-    "init_scripts": []
+    "triggers": [
+        {
+            "script": "GauntletGearStation9_Trigger_AnvilleTrain",
+            "var": "EVENT_WORK_LOCAL_0F",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 12,
+                "z": 14,
+                "width": 1,
+                "height": 4,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 4,
+            "script": "GauntletGearStation9_Init_Train"
+        },
+        {
+            "type": 3,
+            "script": "GauntletGearStation9_Init_Train"
+        }
+    ]
 }

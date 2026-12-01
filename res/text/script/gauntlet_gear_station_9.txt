@@ -1,0 +1,1 @@
+GauntletGearStation9_Text_TrainToAnville = Would you like to take the train to\nAnville Town?
