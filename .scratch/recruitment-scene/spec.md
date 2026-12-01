@@ -74,7 +74,8 @@ The player, in the house:
     told.
 15. As a player, I want the view to come back to my character once the parents have finished, so that I see how they
     take it.
-16. As a player, I want the Musharna to cry once, softly, so that I feel it react to my character's distress.
+16. As a player, I want the Musharna to cry softly in the house, and again as it is carried off on a refusal, so that
+    I feel it react to my character's distress.
 17. As a player, I want my character to walk across the main room to the front door, past the parents, so that
     leaving is a choice made in front of them.
 18. As a player, I want Mom to see my character and ask how much they heard, so that the parents know they were
@@ -209,19 +210,23 @@ How it is staged:
   shortened with a cut is judged in the emulator. The men come up the same way, so they stand between the player and
   the only way down.
 - **The answer.** The yes or no window the ferry's attendant already uses. Yes: two lines, the men turn and walk off,
-  the player and the Musharna follow, fade. No: two lines, two Poké Balls open, the Machamp appear on the tiles left
-  and right of the player, the player faces left, faces right and jumps in place with the exclamation emote, then the
-  Machamp, the player and the Musharna move off together, fade.
+  the player and the Musharna follow, fade. No: two lines, then the Machamp appear on the tiles left and right of the
+  player, each on the Poké Ball's opening sound and with its cry, with no ball drawn (amended on 2026-12-01: the
+  field's ball effect needs 3D models that Aspertia does not load, so the balls are heard, not seen, for now); the
+  player faces left, faces right and jumps in place with the exclamation emote, then the Machamp, the player and the
+  Musharna move off together, fade.
 - **The player's worry** is staging only: emote bubbles, pauses, turning, the Musharna's cry. No narration box and no
   line for the player.
 
 Night:
 
 - **Forced only while the scene is to be played.** The field reads the time of day for its lighting when a zone loads
-  and on every frame, and for the lens flare when a zone loads. A thin hook at each, marked as Gauntlet's, asks a
-  function in Gauntlet's own C whether the scene's work says "to be played", and if so uses a fixed hour that is night
-  in every season (23:00). The console's clock, the save's adventure time and the season are untouched, and nothing
-  else that reads the period of the day changes.
+  and on every frame, for the lens flare when a zone loads, and for the props' time-of-day animations on every frame.
+  A thin hook at each, marked as Gauntlet's, asks a function in Gauntlet's own C whether the scene's work says "to be
+  played", and if so uses a fixed hour that is night in every season (23:00). The props are forced too (amended on
+  2026-12-01) because Aspertia's sky is a prop with a morning, day, evening and night animation: unhooked, the city
+  would be lit at night under a midday sky. The console's clock, the save's adventure time and the season are
+  untouched, and nothing else that reads the period of the day changes.
 
 Who is in it:
 
@@ -240,8 +245,8 @@ Sound:
   one starts when the men appear; it fades with the screen. The tracks are the user's choice by ear from the
   candidates below; provisional picks stand in until then.
 - **Sound effects:** the emotes' own sounds, which the emotes play by themselves; the front door's, which its
-  animation plays; one Musharna cry in the house; and on the no branch the Poké Ball's opening sound and the
-  Machamp's cries. Nothing else is added.
+  animation plays; the Musharna's cry in the house, and again as it is carried off on the no branch (amended on
+  2026-12-01); and on the no branch the Poké Ball's opening sound and the Machamp's cries. Nothing else is added.
 
 The dialogue, as agreed, for the user to edit. `{player}` is the entered name:
 
@@ -365,6 +370,8 @@ reachability check's tests on small made-up trees; and the emulator checklists o
   - That a map script condition starts its script on the first field of a new game before the player can move, as it
     does after an ordinary map change.
   - That the Poké Ball's opening sound plays from a script. The game plays it from C only.
+  - **Open, carried forward on 2026-12-01: show the balls opening.** For now the Machamp appear on the ball's sound
+    and their cries with no ball drawn, since the field's ball effect needs 3D models that Aspertia does not load.
   - Whether the parents can sit on the table's chairs, which are collision tiles, or stand beside the table.
 - **Three choices are the user's, by eye and ear in the emulator,** and do not block the work: Dad's sprite, the walk's
   music and the men's music. Each is built with a provisional pick and offered with its alternatives.

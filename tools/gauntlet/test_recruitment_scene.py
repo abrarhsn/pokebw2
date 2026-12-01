@@ -44,12 +44,34 @@ ZONE_EVENTS = 0x16
 HOUSE = "ZONE_ASPERTIA_CITY_2"
 CITY = "ZONE_ASPERTIA_CITY"
 SCENE = "EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE"
-# The scene's four states, as the spec has them. A save from before the scene existed has the work at 0
-NOT_IN_PLAY = 0
-TO_BE_PLAYED = 1
-WENT_WILLINGLY = 2
-TAKEN_BY_FORCE = 3
+# The scene's constants, which its scripts and Gauntlet's C share, and the directions they name
+SCENE_HEADER = ROOT / "include/constants/gauntlet_recruitment_scene.h"
+DIRECTIONS_HEADER = ROOT / "include/constants/directions.h"
+
+
+def defines(header: Path, prefix: str, others: dict[str, int] | None = None) -> dict[str, int]:
+    """The header's `#define PREFIXNAME value` lines, by NAME, a value being a number or a name of `others`"""
+    found = {}
+    for name, number in re.findall(rf"^#define {prefix}(\w+) (\w+)$", header.read_text(), re.MULTILINE):
+        found[name] = int(number, 0) if number[0].isdigit() else (others or {})[number]
+    return found
+
+
+DIRECTIONS = {f"DIR_{name}": number for name, number in defines(DIRECTIONS_HEADER, "DIR_").items()}
+SCENE_CONSTANTS = defines(SCENE_HEADER, "RECRUITMENT_SCENE_", DIRECTIONS)
+# The scene's four states. A save from before the scene existed has the work at 0
+NOT_IN_PLAY = SCENE_CONSTANTS["NOT_IN_PLAY"]
+TO_BE_PLAYED = SCENE_CONSTANTS["TO_BE_PLAYED"]
+WENT_WILLINGLY = SCENE_CONSTANTS["WENT_WILLINGLY"]
+TAKEN_BY_FORCE = SCENE_CONSTANTS["TAKEN_BY_FORCE"]
 OUTCOMES = {WENT_WILLINGLY, TAKEN_BY_FORCE}
+# The bedroom's tile and facing, where a new game starts and where the scene ends: (x, z, direction)
+BEDROOM = (SCENE_CONSTANTS["BEDROOM_X"], SCENE_CONSTANTS["BEDROOM_Z"], SCENE_CONSTANTS["BEDROOM_DIRECTION"])
+# A door's animations (FieldPropHandle_CallAnimCommand's), which play its sound too
+DOOR_OPENS = 0
+DOOR_CLOSES = 1
+# A warp's position in an events file, in sixteenths of a tile
+WARP_GRID = 16
 # YesNoWindow's answers, and the outcome each records
 YES = 0
 NO = 1
@@ -97,14 +119,24 @@ class Play:
     zones: tuple = ()
     scripts: tuple = ()
     answers: tuple = ()
-    # What the player has seen and heard, in order: ("line", actor), ("sound", sound effect), ("cry", species) and
-    # ("answer", answer)
+    # What the player has seen and heard, in order: ("line", actor), ("message", text) for a box on no actor,
+    # ("sound", sound effect), ("cry", species), ("answer", answer), ("arrive", (zone, x, z, direction)) on a map
+    # change, and ("prop", (prop, x, z, animation)) for a prop's animation, which plays its sound
     heard: tuple = ()
 
     def after_the_answer(self) -> tuple:
         """What the player has seen and heard since the last answer"""
         answers = [i for i, (kind, _) in enumerate(self.heard) if kind == "answer"]
         return self.heard[answers[-1] + 1:] if answers else ()
+
+    def arrivals(self) -> list[tuple[int, tuple]]:
+        """Each map change, with where it is in what the player has seen and heard: (index, (zone, x, z, direction))"""
+        return [(i, arrival) for i, (kind, arrival) in enumerate(self.heard) if kind == "arrive"]
+
+    def since_arriving(self, index: int) -> tuple:
+        """What the player has seen and heard since the map change at that index, up to the next one"""
+        later = [i for i, _ in self.arrivals() if i > index]
+        return self.heard[index + 1:later[0] if later else len(self.heard)]
 
     def work(self, var: int) -> int | None:
         found = dict(self.works)
@@ -125,6 +157,8 @@ class Thread:
     stack: tuple = ()
     comparison: str | None = None
     steps: int = 0
+    # The props it has a handle on, by the variable that holds the handle: (prop, x, z)
+    handles: tuple = ()
 
 
 class NewGame:
@@ -246,6 +280,15 @@ class NewGame:
                                    heard=(*play.heard, ("answer", YES))).with_work(args[0], YES)
                 elif name == "ActorMessage":
                     play = replace(play, heard=(*play.heard, ("line", args[2])))
+                elif name == "InfoMessage":
+                    play = replace(play, heard=(*play.heard, ("message", args[0])))
+                elif name == "BMCreateHandleByGPosition":
+                    thread.handles = (*thread.handles, (args[0], tuple(args[1:4])))
+                elif name == "BMHndAudioVisualAnimPlay":
+                    prop = dict(thread.handles).get(args[0])
+                    if prop is None:
+                        raise AssertionError(f"{thread.file} animates a prop it has no handle on")
+                    play = replace(play, heard=(*play.heard, ("prop", (*prop, args[1]))))
                 elif name == "SEPlay":
                     play = replace(play, heard=(*play.heard, ("sound", args[0])))
                 elif name == "PVPlay":
@@ -257,8 +300,11 @@ class NewGame:
                 elif name == "RTReserveScript":
                     play = replace(play, reserved=args[0])
                 elif name.startswith("MapChange"):
+                    if name != "MapChangeCore":
+                        raise AssertionError(f"the walk doesn't follow {name}, in {thread.file}")
                     zone = self.zones[args[0]]
-                    play = replace(play, zone=zone, zones=(*play.zones, zone))
+                    play = replace(play, zone=zone, zones=(*play.zones, zone),
+                                   heard=(*play.heard, ("arrive", (zone, args[1], args[3], args[4]))))
                 elif name in ("RTCallGlobal", "RTCall"):
                     raise AssertionError(f"the walk doesn't follow {name}, in {thread.file}")
         return ends
@@ -315,6 +361,35 @@ class RecruitmentScene(unittest.TestCase):
                 self.assertIn(CITY, end.zones, "the scene goes through the city")
                 self.assertIn(end.work(self.scene), OUTCOMES)
                 self.assertIsNone(end.reserved, "no script is left reserved")
+
+    def test_the_scene_ends_on_the_tile_where_a_new_game_starts(self):
+        # The bedroom's tile and facing are the ones a new game starts on, which the switch's build gives control on
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                self.assertEqual(end.arrivals()[-1][1], (HOUSE, *BEDROOM))
+
+    def test_the_bedroom_only_fades_in_and_gives_control(self):
+        # Nothing is said once the scene is over, as on a new game of the switch's build
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                index, _ = end.arrivals()[-1]
+                shown = [event for event in end.since_arriving(index) if event[0] in ("line", "message")]
+                self.assertEqual(shown, [])
+
+    def test_the_player_steps_out_of_the_front_door(self):
+        # The city's part starts on the house's door, which opens with its own animation and sound and closes behind
+        # the player and the Musharna before anyone speaks
+        (door,) = [(warp["grid"]["x"] // WARP_GRID, warp["grid"]["z"] // WARP_GRID)
+                   for warp in self.game.events(CITY)["warps"] if warp["zone"] == HOUSE]
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                (index, (_, x, z, _)), = [(i, arrival) for i, arrival in end.arrivals() if arrival[0] == CITY]
+                self.assertEqual((x, z), door, "the player arrives on the front door")
+                since = end.since_arriving(index)
+                first_line = next((i for i, (kind, _) in enumerate(since) if kind == "line"), len(since))
+                door_animations = [event[1][3] for event in since[:first_line]
+                                   if event[0] == "prop" and event[1][1:3] == door]
+                self.assertEqual(door_animations, [DOOR_OPENS, DOOR_CLOSES])
 
     def test_an_answer_records_its_outcome(self):
         for end in self.ends:

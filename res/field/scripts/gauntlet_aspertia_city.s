@@ -9,7 +9,7 @@
     ScriptEntriesEnd
 
 // The Recruitment scene's second part, in the city, which the house's part reserves: the screen is black, and the
-// player stands outside their front door, at (47, 762). The Musharna (224) and the two men (225, who talks, and 226,
+// player stands on the tile of their front door, at (47, 761), hidden until the door opens. The Musharna (224) and the two men (225, who talks, and 226,
 // who watches the Musharna) are actors the script creates, so that the zone's events hold none of them and the map
 // change at the end leaves none behind; none has a hide flag. The player and the Musharna walk to the outlook's rail,
 // the Musharna a step behind, and the men come up the same way and ask the player to come with them. The answer is
@@ -19,16 +19,32 @@
 // GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene, gives the player control
 GauntletAspertiaCity_Event_RecruitmentScene:
     ActorsPauseAll
-    ActorNew 48, 762, DIR_DOWN, 224, OBJ_CODE_MUSHARNA, MOVE_CODE_NONE
-    ActorSetGPosition 224, 48, 1, 762, DIR_DOWN
+    // The player and the Musharna wait behind the door, on its tile, hidden
+    ActorNew 47, 761, DIR_DOWN, 224, OBJ_CODE_MUSHARNA, MOVE_CODE_NONE
+    ActorSetGPosition 224, 47, 1, 761, DIR_DOWN
+    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_1
+    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Player_1
+    ActorCommandWait
     // The walk's music, one of the spec's quiet candidates
     BGMPlay SEQ_BGM_E_EMOTION
     FadeInBlackQ
     FadeWait
+    VMSleep 15
+    // The front door opens with its own animation and sound, the player steps out and aside and the Musharna after
+    // them, and the door closes behind them, as vanilla's arrival through a door goes (EntranceEffect_ArrivalCallback)
+    BMCreateHandleByGPosition 0x8020, 1, 47, 761
+    BMHndAudioVisualAnimPlay 0x8020, 0
+    BMHndAnimWait 0x8020
+    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_2
+    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_1
+    ActorCommandWait
+    BMHndAudioVisualAnimPlay 0x8020, 1
+    BMHndAnimWait 0x8020
+    BMReleaseHandle 0x8020
     VMSleep 30
     // Up through the city, the lower stair and the upper stairs to the rail: 80 tiles
-    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_1
-    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_1
+    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_3
+    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_2
     ActorCommandWait
     VMSleep 90
     // The men come up the upper stairs from the terrace, out of view, and stop two tiles behind the player
@@ -45,15 +61,18 @@ GauntletAspertiaCity_Event_RecruitmentScene:
     // "Quite a view.{be01}\nHard to enjoy with so much\non your mind, I'd imagine.{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_QuiteAView, 225, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_2
+    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_4
     ActorCommandWait
-    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_3
-    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_2
+    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_5
+    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Player_5
     ActorCommandWait
     WordSetPlayerName 0
     // "{0100:0}, isn't it?\nDon't be alarmed.{be01}\nWe've been hoping to meet you.{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_HopingToMeetYou, 225, 0, 0
     MessageWindowCloseAll
+    // The second man steps round to the Musharna's right and looks at it, and stays turned to it while the first talks
+    ActorCommandExec 226, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_2
+    ActorCommandWait
     // "That's the one.\nLook at the mist coming off it.{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_ThatsTheOne, 226, 0, 0
     MessageWindowCloseAll
@@ -83,11 +102,11 @@ GauntletAspertiaCity_Event_RecruitmentScene:
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_CarIsWaiting, 226, 0, 0
     MessageWindowCloseAll
     // The men turn and lead the way down, and the player and the Musharna follow them two steps behind
-    ActorCommandExec 225, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_2
-    ActorCommandExec 226, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_2
+    ActorCommandExec 225, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_3
+    ActorCommandExec 226, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_3
     VMSleep 16
-    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_4
-    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_3
+    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_6
+    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Player_6
     VMSleep 24
     FadeOutBlackQ
     BGMFadeOut 30
@@ -119,18 +138,18 @@ GauntletAspertiaCity_RecruitmentScene_Refuse:
     ActorNew 37, 709, DIR_LEFT, 228, OBJ_CODE_POKEMON_MACHAMP, MOVE_CODE_NONE
     PVPlay SPECIES_MACHAMP, 0
     PVWait
-    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_5
+    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_7
     ActorCommandWait
     VMSleep 15
     // The Machamp carry the player off backwards, the player's feet still, and the Musharna with them, crying, down
     // the way the men came, behind the men; the screen and the music fade while they move
     PVPlay SPECIES_MUSHARNA, 0
-    ActorCommandExec 225, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_2
-    ActorCommandExec 226, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_2
-    ActorCommandExec 227, GauntletAspertiaCity_Movement_RecruitmentScene_Machamp
-    ActorCommandExec 228, GauntletAspertiaCity_Movement_RecruitmentScene_Machamp
-    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_6
-    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_4
+    ActorCommandExec 225, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_3
+    ActorCommandExec 226, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_3
+    ActorCommandExec 227, GauntletAspertiaCity_Movement_RecruitmentScene_Player_6
+    ActorCommandExec 228, GauntletAspertiaCity_Movement_RecruitmentScene_Player_6
+    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_8
+    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_3
     VMSleep 24
     FadeOutBlackQ
     BGMFadeOut 30
@@ -140,16 +159,35 @@ GauntletAspertiaCity_RecruitmentScene_Refuse:
 
 GauntletAspertiaCity_RecruitmentScene_End:
     RTReserveScript SCRIPT_ID(GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene)
-    MapChangeCore ZONE_ASPERTIA_CITY_2, 14, 0, 3, DIR_UP
+    MapChangeCore ZONE_ASPERTIA_CITY_2, RECRUITMENT_SCENE_BEDROOM_X, 0, RECRUITMENT_SCENE_BEDROOM_Z, RECRUITMENT_SCENE_BEDROOM_DIRECTION
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
     .balign 4, 0
-// From the front door west, north past the houses, east and north to the foot of the lower stair, west up it and
-// across the terrace, and north up the upper stairs to the rail at (36, 709)
+// Hidden behind the door until it opens: the player, and the Musharna with them
 GauntletAspertiaCity_Movement_RecruitmentScene_Player_1:
-    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
+    MoveEnd
+
+// Out of the open door and a step aside, to (46, 762), to let the Musharna out
+GauntletAspertiaCity_Movement_RecruitmentScene_Player_2:
+    Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    MoveEnd
+
+// Out of the door a step after the player, to (47, 762)
+GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_1:
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    MoveEnd
+
+// From outside the front door west, north past the houses, east and north to the foot of the lower stair, west up it
+// and across the terrace, and north up the upper stairs to the rail at (36, 709)
+GauntletAspertiaCity_Movement_RecruitmentScene_Player_3:
+    Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 11
     Move MOVEMENT_WALK_RIGHT_8F, 7
     Move MOVEMENT_WALK_UP_8F, 12
@@ -159,10 +197,10 @@ GauntletAspertiaCity_Movement_RecruitmentScene_Player_1:
     Move MOVEMENT_WALK_UP_8F, 16
     MoveEnd
 
-// The player's route a step behind, from beside them at (48, 762); its last step goes to the player's right, at
+// The player's route a step behind, from beside them at (47, 762); its last step goes to the player's right, at
 // (37, 710), so that the tiles at the player's left and right stay free
-GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_1:
-    Move MOVEMENT_WALK_LEFT_8F, 4
+GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_2:
+    Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 11
     Move MOVEMENT_WALK_RIGHT_8F, 7
     Move MOVEMENT_WALK_UP_8F, 12
@@ -174,38 +212,41 @@ GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_1:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-// From the terrace up the upper stairs to two tiles behind the player and the Musharna
+// From the terrace up the upper stairs to two tiles behind the player and the Musharna, at (36, 712) and (37, 712)
 GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_1:
     Move MOVEMENT_WALK_UP_8F, 11
     MoveEnd
 
-GauntletAspertiaCity_Movement_RecruitmentScene_Player_2:
+GauntletAspertiaCity_Movement_RecruitmentScene_Player_4:
     Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
-GauntletAspertiaCity_Movement_RecruitmentScene_Player_3:
+// The player, and the Musharna, turn to face the men
+GauntletAspertiaCity_Movement_RecruitmentScene_Player_5:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_2:
-    Move MOVEMENT_FACE_DOWN, 1
-    MoveEnd
-
+// The second man, from (37, 712) round to the Musharna's right, at (38, 710), turned to it
 GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_2:
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_FACE_LEFT, 1
+    MoveEnd
+
+// Each man turns and goes down the way they came
+GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_3:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
-GauntletAspertiaCity_Movement_RecruitmentScene_Player_4:
-    Move MOVEMENT_WALK_DOWN_8F, 6
-    MoveEnd
-
-GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_3:
+// Down the way the men came: the player and the Musharna after the men on a yes, each Machamp beside the player on a
+// no
+GauntletAspertiaCity_Movement_RecruitmentScene_Player_6:
     Move MOVEMENT_WALK_DOWN_8F, 6
     MoveEnd
 
 // The player looks at the Machamp on the left, then at the one on the right, and jumps with fright
-GauntletAspertiaCity_Movement_RecruitmentScene_Player_5:
+GauntletAspertiaCity_Movement_RecruitmentScene_Player_7:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -216,7 +257,7 @@ GauntletAspertiaCity_Movement_RecruitmentScene_Player_5:
 
 // Carried off backwards, facing the rail, with the walking animation held so that the player's feet don't move. Both
 // flags are cleared before the map changes, so the bedroom gets the player as usual
-GauntletAspertiaCity_Movement_RecruitmentScene_Player_6:
+GauntletAspertiaCity_Movement_RecruitmentScene_Player_8:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
@@ -225,14 +266,9 @@ GauntletAspertiaCity_Movement_RecruitmentScene_Player_6:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_4:
+GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_3:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 6
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
-    MoveEnd
-
-// Each Machamp beside the player, down the way the men came
-GauntletAspertiaCity_Movement_RecruitmentScene_Machamp:
-    Move MOVEMENT_WALK_DOWN_8F, 6
     MoveEnd

@@ -1,5 +1,6 @@
 #include "types.h"
 #include "constants/directions.h"
+#include "constants/gauntlet_recruitment_scene.h"
 #include "constants/zones.h"
 #include "field/field_grid.h"
 #include "nitro/fx.h"
@@ -121,8 +122,9 @@ void LoadZoneSpawnInfoCheckRail(ZoneSpawnInfo *spawn, u16 zoneId) {
 void LoadAspertiaCitySpawnInfo(ZoneSpawnInfo *spawn) {
     // Gauntlet: in the player's bedroom, facing up beside the bed as vanilla's opening put them, where the house's map
     // script condition starts the Recruitment scene (res/field/scripts/gauntlet_aspertia_city_2.s)
-    CreateZoneChangeData(spawn, ZONE_ASPERTIA_CITY_2, WARP_DIRECTION_UP, FIELD_GRID_TO_FX32(14), 0,
-                         FIELD_GRID_TO_FX32(3));
+    CreateZoneChangeData(spawn, ZONE_ASPERTIA_CITY_2, ConvDirectionToWarpDirection(RECRUITMENT_SCENE_BEDROOM_DIRECTION),
+                         FIELD_GRID_TO_FX32(RECRUITMENT_SCENE_BEDROOM_X), 0,
+                         FIELD_GRID_TO_FX32(RECRUITMENT_SCENE_BEDROOM_Z));
 }
 
 static u16 ConvWarpDirectionToDirection(s16 warpDirection) {

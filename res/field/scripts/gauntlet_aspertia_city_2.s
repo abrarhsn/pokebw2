@@ -23,10 +23,10 @@ GauntletAspertiaCity2_Init_RecruitmentScene:
     InfoMessage GauntletAspertiaCity2_Text_DadThirdNotice, 2
     LastKeyWait
     InfoMessageClose
-    ActorCommandExec 255, GauntletAspertiaCity2_Movement_RecruitmentScene_Player
+    ActorCommandExec 255, GauntletAspertiaCity2_Movement_RecruitmentScene_Player_1
     ActorCommandWait
     WordSetPlayerName 0
-    // "Mom: Keep your voice down.\n{player} is asleep."
+    // "Mom: Keep your voice down.\n{0100:0} is asleep."
     InfoMessage GauntletAspertiaCity2_Text_MomKeepVoiceDown, 2
     LastKeyWait
     InfoMessageClose
@@ -35,7 +35,7 @@ GauntletAspertiaCity2_Init_RecruitmentScene:
     ActorCommandWait
     // To the bedroom doorway, (10, 8), with the Musharna a tile behind
     ActorCommandExec 255, GauntletAspertiaCity2_Movement_RecruitmentScene_Player_3
-    ActorCommandExec 2, GauntletAspertiaCity2_Movement_RecruitmentScene_Musharna
+    ActorCommandExec 2, GauntletAspertiaCity2_Movement_RecruitmentScene_Musharna_1
     ActorCommandWait
     VMSleep 15
     // The view slides to the dining table, between the parents at (1, 4) and (3, 4)
@@ -43,7 +43,7 @@ GauntletAspertiaCity2_Init_RecruitmentScene:
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x28000, 0, 0x48000, 40
     EvCameraWait
-    // "I've been through the numbers again.\nEven with the extra shifts,\nwe can't cover it."
+    // "I've been through the numbers again.\nEven with the extra shifts,{be00}\nwe can't cover it."
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_CantCoverIt, 1, 0, 0
     LastKeyWait
     MessageWindowCloseAll
@@ -65,7 +65,7 @@ GauntletAspertiaCity2_Init_RecruitmentScene:
     LastKeyWait
     MessageWindowCloseAll
     WordSetPlayerName 0
-    // "And {player}?\nWhat do we tell {player}?"
+    // "And {0100:0}?\nWhat do we tell {0100:0}?"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_WhatDoWeTell, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
@@ -87,19 +87,19 @@ GauntletAspertiaCity2_Init_RecruitmentScene:
     ActorCommandWait
     // Across the main room, below the table; Mom sees them, and Dad turns too
     ActorCommandExec 255, GauntletAspertiaCity2_Movement_RecruitmentScene_Player_5
-    ActorCommandExec 2, GauntletAspertiaCity2_Movement_RecruitmentScene_Musharna_2
+    ActorCommandExec 2, GauntletAspertiaCity2_Movement_RecruitmentScene_Player_5
     ActorCommandWait
     ActorCommandExec 0, GauntletAspertiaCity2_Movement_RecruitmentScene_Mom
     ActorCommandExec 1, GauntletAspertiaCity2_Movement_RecruitmentScene_Npc1
     ActorCommandWait
     WordSetPlayerName 0
-    // "{player}...?"
+    // "{0100:0}...?"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_MomSeesPlayer, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
     // On to the doormat, (5, 9), without a look back
     ActorCommandExec 255, GauntletAspertiaCity2_Movement_RecruitmentScene_Player_6
-    ActorCommandExec 2, GauntletAspertiaCity2_Movement_RecruitmentScene_Musharna_3
+    ActorCommandExec 2, GauntletAspertiaCity2_Movement_RecruitmentScene_Musharna_2
     ActorCommandWait
     // "Wait.\nHow much did you hear?"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_HowMuchDidYouHear, 0, 0, 0
@@ -108,36 +108,35 @@ GauntletAspertiaCity2_Init_RecruitmentScene:
     VMSleep 30
     // Out of the front door, with no answer
     ActorCommandExec 255, GauntletAspertiaCity2_Movement_RecruitmentScene_Player_7
-    ActorCommandExec 2, GauntletAspertiaCity2_Movement_RecruitmentScene_Musharna_4
+    ActorCommandExec 2, GauntletAspertiaCity2_Movement_RecruitmentScene_Player_7
     ActorCommandWait
+    // The sound of going out with no door on this side, which vanilla's own way out of a house plays as the screen
+    // fades (EntranceEffect_DepartureCallback): the house's door is a prop of the city, which opens on the other side
     SEPlay SEQ_SE_KAIDAN
     FadeOutBlackQ
     SEWait
     FadeWait
+    // Onto the city's tile of the front door, (47, 761), where the city's part opens the door to let the player out
     RTReserveScript SCRIPT_ID(GauntletAspertiaCity_Event_RecruitmentScene)
-    MapChangeCore ZONE_ASPERTIA_CITY, 47, 1, 762, DIR_DOWN
+    MapChangeCore ZONE_ASPERTIA_CITY, 47, 1, 761, DIR_DOWN
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 // The end of the Recruitment scene, which the city's part reserves once it has written the outcome: the screen is
-// black, and fades in on the bedroom, where the player has control again. A skeleton, one placeholder line, until the
-// story's next part takes the player elsewhere
+// black, and fades in on the bedroom, where a new game starts, and the player has control again, as on a new game of
+// the designer's switch. It stands in for where the story's next part takes the player
 GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
-    // "(The Recruitment scene:\nback in the bedroom.)"
-    InfoMessage GauntletAspertiaCity2_Text_RecruitmentSceneBedroom, 2
-    LastKeyWait
-    InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
 
 // Toward the wall the voices come through
-GauntletAspertiaCity2_Movement_RecruitmentScene_Player:
+GauntletAspertiaCity2_Movement_RecruitmentScene_Player_1:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WAIT_16F, 1
     MoveEnd
@@ -153,7 +152,7 @@ GauntletAspertiaCity2_Movement_RecruitmentScene_Player_3:
     MoveEnd
 
 // From (15, 3), through each tile the player has just left, to (11, 8)
-GauntletAspertiaCity2_Movement_RecruitmentScene_Musharna:
+GauntletAspertiaCity2_Movement_RecruitmentScene_Musharna_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 5
     Move MOVEMENT_WALK_LEFT_8F, 3
@@ -169,10 +168,6 @@ GauntletAspertiaCity2_Movement_RecruitmentScene_Player_4:
 
 // From the doorway to (6, 8), below the table
 GauntletAspertiaCity2_Movement_RecruitmentScene_Player_5:
-    Move MOVEMENT_WALK_LEFT_8F, 4
-    MoveEnd
-
-GauntletAspertiaCity2_Movement_RecruitmentScene_Musharna_2:
     Move MOVEMENT_WALK_LEFT_8F, 4
     MoveEnd
 
@@ -193,16 +188,12 @@ GauntletAspertiaCity2_Movement_RecruitmentScene_Player_6:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-GauntletAspertiaCity2_Movement_RecruitmentScene_Musharna_3:
+GauntletAspertiaCity2_Movement_RecruitmentScene_Musharna_2:
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
     MoveEnd
 
 // Onto the front door, (5, 10)
 GauntletAspertiaCity2_Movement_RecruitmentScene_Player_7:
-    Move MOVEMENT_WALK_DOWN_8F, 1
-    MoveEnd
-
-GauntletAspertiaCity2_Movement_RecruitmentScene_Musharna_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
