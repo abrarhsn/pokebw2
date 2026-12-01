@@ -52,6 +52,13 @@ runs it and what it tested, and the tickets beside it say how each was kept. In 
   limit and the Flash and Strength offers at their old walls are off (`src/gauntlet/gauntlet_abyssal_ruins.c`); and
   `SetBGEntityLocation`'s off-by-one is fixed in every build, since Join Avenue has no background events.
 
+The Abyssal Ruins' two engine rules were switched off by the user on 2026-12-01 (ticket 15 of the blank canvas for
+every zone). Neither runs from an event, so emptying the ruins' zones had left both running vanilla's global scripts and
+text: the step limit's warnings at the 0th, 100th, 300th and 450th step and the torrent from the 500th, which washes the
+player out to Undella Bay, and the Flash and Strength offers at two walls that were NPCs and are gone, so their scripts
+would only shake the camera and say that a wall moved. The step count is still kept in the save, for a stage that wants
+a limit of its own.
+
 ## What a blank canvas is
 
 Every zone of the game, in a stage or not, meets these, and the stage check (below) tests them on every build:
