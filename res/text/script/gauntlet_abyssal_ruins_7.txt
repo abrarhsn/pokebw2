@@ -1,0 +1,2 @@
+GauntletAbyssalRuins7_Text_ClimbUp = Stairs lead up from here.\nClimb to the floor above?
+GauntletAbyssalRuins7_Text_ClimbDown = Stairs lead down from here.\nClimb to the floor below?

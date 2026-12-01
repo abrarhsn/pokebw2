@@ -325,6 +325,11 @@ in and out are scripts too: Nimbasa City's door arrives on a rail of its own, so
 `EVENT_WORK_GEAR_STATION_PLACE_NAME_STATE` and the station's map script condition on it walks the player in, and its
 way out is a trigger that walks them out and arrives in Nimbasa City.
 
+Diving needs no arrival script. The engine itself starts the global Dive prompt on the four spots of Undella Bay
+above the Abyssal Ruins, and each entrance's way out (`gauntlet_abyssal_ruins.s` and its three siblings) is a trigger
+whose `CallDiving 1` surfaces in Undella Bay at the spot that the `FieldSetNextZone` just before it sets. The ruins'
+stairs are ordinary trips between their floors.
+
 A reserved script that the destination's file does not have runs nothing, so the screen would stay black. The stage
 check therefore stops the build at a `RTReserveScript` of a Gauntlet file that names a script by number, that no map
 change to a zone follows before the script's `VMHalt`, or whose label is no entry of the Gauntlet script file of the
