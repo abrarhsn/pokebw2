@@ -321,6 +321,15 @@ check therefore stops the build at a `RTReserveScript` of a Gauntlet file that n
 change to a zone follows before the script's `VMHalt`, or whose label is no entry of the Gauntlet script file of the
 zone the map change leads to.
 
+Some ways of travelling fade out and back in by themselves and reserve no arrival: the League's statue lift
+(`CallLeagueLiftWarp`) and the warp pads (`MapChangeWarpPad`, whose spin out and in lands the player at the tile it
+names). A trigger that runs one (`gauntlet_victory_road_2.s`, the Elite Four's pads in `gauntlet_pokemon_league_5.s`
+to `_8.s`) keeps vanilla's position and fires on a local work that no script sets, `EVENT_WORK_LOCAL_0A` with value 0,
+so that it always fires; locals are 0 on entering a zone. Where a kept mechanism needs its state again when the field
+loads, a map script of `init_gauntlet_<zone>.s` does only that, with the same entry in the events file's
+`init_scripts`: the Elite Four's rooms keep their stairs closed and their camera once the player has reached the top.
+A script that uses the zone's plugin commands says so under its include, as the game's do.
+
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes
 follow. `FieldScript_CreateVM` asks `GauntletScript_HasEntry` (`src/gauntlet/gauntlet_script.c`) first, which walks
