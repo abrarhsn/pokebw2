@@ -32,7 +32,7 @@ each numbered entry does.
 - [x] No NPC appears and no battle starts in either gym.
 - [ ] Leaving and entering either gym again leaves the rides working.
 - [x] Every script and message is Gauntlet's, and the stage check passes.
-- [ ] The reachability tool no longer lists Castelia's second gym zone.
+- [x] The reachability tool no longer lists Castelia's second gym zone.
 - [x] The branch builds.
 
 **For the user to confirm in the emulator:**
@@ -108,5 +108,8 @@ zone's four triggers and two map scripts under their Gauntlet labels, and no NPC
 message's `#define` exists. Not seen: the rides, the switches' animation and the coaster's sound, which only the
 emulator shows. The boxes for the rides, the switches and re-entering are left for the emulator.
 
-**Reachability.** The reachability tool (ticket 06) is not on `gauntlet` yet, so that box is unticked. The gym and
-second zone's map changes name literal `ZONE_` constants, so the tool can read them when it lands.
+**Reachability.** Ticket 06's tool landed on `gauntlet` before I merged it. Ticket 06 listed
+`ZONE_CASTELIA_CITY_GYM_2` as out of reach. After the merge, the full check doesn't list it (28 zones out of reach in 13
+places, none of them this ticket's, 0 map changes not read). `--why ZONE_CASTELIA_CITY_GYM_2` reaches it by the gym's
+`MapChangeCore` (`gauntlet_castelia_city_gym.s:72`), also with `--from ZONE_CASTELIA_CITY_GYM --no-fly`.
+`ZONE_NIMBASA_CITY_17` is reached by its warp.
