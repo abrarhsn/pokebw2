@@ -499,32 +499,33 @@ static BOOL GymOpelucid_IsTierCleared(EventWork *eventWork, int tier) {
     return sTierChecks[tier](eventWork);
 }
 
+// Gauntlet: a tier is cleared once its button is pressed, whether or not its Veterans are beaten, since the gym has
+// no trainers. The original also needs Lucius's trainer flag for the first tier, Jerry's or Rhona's for the second and
+// Ron's or Denae's for the third
 static BOOL GymOpelucid_IsTier0Cleared(EventWork *eventWork) {
     u16 progress = *EventWork_GetWorkPtr(eventWork, EVENT_WORK_OPELUCID_CITY_GYM_BUTTON_STATE);
 
-    if (TrainerFlagGet(eventWork, TRAINER_VETERAN_LUCIUS) == TRUE && progress == TIER_PROGRESS_DONE) {
+    if (progress == TIER_PROGRESS_DONE) {
         return TRUE;
     }
     return FALSE;
 }
 
+// Gauntlet: as for the first tier, the button alone
 static BOOL GymOpelucid_IsTier1Cleared(EventWork *eventWork) {
     u16 progress = *EventWork_GetWorkPtr(eventWork, EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_DEFENSE_OFFENSE_TALK);
-    BOOL jerry = TrainerFlagGet(eventWork, TRAINER_VETERAN_JERRY);
-    BOOL rhona = TrainerFlagGet(eventWork, TRAINER_VETERAN_RHONA);
 
-    if ((jerry == TRUE || rhona == TRUE) && progress == TIER_PROGRESS_DONE) {
+    if (progress == TIER_PROGRESS_DONE) {
         return TRUE;
     }
     return FALSE;
 }
 
+// Gauntlet: as for the first tier, the button alone
 static BOOL GymOpelucid_IsTier2Cleared(EventWork *eventWork) {
     u16 progress = *EventWork_GetWorkPtr(eventWork, EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_TRIPLE_ROTATION_TALK);
-    BOOL ron = TrainerFlagGet(eventWork, TRAINER_VETERAN_RON);
-    BOOL denae = TrainerFlagGet(eventWork, TRAINER_VETERAN_DENAE);
 
-    if ((ron == TRUE || denae == TRUE) && progress == TIER_PROGRESS_DONE) {
+    if (progress == TIER_PROGRESS_DONE) {
         return TRUE;
     }
     return FALSE;
