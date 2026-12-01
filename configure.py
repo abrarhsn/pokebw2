@@ -289,6 +289,8 @@ ARCHIVES = {
 # Gauntlet's packer of an assembled archive, in place of narc.py: the field scripts', which stops on an entry that the
 # engine's check for a missing script would read as the end of the entry table
 SCRIPT_PACKS = {"a/0/5/6": "tools/gauntlet/script_pack.py"}
+# The check of a Gauntlet script file's object for undefined names, and what it imports
+GAUNTLET_SCRIPT_SYMBOLS_TOOLS = ["tools/gauntlet/script_symbols.py", "tools/build/deadstrip.py"]
 
 # The constant list that names and orders each assembled archive's files, and the prefix of its constants. Members
 # past the list's end are numbered, NNN.s, and so are all of an archive without a list.
@@ -824,7 +826,11 @@ def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) ->
         n.build([obj], "as", [source], variables={"dep": obj.with_suffix(".d"), "defines": as_defines},
                 order_only=["constants_headers"])
         member = obj.with_suffix(".bin")
-        n.build([member], "objcopy_bin", [obj])
+        if source.parent == Path("res/field/scripts") and source.name.startswith(("gauntlet_", "init_gauntlet_")):
+            n.build([member], "gauntlet_script_bin", [obj], implicit=GAUNTLET_SCRIPT_SYMBOLS_TOOLS,
+                    variables={"source": str(source)})
+        else:
+            n.build([member], "objcopy_bin", [obj])
         return member
 
     for path, source_dir in ARCHIVES.items():
@@ -1023,6 +1029,9 @@ def main():
     n.rule("as", f"{shlex.quote(clang)} --target=armv5te-none-eabi -x assembler-with-cpp -c $as_includes $defines "
            "-MD -MF $dep -o $out $in", "Assembling $in", depfile="$dep", deps="gcc")
     n.rule("objcopy_bin", f"{shlex.quote(llvm_objcopy)} -O binary $in $out", "Converting $in")
+    # A Gauntlet script file's object is checked first for names that nothing defines, which objcopy writes as 0
+    n.rule("gauntlet_script_bin", "$python tools/gauntlet/script_symbols.py $source $in && "
+           f"{shlex.quote(llvm_objcopy)} -O binary $in $out", "Converting $in")
     n.rule("narc", "$python tools/data/narc.py pack $out $in", "Packing $out")
     n.rule("script_pack", "$python $script --sources $sources $out $in", "Packing $out")
     n.rule("text_pack", "$python tools/text/text_data.py pack $dir $out", "Packing $out")

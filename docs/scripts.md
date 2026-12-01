@@ -402,6 +402,11 @@ whose offset has `0xFD13` as its low 16 bits; moving the script by a few bytes f
 `.venv/bin/python -m unittest tools.gauntlet.test_script_entry tools.gauntlet.test_script_pack`; the first compiles the
 check with clang for the computer it runs on and needs a build for its test over every assembled script file.
 
+A name that nothing defines stops the build too. The assembler takes an unknown name, a misspelled message, label,
+`ZONE_` constant or `SCRIPT_ID(label)`, for a symbol that a linker would resolve, and objcopy writes 0 in its place,
+with no warning. So before objcopy, the build runs `tools/gauntlet/script_symbols.py` on each Gauntlet script file's
+object, which prints each undefined name with the file and stops (`tools.gauntlet.test_script_symbols`).
+
 `tools/gauntlet/disconnect_zone.py ZONE...` disconnects zones (`ZONE_ASPERTIA_CITY_2` or `aspertia_city_2`), and
 `disconnect_zone.py --all` every zone of the game; it is how a zone becomes a blank canvas. Every zone of the game was
 disconnected with `--all` on 2026-11-30, so it is for a zone that comes back vanilla, as from a merge. For each zone it creates the three Gauntlet files where they are missing,
