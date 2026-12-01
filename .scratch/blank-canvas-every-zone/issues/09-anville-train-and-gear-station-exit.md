@@ -109,6 +109,6 @@ ZONE_GEAR_STATION_9, 16, 0, 14, 1; the concourse has `RTReserveScript 2` and `Ma
 script 1, and the platform's first entry is `Tool 34`. The reachability check (ticket 06, merged in) no longer lists
 Anville Town or any Gear Station zone. It reaches Anville Town without Fly, by the train
 (`--no-fly --why ZONE_ANVILLE_TOWN`). From Gear Station it reaches Nimbasa City by the exit's map change, and from
-Anville Town it reaches the platform and Nimbasa City. The branch builds, and the 89 Gauntlet tool tests pass. Not
+Anville Town it reaches the platform and Nimbasa City. The branch builds with no compiler warnings after merging tickets 06 and 05, and the 91 Gauntlet tool tests pass. Not
 seen: anything on screen. The walk-in, the trains' animations, the fades and what Anville's platform draws are the
 user's emulator boxes.
