@@ -320,6 +320,16 @@ class RecruitmentScene(unittest.TestCase):
                         self.assertNotEqual(npc["flag"], 0, "the actor has a flag that hides it")
                         self.assertIn(value(npc["flag"], zone), end.flags, "the actor is hidden")
 
+    @unittest.skipIf(PAST_THE_SCENE, f"the build starts a new game past the scene ({SWITCH})")
+    def test_the_house_s_actors_stand_in_place_when_the_scene_starts(self):
+        npcs = self.game.events(HOUSE)["npcs"]
+        self.assertTrue({"OBJ_CODE_MOM", "OBJ_CODE_MUSHARNA"} <= {npc["model"] for npc in npcs},
+                        "Mom and the player's Musharna are events of the house")
+        for play in self.game.setup():
+            for npc in npcs:
+                with self.subTest(npc=npc["id"]):
+                    self.assertNotIn(value(npc["flag"], HOUSE), play.flags, "the actor is there at the first fade-in")
+
     def test_the_scene_does_not_start_again(self):
         for end in self.ends:
             for zone in (HOUSE, CITY):
