@@ -21,6 +21,10 @@ GauntletAspertiaCity_Event_RecruitmentScene:
     InfoMessageClose
     FadeOutBlackQ
     FadeWait
+    // The house's actors, gone once the scene is over (ticket 04's; they move to the scene's end state of ticket 03)
+    FlagSet EVENT_FLAG_GAUNTLET_HIDE_RECRUITMENT_SCENE_MOM
+    FlagSet EVENT_FLAG_GAUNTLET_HIDE_RECRUITMENT_SCENE_DAD
+    FlagSet EVENT_FLAG_GAUNTLET_HIDE_RECRUITMENT_SCENE_HOUSE_MUSHARNA
     WorkSetConst EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE, RECRUITMENT_SCENE_WENT_WILLINGLY
     RTReserveScript SCRIPT_ID(GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene)
     MapChangeCore ZONE_ASPERTIA_CITY_2, 14, 0, 3, DIR_UP

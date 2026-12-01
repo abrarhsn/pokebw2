@@ -406,6 +406,14 @@ in and gives the player control. The outcome is written before the last map chan
 over and never starts it again. `tools/gauntlet/test_recruitment_scene.py` plays a new game on the built data, every
 way through, and checks that it ends so.
 
+The scene's actors are zone events that stand in place before the first fade-in, each hidden by a flag of Gauntlet's
+own, which a new game leaves clear and the scene's end sets. These are Gauntlet's first flags, renamed in
+`generated/flags.txt` from unused ones after the same search as the works, by name, hex and decimal, in every script,
+events file, C file and header: the house's Mom, Dad and Musharna are `EVENT_FLAG_GAUNTLET_HIDE_RECRUITMENT_SCENE_MOM`
+(0x67), `_DAD` (0x68) and `_HOUSE_MUSHARNA` (0x6B). Their events in `res/field/events/aspertia_city_2.json` run no
+script, since the player never has control while they stand. Dad's sprite is the one value of his event's `"model"`;
+`.scratch/recruitment-scene/dad-candidates.png` shows the unnamed sprites to choose from.
+
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes
 follow. `FieldScript_CreateVM` asks `GauntletScript_HasEntry` (`src/gauntlet/gauntlet_script.c`) first, which walks

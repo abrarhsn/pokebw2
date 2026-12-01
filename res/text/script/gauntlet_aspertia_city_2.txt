@@ -1,2 +1,12 @@
-GauntletAspertiaCity2_Text_RecruitmentSceneHouse = (The Recruitment scene:\nthe house.)
+GauntletAspertiaCity2_Text_DadThirdNotice = Dad: ...That's the third notice\nthis month.
+GauntletAspertiaCity2_Text_MomKeepVoiceDown = Mom: Keep your voice down.\n{0100:0} is asleep.
+GauntletAspertiaCity2_Text_CantCoverIt = I've been through the numbers again.\nEven with the extra shifts,{be00}\nwe can't cover it.
+GauntletAspertiaCity2_Text_AskForMoreTime = Then we ask for more time.
+GauntletAspertiaCity2_Text_TheySaidNo = We asked. They said no.
+GauntletAspertiaCity2_Text_HowLongDoWeHave = ...How long do we have?
+GauntletAspertiaCity2_Text_TheyTakeTheHouse = The end of the month.\nAfter that, they take the house.
+GauntletAspertiaCity2_Text_WhatDoWeTell = And {0100:0}?\nWhat do we tell {0100:0}?
+GauntletAspertiaCity2_Text_NothingNotYet = Nothing. Not yet.\nOur kid shouldn't have to carry this.
+GauntletAspertiaCity2_Text_MomSeesPlayer = {0100:0}...?
+GauntletAspertiaCity2_Text_HowMuchDidYouHear = Wait.\nHow much did you hear?
 GauntletAspertiaCity2_Text_RecruitmentSceneBedroom = (The Recruitment scene:\nback in the bedroom.)
