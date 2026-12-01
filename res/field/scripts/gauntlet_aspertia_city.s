@@ -152,32 +152,24 @@ GauntletAspertiaCity_Event_RecruitmentScene:
     // "We weren't really asking.{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_NotReallyAsking, 226, 1, 0
     MessageWindowCloseAll
-    // The Musharna backs away behind the player, and the second man steps in front of the first, so that the
-    // Krookodile have the stairs' sides to come up
+    // The Musharna backs away behind the player, and the men step aside to the stairs' east lane, side by side and
+    // facing west, so that the Krookodile have the other two lanes to come up (walls close the stairs' sides)
     ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_3
+    ActorCommandExec 225, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_5
     ActorCommandExec 226, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_4
     ActorCommandWait
     VMSleep 15
-    // Three Poké Balls open down the stairs, out of view, each with its Krookodile's cry
+    // One Poké Ball sound down the stairs, out of view, and the three Krookodile are out, with one cry
     SEPlay SEQ_SE_BOWA2
     ActorNew 36, 725, DIR_UP, 227, OBJ_CODE_POKEMON_KROOKODILE, MOVE_CODE_NONE
     ActorSetGPosition 227, 36, 5, 725, DIR_UP
-    PVPlay SPECIES_KROOKODILE, 0
-    PVWait
-    VMSleep 10
-    SEPlay SEQ_SE_BOWA2
     ActorNew 38, 725, DIR_UP, 228, OBJ_CODE_POKEMON_KROOKODILE, MOVE_CODE_NONE
     ActorSetGPosition 228, 38, 5, 725, DIR_UP
-    PVPlay SPECIES_KROOKODILE, 0
-    PVWait
-    VMSleep 10
-    SEPlay SEQ_SE_BOWA2
     ActorNew 36, 724, DIR_UP, 229, OBJ_CODE_POKEMON_KROOKODILE, MOVE_CODE_NONE
     ActorSetGPosition 229, 36, 5, 724, DIR_UP
     PVPlay SPECIES_KROOKODILE, 0
     PVWait
-    // They walk up into view, past the men on the stairs' sides, to the player's left and right and behind the
-    // Musharna
+    // They walk up into view together, past the men, to the player's left and right and behind the Musharna
     ActorCommandExec 227, GauntletAspertiaCity_Movement_RecruitmentScene_Krookodile_Left
     ActorCommandExec 228, GauntletAspertiaCity_Movement_RecruitmentScene_Krookodile_Right
     ActorCommandExec 229, GauntletAspertiaCity_Movement_RecruitmentScene_Krookodile_Back
@@ -186,9 +178,10 @@ GauntletAspertiaCity_Event_RecruitmentScene:
     ActorCommandWait
     VMSleep 15
     // The rigged battle: the Musharna alone (Gauntlet's C gives this trainer's battle a party of just the Musharna and
-    // keeps it from being copied back, gauntlet/gauntlet_battle.c) against the stranger's three Krookodile. The flag 1
-    // loses without whiting out or losing money, and the script goes on whatever the result. The battle's style is
-    // the trainer's data's: a single battle against the three in turn is the one change of its battle_style
+    // keeps it from being copied back, gauntlet/gauntlet_battle.c) against the stranger's three Krookodile in turn:
+    // a single battle (the trainer's data's battle_style), since the battle's triple screens assume three Pokémon on
+    // the player's side. The flag 1 loses without whiting out or losing money, and the script goes on whatever the
+    // result
     CallTrainerBattle TRAINER_GAUNTLET_RECRUITMENT_SCENE_STRANGER, 0, 1
     CallTrainerBattleEnd
     // "H-hey! Let go!{be01}"
@@ -308,10 +301,18 @@ GauntletAspertiaCity_Movement_RecruitmentScene_Player_8:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-// The second man steps from (38, 717) in front of the first, to (37, 717), facing the player
+// The men step aside, side by side on the stairs' east lane, facing west: the second man from (38, 717) down to
+// (38, 718), once the first has stepped from (37, 718) down and right to (38, 719)
 GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_4:
-    Move MOVEMENT_WALK_LEFT_8F, 1
-    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    MoveEnd
+
+GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_5:
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 // The player looks at the Krookodile on the left, then at the one on the right, and jumps with fright
@@ -333,16 +334,20 @@ GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_3:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-// The Krookodile come up the stairs' sides from the terrace: the left one up x 36 from (36, 725) to the player's
-// left, (36, 716); the right one up x 38 from (38, 725) to the player's right, (38, 716); the back one up x 36 from
-// (36, 724), a tile ahead of the left one, and round behind the Musharna to (37, 714). Each turns to the player
+// The Krookodile come up the stairs from the terrace: the left one up x 36 from (36, 725) to the player's left,
+// (36, 716); the right one from (38, 725) up x 37, past the men on x 38, and round to the player's right, (38, 716);
+// the back one up x 36 from (36, 724), a tile ahead of the left one, and round behind the Musharna to (37, 714). Each
+// turns to the player
 GauntletAspertiaCity_Movement_RecruitmentScene_Krookodile_Left:
     Move MOVEMENT_WALK_UP_8F, 9
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 GauntletAspertiaCity_Movement_RecruitmentScene_Krookodile_Right:
-    Move MOVEMENT_WALK_UP_8F, 9
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 8
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
@@ -352,17 +357,17 @@ GauntletAspertiaCity_Movement_RecruitmentScene_Krookodile_Back:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-// The drag, each actor's path along the same route: the first man from (37, 718) and the second from (37, 717) down
+// The drag, each actor's path along the same route: the first man from (38, 719) and the second from (38, 718) down
 // the stairs, east along z 725 and up x 53, to the gate's door at (53, 711) and behind him
 GauntletAspertiaCity_Movement_RecruitmentScene_DragClerkM67_First:
-    Move MOVEMENT_WALK_DOWN_8F, 7
-    Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_WALK_DOWN_8F, 6
+    Move MOVEMENT_WALK_RIGHT_8F, 15
     Move MOVEMENT_WALK_UP_8F, 14
     MoveEnd
 
 GauntletAspertiaCity_Movement_RecruitmentScene_DragClerkM67_Second:
-    Move MOVEMENT_WALK_DOWN_8F, 8
-    Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_WALK_DOWN_8F, 7
+    Move MOVEMENT_WALK_RIGHT_8F, 15
     Move MOVEMENT_WALK_UP_8F, 13
     MoveEnd
 
