@@ -664,10 +664,12 @@ def get_dsd(tools_dir: Path, from_source: bool) -> Path:
     return dsd
 
 
-def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) -> tuple[list[Path], list[str]]:
+def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int,
+                skip_recruitment_scene: bool) -> tuple[list[Path], list[str]]:
     """Adds the build steps of one version. Returns its check targets and dsd config files. Gauntlet's ROM does not
     match the original, so its only targets are the ROM, its archives and the compiled objects, with no SHA1 or module
-    check. The bugs fixed and the code shifted change only the defines and the linker script."""
+    check. The bugs fixed, the code shifted and the Recruitment scene skipped change only the defines and the linker
+    script."""
     # The branches for a matching build are kept, unreachable, so that merges from main change as little as possible
     matching = False
     baserom = Path("orig") / f"baserom_{version}.nds"
@@ -722,6 +724,9 @@ def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) ->
     version_defines = VERSIONS[version]["defines"] + (["BUGFIX"] if bugfix else [])
     defines = " ".join(f"-d {define}" for define in version_defines)
     as_defines = " ".join(f"-D{define}" for define in version_defines)
+    # The designer's switch is Gauntlet's: a new game starts past the Recruitment scene, which only the scripts know
+    # (global_new_game.s), so the C keeps its defines and doesn't compile again when the switch changes
+    script_defines = " ".join([as_defines, *(["-DGAUNTLET_SKIP_RECRUITMENT_SCENE"] if skip_recruitment_scene else [])])
     objects = []
     compiled = []
     deadstripped = set()
@@ -823,7 +828,7 @@ def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) ->
         """Assembles a script, an archive's member, and returns its binary."""
         source = source.relative_to(ROOT)
         obj = build_dir / source.with_suffix(".o")
-        n.build([obj], "as", [source], variables={"dep": obj.with_suffix(".d"), "defines": as_defines},
+        n.build([obj], "as", [source], variables={"dep": obj.with_suffix(".d"), "defines": script_defines},
                 order_only=["constants_headers"])
         member = obj.with_suffix(".bin")
         if source.parent == Path("res/field/scripts") and source.name.startswith(("gauntlet_", "init_gauntlet_")):
@@ -947,6 +952,9 @@ def main():
                              "code sizes; the ROMs no longer match. A multiple of 32, such as 0x100")
     parser.add_argument("--bugfix", action="store_true",
                         help="fix the game's bugs that are marked with BUGFIX in the source; the ROMs no longer match")
+    parser.add_argument("--skip-recruitment-scene", action="store_true",
+                        help="start a new game past the Recruitment scene, in the state it leaves, for trying changes "
+                             "in the emulator; off, a new game plays the scene")
     args = parser.parse_args()
 
     versions = args.versions or GAUNTLET_VERSIONS
@@ -1058,6 +1066,7 @@ def main():
     n.rule("progress", "$python tools/build/progress.py $in", "Progress")
     # A regeneration keeps the options that chose the tools, so that a build with another dsd keeps it
     configure_args = [*args.versions, *(["--bugfix"] if args.bugfix else []),
+                      *(["--skip-recruitment-scene"] if args.skip_recruitment_scene else []),
                       *([f"--shift {args.shift:#x}"] if args.shift else []),
                       *([f"--dsd {shlex.quote(str(args.dsd.resolve()))}"] if args.dsd else []),
                       *(["--dsd-from-source"] if args.dsd_from_source else []),
@@ -1158,7 +1167,8 @@ def main():
 
     checks, configs = [], []
     for version in versions:
-        version_checks, version_configs = add_version(n, version, dsd, args.bugfix, args.shift)
+        version_checks, version_configs = add_version(n, version, dsd, args.bugfix, args.shift,
+                                                      args.skip_recruitment_scene)
         checks += version_checks
         configs += version_configs
 
@@ -1189,7 +1199,8 @@ def main():
     write_compile_flags()
     fixes = ", with the bugs fixed" if args.bugfix else ""
     shifted = f", with the code shifted by {args.shift:#x} bytes" if args.shift else ""
-    print(f"Wrote build.ninja for {', '.join(versions)}{fixes}{shifted}, now run ninja")
+    skipped = ", with a new game starting past the Recruitment scene" if args.skip_recruitment_scene else ""
+    print(f"Wrote build.ninja for {', '.join(versions)}{fixes}{shifted}{skipped}, now run ninja")
 
 
 if __name__ == "__main__":

@@ -67,6 +67,8 @@ of downloading a binary. To use your own build, pass `--dsd PATH` or copy it to 
   so fixes in incomplete files do not apply yet.
 - `python3 configure.py --shift 0x100` moves the code to test changes in code size. See
   [Shifting](configs.md#shifting).
+- `python3 configure.py --skip-recruitment-scene`, Gauntlet's designer's switch, builds a ROM whose new game starts
+  past the Recruitment scene, in the state the scene leaves ([Scripts](scripts.md)). `./melon-run.sh` passes it on.
 
 Run `ninja` after configuring. These builds skip the matching checks. Configure again without the option to restore
 the standard matching build.
