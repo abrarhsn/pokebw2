@@ -25,7 +25,7 @@ walk may be shortened with a cut if it drags, which the user judges.
 
 **Blocked by:** 01, 02.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [ ] The player and the Musharna arrive outside the front door and walk to the outlook's rail without stopping on
       anything, with the Musharna keeping to the player.
