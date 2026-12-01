@@ -34,7 +34,7 @@ the end state, night, the designer's switch) does not change.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] The house's theme plays from the bedroom's fade-in and fades out at the first line through the wall.
 - [x] The quiet track starts when the camera shows the parents and is not restarted by the city's part.
