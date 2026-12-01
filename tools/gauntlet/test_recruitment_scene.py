@@ -272,6 +272,18 @@ class RecruitmentScene(unittest.TestCase):
                 with self.subTest(answers=end.answers):
                     self.assertEqual(end.work(self.scene), OUTCOME_OF_ANSWER[end.answers[-1]])
 
+    def test_the_player_answers_the_men_yes_or_no(self):
+        self.assertEqual({end.answers[-1] for end in self.ends if end.answers}, {YES, NO},
+                         "both answers are ways through the scene")
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                self.assertEqual(len(end.answers), 1, "the scene asks one question")
+
+    def test_yes_goes_willingly_and_no_is_taken_by_force(self):
+        outcomes = {answer: {end.work(self.scene) for end in self.ends if end.answers == (answer,)}
+                    for answer in (YES, NO)}
+        self.assertEqual(outcomes, {YES: {WENT_WILLINGLY}, NO: {TAKEN_BY_FORCE}})
+
     def test_the_scene_leaves_none_of_its_actors(self):
         for end in self.ends:
             for zone in (HOUSE, CITY):
