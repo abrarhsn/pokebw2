@@ -17,8 +17,9 @@ battle.
 
 - **Victory Road's boulders.** Decided by the user on 2026-12-01 (ticket 04's comments have the finding): match
   vanilla Black 2. A Gauntlet map script of `victory_road_20` sets only
-  `EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_A` when the zone loads, so boulders 0 and 1 are hidden and 2
-  and 3 show, as vanilla's map script did on Black 2.
+  `EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_B` when the zone loads, so boulders 2 and 3 are hidden and 0
+  and 1 show, as vanilla's map script did on Black 2. (Corrected on 2026-12-01 from `_A`, which came from ticket 04's
+  misreading; see the comments.)
 
 The League's Pokémon Center already has its nurse from ticket 04. `travel-inventory.md` has the vanilla scripts, the
 events and what is not yet traced.
@@ -33,7 +34,7 @@ events and what is not yet traced.
 - [x] The champion's room can be entered and left, and the Hall of Fame cannot be reached.
 - [x] Entering Caitlin's room writes through no missing actor, and its guard is a Gauntlet change marked as one.
 - [x] No battle starts anywhere in the League.
-- [ ] On a new save, `victory_road_20`'s boulders 0 and 1 are hidden and 2 and 3 show, by a Gauntlet map script.
+- [x] On a new save, `victory_road_20`'s boulders 2 and 3 are hidden and 0 and 1 show, by a Gauntlet map script.
 - [x] What each room's second trigger does, and what Gauntlet's keeps of it, is written in this ticket's comments.
 - [x] Every script and message is Gauntlet's, and the stage check passes.
 - [x] The reachability tool no longer lists any League zone but the Hall of Fame.
@@ -106,17 +107,6 @@ All four set local work 1 to 1, which stops the trigger, and so do Gauntlet's.
   again once local work 1 is 1, so that both hold after the field reloads; vanilla's also placed the member and played
   Caitlin's ambience, which are not kept.
 
-**Victory Road's boulders: not built, a question for the user.** The decision says to match vanilla Black 2 by setting
-`_A`, hiding boulders 0 and 1. But vanilla's map script sets `_B` on Black 2, not `_A`: `L_0014` compares the version
-with 23, `VERSION_BLACK2`, and `VMJumpIf CMP_STACK` jumps when the comparison is false (`ScriptCommand_Vm_VMJumpIf`
-jumps when the popped value is not 1), so on Black 2 it falls through to `FlagSet …_B` and jumps to `_A` only on White
-2. Ticket 04 read the jump the other way, before ticket 07 corrected `docs/scripts.md`. So vanilla Black 2 hid boulders
-2 and 3 (x 27, z 10 and x 33, z 7) and showed 0 and 1 (x 31, z 9 and x 25, z 8). Recommendation: keep "match vanilla
-Black 2" and set `_B`, so that 0 and 1 show and 2 and 3 are hidden; the map script is otherwise as described. On Black
-2, vanilla's script also moved warps 6 to 8 (to `ZONE_VICTORY_ROAD_25`) out of the map, which share their tiles with
-warps 3 to 5 (to `ZONE_VICTORY_ROAD_19`); the engine is inferred to take the first warp on a tile, so leaving them
-should change nothing, but that was not traced.
-
 **Checks.** `python3 configure.py && ninja` builds; `compile_all.py --version b2_us` compiles all 1,793 files with no
 warning; the stage check passes (615 zones, 1 stage); the 91 Gauntlet tests pass, after merging `gauntlet` with
 tickets 05 and 06. The style check and clang-format pass on
@@ -132,3 +122,27 @@ reach the League's outside from the plaza without Fly, since the plaza's door is
 What only the emulator shows: that the camera rise and the arrival look right, that the stairs stay closed and the top
 of each room has the right camera, that a room looks right with its member's models never played, and that the spin
 from the lift's bottom lands on the plaza's tile.
+
+### 2026-12-01, the implementer of ticket 10: Victory Road's boulders
+
+**The correction.** The decision was to match vanilla Black 2; the ticket's flag letter, `_A` (boulders 0 and 1
+hidden), came from ticket 04's misreading, which predates ticket 07's fix of `docs/scripts.md`. Vanilla's map script
+(`victory_road_20.s`, `L_0014`) compares the version with 23, `VERSION_BLACK2`, and `VMJumpIf CMP_STACK` jumps when the
+comparison is false (`ScriptCommand_Vm_VMJumpIf` jumps when the popped value is not 1). So on Black 2 it falls through
+to `FlagSet …_B` and jumps to `…_A` only on White 2: vanilla Black 2 hid boulders 2 and 3 (x 27, z 10 and x 33, z 7)
+and showed 0 and 1 (x 31, z 9 and x 25, z 8), the reverse of what ticket 04 wrote. The user confirmed `_B`, and the
+ticket's text and box now say so.
+
+**Built.** `GauntletVictoryRoad20_Init_HideBoulders` sets `EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_B`
+and nothing else. It runs on the zone's init and new load (`init_gauntlet_victory_road_20.s` and the events'
+`init_scripts`, types 2 and 3), as vanilla's `VictoryRoad20_Init_Setup` and `_Load` did.
+
+**Warps 6 to 8, left in place.** On Black 2 vanilla's script also moved warps 6 to 8 (to `ZONE_VICTORY_ROAD_25`) out of
+the map. They share their tiles with warps 3 to 5 (to `ZONE_VICTORY_ROAD_19`), and the engine takes the first warp
+that matches the tile (`GetWarpAtPosition` and `GetWarpIDByPlayerPositionRail` in `src/field/event/event_data_system.c`
+return the lowest index), so those tiles lead to Victory Road 19 either way, as on vanilla Black 2. Victory Road 24
+and 25 are reachable anyway from Victory Road's outside by their own warps (reachability check, `--why`). Warps 6 to 8
+still serve as the arrival points of Victory Road 25's warps 3 to 5 into this zone, which moving them away would put
+off the map. So moving them would change nothing a player can reach, and they stay. `victory_road_18.s` has the same
+version switch for its warps 2 and 3 (to Victory Road 25 and 24, behind warps 0 and 1 on the same tiles); it is not
+this ticket's, and the same reading applies.
