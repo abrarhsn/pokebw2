@@ -2294,28 +2294,28 @@ GearStationAgent_Movement_SavePokemonWish_Actor_7:
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 6
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Actor_8:
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_WALK_LEFT_8F, 6
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Actor_9:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 6
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Actor_10:
     Move MOVEMENT_WALK_LEFT_8F, 5
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_WALK_LEFT_8F, 6
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 L_23B4:
@@ -2458,41 +2458,41 @@ GearStationAgent_Movement_SavePokemonWish_Player_5:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 2
-    Move MOVEMENT_WAIT_4F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Player_6:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 2
-    Move MOVEMENT_WAIT_4F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Player_7:
     Move MOVEMENT_WALK_RIGHT_8F, 5
     Move MOVEMENT_WALK_UP_8F, 2
-    Move MOVEMENT_WAIT_4F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Player_8:
-    Move MOVEMENT_WAIT_16F, 4
+    Move MOVEMENT_WAIT_8F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 2
-    Move MOVEMENT_WAIT_4F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Player_9:
-    Move MOVEMENT_WAIT_16F, 6
+    Move MOVEMENT_WAIT_8F, 6
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 2
-    Move MOVEMENT_WAIT_4F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Actor_12:
@@ -2500,10 +2500,10 @@ GearStationAgent_Movement_SavePokemonWish_Actor_12:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_4F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Actor_14:
@@ -2511,30 +2511,30 @@ GearStationAgent_Movement_SavePokemonWish_Actor_14:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_WAIT_1F, 4
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_4F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Actor_16:
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_WAIT_1F, 4
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_4F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Actor_19:
-    Move MOVEMENT_WAIT_4F, 6
+    Move MOVEMENT_WAIT_1F, 6
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_WAIT_1F, 4
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_4F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 L_26D0:
@@ -2614,16 +2614,16 @@ GearStationAgent_Movement_SavePokemonWish_Actor_20:
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Actor_21:
-    Move MOVEMENT_WAIT_4F, 5
-    Move MOVEMENT_WAIT_16F, 5
+    Move MOVEMENT_WAIT_1F, 5
+    Move MOVEMENT_WAIT_8F, 5
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Player_10:
-    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
-    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 5
     Move MOVEMENT_WALK_UP_8F, 1
@@ -2631,9 +2631,9 @@ GearStationAgent_Movement_SavePokemonWish_Player_10:
     MoveEnd
 
 GearStationAgent_Movement_SavePokemonWish_Actor_22:
-    Move MOVEMENT_WAIT_4F, 5
-    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
-    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_WAIT_1F, 5
+    Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 6
     Move MOVEMENT_WALK_UP_8F, 1
@@ -2644,7 +2644,7 @@ GearStationAgent_Movement_SavePokemonWish_Actor_23:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 5
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 L_28A4:

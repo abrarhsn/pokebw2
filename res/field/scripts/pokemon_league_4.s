@@ -124,7 +124,7 @@ L_027A:
     .balign 4, 0
 
 PokemonLeague4_Movement_CenterAnimation_Player_1:
-    Move MOVEMENT_WALK_RIGHT_12F, 6
+    Move MOVEMENT_WALK_DOWN_12F, 6
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
@@ -132,7 +132,7 @@ PokemonLeague4_Movement_CenterAnimation_Player_1:
     MoveEnd
 
 PokemonLeague4_Movement_CenterAnimation_Npc4_1:
-    Move MOVEMENT_WALK_RIGHT_12F, 7
+    Move MOVEMENT_WALK_DOWN_12F, 7
     MoveEnd
 
 PokemonLeague4_Movement_CenterAnimation_Player_2:
@@ -175,5 +175,5 @@ PokemonLeague4_Movement_CenterAnimation_Npc2:
     MoveEnd
 
 PokemonLeague4_Movement_CenterAnimation_Player_4:
-    Move MOVEMENT_DASH_RIGHT_6F, 10
+    Move MOVEMENT_DASH_DOWN_6F, 10
     MoveEnd

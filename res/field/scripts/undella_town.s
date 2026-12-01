@@ -823,9 +823,9 @@ UndellaTown_Movement_RivalBattle_Npc251_1:
     MoveEnd
 
 UndellaTown_Movement_RivalAbyssalRuins_Player:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
 
 UndellaTown_Npc_NTalk:

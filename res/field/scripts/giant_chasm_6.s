@@ -409,22 +409,22 @@ L_05D7:
 GiantChasm6_Movement_GhetsisKyurem_Npc0_1:
     Move MOVEMENT_WALK_RIGHT_16F, 3
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 GiantChasm6_Movement_GhetsisKyurem_Npc0_2:
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END_STOP, 1
     MoveEnd
     Move MOVEMENT_WALK_LEFT_16F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 GiantChasm6_Movement_GhetsisKyurem_Npc0_5:
-    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END_STOP, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
@@ -795,18 +795,18 @@ GiantChasm6_Movement_GhetsisBattle_Npc5_2:
     MoveEnd
 
 GiantChasm6_Movement_GhetsisBattle_Npc5_1:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_16F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 GiantChasm6_Movement_GhetsisBattle_Npc251_1:
-    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
 GiantChasm6_Movement_GhetsisBattle_Npc251_2:
-    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_SE, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GiantChasm6_Movement_GhetsisBattle_Npc4_2:
@@ -820,7 +820,7 @@ GiantChasm6_Movement_GhetsisBattle_Npc4_4:
     MoveEnd
 
 GiantChasm6_Movement_GhetsisBattle_Npc11:
-    Move MOVEMENT_DASH_UP_6F, 1
+    Move MOVEMENT_ELLIPSIS, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
@@ -985,11 +985,11 @@ L_0EC5:
     .balign 4, 0
 
 GiantChasm6_Movement_KyuremBattle_Work02_2:
-    Move 191, 1
+    Move MOVEMENT_SET_ANIM10_3, 1
     MoveEnd
 
 GiantChasm6_Movement_KyuremBattle_Work02_1:
-    Move 191, 1
+    Move MOVEMENT_SET_ANIM10_3, 1
     MoveEnd
 
 GiantChasm6_Npc_GhetsisCane:
@@ -1196,9 +1196,9 @@ GiantChasm6_Movement_GhetsisKyurem_Npc0_3:
     MoveEnd
 
 GiantChasm6_Movement_KyuremAfter_Npc10:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 GiantChasm6_Movement_GhetsisKyurem_Npc0_6:
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

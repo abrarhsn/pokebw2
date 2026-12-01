@@ -273,7 +273,7 @@ L_034F:
     .balign 4, 0
 
 JoinAvenue_Movement_AvenueIntroduction_ClerkM67_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 JoinAvenue_Movement_AvenueIntroduction_ClerkF_1:
@@ -300,7 +300,7 @@ JoinAvenue_Movement_AvenueIntroduction_ClerkF_3:
 
 JoinAvenue_Movement_AvenueIntroduction_ClerkF_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
@@ -311,7 +311,7 @@ JoinAvenue_Movement_AvenueIntroduction_ClerkM67_4:
     MoveEnd
 
 JoinAvenue_Movement_AvenueIntroduction_Player:
-    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WAIT_8F, 2
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
@@ -410,7 +410,7 @@ L_0640:
     .balign 4, 0
 
 JoinAvenue_Movement_RecommendShopResult_AceTrainerF_1:
-    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WAIT_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 4
     MoveEnd
 
@@ -420,8 +420,8 @@ JoinAvenue_Movement_RecommendShopResult_AceTrainerF_2:
 
 JoinAvenue_Movement_RecommendShopResult_AceTrainerM:
     Move MOVEMENT_WALK_LEFT_8F, 4
-    Move MOVEMENT_WAIT_16F, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 JoinAvenue_Npc_AceTrainerM:
@@ -807,13 +807,13 @@ JoinAvenue_Movement_RankCeremony_Player_2:
 
 JoinAvenue_Movement_RankCeremony_Actor:
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 

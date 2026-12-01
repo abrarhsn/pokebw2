@@ -144,17 +144,17 @@ L_01E2:
     VMHalt
 
 VirbankCityGym_Movement_GymEntrance_Npc0_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 VirbankCityGym_Movement_GymEntrance_Npc0_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 VirbankCityGym_Movement_GymEntrance_Npc0_3:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 

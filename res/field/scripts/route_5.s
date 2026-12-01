@@ -276,48 +276,48 @@ Route5_Movement_BiancaHiddenGrotto_Npc251_1:
 
 Route5_Movement_BiancaHiddenGrotto_Npc251_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route5_Movement_BiancaHiddenGrotto_Npc251_5:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 Route5_Movement_BiancaHiddenGrotto_Npc251_6:
     Move MOVEMENT_STAY_WALK_LEFT_16F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_16F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_DOWN_16F, 1
-    Move MOVEMENT_WAIT_15F, 1
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
 
 Route5_Movement_BiancaHiddenGrotto_Npc251_7:
     Move MOVEMENT_WALK_RIGHT_16F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_UP_16F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_16F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_DOWN_16F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_WALK_LEFT_16F, 1
     Move MOVEMENT_STAY_WALK_DOWN_16F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_UP_16F, 1
-    Move MOVEMENT_WAIT_15F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 Route5_Movement_BiancaHiddenGrotto_Player_3:
@@ -960,13 +960,13 @@ Route5_Movement_BikerCharles_BackpackerM_4:
     MoveEnd
 
 Route5_Movement_BiancaHiddenGrotto_Player_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    MoveEnd
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
-    Move MOVEMENT_DASH_UP_6F, 1
-    MoveEnd
-    Move MOVEMENT_STAY_IDLE_8F, 1
+    Move MOVEMENT_MUSIC_NOTE, 1
     MoveEnd
 
 Route5_Movement_BikerCharles_Biker_2:
@@ -996,7 +996,7 @@ Route5_Movement_BikerCharles_AceTrainerM_2:
     MoveEnd
 
 Route5_Movement_BikerCharles_BackersF_1:
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 5
     MoveEnd

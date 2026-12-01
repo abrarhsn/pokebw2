@@ -561,21 +561,21 @@ PokeTransferLab_Global_ScientistMMonitoring:
     .balign 4, 0
 
 PokeTransferLab_Movement_TransferIntro_Npc1_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 PokeTransferLab_Movement_TransferIntro_Npc1_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 PokeTransferLab_Movement_TransferIntro_Npc1_3:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
@@ -598,20 +598,20 @@ PokeTransferLab_Movement_TransferIntro_Player_6:
 PokeTransferLab_Movement_TransferIntro_Npc1_6:
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_UP_4F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_4F, 1
     MoveEnd
 
 PokeTransferLab_Movement_TransferIntro_Npc1_8:
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_WALK_UP_4F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_4F, 1
     MoveEnd
 
 PokeTransferLab_Movement_TransferIntro_Npc1_9:
     Move MOVEMENT_WALK_UP_4F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_4F, 1
     MoveEnd
 
@@ -622,9 +622,9 @@ PokeTransferLab_Movement_TransferIntro_Npc1_7:
 
 PokeTransferLab_Movement_TransferIntro_Npc1_11:
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
@@ -645,7 +645,7 @@ PokeTransferLab_Movement_TransferIntro_Npc1_10:
     MoveEnd
 
 PokeTransferLab_Movement_TransferIntro_Npc1_4:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 PokeTransferLab_Movement_TransferIntro_Npc1_5:
@@ -690,7 +690,7 @@ PokeTransferLab_Movement_TransferIntro_Npc0_6:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 2
+    Move MOVEMENT_STAY_JUMP_DOWN_8F, 2
     MoveEnd
 
 PokeTransferLab_Global_EndHelper:

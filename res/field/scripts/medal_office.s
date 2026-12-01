@@ -203,7 +203,7 @@ MedalOffice_Init_AllMedalsCeremony:
     .balign 4, 0
 
 MedalOffice_Movement_FirstMedalCeremony_ClerkF_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 

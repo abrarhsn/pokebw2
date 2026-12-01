@@ -818,5 +818,5 @@ DroppedItem_Movement_ReturnLostItem_Player:
     MoveEnd
 
 DroppedItem_Movement_ReturnLostItem_Actor_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

@@ -474,7 +474,7 @@ L_0694:
     .balign 4, 0
 
 VictoryRoad_Movement_NEncounter_Npc0_5:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 VictoryRoad_Movement_Arrival_Player_1:
@@ -489,7 +489,7 @@ VictoryRoad_Movement_Arrival_Player_2:
     MoveEnd
 
 VictoryRoad_Movement_NEncounter_Npc0_3:
-    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 VictoryRoad_Movement_NEncounter_Player:

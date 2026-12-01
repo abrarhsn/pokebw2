@@ -197,15 +197,15 @@ LacunosaTown3_Movement_MeteoriteStory_Npc1_2:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 0
+    Move MOVEMENT_SET_HIDDEN_FLAG, 0
     MoveEnd
 
 LacunosaTown3_Movement_MeteoriteStory_Npc2_4:
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 0
+    Move MOVEMENT_SET_HIDDEN_FLAG, 0
     MoveEnd
 
 LacunosaTown3_Movement_MeteoriteStory_Player_1:
@@ -225,7 +225,7 @@ LacunosaTown3_Movement_MeteoriteStory_Player_2:
     MoveEnd
 
 LacunosaTown3_Movement_MeteoriteStory_Npc2_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
     MoveEnd

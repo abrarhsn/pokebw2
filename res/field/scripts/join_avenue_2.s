@@ -734,26 +734,26 @@ L_0BCB:
 JoinAvenue2_Movement_ShopOwnerThanks_Player_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_FACE_DOWN, 2
     MoveEnd
 
 JoinAvenue2_Movement_ShopOwnerThanks_ClerkM67:
     Move MOVEMENT_WALK_DOWN_8F, 9
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 JoinAvenue2_Movement_ShopOwnerThanks_ClerkF_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 9
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 JoinAvenue2_Movement_ShopOwnerThanks_ClerkF_2:
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 9
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 L_0C48:
@@ -768,7 +768,7 @@ JoinAvenue2_Movement_ShopOwnerThanks_Actor_2:
     MoveEnd
 
 JoinAvenue2_Movement_ShopOwnerThanks_Player_5:
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 

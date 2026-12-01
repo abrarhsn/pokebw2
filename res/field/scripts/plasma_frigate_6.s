@@ -203,7 +203,7 @@ L_0327:
     .balign 4, 0
 
 PlasmaFrigate6_Movement_ShadowTriadScene_Npc0_1:
-    Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
+    Move MOVEMENT_FALL_INIT, 1
     Move MOVEMENT_WALK_UP_4F, 3
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 1
     MoveEnd
@@ -505,7 +505,7 @@ L_0763:
 
 PlasmaFrigate6_Movement_ShadowTriad_Npc5_1:
     Move MOVEMENT_STAY_WALK_LEFT_4F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_WALK_UP_4F, 1
@@ -513,7 +513,7 @@ PlasmaFrigate6_Movement_ShadowTriad_Npc5_1:
 
 PlasmaFrigate6_Movement_ShadowTriad_Npc5_2:
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_UP_4F, 1
@@ -531,9 +531,9 @@ PlasmaFrigate6_Movement_ShadowTriad_Npc5_4:
 
 PlasmaFrigate6_Movement_ShadowTriad_Player:
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_4F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 PlasmaFrigate6_Trigger_WarpPad:
@@ -624,16 +624,16 @@ L_0894:
 
 PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_2:
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 PlasmaFrigate6_Movement_ShadowTriadScene_Npc1:
-    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
 PlasmaFrigate6_Movement_ShadowTriadMultiBattle_Npc1:
-    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_SE, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 L_08C0:
@@ -708,9 +708,9 @@ PlasmaFrigate6_Movement_ShadowTriadScene_Player_1:
     MoveEnd
 
 PlasmaFrigate6_Movement_ShadowTriadScene_Npc0_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
-    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END_STOP, 1
     MoveEnd

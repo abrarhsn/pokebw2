@@ -8823,11 +8823,11 @@ L_792B:
 
 CasteliaCity13_Movement_Survey_BackersF_1:
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 2
+    Move MOVEMENT_STAY_JUMP_DOWN_8F, 2
     MoveEnd
 
 CasteliaCity13_Movement_Survey_Player_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 

@@ -157,8 +157,8 @@ CasteliaCity3_Sign_PokemonGym:
     VMHalt
 
 CasteliaCity3_Movement_GymGuideBurghMissing_Player_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
@@ -200,7 +200,7 @@ CasteliaCity3_Movement_GymGuideBurghMissing_Player_2:
     MoveEnd
 
 CasteliaCity3_Movement_GymGuideBurghMissing_Npc0_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

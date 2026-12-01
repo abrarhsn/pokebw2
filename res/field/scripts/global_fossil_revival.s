@@ -444,11 +444,11 @@ L_06E0:
 
 FossilRevival_Movement_Scientist_Npc6_1:
     Move MOVEMENT_WALK_RIGHT_8F, 2
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 FossilRevival_Movement_Scientist_Npc6_2:
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
     MoveEnd

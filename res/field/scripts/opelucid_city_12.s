@@ -121,15 +121,15 @@ OpelucidCity12_Event_IrisDraydenScene:
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_16F, 1
     MoveEnd
-    Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
+    Move MOVEMENT_STAY_JUMP_UP_8F, 1
+    MoveEnd
+    Move MOVEMENT_STAY_JUMP_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_JUMP_DOWN_1_G8F, 1
-    MoveEnd
 
 OpelucidCity12_Movement_IrisDraydenScene_Npc251_2:
-    Move MOVEMENT_JUMP_UP_1_G8F, 1
+    Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
@@ -156,50 +156,50 @@ OpelucidCity12_Movement_IrisDraydenScene_Npc0_2:
     MoveEnd
 
 OpelucidCity12_Movement_IrisDraydenScene_Npc251_3:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
-    Move MOVEMENT_STAY_WALK_22F_INIT, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_12F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 OpelucidCity12_Movement_IrisDraydenScene_Player:
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
 OpelucidCity12_Movement_IrisDraydenScene_Npc251_1:
-    Move MOVEMENT_JUMP_UP_1_G8F, 2
+    Move MOVEMENT_STAY_JUMP_LEFT_8F, 2
     MoveEnd
 
 OpelucidCity12_Movement_IrisDraydenScene_Npc251_4:
     Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 OpelucidCity12_Movement_IrisDraydenScene_Npc251_5:
     Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 

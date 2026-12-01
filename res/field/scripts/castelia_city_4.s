@@ -21,7 +21,7 @@ CasteliaCity4_Init_RushEnter:
     VMHalt
     .balign 4, 0
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 CasteliaCity4_Sign_Route4:
@@ -87,5 +87,5 @@ CasteliaCity4_Npc_AceTrainerPokemon:
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

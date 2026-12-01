@@ -77,14 +77,14 @@ NsCastle3_Init_NStory:
 
 NsCastle3_Movement_NStory_Npc251_2:
     Move MOVEMENT_STAY_WALK_LEFT_16F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_16F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_16F, 1
     MoveEnd
 
 NsCastle3_Movement_NStory_Npc251_3:
-    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 NsCastle3_Event_Unused:
@@ -221,7 +221,7 @@ NsCastle3_Movement_NStory_Npc251_1:
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

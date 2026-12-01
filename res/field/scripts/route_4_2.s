@@ -211,5 +211,5 @@ Route4_2_Npc_AceTrainerM:
     VMHalt
 
 Route4_2_Movement_SpeedStatAdvice_AceTrainerF:
-    Move MOVEMENT_DASH_UP_6F, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

@@ -178,19 +178,19 @@ L_0249:
     .balign 4, 0
 
 CasteliaCity30_Movement_ScientistFennel_ScientistF46_2:
-    Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
+    Move MOVEMENT_STAY_JUMP_UP_8F, 1
     MoveEnd
 
 CasteliaCity30_Movement_ScientistFennel_ScientistF46_1:
-    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
+    Move MOVEMENT_STAY_JUMP_DOWN_8F, 1
     MoveEnd
 
 CasteliaCity30_Movement_ScientistFennel_ScientistF46_4:
-    Move MOVEMENT_JUMP_UP_1_G8F, 1
+    Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
     MoveEnd
 
 CasteliaCity30_Movement_ScientistFennel_ScientistF46_3:
-    Move MOVEMENT_JUMP_DOWN_1_G8F, 1
+    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
     MoveEnd
 
 CasteliaCity30_Npc_SchoolKidGiveEevee:
@@ -388,5 +388,5 @@ L_053C:
     .balign 4, 0
 
 CasteliaCity30_Movement_SchoolKidGiveEevee_SchoolKidF:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

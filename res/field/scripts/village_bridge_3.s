@@ -301,5 +301,5 @@ VillageBridge3_Npc_PokemonCry_3:
     VMHalt
 
 VillageBridge3_Movement_BakerChris_Baker:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

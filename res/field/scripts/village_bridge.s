@@ -987,10 +987,10 @@ VillageBridge_Movement_StonewallBattle_Gentleman_1:
     .balign 4, 0
     Move MOVEMENT_WALK_LEFT_16F, 1
     MoveEnd
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
@@ -1004,23 +1004,23 @@ VillageBridge_Movement_StonewallBattle_Gentleman_32:
 VillageBridge_Movement_StonewallBattle_Gentleman_31:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_16F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 VillageBridge_Movement_StonewallBattle_Gentleman_3:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    MoveEnd
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
-    Move MOVEMENT_DASH_UP_6F, 1
-    MoveEnd
-    Move MOVEMENT_STAY_IDLE_8F, 1
+    Move MOVEMENT_MUSIC_NOTE, 1
     MoveEnd
 
 VillageBridge_Npc_Lass:

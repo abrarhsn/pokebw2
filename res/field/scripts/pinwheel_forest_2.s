@@ -118,7 +118,7 @@ PinwheelForest2_Trigger_GormCheren:
     .balign 4, 0
 
 PinwheelForest2_Movement_GormCheren_Player_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
@@ -368,7 +368,7 @@ PinwheelForest2_Sign_TrainerTips:
     VMHalt
 
 PinwheelForest2_Movement_CherenMeeting_Npc21_1:
-    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
@@ -407,9 +407,9 @@ PinwheelForest2_Movement_GormCheren_Npc21_2:
 PinwheelForest2_Movement_GormCheren_Player_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
 
 PinwheelForest2_Npc_ScientistHabitat:

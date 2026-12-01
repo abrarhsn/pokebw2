@@ -100,12 +100,12 @@ L_015F:
     .balign 4, 0
 
 Route20_Movement_HikerChallenge_Hiker_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route20_Movement_HikerChallenge_Hiker_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
@@ -316,7 +316,7 @@ Route20_Movement_CherenMeeting_Npc21_1:
     MoveEnd
 
 Route20_Movement_CherenMeeting_Npc23_3:
-    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END, 1
     MoveEnd
 
 Route20_Movement_CherenMeeting_Npc23_2:
@@ -545,5 +545,5 @@ Route20_Movement_HikerJeromeBattle_Player:
     MoveEnd
 
 Route20_Movement_HikerJeromeBattle_Hiker_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

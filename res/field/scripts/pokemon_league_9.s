@@ -306,9 +306,9 @@ PokemonLeague9_Movement_IrisBattle_Npc0_5:
     MoveEnd
 
 PokemonLeague9_Movement_IrisBattle_Npc0_4:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_16F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 PokemonLeague9_Movement_IrisBattle_Npc0_3:
@@ -342,5 +342,5 @@ PokemonLeague9_Movement_IrisBattle_Npc0_2:
     MoveEnd
 
 PokemonLeague9_Movement_IrisBattle_Player_5:
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd

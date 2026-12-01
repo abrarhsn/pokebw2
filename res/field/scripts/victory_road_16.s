@@ -92,7 +92,7 @@ L_00E8:
     .balign 4, 0
 
 VictoryRoad16_Movement_RivalBattle_Npc251_1:
-    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END_STOP, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd

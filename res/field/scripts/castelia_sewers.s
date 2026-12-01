@@ -504,7 +504,7 @@ CasteliaSewers_Npc_ClerkReturned:
     .balign 4, 0
 
 CasteliaSewers_Movement_DroppedSomething_Npc21:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
@@ -522,9 +522,9 @@ CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_3:
     VMHalt
     .byte 0x01
     .balign 4, 0
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
@@ -593,9 +593,9 @@ CasteliaSewers_Movement_RivalHurry_Npc0:
     MoveEnd
 
 CasteliaSewers_Movement_TeamPlasmaBattle_Player:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 CasteliaSewers_Movement_TeamPlasmaBattle_Npc20_1:
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

@@ -115,11 +115,11 @@ L_01C6:
     VMHalt
 
 ClayTunnel_Movement_WorkerDigHelp_Worker26_3:
-    Move MOVEMENT_JUMP_UP_1_G8F, 2
+    Move MOVEMENT_STAY_JUMP_LEFT_8F, 2
     MoveEnd
 
 ClayTunnel_Movement_WorkerDigHelp_Worker26_2:
-    Move MOVEMENT_JUMP_UP_1_G8F, 1
+    Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_2F, 20
     MoveEnd
 
@@ -155,7 +155,7 @@ ClayTunnel_Movement_WorkerDigHelp_Worker26_8:
     MoveEnd
 
 ClayTunnel_Movement_WorkerDigHelp_Worker26_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 ClayTunnel_Npc_WorkerDigA:

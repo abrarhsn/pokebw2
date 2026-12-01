@@ -258,17 +258,17 @@ CasteliaCity22_Movement_Meloetta_Actor_3:
     MoveEnd
 
 CasteliaCity22_Movement_Meloetta_Npc251_1:
-    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END, 8
-    Move MOVEMENT_DRAW_READY_WAIT_INIT12, 7
+    Move MOVEMENT_DRAW_READY_WAIT_INIT12, 8
+    Move MOVEMENT_DRAW_READY_WAIT_INIT10, 7
     MoveEnd
 
 CasteliaCity22_Movement_Meloetta_Npc251_2:
-    Move 192, 11
+    Move MOVEMENT_DRAW_READY_WAIT_INIT13, 11
     MoveEnd
 
 CasteliaCity22_Movement_Meloetta_Npc251_3:
-    Move MOVEMENT_DRAW_READY_WAIT_INIT12, 5
-    Move MOVEMENT_RESET_DRAW_OFFSET, 1
+    Move MOVEMENT_DRAW_READY_WAIT_INIT10, 5
+    Move MOVEMENT_DRAW_READY_WAIT_INIT11, 1
     MoveEnd
 
 CasteliaCity22_Movement_Meloetta_Npc251_4:
@@ -307,7 +307,7 @@ CasteliaCity22_Movement_VeteranFunfest_VeteranF_1:
     MoveEnd
 
 CasteliaCity22_Movement_VeteranFunfest_VeteranF_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 CasteliaCity22_Npc_WaiterChat:

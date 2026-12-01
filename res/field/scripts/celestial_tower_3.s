@@ -175,5 +175,5 @@ CelestialTower3_Movement_NurseryAideIlse_NurseryAide_2:
     MoveEnd
 
 CelestialTower3_Movement_SchoolKidAlberta_SchoolKidF:
-    Move MOVEMENT_SET_ANIM10_3, 1
+    Move MOVEMENT_EXCLAMATION_MARK_NO_SE, 1
     MoveEnd

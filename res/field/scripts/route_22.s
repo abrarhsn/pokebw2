@@ -347,7 +347,7 @@ L_0546:
     VMHalt
 
 Route22_Movement_ColressTerrakion_Player_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 Route22_Movement_ColressTerrakion_Player_2:
@@ -402,7 +402,7 @@ Route22_Movement_ColressTerrakion_Npc7_5:
     MoveEnd
 
 Route22_Movement_ColressTerrakion_Npc7_7:
-    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END_STOP, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_DOWN_16F, 1

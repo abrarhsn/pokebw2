@@ -67,5 +67,5 @@ L_00D7:
     .balign 4, 0
 
 GuidanceChamber_Movement_Cobalion_Artist:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

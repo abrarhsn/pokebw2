@@ -142,7 +142,7 @@ L_01F1:
     .balign 4, 0
 
 CasteliaCity7_Movement_MeowthFlash_Player:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 

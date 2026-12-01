@@ -249,17 +249,17 @@ Route4_16_Movement_ColressBattle_Player_1:
     MoveEnd
 
 Route4_16_Movement_ColressBattle_Npc14_7:
-    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 Route4_16_Movement_ColressBattle_Npc17:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 Route4_16_Movement_ColressBattle_Npc15:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
 
 Route4_16_Movement_ColressBattle_Npc21:
@@ -495,7 +495,7 @@ Route4_16_Movement_ColressBattle_Npc14_3:
 Route4_16_Movement_ColressBattle_Player_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

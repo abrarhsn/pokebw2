@@ -90,5 +90,5 @@ L_0125:
     .balign 4, 0
 
 NpcWildBattle_Movement_WildBattle_Actor:
-    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 2
+    Move MOVEMENT_STAY_JUMP_DOWN_8F, 2
     MoveEnd

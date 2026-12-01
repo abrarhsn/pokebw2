@@ -230,7 +230,7 @@ L_037D:
 
 Route19_Movement_AlderMeeting_Npc1_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
@@ -245,7 +245,7 @@ Route19_Movement_AlderMeeting_Npc1_1:
 
 Route19_Movement_AlderMeeting_Npc1_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -260,7 +260,7 @@ Route19_Movement_AlderMeeting_Npc1_2:
 
 Route19_Movement_AlderMeeting_Npc1_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -351,7 +351,7 @@ Route19_Trigger_AlderFarewell:
     .balign 4, 0
 
 Route19_Movement_AlderFarewell_Npc1_3:
-    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 Route19_Movement_AlderFarewell_Npc1_2:
@@ -492,7 +492,7 @@ Route19_Sign_TrainerTips:
     .balign 4, 0
 
 Route19_Movement_YoungsterLedge_Youngster:
-    Move MOVEMENT_WAIT_1F, 1
+    Move MOVEMENT_JUMP_LEFT_2_G16F, 1
     Move MOVEMENT_WALK_LEFT_16F, 1
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
@@ -539,5 +539,5 @@ Route19_Movement_BiancaCapture_Npc5_4:
 Route19_Movement_BiancaCapture_Npc5_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

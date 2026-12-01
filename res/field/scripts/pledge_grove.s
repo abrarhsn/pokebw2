@@ -362,21 +362,21 @@ PledgeGrove_Movement_SecretSword_Player_3:
 
 PledgeGrove_Movement_SecretSword_Npc251_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 PledgeGrove_Movement_SecretSword_Npc251_2:
     Move MOVEMENT_WALK_LEFT_4F, 3
     Move MOVEMENT_WALK_UP_4F, 3
-    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WAIT_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
-    Move MOVEMENT_JUMP_DOWN_1_G8F, 1
-    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
+    Move MOVEMENT_WAIT_8F, 2
     MoveEnd
 
 PledgeGrove_Movement_SecretSword_Npc251_3:
@@ -386,31 +386,31 @@ PledgeGrove_Movement_SecretSword_Npc251_3:
 
 PledgeGrove_Movement_SecretSword_Npc251_4:
     Move MOVEMENT_WALK_UP_4F, 2
-    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WAIT_8F, 2
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WAIT_8F, 2
     MoveEnd
 
 PledgeGrove_Movement_SecretSword_Npc251_5:
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_LEFT_4F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WAIT_8F, 2
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_LEFT_4F, 2
     Move MOVEMENT_WALK_UP_4F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_16F, 3
+    Move MOVEMENT_WAIT_8F, 3
     MoveEnd
 
 PledgeGrove_Movement_SecretSword_Npc251_6:
@@ -419,10 +419,10 @@ PledgeGrove_Movement_SecretSword_Npc251_6:
     MoveEnd
 
 PledgeGrove_Movement_SecretSword_Npc251_7:
-    Move MOVEMENT_WAIT_16F, 3
-    Move MOVEMENT_DASH_UP_6F, 1
-    Move MOVEMENT_WAIT_16F, 5
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_WAIT_8F, 3
+    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_WAIT_8F, 5
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 PledgeGrove_Movement_SecretSword_Player_4:

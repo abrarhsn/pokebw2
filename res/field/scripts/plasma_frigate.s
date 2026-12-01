@@ -302,11 +302,11 @@ PlasmaFrigate_Init_CherenDisguise:
     .balign 4, 0
 
 PlasmaFrigate_Movement_CherenDisguise_Npc1_2:
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 9
@@ -340,15 +340,15 @@ PlasmaFrigate_Movement_CherenDisguise_Npc0_3:
     MoveEnd
 
 PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_4:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_6:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 PlasmaFrigate_Npc_CherenMultiBattle:
@@ -683,27 +683,27 @@ L_0A60:
 PlasmaFrigate_Movement_ZinzolinCheren_TeamPlasmaGruntM_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 PlasmaFrigate_Movement_ZinzolinCheren_TeamPlasmaGruntM_3:
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 PlasmaFrigate_Movement_ZinzolinCheren_Npc16_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
 
 PlasmaFrigate_Movement_ZinzolinCheren_Npc16_2:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -711,10 +711,10 @@ PlasmaFrigate_Movement_ZinzolinCheren_Npc16_2:
     MoveEnd
 
 PlasmaFrigate_Movement_ZinzolinCheren_Npc17:
-    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
-    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_SE, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 PlasmaFrigate_Npc_GruntGoGo:
@@ -994,11 +994,11 @@ L_0F99:
     .balign 4, 0
 
 PlasmaFrigate_Movement_GruntBattle_TeamPlasmaGruntM:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
-    Move MOVEMENT_WAIT_16F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 10
@@ -1304,15 +1304,15 @@ PlasmaFrigate_Movement_CherenDisguise_Player_1:
 
 PlasmaFrigate_Movement_CherenDisguise_Npc1_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 PlasmaFrigate_Movement_CherenDisguise_Npc0_1:
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
 
 PlasmaFrigate_Movement_GruntSleeping_TeamPlasmaGruntM:
-    Move MOVEMENT_DASH_UP_6F, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

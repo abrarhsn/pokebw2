@@ -325,7 +325,7 @@ L_055B:
     .balign 4, 0
 
 BattleSubway_Movement_Challenge2_Npc224_1:
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     MoveEnd
 
@@ -365,7 +365,7 @@ L_0639:
     .balign 4, 0
 
 BattleSubway_Movement_Challenge2_Npc224_2:
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
@@ -376,7 +376,7 @@ BattleSubway_Movement_Challenge2_Npc224_3:
     MoveEnd
 
 BattleSubway_Movement_Challenge2_Npc225_1:
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
@@ -696,13 +696,13 @@ L_0B0F:
     .balign 4, 0
 
 BattleSubway_Movement_Challenge2_Npc226_1:
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 BattleSubway_Movement_Challenge2_Npc226_2:
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
@@ -710,71 +710,71 @@ BattleSubway_Movement_Challenge2_Npc226_2:
     MoveEnd
 
 BattleSubway_Movement_Challenge2_Npc227:
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 BattleSubway_Movement_Challenge2_Npc224_6:
-    Move MOVEMENT_WAIT_16F, 3
+    Move MOVEMENT_WAIT_8F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 8
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 BattleSubway_Movement_Challenge2_Player_3:
-    Move MOVEMENT_WAIT_15F, 1
-    Move MOVEMENT_WAIT_16F, 3
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_WAIT_8F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 BattleSubway_Movement_Challenge2_Npc224_7:
-    Move MOVEMENT_WAIT_16F, 4
+    Move MOVEMENT_WAIT_8F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 8
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 BattleSubway_Movement_Challenge2_Npc225_3:
-    Move MOVEMENT_WAIT_16F, 4
+    Move MOVEMENT_WAIT_8F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 7
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
 BattleSubway_Movement_Challenge2_Player_4:
-    Move MOVEMENT_WAIT_15F, 1
-    Move MOVEMENT_WAIT_16F, 4
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_WAIT_8F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 BattleSubway_Movement_Challenge2_Npc224_4:
-    Move MOVEMENT_WAIT_16F, 3
+    Move MOVEMENT_WAIT_8F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
 BattleSubway_Movement_Challenge2_Player_1:
-    Move MOVEMENT_WAIT_15F, 1
-    Move MOVEMENT_WAIT_16F, 3
-    Move MOVEMENT_WALK_DOWN_3F, 4
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_WAIT_8F, 3
+    Move MOVEMENT_WALK_RIGHT_6F, 4
     MoveEnd
 
 BattleSubway_Movement_Challenge2_Npc224_5:
-    Move MOVEMENT_WAIT_16F, 4
+    Move MOVEMENT_WAIT_8F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_DOWN_8F, 5
     MoveEnd
 
 BattleSubway_Movement_Challenge2_Player_2:
-    Move MOVEMENT_WAIT_15F, 1
-    Move MOVEMENT_WAIT_16F, 4
-    Move MOVEMENT_WALK_DOWN_3F, 4
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_WAIT_8F, 4
+    Move MOVEMENT_WALK_RIGHT_6F, 4
     MoveEnd
 
 BattleSubway_Movement_Challenge2_Npc225_2:
-    Move MOVEMENT_WAIT_16F, 4
+    Move MOVEMENT_WAIT_8F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 5
-    Move MOVEMENT_WAIT_16F, 3
+    Move MOVEMENT_WAIT_8F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd

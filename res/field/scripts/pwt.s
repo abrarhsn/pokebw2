@@ -309,7 +309,7 @@ PWT_Movement_CherenColressScene_Npc251:
 
 PWT_Movement_CherenColressScene_Npc6_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 PWT_Movement_CherenColressScene_Npc9_1:
@@ -613,7 +613,7 @@ L_0873:
     .byte 0x28
     .byte 0x00
     .byte 0x23
-    Move MOVEMENT_DASH_STEP_DOWN_FACE_UP_4F, 0
+    Move MOVEMENT_DASH_STEP_RIGHT_FACE_DOWN_4F, 0
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 1
@@ -649,7 +649,7 @@ PWT_Movement_CherenColressScene_Npc8_2:
 PWT_Movement_ShadowTriadChase_Npc8_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

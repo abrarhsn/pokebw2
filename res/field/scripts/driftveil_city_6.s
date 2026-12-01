@@ -764,11 +764,11 @@ DriftveilCity6_Movement_RoodApology_Npc251_2:
     MoveEnd
 
 DriftveilCity6_Movement_RoodApology_Npc0_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
 
 DriftveilCity6_Movement_RoodApology_Npc0_2:
-    Move MOVEMENT_DASH_UP_6F, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

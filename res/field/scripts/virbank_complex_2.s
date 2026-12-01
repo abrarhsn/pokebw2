@@ -625,7 +625,7 @@ VirbankComplex2_Movement_EtherScientist_ScientistM52_4:
     MoveEnd
 
 VirbankComplex2_Movement_EtherScientist_ScientistM52_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 VirbankComplex2_Npc_HabitatBacker:

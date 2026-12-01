@@ -1033,7 +1033,7 @@ PokestarStudios_Movement_InitMedal_Npc2_2:
 
 PokestarStudios_Movement_InitMedal_Npc1_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_16F, 3
+    Move MOVEMENT_WAIT_8F, 3
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
@@ -1052,5 +1052,5 @@ PokestarStudios_Movement_BrycenArrives_Npc2_3:
     MoveEnd
 
 PokestarStudios_Movement_TriggerLookingForward_Npc1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

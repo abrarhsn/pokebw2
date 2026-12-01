@@ -124,7 +124,7 @@ L_01C3:
     .balign 4, 0
 
 ReversalMountain4_Movement_BiancaMeeting_Npc13_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
@@ -392,7 +392,7 @@ ReversalMountain4_Movement_BiancaHere_Player:
     MoveEnd
 
 ReversalMountain4_Movement_BiancaMeeting_Npc13_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

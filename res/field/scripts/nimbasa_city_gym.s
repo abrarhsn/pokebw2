@@ -672,11 +672,11 @@ L_096E:
     .balign 4, 0
 
 NimbasaCityGym_Movement_GuideGift_Npc1_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_1:
-    Move MOVEMENT_SET_ANIM10_3, 1
+    Move MOVEMENT_EXCLAMATION_MARK_NO_SE, 1
     MoveEnd
 
 NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_2:
@@ -688,7 +688,7 @@ NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_2:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -700,7 +700,7 @@ NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_1:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
@@ -710,7 +710,7 @@ NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_1:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -726,10 +726,10 @@ NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_1:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WAIT_2F, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -738,7 +738,7 @@ NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_1:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -753,7 +753,7 @@ NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_3:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
 
@@ -763,7 +763,7 @@ NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_2:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
@@ -773,7 +773,7 @@ NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_2:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
 
@@ -787,10 +787,10 @@ NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_2:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WAIT_2F, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -799,7 +799,7 @@ NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_2:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
 
@@ -812,7 +812,7 @@ NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_5:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
@@ -822,7 +822,7 @@ NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_4:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
@@ -832,7 +832,7 @@ NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_4:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
@@ -846,10 +846,10 @@ NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_4:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WAIT_2F, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -858,18 +858,18 @@ NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_4:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_UP_8F, 10
     MoveEnd
 
@@ -882,7 +882,7 @@ NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_4:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -894,7 +894,7 @@ NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_3:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
@@ -904,7 +904,7 @@ NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_3:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -920,10 +920,10 @@ NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_3:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WAIT_2F, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -932,7 +932,7 @@ NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_3:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -942,38 +942,38 @@ NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_6:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd
 
 NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_7:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd
 
@@ -981,19 +981,19 @@ NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_8:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd
 
@@ -1044,7 +1044,7 @@ L_0EF3:
 
 NimbasaCityGym_Movement_BeautyAmpReBattle_Npc4:
     Move MOVEMENT_WALK_DOWN_8F, 1
-    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 NimbasaCityGym_Trigger_WalkToStage:
@@ -1219,9 +1219,9 @@ NimbasaCityGym_Movement_WalkToStage_Player_4:
 NimbasaCityGym_Movement_WalkToStage_Npc4_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 NimbasaCityGym_Movement_WalkToStage_Npc4_2:
@@ -1233,9 +1233,9 @@ NimbasaCityGym_Movement_WalkToStage_Npc4_2:
 NimbasaCityGym_Movement_WalkToStage_Npc4_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 NimbasaCityGym_Movement_WalkToStage_Npc2_2:

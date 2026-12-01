@@ -282,9 +282,9 @@ CasteliaCity32_Movement_RoughneckRickyBattle_Player:
 
 CasteliaCity32_Movement_RoughneckRickyBattle_Roughneck_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 CasteliaCity32_Movement_RoughneckRickyBattle_Npc2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

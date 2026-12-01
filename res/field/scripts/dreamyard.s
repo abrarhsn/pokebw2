@@ -496,7 +496,7 @@ Dreamyard_Npc_HiddenItem:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 Dreamyard_Movement_LatiosLatias0_Work00:

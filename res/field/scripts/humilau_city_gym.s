@@ -212,7 +212,7 @@ HumilauCityGym_Trigger_GymWarning:
 
 HumilauCityGym_Movement_GymWarning_Npc7:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 HumilauCityGym_Npc_Guide:
@@ -313,14 +313,14 @@ HumilauCityGym_Movement_Marlon_Npc0_1:
 
 HumilauCityGym_Movement_Marlon_Player_1:
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_LEFT_4F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 HumilauCityGym_Movement_Marlon_Npc0_2:
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 HumilauCityGym_Movement_GymWarning_Player_2:
@@ -355,7 +355,7 @@ HumilauCityGym_Movement_GymWarning_Player_1:
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

@@ -167,19 +167,19 @@ ChargestoneCave2_Movement_BiancaMeet_Npc13_2:
     MoveEnd
 
 ChargestoneCave2_Movement_BiancaMeet_Npc13_3:
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     MoveEnd
 
 ChargestoneCave2_Movement_BiancaMeet_Npc13_4:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 ChargestoneCave2_Movement_BiancaMeet_Npc13_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 ChargestoneCave2_Npc_LadyFunfestMission:

@@ -211,5 +211,5 @@ L_030A:
     VMHalt
 
 Route4_14_Movement_AttackStatAdvice_AceTrainerM:
-    Move MOVEMENT_DASH_UP_6F, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

@@ -602,11 +602,11 @@ MistraltonCity_Movement_ArriveFromUndella_Npc3:
 
 MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 MistraltonCity_Movement_JuniperSkylaPokedex_Player:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
@@ -646,7 +646,7 @@ MistraltonCity_Movement_DuckletTreasure_Lass_2:
     MoveEnd
 
 MistraltonCity_Movement_DuckletTreasure_Npc8_2:
-    Move MOVEMENT_WALK_DOWN_3F, 7
+    Move MOVEMENT_WALK_RIGHT_6F, 7
     MoveEnd
 
 MistraltonCity_Movement_DuckletTreasure_Player_2:
@@ -673,7 +673,7 @@ MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_4:
     MoveEnd
 
 MistraltonCity_Movement_DuckletTreasure_Player_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd

@@ -28,7 +28,7 @@ L_0048:
     VMReturn
 
 FieldMove_Movement_Unused:
-    Move MOVEMENT_DASH_DOWN_6F, 1
+    Move MOVEMENT_STAY_IDLE_8F, 1
     MoveEnd
 
 L_005C:
