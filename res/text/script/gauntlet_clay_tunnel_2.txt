@@ -1,0 +1,1 @@
+GauntletClayTunnel2_Text_RideMineCart = Would you like to ride the\nmine cart?

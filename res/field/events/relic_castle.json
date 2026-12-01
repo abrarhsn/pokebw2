@@ -46,6 +46,35 @@
             }
         }
     ],
-    "triggers": [],
+    "triggers": [
+        {
+            "script": "GauntletRelicCastle_Trigger_QuicksandB",
+            "var": "EVENT_WORK_LOCAL_00",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 5,
+                "z": 12,
+                "width": 5,
+                "height": 5,
+                "y": -2
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletRelicCastle_Trigger_QuicksandA",
+            "var": "EVENT_WORK_LOCAL_00",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 14,
+                "z": 13,
+                "width": 5,
+                "height": 5,
+                "y": -2
+            },
+            "unk14": 0
+        }
+    ],
     "init_scripts": []
 }

@@ -325,6 +325,17 @@ in and out are scripts too: Nimbasa City's door arrives on a rail of its own, so
 `EVENT_WORK_GEAR_STATION_PLACE_NAME_STATE` and the station's map script condition on it walks the player in, and its
 way out is a trigger that walks them out and arrives in Nimbasa City.
 
+Clay Tunnel's mine carts (`gauntlet_clay_tunnel.s`, `_2.s` and `_3.s`) are the exception to the hide flag: each ride
+has a worker at each end, and only one of the two stands at a time. A ride hides the worker the player talked to and
+shows the one at the far end, with vanilla's flags, which the new game's setup sets to their first state, so that a
+worker waits wherever a ride leaves the player. Two of Clay Tunnel 3's rides stay inside the zone and change no map:
+the worker is swapped (`ActorDelete`, `ActorAdd`) and the player moved (`ActorSetGPosition`) while the screen is faded.
+Vanilla also reset all the flags when the player entered Driftveil City, Mistralton Cave or Twist Mountain 6; Gauntlet
+does not, which is safe only while a cart is the one way off the caves that carts alone reach (no Escape Rope, Dig,
+Teleport or whiteout). Some map changes need no arrival script, since the command fades in itself:
+`MapChangeWarpPad` (the Plasma Frigate's pads), `MapChangeQuicksand` (Relic Castle's quicksand, which needs the trigger
+under the player for its effect) and `HiddenHollowCallWarpOut` (a Hidden Grotto's way out).
+
 A reserved script that the destination's file does not have runs nothing, so the screen would stay black. The stage
 check therefore stops the build at a `RTReserveScript` of a Gauntlet file that names a script by number, that no map
 change to a zone follows before the script's `VMHalt`, or whose label is no entry of the Gauntlet script file of the

@@ -39,6 +39,120 @@
                 "z": 88,
                 "y": 0
             }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_WORKER_26",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_A",
+            "script": "GauntletClayTunnel3_Npc_CartWorkerAToTunnel",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 19,
+                "z": 34,
+                "y": 0
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_WORKER_26",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_C",
+            "script": "GauntletClayTunnel3_Npc_CartWorkerC",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 59,
+                "z": 90,
+                "y": 0
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_WORKER_26",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_E",
+            "script": "GauntletClayTunnel3_Npc_CartWorkerE",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 47,
+                "z": 87,
+                "y": 0
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_WORKER_26",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_F",
+            "script": "GauntletClayTunnel3_Npc_CartWorkerF",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 27,
+                "z": 48,
+                "y": 0
+            }
+        },
+        {
+            "id": 12,
+            "model": "OBJ_CODE_WORKER_26",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_D",
+            "script": "GauntletClayTunnel3_Npc_CartWorkerD",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 27,
+                "z": 73,
+                "y": 0
+            }
+        },
+        {
+            "id": 13,
+            "model": "OBJ_CODE_WORKER_26",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_B",
+            "script": "GauntletClayTunnel3_Npc_CartWorkerBToTunnel",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 56,
+                "z": 83,
+                "y": 0
+            }
         }
     ],
     "warps": [

@@ -3,6 +3,21 @@
     "bg_events": [],
     "npcs": [],
     "warps": [],
-    "triggers": [],
+    "triggers": [
+        {
+            "script": "GauntletPlasmaFrigate4_Trigger_WarpPad",
+            "var": "EVENT_WORK_LOCAL_0F",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 7,
+                "z": 14,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
     "init_scripts": []
 }

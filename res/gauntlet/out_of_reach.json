@@ -73,6 +73,10 @@
             "zones": [ "ZONE_WHITE_FOREST", "ZONE_WHITE_FOREST_2", "ZONE_WHITE_FOREST_POKEMON_CENTER", "ZONE_WHITE_TREEHOLLOW" ]
         },
         {
+            "reason": "White 2's room of the Plasma Frigate's pads: the frigate's warp pads lead to it only on White 2, and to PLASMA_FRIGATE_10 on Black 2, which Gauntlet's pads name (ticket 14 of the blank canvas for every zone)",
+            "zones": [ "ZONE_PLASMA_FRIGATE_13" ]
+        },
+        {
             "reason": "Unused, left over from Black and White: nothing of the game leads to it (no warp, script, matrix border or Fly place), and its map is a placeholder, the one-room house of MAP_MATRIX_BLACK_CITY_3",
             "zones": [
                 "ZONE_BLACK_CITY_3",
