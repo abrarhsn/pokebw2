@@ -16,7 +16,7 @@ but the gimmick turns them off for one value of a story variable: that value on 
 
 **Blocked by:** 07.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] The switch in the entrance zone takes the player down into the gym, with the lift's movement, and the player
       arrives in control.

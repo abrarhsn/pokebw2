@@ -12,7 +12,7 @@ could be mistaken for it.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [ ] Starting entry N of a zone's script file that has fewer than N entries runs nothing, and the event that
       started it ends normally. An empty file, and a file one entry short, are both covered.

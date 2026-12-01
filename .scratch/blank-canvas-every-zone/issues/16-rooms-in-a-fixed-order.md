@@ -17,7 +17,7 @@ variables, which reset, are not enough, and it must not be a variable that anyth
 
 **Blocked by:** 07.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] Using the Underground Ruins' doorway five times in a row, coming back each time, visits each of the five
       rooms once, in the same order every time, and the sixth use leads to the first room again.

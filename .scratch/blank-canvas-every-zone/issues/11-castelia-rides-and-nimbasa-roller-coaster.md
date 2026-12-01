@@ -22,7 +22,7 @@ each numbered entry does.
 
 **Blocked by:** 01, 07.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] Each Gauntlet script file has a Gauntlet script at every number its gimmick starts, and a comment at the top
       of the file says which numbers are fixed and why.

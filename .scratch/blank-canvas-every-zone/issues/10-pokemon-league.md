@@ -26,7 +26,7 @@ events and what is not yet traced.
 
 **Blocked by:** 07.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] Walking up Victory Road's last stretch takes the player into the League, in control, on a new save.
 - [x] The statue takes the player down with no condition, and the player can come back up.

@@ -17,7 +17,7 @@ back.
 
 **Blocked by:** 03.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] Every one of the 615 zones' headers names its own Gauntlet script file and text bank, and no encounter table.
 - [x] Every zone's events hold its warps and nothing else but kept events: the 20 nurses with id 0 at their tiles,

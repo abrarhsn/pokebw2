@@ -19,7 +19,7 @@ to the surface.
 
 **Blocked by:** 02, 07.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] Diving above the ruins in Undella Bay takes the player inside, on a new save.
 - [x] Each of the four entrances' triggers dives the player back out to Undella Bay.

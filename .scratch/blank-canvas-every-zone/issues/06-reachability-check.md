@@ -22,7 +22,7 @@ puts it in the build once it passes.
 
 **Blocked by:** 04.
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] The out-of-reach list exists with a schema, and every zone on it has a reason.
 - [x] On made-up trees, the tool reaches a zone by a warp, by a matrix border, by a Gauntlet script's map change and

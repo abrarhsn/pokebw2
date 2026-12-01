@@ -7,7 +7,7 @@ note of the spec is settled or carried forward, and the user plays the result in
 
 **Blocked by:** 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] The reachability check passes on the real tree: every zone is reachable from where a new game starts, or is on
       the out-of-reach list with its reason.

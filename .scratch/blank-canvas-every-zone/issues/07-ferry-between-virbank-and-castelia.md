@@ -18,7 +18,7 @@ like without it, and raised with the user if it is not obvious.
 
 **Blocked by:** 04.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] An attendant stands at Virbank's pier and at Castelia's on a new save.
 - [x] Each asks one yes or no question in Gauntlet's words, and No leaves the player where they are.

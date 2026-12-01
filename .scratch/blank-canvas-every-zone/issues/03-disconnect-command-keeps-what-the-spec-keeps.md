@@ -20,7 +20,7 @@ No real zone changes in this ticket. Ticket 05 runs the command.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [x] The allowed list's schema has a mark for a script whose events the command keeps, and the list holds the
       nurse's, the boulder's, the elevators' and the grotto entrances' scripts with it.

@@ -18,7 +18,7 @@
 
 **Blocked by:** 07.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] Each of Clay Tunnel's six workers carries the player to the other end of its ride, and a worker is waiting at
       the end the player arrives at, so that every ride can be taken back.

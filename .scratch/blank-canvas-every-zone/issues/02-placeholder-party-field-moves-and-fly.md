@@ -14,7 +14,7 @@ Until ticket 05 lands, flying out of Aspertia puts the player in zones that are 
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] On a new game the party's three starters know Fly, Surf, Waterfall, Strength and Dive between them.
 - [x] All 24 Fly destinations can be chosen on the town map from the first step.

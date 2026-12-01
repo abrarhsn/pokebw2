@@ -19,7 +19,7 @@ with the user.
 
 **Blocked by:** 07.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] The cargo plane flies from Mistralton to Lentimas and back on a new save, with no story condition.
 - [x] The cargo plane flies from Mistralton to the Nature Preserve and back, with no item needed.

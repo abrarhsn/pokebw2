@@ -20,7 +20,7 @@ scripts, the events and the commands.
 
 **Blocked by:** 07.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [ ] In Icirrus's gym each of the three switches flips, and the player can reach the far end.
 - [ ] In Opelucid's gym every statue step moves the statue, the button works, the statue starts in the right pose,

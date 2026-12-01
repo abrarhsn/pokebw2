@@ -18,7 +18,7 @@ reach.
 
 **Blocked by:** 07.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] Walking to Gear Station's exit takes the player back to Nimbasa City, in control, on a new save.
 - [x] The Anville platform's agent asks one question in Gauntlet's words and takes the player to Anville Town.

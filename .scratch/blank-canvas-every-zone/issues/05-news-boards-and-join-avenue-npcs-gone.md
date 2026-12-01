@@ -18,7 +18,7 @@ This waits for ticket 04 because a gate's vanilla scripts may use the board's co
 
 **Blocked by:** 04.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] None of the seventeen gates has a gimmick, and entering one draws no board.
 - [x] Join Avenue's two zones have no gimmick, and no NPC or visitor appears in them.
