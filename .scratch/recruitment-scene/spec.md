@@ -229,8 +229,9 @@ How it is staged:
   out of the wide view; everything after that happens where the camera is the field's usual one. The Musharna stands
   directly beside the player, on their right, not diagonally behind.
 - **The answer.** The yes or no window the ferry's attendant already uses. Yes: two lines, the men turn and walk off,
-  the player and the Musharna follow, fade. No: two lines, then the Machamp appear on the outside, one on the
-  player's left and one on the Musharna's right, each on the Poké Ball's opening sound and with its cry, with no ball
+  the player and the Musharna follow, fade. No: two lines, then the Musharna backs away behind the player and the
+  Machamp appear on the player's left and right (amended on 2026-12-01, because the talk's row at the top of the upper
+  stairs is three tiles wide), each on the Poké Ball's opening sound and with its cry, with no ball
   drawn (amended on 2026-12-01: the field's ball effect needs 3D models that Aspertia does not load, so the balls are
   heard, not seen, for now); the player faces left, faces right and jumps in place with the exclamation emote and
   cries out, then the Machamp, the player and the Musharna move off together, fade.

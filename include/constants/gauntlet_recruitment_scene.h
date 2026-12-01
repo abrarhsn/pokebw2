@@ -2,6 +2,7 @@
 #define POKEBW2_CONSTANTS_GAUNTLET_RECRUITMENT_SCENE_H
 
 #include "constants/directions.h"
+#include "constants/sound.h"
 
 // The Recruitment scene's state, Gauntlet's, the value of EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE: for its scripts
 // (res/field/scripts/gauntlet_aspertia_city_2.s and gauntlet_aspertia_city.s) and Gauntlet's C. A new game's setup
@@ -18,5 +19,12 @@
 #define RECRUITMENT_SCENE_BEDROOM_X 14
 #define RECRUITMENT_SCENE_BEDROOM_Z 3
 #define RECRUITMENT_SCENE_BEDROOM_DIRECTION DIR_UP
+
+// The scene's two pieces of music, provisional picks from the spec's candidates until the user chooses by ear. The
+// quiet one starts in the house when the view shows the parents and runs on unbroken into the walk, as Aspertia
+// City's own music while the scene is to be played (gauntlet/gauntlet_music.c); the tense one starts when the men
+// appear
+#define RECRUITMENT_SCENE_QUIET_BGM SEQ_BGM_E_EMOTION
+#define RECRUITMENT_SCENE_TENSE_BGM SEQ_BGM_DARK_TRINITY
 
 #endif // POKEBW2_CONSTANTS_GAUNTLET_RECRUITMENT_SCENE_H

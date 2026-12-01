@@ -11,14 +11,16 @@
 // scene is to be played, which a new game's setup sets: on the first field, where the player is in their bedroom at
 // (14, 3) and has no control yet. The house's events stand Mom (actor 0) and Dad (actor 1) across the dining table and
 // the player's Musharna (actor 2) beside the player, until the scene's end sets their hide flags. The player says
-// nothing: two lines come through the wall, the player and the Musharna go to the bedroom doorway, the view slides to
-// the kitchen for the parents' talk and comes back, the Musharna cries, and the player crosses the main room to the
-// front door, past Mom, who sees them. It ends by changing the map to the tile outside the front door, where the city's
-// part, GauntletAspertiaCity_Event_RecruitmentScene, goes on
+// nothing: the house's own music plays as the bedroom fades in and fades out at the two lines through the wall, the
+// player and the Musharna go to the bedroom doorway, the view slides to the kitchen, where the quiet track starts, for
+// the parents' talk and comes back, the Musharna cries, and the player crosses the main room to the front door, past
+// Mom, who sees them. It ends by changing the map to the tile outside the front door, where the city's part,
+// GauntletAspertiaCity_Event_RecruitmentScene, goes on with the quiet track still playing
 GauntletAspertiaCity2_Init_RecruitmentScene:
     ActorsPauseAll
-    VMSleep 30
-    BGMPlay SEQ_BGM_SILENCE_FIELD
+    VMSleep 60
+    // The house's music fades out under the first line, which BGMFadeOut doesn't wait for
+    BGMFadeOut 30
     // "Dad: ...That's the third notice\nthis month."
     InfoMessage GauntletAspertiaCity2_Text_DadThirdNotice, 2
     LastKeyWait
@@ -43,6 +45,9 @@ GauntletAspertiaCity2_Init_RecruitmentScene:
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x28000, 0, 0x48000, 40
     EvCameraWait
+    // The quiet track, which Aspertia City keeps as its own while the scene is to be played
+    // (gauntlet/gauntlet_music.c), so that it runs on unbroken into the walk
+    BGMPlay RECRUITMENT_SCENE_QUIET_BGM
     // "I've been through the numbers again.\nEven with the extra shifts,{be00}\nwe can't cover it."
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_CantCoverIt, 1, 0, 0
     LastKeyWait
@@ -81,8 +86,13 @@ GauntletAspertiaCity2_Init_RecruitmentScene:
     EvCameraRebind
     EvCameraEnd
     VMSleep 30
+    // The Musharna's soft cry, shown in the box of a cry, as vanilla's Dreamyard shows the Latios and Latias
     PVPlay SPECIES_MUSHARNA, 0
+    // "Musharna: Munnaa..."
+    ScreamMessage GauntletAspertiaCity2_Text_MusharnaCry, 2
     PVWait
+    MessageWaitAdvance
+    InfoMessageClose
     ActorCommandExec 255, GauntletAspertiaCity2_Movement_RecruitmentScene_Player_4
     ActorCommandWait
     // Across the main room, below the table; Mom sees them, and Dad turns too
