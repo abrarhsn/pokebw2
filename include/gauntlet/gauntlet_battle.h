@@ -1,0 +1,17 @@
+#ifndef POKEBW2_GAUNTLET_GAUNTLET_BATTLE_H
+#define POKEBW2_GAUNTLET_GAUNTLET_BATTLE_H
+
+#include "types.h"
+#include "gfl/heap/heap.h"
+#include "system/battle/battle_setup.h"
+#include "system/game/game_data.h"
+
+// The battles that Gauntlet gives a party of its own in place of the player's (gauntlet_battle.c)
+
+// Gives the battle against the trainer its own party for the player, if Gauntlet has one: the Recruitment scene's
+// Musharna alone against the stranger
+void GauntletBattle_SetPlayerParty(BattleSetup *setup, GameData *gameData, u32 trainerId, HeapID heapId);
+// Whether the battle's party for the player is Gauntlet's, which isn't copied back into the player's party
+BOOL GauntletBattle_KeepsPlayerParty(BattleSetup *setup);
+
+#endif // POKEBW2_GAUNTLET_GAUNTLET_BATTLE_H

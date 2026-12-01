@@ -28,6 +28,7 @@
 #include "field/map/map.h"
 #include "field/map/map_attribute.h"
 #include "field/player/player_state.h"
+#include "gauntlet/gauntlet_battle.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"
@@ -282,6 +283,8 @@ GameEvent *EventTrainerBattleCall_Create(GameSystem *gsys, Field *field, u32 sty
     records = GameData_GetRecords(gameData);
     setup = BattleSetup_Create(4);
     BattleSetup_SetTrainerLocal(encounterSystem, setup, style, partnerId, trainerId, trainerId2, 4);
+    // Gauntlet: a party of Gauntlet's own for the player, such as the Recruitment scene's Musharna alone
+    GauntletBattle_SetPlayerParty(setup, gameData, trainerId, HEAPID_GAME_EVENT);
     adjustPkmLvForChallengeKeys(setup, gameData, Field_GetPlayerStateZoneID(field));
     EventBattleCall_BroadcastTrainerBattle(trainerId, BATTLE_BEACON_START);
     RecordAddOne(records, 6);

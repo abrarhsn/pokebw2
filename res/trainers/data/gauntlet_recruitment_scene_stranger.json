@@ -1,0 +1,46 @@
+{
+    "$schema": "trainer.schema.json",
+    "name": "Stranger",
+    "class": "TRAINER_CLASS_CLERK_M_67",
+    "battle_style": "BTL_STYLE_TRIPLE",
+    "items": [],
+    "ai_flags": [ "AI_FLAG_BASIC", "AI_FLAG_EVAL_ATTACK", "AI_FLAG_EXPERT" ],
+    "heals": false,
+    "money": 0,
+    "reward": "ITEM_NONE",
+    "party": [
+        {
+            "species": "SPECIES_KROOKODILE",
+            "form": 0,
+            "level": 30,
+            "difficulty": 100,
+            "gender": 0,
+            "ability": 1,
+            "moves": [ "MOVE_CRUNCH", "MOVE_EARTHQUAKE", "MOVE_TAUNT", "MOVE_PROTECT" ]
+        },
+        {
+            "species": "SPECIES_KROOKODILE",
+            "form": 0,
+            "level": 30,
+            "difficulty": 100,
+            "gender": 0,
+            "ability": 1,
+            "moves": [ "MOVE_CRUNCH", "MOVE_EARTHQUAKE", "MOVE_TAUNT", "MOVE_PROTECT" ]
+        },
+        {
+            "species": "SPECIES_KROOKODILE",
+            "form": 0,
+            "level": 30,
+            "difficulty": 100,
+            "gender": 0,
+            "ability": 1,
+            "moves": [ "MOVE_CRUNCH", "MOVE_EARTHQUAKE", "MOVE_TAUNT", "MOVE_PROTECT" ]
+        }
+    ],
+    "messages": [
+        {
+            "type": "TRMSG_LOSE",
+            "text": "..."
+        }
+    ]
+}

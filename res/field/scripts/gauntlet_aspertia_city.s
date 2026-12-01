@@ -9,19 +9,20 @@
     ScriptEntriesEnd
 
 // The Recruitment scene's second part, in the city, which the house's part reserves: the screen is black, the quiet
-// track the house started goes on (Aspertia's own music while the scene is to be played, gauntlet/gauntlet_music.c),
-// and the player stands on the tile of their front door, at (47, 761), hidden until the door opens. The Musharna (224)
-// and the two men (225, who talks, and 226, who watches the Musharna) are actors the script creates, so that the
-// zone's events hold none of them and the map change at the end leaves none behind; none has a hide flag. The player
-// and the Musharna walk down the middle of the streets to the foot of the outlook's lower stair, where the player
-// thinks aloud, and climb side by side to the rail. The men come up behind; at the first man's call the player walks
-// back to them, out of the wide view that Aspertia's camera gives the rail's top (res/field/cameras/areas/001.json,
-// tiles 32 to 38 by 709 to 715), and the talk happens on the top of the upper stairs, with the field's usual camera.
-// The answer is the outcome. The scene's end state, the outcome and whatever else the scene leaves
-// (asm/gauntlet_recruitment_scene.inc), is written before the map changes back, so that the house loads without the
-// scene, and the bedroom's arrival, GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene, gives the player control.
-// Every balloon of the talk is at the top of the screen (the position 1), clear of the player, the Musharna and the
-// men below them
+// track starts with the city (Aspertia's own music while the scene is to be played, gauntlet/gauntlet_music.c), and
+// the player stands on the tile of their front door, at (47, 761), hidden until the door opens. The Musharna (224),
+// the two men (225, who talks, and 226, who watches the Musharna) and the men's three Krookodile (227 left, 228 right,
+// 229 behind) are actors the script creates, so that the zone's events hold none of them and the map change at the
+// end leaves none behind; none has a hide flag. The player and the Musharna walk down the middle of the streets to the
+// foot of the outlook's lower stair, where the player thinks aloud, and climb side by side to the rail. The men come
+// up behind; at the first man's call the player walks back to them, out of the wide view that Aspertia's camera gives
+// the rail's top (res/field/cameras/areas/001.json, tiles 32 to 38 by 709 to 715), and the talk happens on the top of
+// the upper stairs, with the field's usual camera. The player says no, one of two ways; the Krookodile come up, win a
+// rigged battle against the Musharna alone and drag the player and the Musharna to the gate to Route 19. The scene's
+// end state, taken by force, and whatever else the scene leaves (asm/gauntlet_recruitment_scene.inc), is written
+// before the map changes back, so that the house loads without the scene, and the bedroom's arrival,
+// GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene, gives the player control. Every balloon of the talk is at
+// the top of the screen (the position 1), clear of the player, the Musharna and the men below them
 GauntletAspertiaCity_Event_RecruitmentScene:
     ActorsPauseAll
     // The player and the Musharna wait behind the door, on its tile, hidden
@@ -64,12 +65,12 @@ GauntletAspertiaCity_Event_RecruitmentScene:
     ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Player_4
     ActorCommandWait
     VMSleep 90
-    // The men come up the upper stairs from the terrace, out of view, and stop on them below the top
+    // The men come up the upper stairs from the terrace, out of view, and stop on them below the top; the quiet track
+    // plays on
     ActorNew 37, 724, DIR_UP, 225, OBJ_CODE_CLERK_M_67, MOVE_CODE_NONE
     ActorSetGPosition 225, 37, 5, 724, DIR_UP
     ActorNew 38, 724, DIR_UP, 226, OBJ_CODE_CLERK_M_67, MOVE_CODE_NONE
     ActorSetGPosition 226, 38, 5, 724, DIR_UP
-    BGMPlay RECRUITMENT_SCENE_TENSE_BGM
     ActorCommandExec 225, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_1
     ActorCommandExec 226, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_1
     ActorCommandWait
@@ -80,7 +81,9 @@ GauntletAspertiaCity_Event_RecruitmentScene:
     MessageWindowCloseAll
     ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_5
     ActorCommandWait
-    // The player turns and walks back towards the men with the Musharna, out of the wide view
+    // The player turns and walks back towards the men with the Musharna, out of the wide view, and the men come on
+    // screen with the tense track
+    BGMPlay RECRUITMENT_SCENE_TENSE_BGM
     ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_6
     ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Player_6
     ActorCommandWait
@@ -135,93 +138,88 @@ GauntletAspertiaCity_Event_RecruitmentScene:
     // "...All of it?{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_AllOfIt, 255, 1, 0
     MessageWindowCloseAll
-    // "All we ask is that you and your\nMusharna come with us.{be01}\nWill you?"
+    // "All we ask is that you and your\nMusharna come with us.{be01}\nWill you?", which stays open over the menu
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_ComeWithUs, 225, 1, 0
-    // 0 for Yes, 1 for No
-    YesNoWindow 0x8010
+    // Two ways of saying no, and no yes; B doesn't close the menu (its flags are 0), and both ways go on alike
+    ListMenuAnchorTopRight 31, 13, 0, 0, 0x8010
+    ListMenuAdd GauntletAspertiaCity_Text_NotGoingAnywhere, 65535, 0
+    ListMenuAdd GauntletAspertiaCity_Text_StayAway, 65535, 1
+    ListMenuShow
     MessageWindowCloseAll
-    WorkCmpConst 0x8010, 1
-    VMJumpIf CMP_EQ, GauntletAspertiaCity_RecruitmentScene_Refuse
-    // "A sensible answer.{be01}\nYour parents raised you well.{be01}"
-    ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_SensibleAnswer, 225, 1, 0
-    MessageWindowCloseAll
-    // "The car is waiting.\nThis way.{be01}"
-    ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_CarIsWaiting, 226, 1, 0
-    MessageWindowCloseAll
-    // The men turn and lead the way down, and the player and the Musharna follow them two steps behind
-    ActorCommandExec 225, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_3
-    ActorCommandExec 226, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_3
-    VMSleep 16
-    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_9
-    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Player_9
-    VMSleep 24
-    FadeOutBlackQ
-    BGMFadeOut 30
-    FadeWait
-    ActorCommandWait
-    RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY
-    VMJump GauntletAspertiaCity_RecruitmentScene_End
-
-// The refusal: the Musharna backs away behind the player, to (37, 715), between them and the rail, and each man sends
-// out a Machamp (227 and 228, created by the script like the scene's other actors), which appear on the player's left
-// and right, (36, 716) and (38, 716). The stairs' top is three tiles wide, so the Musharna makes room: everyone stays
-// on walkable tiles. The Musharna's tile is in the rectangle of Aspertia's wide view, but the camera follows the
-// player's tile alone (FieldCameraArea_Update), so the view stays the field's usual one. The ball's opening sound is
-// the one the field's own Poké Ball effects play (SpecialPokemonEvent_Appear), played by SEPlay as any other sound
-// effect. The player cries out, looks from one Machamp to the other and jumps, the Musharna cries, and the Machamp
-// carry the player and the Musharna off
-GauntletAspertiaCity_RecruitmentScene_Refuse:
     // "...That's a shame.{be01}\nI wanted this to be pleasant.{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_ThatsAShame, 225, 1, 0
     MessageWindowCloseAll
     // "We weren't really asking.{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_NotReallyAsking, 226, 1, 0
     MessageWindowCloseAll
+    // The Musharna backs away behind the player, and the second man steps in front of the first, so that the
+    // Krookodile have the stairs' sides to come up
     ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_3
+    ActorCommandExec 226, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_4
     ActorCommandWait
     VMSleep 15
-    // The first man's Machamp, at the player's left
+    // Three Poké Balls open down the stairs, out of view, each with its Krookodile's cry
     SEPlay SEQ_SE_BOWA2
-    ActorNew 36, 716, DIR_RIGHT, 227, OBJ_CODE_POKEMON_MACHAMP, MOVE_CODE_NONE
-    ActorSetGPosition 227, 36, 9, 716, DIR_RIGHT
-    PVPlay SPECIES_MACHAMP, 0
+    ActorNew 36, 725, DIR_UP, 227, OBJ_CODE_POKEMON_KROOKODILE, MOVE_CODE_NONE
+    ActorSetGPosition 227, 36, 5, 725, DIR_UP
+    PVPlay SPECIES_KROOKODILE, 0
     PVWait
     VMSleep 10
-    // The second man's, at the player's right, where the Musharna stood
     SEPlay SEQ_SE_BOWA2
-    ActorNew 38, 716, DIR_LEFT, 228, OBJ_CODE_POKEMON_MACHAMP, MOVE_CODE_NONE
-    ActorSetGPosition 228, 38, 9, 716, DIR_LEFT
-    PVPlay SPECIES_MACHAMP, 0
+    ActorNew 38, 725, DIR_UP, 228, OBJ_CODE_POKEMON_KROOKODILE, MOVE_CODE_NONE
+    ActorSetGPosition 228, 38, 5, 725, DIR_UP
+    PVPlay SPECIES_KROOKODILE, 0
     PVWait
-    // "H-hey! Let go!{be01}"
-    ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_LetGo, 255, 1, 0
-    MessageWindowCloseAll
+    VMSleep 10
+    SEPlay SEQ_SE_BOWA2
+    ActorNew 36, 724, DIR_UP, 229, OBJ_CODE_POKEMON_KROOKODILE, MOVE_CODE_NONE
+    ActorSetGPosition 229, 36, 5, 724, DIR_UP
+    PVPlay SPECIES_KROOKODILE, 0
+    PVWait
+    // They walk up into view, past the men on the stairs' sides, to the player's left and right and behind the
+    // Musharna
+    ActorCommandExec 227, GauntletAspertiaCity_Movement_RecruitmentScene_Krookodile_Left
+    ActorCommandExec 228, GauntletAspertiaCity_Movement_RecruitmentScene_Krookodile_Right
+    ActorCommandExec 229, GauntletAspertiaCity_Movement_RecruitmentScene_Krookodile_Back
+    ActorCommandWait
     ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_10
     ActorCommandWait
     VMSleep 15
-    // The Musharna cries as the Machamp take hold, shown in the box of a cry
+    // The rigged battle: the Musharna alone (Gauntlet's C gives this trainer's battle a party of just the Musharna and
+    // keeps it from being copied back, gauntlet/gauntlet_battle.c) against the stranger's three Krookodile. The flag 1
+    // loses without whiting out or losing money, and the script goes on whatever the result. The battle's style is
+    // the trainer's data's: a single battle against the three in turn is the one change of its battle_style
+    CallTrainerBattle TRAINER_GAUNTLET_RECRUITMENT_SCENE_STRANGER, 0, 1
+    CallTrainerBattleEnd
+    // "H-hey! Let go!{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_LetGo, 255, 1, 0
+    MessageWindowCloseAll
+    VMSleep 15
+    // The Musharna cries as the Krookodile take hold, shown in the box of a cry
     PVPlay SPECIES_MUSHARNA, 0
     // "Musharna: Munnaa..."
     ScreamMessage GauntletAspertiaCity_Text_MusharnaCry, 2
     PVWait
     MessageWaitAdvance
     InfoMessageClose
-    // The Machamp carry the player off backwards, the player's feet still, and the Musharna with them, a step behind,
-    // down the way the men came, behind the men; the screen and the music fade while they move
-    ActorCommandExec 225, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_3
-    ActorCommandExec 226, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_3
-    ActorCommandExec 227, GauntletAspertiaCity_Movement_RecruitmentScene_Player_9
-    ActorCommandExec 228, GauntletAspertiaCity_Movement_RecruitmentScene_Player_9
-    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_11
-    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_4
-    VMSleep 24
+    // The drag to the gate to Route 19, the men leading: down the stairs with a Krookodile at each side of the
+    // player, single file along the one-tile row of the terrace and the lower stair, the left Krookodile behind the
+    // player and the back one pushing the Musharna, and up to the gate's door with a Krookodile at each side again.
+    // The player and the Musharna are dragged, facing back the way they came. Every actor moves a tile each 8 frames,
+    // so the file keeps its spacing; the screen is black as the first man reaches the door, 37 tiles on
+    ActorCommandExec 225, GauntletAspertiaCity_Movement_RecruitmentScene_DragClerkM67_First
+    ActorCommandExec 226, GauntletAspertiaCity_Movement_RecruitmentScene_DragClerkM67_Second
+    ActorCommandExec 228, GauntletAspertiaCity_Movement_RecruitmentScene_DragKrookodile_Right
+    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_DragPlayer
+    ActorCommandExec 227, GauntletAspertiaCity_Movement_RecruitmentScene_DragKrookodile_Left
+    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_DragMusharna
+    ActorCommandExec 229, GauntletAspertiaCity_Movement_RecruitmentScene_DragKrookodile_Back
+    VMSleep 270
     FadeOutBlackQ
     BGMFadeOut 30
     FadeWait
     ActorCommandWait
     RecruitmentSceneEndState RECRUITMENT_SCENE_TAKEN_BY_FORCE
-
-GauntletAspertiaCity_RecruitmentScene_End:
     RTReserveScript SCRIPT_ID(GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene)
     MapChangeCore ZONE_ASPERTIA_CITY_2, RECRUITMENT_SCENE_BEDROOM_X, 0, RECRUITMENT_SCENE_BEDROOM_Z, RECRUITMENT_SCENE_BEDROOM_DIRECTION
     FinishAllEvents
@@ -310,19 +308,13 @@ GauntletAspertiaCity_Movement_RecruitmentScene_Player_8:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-// Each man turns and goes down the way they came, to the terrace
-GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_3:
-    Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WALK_DOWN_8F, 7
+// The second man steps from (38, 717) in front of the first, to (37, 717), facing the player
+GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_4:
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-// Down the way the men came: the player and the Musharna after the men on a yes, each Machamp beside the player on a
-// no
-GauntletAspertiaCity_Movement_RecruitmentScene_Player_9:
-    Move MOVEMENT_WALK_DOWN_8F, 6
-    MoveEnd
-
-// The player looks at the Machamp on the left, then at the one on the right, and jumps with fright
+// The player looks at the Krookodile on the left, then at the one on the right, and jumps with fright
 GauntletAspertiaCity_Movement_RecruitmentScene_Player_10:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WAIT_16F, 1
@@ -330,17 +322,6 @@ GauntletAspertiaCity_Movement_RecruitmentScene_Player_10:
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
-    MoveEnd
-
-// Carried off backwards, facing the rail, with the walking animation held so that the player's feet don't move. Both
-// flags are cleared before the map changes, so the bedroom gets the player as usual
-GauntletAspertiaCity_Movement_RecruitmentScene_Player_11:
-    Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
-    Move MOVEMENT_WALK_DOWN_8F, 6
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
-    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 // The Musharna flinches back from beside the player, still facing the men, to the tile behind the player, (37, 715),
@@ -352,10 +333,100 @@ GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_3:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-// Carried off backwards behind the player, from (37, 715) to (37, 721)
-GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_4:
+// The Krookodile come up the stairs' sides from the terrace: the left one up x 36 from (36, 725) to the player's
+// left, (36, 716); the right one up x 38 from (38, 725) to the player's right, (38, 716); the back one up x 36 from
+// (36, 724), a tile ahead of the left one, and round behind the Musharna to (37, 714). Each turns to the player
+GauntletAspertiaCity_Movement_RecruitmentScene_Krookodile_Left:
+    Move MOVEMENT_WALK_UP_8F, 9
+    Move MOVEMENT_FACE_RIGHT, 1
+    MoveEnd
+
+GauntletAspertiaCity_Movement_RecruitmentScene_Krookodile_Right:
+    Move MOVEMENT_WALK_UP_8F, 9
+    Move MOVEMENT_FACE_LEFT, 1
+    MoveEnd
+
+GauntletAspertiaCity_Movement_RecruitmentScene_Krookodile_Back:
+    Move MOVEMENT_WALK_UP_8F, 10
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    MoveEnd
+
+// The drag, each actor's path along the same route: the first man from (37, 718) and the second from (37, 717) down
+// the stairs, east along z 725 and up x 53, to the gate's door at (53, 711) and behind him
+GauntletAspertiaCity_Movement_RecruitmentScene_DragClerkM67_First:
+    Move MOVEMENT_WALK_DOWN_8F, 7
+    Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_WALK_UP_8F, 14
+    MoveEnd
+
+GauntletAspertiaCity_Movement_RecruitmentScene_DragClerkM67_Second:
+    Move MOVEMENT_WALK_DOWN_8F, 8
+    Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_WALK_UP_8F, 13
+    MoveEnd
+
+// The right Krookodile down x 38 beside the player, into the file ahead of them along z 725, and up x 54 beside them,
+// from (38, 716) to (54, 714)
+GauntletAspertiaCity_Movement_RecruitmentScene_DragKrookodile_Right:
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 9
+    Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_WALK_UP_8F, 11
+    MoveEnd
+
+// The player, dragged without stepping and facing back the way they came, from (37, 716) to (53, 714). Both flags are
+// cleared before the map changes, so the bedroom gets the player as usual
+GauntletAspertiaCity_Movement_RecruitmentScene_DragPlayer:
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
-    Move MOVEMENT_WALK_DOWN_8F, 6
+    Move MOVEMENT_WALK_DOWN_8F, 9
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_UP_8F, 11
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    MoveEnd
+
+// The left Krookodile down x 36 beside the player, into the file behind them along z 725, and up x 52 beside them,
+// from (36, 716) to (52, 714)
+GauntletAspertiaCity_Movement_RecruitmentScene_DragKrookodile_Left:
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 9
+    Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_WALK_UP_8F, 11
+    MoveEnd
+
+// The Musharna, dragged as the player is, from (37, 715) to (53, 716)
+GauntletAspertiaCity_Movement_RecruitmentScene_DragMusharna:
+    Move MOVEMENT_WAIT_8F, 2
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_8F, 10
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_UP_8F, 9
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    MoveEnd
+
+// The back Krookodile pushing the Musharna, a tile behind it, from (37, 714) to (53, 717)
+GauntletAspertiaCity_Movement_RecruitmentScene_DragKrookodile_Back:
+    Move MOVEMENT_WAIT_8F, 2
+    Move MOVEMENT_WALK_DOWN_8F, 11
+    Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd

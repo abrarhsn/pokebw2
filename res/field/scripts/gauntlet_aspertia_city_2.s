@@ -11,26 +11,25 @@
 // scene is to be played, which a new game's setup sets: on the first field, where the player is in their bedroom at
 // (14, 3) and has no control yet. The house's events stand Mom (actor 0) and Dad (actor 1) across the dining table and
 // the player's Musharna (actor 2) beside the player, until the scene's end sets their hide flags. The player says
-// nothing: the house's own music plays as the bedroom fades in and fades out at the two lines through the wall, the
-// player and the Musharna go to the bedroom doorway, the view slides to the kitchen, where the quiet track starts, for
-// the parents' talk and comes back, the Musharna cries, and the player crosses the main room to the front door, past
-// Mom, who sees them. It ends by changing the map to the tile outside the front door, where the city's part,
-// GauntletAspertiaCity_Event_RecruitmentScene, goes on with the quiet track still playing
+// nothing, and the house's own music plays throughout: the two lines through the wall, the player and the Musharna go
+// to the bedroom doorway, the view slides to the kitchen for the parents' talk and comes back, the Musharna cries, and
+// the player crosses the main room to the front door, past Mom, who sees them. Every box waits for a key with the
+// advance sound (MessageWaitAdvance). It ends by changing the map to the tile outside the front door, where the city's
+// part, GauntletAspertiaCity_Event_RecruitmentScene, goes on, and the city's music while the scene is to be played,
+// the quiet track (gauntlet/gauntlet_music.c), starts as the player steps outside
 GauntletAspertiaCity2_Init_RecruitmentScene:
     ActorsPauseAll
     VMSleep 60
-    // The house's music fades out under the first line, which BGMFadeOut doesn't wait for
-    BGMFadeOut 30
     // "Dad: ...That's the third notice\nthis month."
     InfoMessage GauntletAspertiaCity2_Text_DadThirdNotice, 2
-    LastKeyWait
+    MessageWaitAdvance
     InfoMessageClose
     ActorCommandExec 255, GauntletAspertiaCity2_Movement_RecruitmentScene_Player_1
     ActorCommandWait
     WordSetPlayerName 0
     // "Mom: Keep your voice down.\n{0100:0} is asleep."
     InfoMessage GauntletAspertiaCity2_Text_MomKeepVoiceDown, 2
-    LastKeyWait
+    MessageWaitAdvance
     InfoMessageClose
     VMSleep 30
     ActorCommandExec 255, GauntletAspertiaCity2_Movement_RecruitmentScene_Player_2
@@ -45,39 +44,36 @@ GauntletAspertiaCity2_Init_RecruitmentScene:
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x28000, 0, 0x48000, 40
     EvCameraWait
-    // The quiet track, which Aspertia City keeps as its own while the scene is to be played
-    // (gauntlet/gauntlet_music.c), so that it runs on unbroken into the walk
-    BGMPlay RECRUITMENT_SCENE_QUIET_BGM
     // "I've been through the numbers again.\nEven with the extra shifts,{be00}\nwe can't cover it."
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_CantCoverIt, 1, 0, 0
-    LastKeyWait
+    MessageWaitAdvance
     MessageWindowCloseAll
     // "Then we ask for more time."
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_AskForMoreTime, 0, 0, 0
-    LastKeyWait
+    MessageWaitAdvance
     MessageWindowCloseAll
     // "We asked. They said no."
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_TheySaidNo, 1, 0, 0
-    LastKeyWait
+    MessageWaitAdvance
     MessageWindowCloseAll
     VMSleep 30
     // "...How long do we have?"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_HowLongDoWeHave, 0, 0, 0
-    LastKeyWait
+    MessageWaitAdvance
     MessageWindowCloseAll
     // "The end of the month.\nAfter that, they take the house."
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_TheyTakeTheHouse, 1, 0, 0
-    LastKeyWait
+    MessageWaitAdvance
     MessageWindowCloseAll
     WordSetPlayerName 0
     // "And {0100:0}?\nWhat do we tell {0100:0}?"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_WhatDoWeTell, 0, 0, 0
-    LastKeyWait
+    MessageWaitAdvance
     MessageWindowCloseAll
     VMSleep 30
     // "Nothing. Not yet.\nOur kid shouldn't have to carry this."
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_NothingNotYet, 1, 0, 0
-    LastKeyWait
+    MessageWaitAdvance
     MessageWindowCloseAll
     VMSleep 30
     // The view comes back to the player in the doorway
@@ -86,13 +82,13 @@ GauntletAspertiaCity2_Init_RecruitmentScene:
     EvCameraRebind
     EvCameraEnd
     VMSleep 30
-    // The Musharna's soft cry, shown in the box of a cry, as vanilla's Dreamyard shows the Latios and Latias
+    // The Musharna's soft cry, in a balloon on it
     PVPlay SPECIES_MUSHARNA, 0
-    // "Musharna: Munnaa..."
-    ScreamMessage GauntletAspertiaCity2_Text_MusharnaCry, 2
+    // "Munnaa..."
+    ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_MusharnaCry, 2, 0, 0
     PVWait
     MessageWaitAdvance
-    InfoMessageClose
+    MessageWindowCloseAll
     ActorCommandExec 255, GauntletAspertiaCity2_Movement_RecruitmentScene_Player_4
     ActorCommandWait
     // Across the main room, below the table; Mom sees them, and Dad turns too
@@ -105,7 +101,7 @@ GauntletAspertiaCity2_Init_RecruitmentScene:
     WordSetPlayerName 0
     // "{0100:0}...?"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_MomSeesPlayer, 0, 0, 0
-    LastKeyWait
+    MessageWaitAdvance
     MessageWindowCloseAll
     // On to the doormat, (5, 9), without a look back
     ActorCommandExec 255, GauntletAspertiaCity2_Movement_RecruitmentScene_Player_6
@@ -113,7 +109,7 @@ GauntletAspertiaCity2_Init_RecruitmentScene:
     ActorCommandWait
     // "Wait.\nHow much did you hear?"
     ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity2_Text_HowMuchDidYouHear, 0, 0, 0
-    LastKeyWait
+    MessageWaitAdvance
     MessageWindowCloseAll
     VMSleep 30
     // Out of the front door, with no answer
