@@ -122,17 +122,17 @@ MusicalTheater3_Movement_PropCase_Npc0_1:
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
-    Move MOVEMENT_STAY_WALK_22F_INIT, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_12F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 MusicalTheater3_Movement_PropCase_Player:
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 MusicalTheater3_Movement_PropCase_Npc0_2:

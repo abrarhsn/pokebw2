@@ -250,7 +250,7 @@ IcirrusCity4_Npc_SchoolKid:
     .balign 4, 0
 
 IcirrusCity4_Movement_TvShow_Npc0_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 IcirrusCity4_Movement_TvShow_Npc0_2:
@@ -274,7 +274,7 @@ IcirrusCity4_Movement_TvShow_Npc0_4:
     MoveEnd
 
 IcirrusCity4_Movement_TvShow_Player_2:
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
@@ -292,13 +292,13 @@ IcirrusCity4_Movement_TvShow_SchoolKidF_2:
 
 IcirrusCity4_Movement_TvShow_Npc0_5:
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_WALK_RIGHT_4F, 2
     Move MOVEMENT_WALK_LEFT_4F, 1
@@ -306,23 +306,23 @@ IcirrusCity4_Movement_TvShow_Npc0_5:
     MoveEnd
 
 IcirrusCity4_Movement_TvShow_SchoolKidF_3:
-    Move MOVEMENT_JUMP_UP_1_G8F, 1
-    Move MOVEMENT_WAIT_8F, 1
-    Move MOVEMENT_JUMP_UP_1_G8F, 1
+    Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
+    Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
     MoveEnd
 
 IcirrusCity4_Movement_TvShow_Npc0_6:
-    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
+    Move MOVEMENT_STAY_JUMP_DOWN_8F, 1
     MoveEnd
 
 IcirrusCity4_Movement_TvShow_Npc0_7:
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd

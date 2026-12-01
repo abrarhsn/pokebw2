@@ -143,7 +143,7 @@ L_01CF:
     .balign 4, 0
 
 PokemonLeague_Movement_ChallengeWarning_VeteranM_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 PokemonLeague_Movement_ChallengeWarning_Player_1:

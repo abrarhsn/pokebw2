@@ -149,31 +149,31 @@ GauntletGearStation9_Movement_BoardFacingUp_Player:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 2
-    Move MOVEMENT_WAIT_4F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GauntletGearStation9_Movement_BoardFacingDown_Player:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 2
-    Move MOVEMENT_WAIT_4F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GauntletGearStation9_Movement_BoardFacingLeft_Player:
-    Move MOVEMENT_WAIT_16F, 4
+    Move MOVEMENT_WAIT_8F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 2
-    Move MOVEMENT_WAIT_4F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GauntletGearStation9_Movement_BoardFacingRight_Player:
     Move MOVEMENT_WALK_RIGHT_8F, 5
     Move MOVEMENT_WALK_UP_8F, 2
-    Move MOVEMENT_WAIT_4F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 GauntletGearStation9_Movement_StepBack_Player:
@@ -201,16 +201,16 @@ GauntletGearStation9_Movement_ArriveByTrain_DepotAgent:
     MoveEnd
 
 GauntletGearStation9_Movement_ArriveByTrain_DepotAgent_2:
-    Move MOVEMENT_WAIT_4F, 5
-    Move MOVEMENT_WAIT_16F, 5
+    Move MOVEMENT_WAIT_1F, 5
+    Move MOVEMENT_WAIT_8F, 5
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 GauntletGearStation9_Movement_ArriveByTrain_Player:
-    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
-    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 4
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 5
     Move MOVEMENT_WALK_UP_8F, 1

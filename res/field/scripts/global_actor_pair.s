@@ -158,5 +158,5 @@ L_019B:
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

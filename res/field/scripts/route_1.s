@@ -449,9 +449,9 @@ Route1_Movement_BiancaBattle_Player_14:
     .balign 4, 0
 
 Route1_Movement_BiancaBattle_Player_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
 
 Route1_Movement_BiancaBattle_Npc251_1:
@@ -461,65 +461,65 @@ Route1_Movement_BiancaBattle_Npc251_1:
 
 Route1_Movement_BiancaBattle_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route1_Movement_BiancaBattle_Player_3:
-    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route1_Movement_BiancaBattle_Player_4:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route1_Movement_BiancaBattle_Player_5:
-    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route1_Movement_BiancaBattle_Player_8:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route1_Movement_BiancaBattle_Player_9:
-    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route1_Movement_BiancaBattle_Player_10:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route1_Movement_BiancaBattle_Player_11:
-    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route1_Movement_BiancaBattle_Player_12:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route1_Movement_BiancaBattle_Player_13:
-    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd

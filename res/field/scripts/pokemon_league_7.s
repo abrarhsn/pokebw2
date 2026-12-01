@@ -321,9 +321,9 @@ PokemonLeague7_Trigger_WarpPad:
     .balign 4, 0
 
 PokemonLeague7_Movement_MarshalPlatform_Player:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 PokemonLeague7_Movement_MarshalPlatform_Npc0:
-    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END_STOP, 1
     MoveEnd

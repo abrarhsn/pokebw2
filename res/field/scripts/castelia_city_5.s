@@ -692,7 +692,7 @@ L_0B3F:
 
 CasteliaCity5_Movement_ShopSells_ClerkM67:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 CasteliaCity5_Movement_ClerkLine_PokefanM:
@@ -703,7 +703,7 @@ CasteliaCity5_Movement_ClerkLine_PokefanM:
 CasteliaCity5_Movement_WaitressCasteliacone_PokefanM:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
-    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WAIT_8F, 2
     MoveEnd
 
 CasteliaCity5_Movement_WaitressCasteliacone_ClerkF:
@@ -739,5 +739,5 @@ CasteliaCity5_Movement_WaitressCasteliacone_Player:
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

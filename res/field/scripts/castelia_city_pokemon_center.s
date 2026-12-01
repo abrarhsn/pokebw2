@@ -133,19 +133,19 @@ L_01CC:
 CasteliaCityPokemonCenter_Movement_SmasherGeonet_Smasher_1:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     MoveEnd
 
 CasteliaCityPokemonCenter_Movement_SmasherGeonet_Smasher_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     MoveEnd
 
 CasteliaCityPokemonCenter_Movement_SmasherGeonet_Smasher_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd

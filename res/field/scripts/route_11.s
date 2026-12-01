@@ -179,7 +179,7 @@ L_0241:
 L_025E:
     VMReturn
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 Route11_Movement_VirizionAppears_Npc0:
@@ -197,5 +197,5 @@ Route11_Movement_VirizionAppears_Player_2:
     MoveEnd
 
 Route11_Movement_VirizionAppears_Player_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

@@ -282,7 +282,7 @@ L_03B2:
     VMReturn
 
 Route13_Movement_CobalionCry_Player:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
@@ -295,5 +295,5 @@ Route13_Movement_CobalionCry_Npc21:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

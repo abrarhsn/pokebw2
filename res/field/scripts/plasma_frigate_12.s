@@ -284,14 +284,14 @@ PlasmaFrigate12_Trigger_ElectrifiedBarriers:
 
 PlasmaFrigate12_Movement_ElectrifiedBarriers_Player_1:
     Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 PlasmaFrigate12_Movement_ElectrifiedBarriers_Player_2:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_STAY_WALK_UP_4F, 2
     Move MOVEMENT_WALK_DOWN_4F, 2
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 L_03EC:
@@ -352,5 +352,5 @@ PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntM_1:
 PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntF_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

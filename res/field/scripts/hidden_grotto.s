@@ -153,7 +153,7 @@ HiddenGrotto_Trigger_WarpOut:
     .balign 4, 0
 
 HiddenGrotto_Movement_WildBattle_Actor:
-    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 2
+    Move MOVEMENT_STAY_JUMP_DOWN_8F, 2
     MoveEnd
 
 HiddenGrotto_Movement_WarpOut_Player:
@@ -225,11 +225,11 @@ HiddenGrotto_Movement_HiddenPokemonFound_Npc251_2:
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    MoveEnd
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
-    Move MOVEMENT_DASH_UP_6F, 1
-    MoveEnd
-    Move MOVEMENT_STAY_IDLE_8F, 1
+    Move MOVEMENT_MUSIC_NOTE, 1
     MoveEnd

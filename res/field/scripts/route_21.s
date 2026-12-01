@@ -389,9 +389,9 @@ Route21_Event_KyuremChasm:
 
 Route21_Movement_KyuremChasm_Npc11:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_DASH_UP_6F, 1
-    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END, 1
-    Move MOVEMENT_FALL_INIT, 2
+    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END, 1
+    Move MOVEMENT_WAIT_32F, 2
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
@@ -450,7 +450,7 @@ Route21_Movement_MarlonScene_Npc10_2:
     MoveEnd
 
 Route21_Movement_Gangplank_Npc9_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

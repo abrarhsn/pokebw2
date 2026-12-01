@@ -196,21 +196,21 @@ StriatonCity10_Movement_GymLeadersTalk_Npc0_2:
     MoveEnd
 
 StriatonCity10_Movement_GymLeadersTalk_Npc0_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 StriatonCity10_Movement_GymLeadersTalk_Npc1_1:
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
 
 StriatonCity10_Movement_GymLeadersTalk_Npc0_4:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
-    Move MOVEMENT_STAY_WALK_22F_INIT, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_12F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 StriatonCity10_Movement_GymLeadersTalk_Player:
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 StriatonCity10_Movement_GymLeadersTalk_Npc1_2:
@@ -227,11 +227,11 @@ StriatonCity10_Movement_GymLeadersTalk_Npc1_2:
     MoveEnd
 
 StriatonCity10_Movement_GymLeadersTalk_Npc3_1:
-    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
-    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
+    Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
 StriatonCity10_Movement_GymLeadersTalk_Npc3_3:
-    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_SE, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd

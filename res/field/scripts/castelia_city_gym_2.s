@@ -69,23 +69,23 @@ L_00D0:
     .balign 4, 0
 
 CasteliaCityGym2_Movement_ExitToGymFade_Player_1:
-    Move MOVEMENT_JUMP_LEFT_1_G8F, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_JUMP_UP_1_G8F, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 CasteliaCityGym2_Movement_ExitToGymFade_Player_2:
-    Move MOVEMENT_JUMP_RIGHT_1_G8F, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_JUMP_DOWN_1_G8F, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 CasteliaCityGym2_Movement_ExitToGymFade_Player_3:
-    Move MOVEMENT_JUMP_UP_2_G16F, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_JUMP_LEFT_1_G8F, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 CasteliaCityGym2_Movement_ExitToGymFade_Player_4:
-    Move MOVEMENT_JUMP_DOWN_2_G16F, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_JUMP_RIGHT_1_G8F, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 CasteliaCityGym2_Npc_BurghGymLeader:

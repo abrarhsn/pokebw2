@@ -127,7 +127,7 @@ L_01F7:
 
 AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_4:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 AbundantShrine_Init_LandorusQuestion:
@@ -216,12 +216,12 @@ AbundantShrine_Movement_LandorusQuestion_Player_2:
     MoveEnd
 
 AbundantShrine_Movement_LandorusQuestion_Youngster_1:
-    Move MOVEMENT_JUMP_DOWN_1_G8F, 1
+    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 3
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 0
-    Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
+    Move MOVEMENT_STAY_JUMP_UP_8F, 1
     MoveEnd
 
 AbundantShrine_Movement_LandorusQuestion_Npc13_1:
@@ -338,9 +338,9 @@ AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_3:
     MoveEnd
 
 AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    MoveEnd
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
-    MoveEnd
-    Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd

@@ -413,12 +413,12 @@ L_0578:
     .balign 4, 0
 
 PokemonCenter_Movement_Nurse_Actor_1:
-    Move MOVEMENT_STAY_WALK_32F_40F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END_STOP, 1
+    Move MOVEMENT_WAIT_4F, 1
     MoveEnd
 
 PokemonCenter_Movement_Nurse_Player_1:
-    Move MOVEMENT_STAY_WALK_16F_41F, 1
+    Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd
 
 PokemonCenter_Movement_Nurse_Player_2:
@@ -426,7 +426,7 @@ PokemonCenter_Movement_Nurse_Player_2:
     MoveEnd
 
 PokemonCenter_Movement_Nurse_Player_3:
-    Move MOVEMENT_STEP_DOWN_FACE_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_16F_41F, 1
     MoveEnd
 
 L_05B8:
@@ -442,7 +442,7 @@ L_05B8:
     .balign 4, 0
 
 PokemonCenter_Movement_Nurse_Actor_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 L_05E8:
@@ -906,11 +906,11 @@ L_0C29:
     .balign 4, 0
 
 PokemonCenter_Movement_LeaveAnimation_Player_1:
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 PokemonCenter_Movement_LeaveAnimation_Player_2:
-    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 

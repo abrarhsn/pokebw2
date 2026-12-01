@@ -251,10 +251,10 @@ P2Laboratory2_Movement_ScientistDudley_Player:
     MoveEnd
 
 P2Laboratory2_Movement_ScientistDudley_ScientistM52_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     MoveEnd
 
 P2Laboratory2_Movement_ScientistDudley_ScientistM52_2:
@@ -269,8 +269,8 @@ P2Laboratory2_Movement_ScientistDudley_ScientistM52_3:
 
 P2Laboratory2_Movement_ScientistDudley_ScientistM52_4:
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 

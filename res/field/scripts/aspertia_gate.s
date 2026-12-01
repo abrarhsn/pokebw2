@@ -159,5 +159,5 @@ AspertiaGate_Movement_PokemonHealthCheck_Player:
     MoveEnd
 
 AspertiaGate_Movement_PokemonHealthCheck_Npc0:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

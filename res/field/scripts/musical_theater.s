@@ -294,7 +294,7 @@ MusicalTheater_Event_ReturnProps:
     .balign 4, 0
 
 MusicalTheater_Movement_OwnerIntroduction_Gentleman_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
@@ -305,7 +305,7 @@ MusicalTheater_Movement_OwnerIntroduction_Gentleman_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 3
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
@@ -315,28 +315,28 @@ MusicalTheater_Movement_OwnerIntroduction_Player:
 
 MusicalTheater_Movement_OwnerIntroduction_Gentleman_1:
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     MoveEnd
 
 MusicalTheater_Movement_OwnerIntroduction_Gentleman_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
-    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WAIT_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     MoveEnd
 
 MusicalTheater_Movement_OwnerIntroduction_Gentleman_4:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 MusicalTheater_Movement_OwnerIntroduction_Gentleman_5:

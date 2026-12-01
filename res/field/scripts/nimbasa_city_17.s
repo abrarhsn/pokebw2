@@ -87,7 +87,7 @@ NimbasaCity17_Event_Unused1:
     .balign 4, 0
 
 NimbasaCity17_Movement_Unused1_Player:
-    Move MOVEMENT_JUMP_LEFT_2_G16F, 1
+    Move MOVEMENT_JUMP_UP_2_G16F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
@@ -101,7 +101,7 @@ NimbasaCity17_Event_Unused2:
     .balign 4, 0
 
 NimbasaCity17_Movement_Unused2_Player:
-    Move MOVEMENT_JUMP_RIGHT_2_G16F, 1
+    Move MOVEMENT_JUMP_DOWN_2_G16F, 1
     MoveEnd
 
 NimbasaCity17_Event_AddActor:
@@ -301,17 +301,17 @@ L_0392:
     VMReturn
 
 NimbasaCity17_Movement_CoasterRideIntro_Player_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 NimbasaCity17_Movement_CoasterRideIntro_RichBoy:
-    Move MOVEMENT_JUMP_RIGHT_2_G16F, 1
+    Move MOVEMENT_JUMP_DOWN_2_G16F, 1
     MoveEnd
 
 NimbasaCity17_Movement_CoasterRideIntro_Player_2:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_4F, 2
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 NimbasaCity17_Movement_CoasterTrainerBattles_RichBoy_1:
@@ -320,9 +320,9 @@ NimbasaCity17_Movement_CoasterTrainerBattles_RichBoy_1:
 
 NimbasaCity17_Movement_CoasterTrainerBattles_RichBoy_2:
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 NimbasaCity17_Npc_RichBoy:

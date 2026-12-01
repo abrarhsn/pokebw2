@@ -347,12 +347,12 @@ AccumulaTown8_Movement_LadyPiano_Lady_4:
     MoveEnd
 
 AccumulaTown8_Movement_LadyPiano_Lady_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 AccumulaTown8_Movement_LadyPiano_Lady_6:
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
-    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WAIT_2F, 1
     MoveEnd

@@ -143,14 +143,14 @@ PokestarMovie_Global_ReceptionTour:
     MoveEnd
 
 PokestarMovie_Movement_ReceptionTour_Npc26_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
 PokestarMovie_Movement_ReceptionTour_Npc26_7:
     Move MOVEMENT_WALK_DOWN_8F, 7
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 L_02CC:
@@ -241,7 +241,7 @@ PokestarMovie_Movement_ReceptionTour_Npc26_12:
 
 PokestarMovie_Movement_ReceptionTour_Player_5:
     Move MOVEMENT_WALK_DOWN_8F, 2
-    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WAIT_8F, 2
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
@@ -712,7 +712,7 @@ L_0ACE:
     .balign 4, 0
 
 PokestarMovie_Movement_MovieResult_Npc251_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 PokestarMovie_Movement_MovieResult_Npc251_2:
@@ -823,7 +823,7 @@ PokestarMovie_Movement_ReceptionTour_Npc26_4:
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_2F, 4
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

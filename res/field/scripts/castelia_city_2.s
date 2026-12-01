@@ -298,12 +298,12 @@ L_044B:
     .balign 4, 0
 
 CasteliaCity2_Movement_ScientistEncounter_Npc0_7:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 CasteliaCity2_Movement_ScientistEncounter_Npc0_6:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
@@ -359,7 +359,7 @@ CasteliaCity2_Movement_ScientistEncounter_Npc0_1:
     MoveEnd
 
 CasteliaCity2_Movement_ScientistEncounter_Npc0_3:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

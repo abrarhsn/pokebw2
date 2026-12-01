@@ -120,11 +120,11 @@ GauntletNimbasaCity17_Event_RideEnd:
     .balign 4, 0
 
 GauntletNimbasaCity17_Movement_RideStart_Player:
-    Move MOVEMENT_JUMP_LEFT_2_G16F, 1
+    Move MOVEMENT_JUMP_UP_2_G16F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 GauntletNimbasaCity17_Movement_RideEnd_Player:
-    Move MOVEMENT_JUMP_RIGHT_2_G16F, 1
+    Move MOVEMENT_JUMP_DOWN_2_G16F, 1
     MoveEnd
     .balign 4, 0

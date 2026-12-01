@@ -2191,5 +2191,5 @@ L_0B70:
     MoveEnd
 
 PlasmaFrigate_Movement_FemaleGruntBattle_Npc0:
-    Move MOVEMENT_SET_ANIM10_3, 1
+    Move MOVEMENT_EXCLAMATION_MARK_NO_SE, 1
     MoveEnd

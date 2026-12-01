@@ -254,7 +254,7 @@ resolves. A label that is the entry of several IDs, as the trainers' shared `Tra
 trainer), names none. A `RTReserveScript` reserves a script of the zone that the warp after it leads to, so its label
 is that zone's, and the few that no warp follows keep their numbers. The map scripts' kinds are `MAP_SCRIPT_*`
 (`constants/field_script.h`), after when the code runs them. A movement's actions are `MOVEMENT_*` (`include/constants/movements.h`), named after
-the actor action tables of `field/actor/actor_move_data.c`: `Move MOVEMENT_WALK_UP_8F, 2` walks two tiles up. A movement is `<Zone>_Movement_<What>_<Actor>`, after the entry that
+the actor action tables of `field/actor/actor_move_data.c`, each with its table's index (`tools/script/test_movements.py` checks them): `Move MOVEMENT_WALK_UP_8F, 2` walks two tiles up. A movement is `<Zone>_Movement_<What>_<Actor>`, after the entry that
 first runs it and the actor it moves (`Player`, `Follower`, the NPC's model, or `Npc<id>` for a model without a
 name), numbered when there are several: `Route4_Movement_ColressBattle_Player_2`.
 

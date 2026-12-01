@@ -240,9 +240,9 @@ PlasmaFrigate5_Movement_ZinzolinScene_Player_2:
 
 PlasmaFrigate5_Movement_ZinzolinScene_Npc1:
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_LEFT_16F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_16F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -260,7 +260,7 @@ PlasmaFrigate5_Movement_ZinzolinScene_TeamPlasmaGruntM_2:
     .balign 4, 0
 
 PlasmaFrigate5_Movement_ZinzolinScene_Npc251_1:
-    Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
+    Move MOVEMENT_FALL_INIT, 1
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_UP_4F, 2
     MoveEnd
@@ -275,10 +275,10 @@ PlasmaFrigate5_Movement_ZinzolinScene_Npc251_1:
     MoveEnd
 
 PlasmaFrigate5_Movement_ZinzolinScene_Npc2:
-    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
-    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_SE, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
@@ -317,9 +317,9 @@ PlasmaFrigate5_Movement_ZinzolinScene_Player_3:
     MoveEnd
 
 PlasmaFrigate5_Movement_ZinzolinScene_Npc251_4:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
-    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END_STOP, 1
     MoveEnd

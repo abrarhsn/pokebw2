@@ -538,7 +538,7 @@ HumilauCity_Movement_Marlon_Player_2:
     MoveEnd
 
 HumilauCity_Movement_DnaSplicers_Npc0:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 HumilauCity_Movement_FaceBoard_VeteranM_1:

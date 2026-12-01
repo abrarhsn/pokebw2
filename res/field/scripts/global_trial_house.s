@@ -672,7 +672,7 @@ TrialHouse_Movement_Scientist_Npc0_2:
     MoveEnd
 
 TrialHouse_Movement_Scientist_Npc251_1:
-    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 4
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
@@ -681,7 +681,7 @@ TrialHouse_Movement_Scientist_Npc251_1:
 TrialHouse_Movement_Scientist_Npc251_2:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 4
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 TrialHouse_Movement_Scientist_Npc0_3:

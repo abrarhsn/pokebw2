@@ -590,11 +590,11 @@ MistraltonCity3_Movement_SkylaPlaneDeparture_Player:
     MoveEnd
 
 MistraltonCity3_Movement_CargoService_Npc6:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 MistraltonCity3_Movement_WaitressSweetHeart_Waitress:
-    Move MOVEMENT_STAY_IDLE_8F, 1
+    Move MOVEMENT_MUSIC_NOTE, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
     MoveEnd

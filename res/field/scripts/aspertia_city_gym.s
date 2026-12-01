@@ -114,7 +114,7 @@ AspertiaCityGym_Init_GymGuideIntro:
     VMHalt
     .balign 4, 0
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -123,13 +123,13 @@ AspertiaCityGym_Init_GymGuideIntro:
 
 AspertiaCityGym_Movement_GymGuideIntro_Npc0:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     MoveEnd
 
 AspertiaCityGym_Movement_CherenGymLeader_Npc0_1:
-    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -613,7 +613,7 @@ AspertiaCityGym_Movement_GymGuideIntro_Npc3_2:
     MoveEnd
 
 AspertiaCityGym_Movement_GymGuideIntro_Npc3_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

@@ -216,17 +216,17 @@ FloccesyTown5_Movement_SageMeeting_Npc0_5:
 FloccesyTown5_Movement_SageMeeting_Npc0_6:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
-    Move MOVEMENT_STAY_WALK_22F_INIT, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_12F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 FloccesyTown5_Movement_SageMeeting_Player:
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
@@ -243,7 +243,7 @@ FloccesyTown5_Movement_SageMeeting_Npc2_1:
 
 FloccesyTown5_Movement_SageMeeting_Npc2_2:
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_RIGHT_4F, 2
     Move MOVEMENT_WALK_UP_4F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
@@ -251,7 +251,7 @@ FloccesyTown5_Movement_SageMeeting_Npc2_2:
 
 FloccesyTown5_Movement_SageMeeting_Npc0_4:
     Move MOVEMENT_WALK_LEFT_16F, 1
-    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd

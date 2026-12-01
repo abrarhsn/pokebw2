@@ -327,27 +327,27 @@ ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_1:
     MoveEnd
 
 ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_5:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
 
 ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_2:
-    Move MOVEMENT_DASH_UP_6F, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
-    Move MOVEMENT_STAY_IDLE_8F, 1
+    Move MOVEMENT_MUSIC_NOTE, 1
     MoveEnd
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
-    Move MOVEMENT_STAY_WALK_22F_INIT, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_12F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 ChargestoneCave5_Movement_TeamPlasmaNScene_Player:
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_4:
-    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_2:
@@ -361,7 +361,7 @@ ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_6:
 ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_5:
     Move MOVEMENT_WALK_LEFT_16F, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_7:
@@ -372,7 +372,7 @@ ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_7:
 
 ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_7:
     Move MOVEMENT_WALK_DOWN_16F, 1
-    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_8:

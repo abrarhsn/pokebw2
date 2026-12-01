@@ -1094,7 +1094,7 @@ L_1084:
     .balign 4, 0
 
 Trainer_Movement_Talk_Actor:
-    Move MOVEMENT_EXCLAMATION_MARK_2, 1
+    Move MOVEMENT_HIDE_OFF_INIT, 1
     MoveEnd
 
 Trainer_Global_Clash:

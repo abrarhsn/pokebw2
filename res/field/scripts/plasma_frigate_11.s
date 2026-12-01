@@ -166,9 +166,9 @@ PlasmaFrigate11_Npc_GruntFrozenUnova:
 PlasmaFrigate11_Movement_CherenShadowTriad_Npc4:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    MoveEnd
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
-    MoveEnd
-    Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd

@@ -59,7 +59,7 @@ VillageBridge9_Movement_Cutscene_Lady_1:
     MoveEnd
 
 VillageBridge9_Movement_Cutscene_Lady_3:
-    Move MOVEMENT_JUMP_DOWN_1_G8F, 2
+    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 2
     MoveEnd
 
 VillageBridge9_Movement_Cutscene_Lady_4:
@@ -67,5 +67,5 @@ VillageBridge9_Movement_Cutscene_Lady_4:
     MoveEnd
 
 VillageBridge9_Movement_Cutscene_Lady_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd

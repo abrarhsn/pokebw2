@@ -239,28 +239,28 @@ L_02EE:
 
 GiantChasm4_Movement_RoodGruntBattle_Npc6_3:
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_4:
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
-    Move MOVEMENT_EXCLAMATION_MARK, 1
-    Move MOVEMENT_WALK_DOWN_4F, 1
-    Move MOVEMENT_WALK_UP_6F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 6
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
 GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_5:
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
-    Move MOVEMENT_EXCLAMATION_MARK, 1
-    Move MOVEMENT_WALK_DOWN_4F, 1
-    Move MOVEMENT_WALK_UP_6F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 9
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -285,19 +285,19 @@ GiantChasm4_Movement_RoodGruntBattle_Npc2_4:
     MoveEnd
 
 GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_3:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_16F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 GiantChasm4_Movement_RoodGruntBattle_Npc0:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 GiantChasm4_Movement_RoodGruntBattle_Npc2_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
 
 GiantChasm4_Movement_RoodGruntBattle_Npc6_4:
@@ -306,12 +306,12 @@ GiantChasm4_Movement_RoodGruntBattle_Npc6_4:
     Move MOVEMENT_WALK_UP_4F, 5
     Move MOVEMENT_WALK_RIGHT_4F, 4
     Move MOVEMENT_WALK_UP_4F, 2
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_4F, 1
-    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_UP_4F, 3
-    Move MOVEMENT_WALK_UP_6F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 GiantChasm4_Npc_Rood:
@@ -464,9 +464,9 @@ GiantChasm4_Movement_RoodGruntBattle_Player_1:
     MoveEnd
 
 GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_2:
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

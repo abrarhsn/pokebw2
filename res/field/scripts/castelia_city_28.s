@@ -327,7 +327,7 @@ CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_6:
     MoveEnd
 
 CasteliaCity28_Movement_FriskUpstairs_Player_1:
-    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 

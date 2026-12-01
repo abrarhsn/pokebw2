@@ -4085,7 +4085,7 @@ L_2FEB:
     .balign 4, 0
 
 Global7000_Movement_ItemBall_PickUp_Player:
-    Move MOVEMENT_WALK_DOWN_16F_FAST_ANIM, 1
+    Move MOVEMENT_STAY_WALK_BOB_INIT, 1
     MoveEnd
 
 L_3020:

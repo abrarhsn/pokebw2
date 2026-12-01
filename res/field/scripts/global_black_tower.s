@@ -2840,7 +2840,7 @@ BlackTower_Movement_WalkAway_Npc251:
     MoveEnd
 
 BlackTower_Movement_WalkAway_Player_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 BlackTower_Movement_WalkAwayDoor_Player_1:
@@ -2922,7 +2922,7 @@ BlackTower_Movement_AreaComplete_Player_2:
 BlackTower_Movement_AreaTrainer_Npc0_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 

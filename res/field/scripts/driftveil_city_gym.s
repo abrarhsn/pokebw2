@@ -455,9 +455,9 @@ DriftveilCityGym_Bg_ElevatorSwitchToLift:
 
 DriftveilCityGym_Movement_LeaderClay_Player:
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
-    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 DriftveilCityGym_Movement_LeaderClay_Npc7_4:
@@ -533,7 +533,7 @@ DriftveilCityGym_Movement_LeaderClay_Npc7_1:
     MoveEnd
 
 DriftveilCityGym_Movement_WorkerNoel_Worker26_1:
-    Move MOVEMENT_SET_ANIM10_3, 1
+    Move MOVEMENT_EXCLAMATION_MARK_NO_SE, 1
     MoveEnd
 
 DriftveilCityGym_Npc_WorkerNoel:

@@ -108,12 +108,12 @@ L_012A:
     VMHalt
 
 BridgeGateGate3_Movement_BridgeHalted_BackersM_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 BridgeGateGate3_Movement_BridgeHalted_BackersM_2:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 

@@ -79,7 +79,7 @@ L_00F5:
     VMHalt
 
 FloccesyTown_Movement_AlderIntro_Npc0_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
@@ -524,9 +524,9 @@ FloccesyTown_Movement_AlderTalk_Npc0_5:
     MoveEnd
 
 FloccesyTown_Movement_AlderTalk_Npc0_3:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 FloccesyTown_Movement_AlderTalk_Npc0_2:
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

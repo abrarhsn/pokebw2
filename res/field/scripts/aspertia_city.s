@@ -349,7 +349,7 @@ L_050D:
     .balign 4, 0
 
 AspertiaCity_Movement_BiancaCGear_Npc2_3:
-    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END_STOP, 1
     MoveEnd
     VMStackAdd
     VMHalt
@@ -979,7 +979,7 @@ AspertiaCity_Movement_BiancaBattle_Player:
     MoveEnd
 
 AspertiaCity_Movement_BiancaBattle_Npc2_2:
-    Move MOVEMENT_WALK_RIGHT_12F, 6
+    Move MOVEMENT_WALK_DOWN_12F, 6
     MoveEnd
 
 AspertiaCity_Init_RunningShoesFromMom:
@@ -1374,12 +1374,12 @@ AspertiaCity_Movement_BiancaCherenReunion_Player_1:
 
 AspertiaCity_Movement_BiancaCherenReunion_Npc2_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
-    Move MOVEMENT_WAIT_16F, 3
+    Move MOVEMENT_WAIT_8F, 3
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 AspertiaCity_Movement_BiancaCherenReunion_Npc2_3:
-    Move MOVEMENT_JUMP_UP_1_G8F, 1
+    Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
     MoveEnd
 
 AspertiaCity_Movement_BiancaCherenReunion_Npc7:
@@ -1948,7 +1948,7 @@ L_1D8B:
     .balign 4, 0
 
 AspertiaCity_Movement_SisterPurrloin_Twins_1:
-    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WAIT_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
@@ -1956,7 +1956,7 @@ AspertiaCity_Movement_SisterPurrloin_Twins_1:
 AspertiaCity_Movement_SisterPurrloin_Npc0_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 AspertiaCity_Movement_SisterPurrloin_Twins_2:
@@ -1971,7 +1971,7 @@ AspertiaCity_Movement_SisterPurrloin_Npc0_2:
     MoveEnd
 
 AspertiaCity_Movement_SisterPurrloin_Twins_3:
-    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WAIT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 9
     MoveEnd
 
@@ -1999,16 +1999,16 @@ AspertiaCity_Movement_SisterPurrloin_Npc0_3:
     .balign 4, 0
 
 AspertiaCity_Movement_AureaSeasons_Npc251_1:
-    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END_STOP, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 AspertiaCity_Movement_AureaSeasons_Npc251_2:
-    Move MOVEMENT_ANIM_WAIT_END_INIT11_SE, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END, 1
     MoveEnd
 
 AspertiaCity_Movement_AureaSeasons_Npc251_3:
-    Move MOVEMENT_FLY_READY_INIT, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 AspertiaCity_Movement_AspertiaCutscene_Player_1:
@@ -2019,20 +2019,20 @@ AspertiaCity_Movement_AspertiaCutscene_Player_1:
     MoveEnd
 
 AspertiaCity_Movement_AspertiaCutscene_Player_2:
-    Move MOVEMENT_DASH_RIGHT_6F, 6
+    Move MOVEMENT_DASH_DOWN_6F, 6
     MoveEnd
 
 AspertiaCity_Movement_AspertiaCutscene_Npc13_2:
-    Move MOVEMENT_WALK_LEFT_12F, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_UP_12F, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 AspertiaCity_Movement_AspertiaCutscene_Player_5:
-    Move MOVEMENT_WALK_LEFT_12F, 1
-    Move MOVEMENT_WAIT_15F, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_UP_12F, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_16F_FAST_ANIM, 1
+    Move MOVEMENT_STAY_WALK_BOB_INIT, 1
     MoveEnd
 
 AspertiaCity_Movement_BiancaPokedex_Npc2_2:
@@ -2096,21 +2096,21 @@ AspertiaCity_Movement_AspertiaCutscene_Player_4:
     MoveEnd
 
 AspertiaCity_Movement_BiancaOutlook_Npc254_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 AspertiaCity_Movement_BiancaPokedex_Npc2_1:
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
 
 AspertiaCity_Movement_BiancaPokedex_Npc0:
-    Move MOVEMENT_DASH_UP_6F, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
 AspertiaCity_Movement_BiancaCherenReunion_Npc2_4:
-    Move MOVEMENT_STAY_IDLE_8F, 1
+    Move MOVEMENT_MUSIC_NOTE, 1
     MoveEnd
 
 AspertiaCity_Movement_BiancaBattle_Npc0:
-    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END_STOP, 1
     MoveEnd

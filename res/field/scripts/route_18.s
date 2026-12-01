@@ -132,7 +132,7 @@ Route18_Movement_Model281Battle_Npc2_3:
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_16F_FAST_ANIM, 1
+    Move MOVEMENT_STAY_WALK_BOB_INIT, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
@@ -160,7 +160,7 @@ Route18_Movement_Model281Battle_Npc2_2:
 
 Route18_Movement_Model281Battle_Player:
     Move MOVEMENT_FACE_UP, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd

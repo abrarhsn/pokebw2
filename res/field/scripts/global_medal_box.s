@@ -216,7 +216,7 @@ L_0335:
     .balign 4, 0
 
 MedalBox_Movement_FloccesyIntro_Npc1_1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
@@ -580,7 +580,7 @@ MedalBox_Movement_FloccesyIntro_Player_2:
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd

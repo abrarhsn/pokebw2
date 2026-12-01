@@ -636,11 +636,11 @@ WorldTournamentMatch_Movement_Announcer_Player_8:
     MoveEnd
 
 WorldTournamentMatch_Movement_Announcer_Npc251_1:
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 WorldTournamentMatch_Movement_Announcer_Player_1:
-    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
     MoveEnd
 
 WorldTournamentMatch_Movement_Announcer_Player_2:
@@ -656,13 +656,13 @@ WorldTournamentMatch_Movement_Announcer_Player_6:
     MoveEnd
 
 WorldTournamentMatch_Movement_Announcer_Npc251_3:
-    Move MOVEMENT_WAIT_16F, 1
-    Move MOVEMENT_SET_ANIM10, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WALK_RIGHT_12F, 1
     MoveEnd
 
 WorldTournamentMatch_Movement_Announcer_Player_4:
-    Move MOVEMENT_WAIT_16F, 1
-    Move MOVEMENT_STAY_WALK_22F_INIT, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WALK_LEFT_12F, 1
     MoveEnd
 
 L_0B14:
@@ -873,15 +873,15 @@ WorldTournamentMatch_Movement_Announcer_Npc251_8:
     MoveEnd
 
 WorldTournamentMatch_Movement_Announcer_Player_10:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 WorldTournamentMatch_Movement_Announcer_Npc251_9:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 L_0DA8:

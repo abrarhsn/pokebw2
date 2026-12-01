@@ -165,15 +165,15 @@ VirbankCity_Movement_StudioGuard_Player_1:
     MoveEnd
 
 VirbankCity_Movement_RoxieMovie_Npc1:
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
-    Move MOVEMENT_ELLIPSIS, 1
+    Move MOVEMENT_QUESTION_MARK, 1
     MoveEnd
 
 VirbankCity_Movement_RoxieMovie_Npc0_1:
-    Move MOVEMENT_DASH_UP_6F, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
-    Move MOVEMENT_STAY_IDLE_8F, 1
+    Move MOVEMENT_MUSIC_NOTE, 1
     MoveEnd
 
 VirbankCity_Npc_Roughneck:
@@ -359,23 +359,23 @@ L_04B9:
 
 VirbankCity_Movement_StudioGuard_Npc6_1:
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 VirbankCity_Movement_StudioGuard_Npc6_2:
     Move MOVEMENT_FACE_LEFT, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 VirbankCity_Movement_StudioGuard_Npc6_3:
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     MoveEnd
 
 VirbankCity_Movement_StudioGuard_Npc6_4:
     Move MOVEMENT_FACE_RIGHT, 1
-    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
@@ -652,7 +652,7 @@ VirbankCity_Movement_PlasmaGrunt_Npc7:
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_LEFT_4F, 5
     Move MOVEMENT_WALK_LEFT_16F, 1
-    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WAIT_8F, 2
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -660,7 +660,7 @@ VirbankCity_Movement_PlasmaGrunt_Npc7:
     MoveEnd
     Move MOVEMENT_WALK_LEFT_8F, 8
     MoveEnd
-    Move MOVEMENT_WALK_DOWN_3F, 2
+    Move MOVEMENT_WALK_RIGHT_6F, 2
     MoveEnd
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
@@ -671,27 +671,27 @@ VirbankCity_Movement_PlasmaGrunt_Npc7:
     .byte 0xfe
     .balign 4, 0
     Move MOVEMENT_WALK_UP_8F, 1
-    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_HIDDEN_FLAG, 1
     MoveEnd
 
 VirbankCity_Movement_PlasmaConfrontation_Npc8:
-    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 VirbankCity_Movement_PlasmaGrunt_Player_1:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_LEFT_4F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_FACE_DOWN, 1
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_4F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 VirbankCity_Movement_PlasmaGrunt_TeamPlasmaGruntM_1:
-    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_16F, 1
-    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 VirbankCity_Movement_PlasmaGrunt_TeamPlasmaGruntM_2:

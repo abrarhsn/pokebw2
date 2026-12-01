@@ -456,7 +456,7 @@ L_05DD:
     .balign 4, 0
 
 ItemGet_Movement_SpecialSequence_Player:
-    Move MOVEMENT_WALK_DOWN_16F_FAST_ANIM, 1
+    Move MOVEMENT_STAY_WALK_BOB_INIT, 1
     MoveEnd
 
 ItemGet_Global_FindNote:
