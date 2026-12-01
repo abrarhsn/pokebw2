@@ -2,7 +2,7 @@
 """Gauntlet's reachability check: which zones the player cannot reach from where a new game starts, from the zones'
 source data.
 
-    reachability_check.py [--root ROOT] [--from ZONE] [--no-fly] [--why ZONE ...]
+    reachability_check.py [--root ROOT] [--from ZONE] [--no-fly] [--why ZONE ...] [--stamp STAMP]
 
 It builds the graph of zones from every way the player can go from one zone to another:
 - each zone's warps (res/field/events/<zone>.json);
@@ -23,7 +23,8 @@ exits with 1 when it lists anything, and prints one line and exits with 0 when i
 any is not reached. --from ZONE starts from that zone instead of a new game's start, and --no-fly leaves Fly out, so
 that a way of travelling that Fly hides can be checked both ways (--from ZONE_CASTELIA_CITY_10 --no-fly --why
 ZONE_VIRBANK_CITY_5). ROOT, the repository by default, is the tree it reads, so that the tests run it on made-up
-trees.
+trees. The build runs it with --stamp beside the stage check, before it builds the ROM (configure.py), so a zone that
+drops out of reach stops the build: a pass then writes STAMP and prints nothing, and a failure removes STAMP.
 
 It works on zones, not tiles, so it can overstate what is reachable: a warp, border or script counts wherever it is
 in its zone, though its tile may be walled off, and a map change counts wherever it is in its script file, though no
@@ -329,8 +330,13 @@ def why(result: Result, zones: list[str]) -> tuple[str, bool]:
     return "\n".join(lines), all(zone in result.reached for zone in zones)
 
 
-def run(root: Path, zones: list[str] | None = None, start: str = START, fly: bool = True) -> int:
-    """Checks the tree at root from start and prints the report, or with zones the way to each"""
+def run(root: Path, zones: list[str] | None = None, start: str = START, fly: bool = True,
+        stamp: Path | None = None) -> int:
+    """Checks the tree at root from start and prints the report, or with zones the way to each. With a stamp, as the
+    build runs it, a pass writes the stamp and prints nothing, and a failure removes it, so that the ROM is not built
+    until every zone is reached or listed again"""
+    if stamp:
+        stamp.unlink(missing_ok=True)
     try:
         result = check(root, start, fly)
     except DataError as error:
@@ -340,8 +346,15 @@ def run(root: Path, zones: list[str] | None = None, start: str = START, fly: boo
         text, reached = why(result, zones)
         print(text)
         return 0 if reached else 1
-    print(report(result))
-    return 1 if result.unreachable or result.listed_but_reached or result.unread or result.list_problems else 0
+    failed = bool(result.unreachable or result.listed_but_reached or result.unread or result.list_problems)
+    if failed or not stamp:
+        print(report(result))
+    if failed:
+        return 1
+    if stamp:
+        stamp.parent.mkdir(parents=True, exist_ok=True)
+        stamp.touch()
+    return 0
 
 
 def main():
@@ -351,8 +364,10 @@ def main():
     parser.add_argument("--from", dest="start", default=START, metavar="ZONE",
                         help=f"the zone to start from, {START}, where a new game starts, by default")
     parser.add_argument("--no-fly", dest="fly", action="store_false", help="leave Fly out, to check another way")
+    parser.add_argument("--stamp", type=Path, help="the file to write when every zone is reached or listed, as the "
+                                                   "build does, which prints nothing then")
     args = parser.parse_args()
-    sys.exit(run(args.root, args.why, args.start, args.fly))
+    sys.exit(run(args.root, args.why, args.start, args.fly, args.stamp))
 
 
 if __name__ == "__main__":
