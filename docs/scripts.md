@@ -406,6 +406,14 @@ in and gives the player control. The outcome is written before the last map chan
 over and never starts it again. `tools/gauntlet/test_recruitment_scene.py` plays a new game on the built data, every
 way through, and checks that it ends so.
 
+The scene plays at night whatever the console's clock says. While the work says it is to be played, the field's
+lighting, its lens flare and the props that change with the time of day (Aspertia City's sky) follow 23:00 instead of
+the clock (`src/gauntlet/gauntlet_night.c`, asked by `// Gauntlet:` hooks in `field/map/map.c` and
+`field/map/map_build_model.c`); nothing else that reads the time of day changes. The lighting follows the work on every
+frame, so the city's part writes the outcome only once the screen is black, or the player would see the city turn to
+day. `tools/gauntlet/test_recruitment_night.py` checks that the hour is night in every season and lights the house and
+the city as at midnight.
+
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes
 follow. `FieldScript_CreateVM` asks `GauntletScript_HasEntry` (`src/gauntlet/gauntlet_script.c`) first, which walks

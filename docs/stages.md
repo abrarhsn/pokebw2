@@ -53,7 +53,8 @@ runs it and what it tested, and the tickets beside it say how each was kept. In 
 - **Thin hooks in the game's C**, each marked `// Gauntlet:`, where the data alone could not keep a way open: a script
   that a file does not have runs nothing (`src/gauntlet/gauntlet_script.c`); Caitlin's room skips her missing actor;
   Unity Tower's floor select opens every floor; Opelucid's gym tiers need only their buttons; the Abyssal Ruins' step
-  limit and the Flash and Strength offers at their old walls are off (`src/gauntlet/gauntlet_abyssal_ruins.c`); and
+  limit and the Flash and Strength offers at their old walls are off (`src/gauntlet/gauntlet_abyssal_ruins.c`); the
+  field shows night while the Recruitment scene is to be played (`src/gauntlet/gauntlet_night.c`); and
   `SetBGEntityLocation`'s off-by-one is fixed in every build, since Join Avenue has no background events.
 
 The Abyssal Ruins' two engine rules were switched off by the user on 2026-12-01 (ticket 15 of the blank canvas for

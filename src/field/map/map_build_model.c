@@ -7,6 +7,7 @@
 #include "field/map/map_attribute.h"
 #include "field/map/map_build_model.h"
 #include "field/map/map_g3d_mapper.h"
+#include "gauntlet/gauntlet_night.h"
 #include "gfl/archive/archive_arc_tool.h"
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_gf_standard.h"
@@ -373,7 +374,8 @@ void FieldPropRTCState_Init(FieldPropRTCState *state, u8 season) {
 
 void FieldPropRTCState_Update(FieldPropRTCState *state) {
     state->previousDayPeriod = state->dayPeriod;
-    state->dayPeriod = GetRealTimeDayPeriod(state->season);
+    // Gauntlet: the period of the day that the field shows, night while the Recruitment scene plays
+    state->dayPeriod = GauntletNight_DayPeriod(state->season, GetRealTimeDayPeriod(state->season));
     state->dayPartChanged = state->dayPeriod != state->previousDayPeriod;
     state->playAnimIndex = FIELD_PROP_ANIM_IDX_FOR_DAY_PART[state->dayPeriod];
 }
