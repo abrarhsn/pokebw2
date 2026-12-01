@@ -160,3 +160,22 @@ cells have none. Both zones are on `res/gauntlet/out_of_reach.json`, each in a g
 10 closed by its collision, the Day Care's door closed by the no EXP work), and the check prints `Every zone can be
 reached or is on the out-of-reach list (615 zones: 476 reached, 139 listed)`. Two tests on made-up trees cover the
 filler border and the Day Care's warp. `docs/stages.md` and the spec's open item say the same.
+
+**Boxes outside the emulator sections that only the emulator can tick.** Some tickets' boxes above their "For the user
+to confirm in the emulator" sections ask for behaviour that tools cannot show, so they stay open for the user's play:
+- Ticket 01's first: starting entry N of a file with fewer than N entries runs nothing and the event ends normally.
+  The tests compile the check and run it on made-up and built files, but the event's ending is seen only in the game.
+- Ticket 11's three: every ride of Castelia's gym carries the player, every car of Nimbasa's roller coaster rides to
+  its stop and the four switches change the track, and leaving and entering either gym again leaves the rides working.
+- Ticket 13's first three: Icirrus's three switches flip, Opelucid's statue steps, button and starting pose work, and
+  Mistralton's cannons fire, each gym crossed to its far end.
+
+**Known and left as they are.**
+- Caitlin's room: besides `GimmickCaitlin_ShowSavedState`, which is guarded (ticket 10), three functions take actor 0
+  and would write through the null pointer `FindFieldActor` returns now that the rooms' NPCs are gone:
+  `CallShauntalRoomChangeEvent`, `CallMarshalPlatformEvent` and `DropCaitlinActor`. Only scripts call them, and no
+  Gauntlet script does, so they are not guarded. A stage that brings the rooms' events back must guard them or put an
+  actor 0 there.
+- `docs/scripts.md`'s correction of `VMJumpIf CMP_STACK` (it jumps when the comparison is FALSE, ticket 07) is on this
+  branch only. `main`'s copy still says TRUE, so the two diverge on that line until `main` gets the correction; a merge
+  of `main` that touches the paragraph needs this branch's side kept.
