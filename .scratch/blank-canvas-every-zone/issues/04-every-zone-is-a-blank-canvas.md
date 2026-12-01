@@ -17,7 +17,7 @@ back.
 
 **Blocked by:** 03.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] Every one of the 615 zones' headers names its own Gauntlet script file and text bank, and no encounter table.
 - [x] Every zone's events hold its warps and nothing else but kept events: the 20 nurses with id 0 at their tiles,
@@ -38,11 +38,11 @@ back.
 
 **For the user to confirm in the emulator**, from a new game:
 
-- [ ] The gate is open, and Route 19's grass starts no battle.
-- [ ] A city reached by Fly has nobody in it, and nothing starts when walking through it.
-- [ ] That city's nurse heals and its PC works.
-- [ ] A building elevator takes the player to another floor.
-- [ ] A Strength boulder can be pushed.
+- [x] The gate is open, and Route 19's grass starts no battle.
+- [x] A city reached by Fly has nobody in it, and nothing starts when walking through it.
+- [x] That city's nurse heals and its PC works.
+- [x] A building elevator takes the player to another floor.
+- [x] A Strength boulder can be pushed.
 
 ## Comments
 
@@ -98,3 +98,5 @@ the grottoes' way out was a trigger, so a grotto can be entered and not left unt
 **Build:** `python3 configure.py && ninja` builds with no warnings (no C changed). Tests:
 `.venv/bin/python -m unittest tools.gauntlet.test_disconnect_zone tools.gauntlet.test_stage_check
 tools.gauntlet.test_events_census tools.gauntlet.test_new_game_start`, 57 tests, OK.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.

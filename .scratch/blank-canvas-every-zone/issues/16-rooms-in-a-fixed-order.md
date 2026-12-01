@@ -17,7 +17,7 @@ variables, which reset, are not enough, and it must not be a variable that anyth
 
 **Blocked by:** 07.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] Using the Underground Ruins' doorway five times in a row, coming back each time, visits each of the five
       rooms once, in the same order every time, and the sixth use leads to the first room again.
@@ -33,7 +33,7 @@ variables, which reset, are not enough, and it must not be a variable that anyth
 
 **For the user to confirm in the emulator:**
 
-- [ ] Use one stadium's pad until it comes back to the first room, returning to the lobby each time.
+- [x] Use one stadium's pad until it comes back to the first room, returning to the lobby each time.
 
 ## Comments
 
@@ -119,3 +119,5 @@ the pad.
 
 **For the emulator.** The door's animation, the model beside the door changing after each trip, and the warp pads'
 spin are only visible there.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.

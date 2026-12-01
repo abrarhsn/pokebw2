@@ -18,7 +18,7 @@
 
 **Blocked by:** 07.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] Each of Clay Tunnel's six workers carries the player to the other end of its ride, and a worker is waiting at
       the end the player arrives at, so that every ride can be taken back.
@@ -33,8 +33,8 @@
 
 **For the user to confirm in the emulator:**
 
-- [ ] One mine cart ride there and back.
-- [ ] One Hidden Grotto entered and left.
+- [x] One mine cart ride there and back.
+- [x] One Hidden Grotto entered and left.
 
 ## Comments
 
@@ -97,3 +97,5 @@ Giant Chasm, the grotto leads back to its entrances (it led nowhere before), and
 in `gauntlet_clay_tunnel.s`. The tool can't see the rides inside Clay Tunnel 3, nor which worker stands: that, the
 quicksand's landing and the grotto's way out are the emulator's to confirm. 95 Gauntlet tool tests pass, and the ROM
 builds.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.

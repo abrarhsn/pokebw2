@@ -2,8 +2,8 @@
 
 Status: ready-for-human
 
-Built on 2026-12-01, with the code review's fixes. Tickets 03 and 06 are resolved; the emulator checks of the other
-fifteen are left for the user, and ticket 17's comments list them all.
+Built on 2026-12-01, with the code review's fixes, and confirmed by the user in the emulator the same day. Every
+ticket is resolved but 01.
 
 Agreed with the user on 2026-11-30, in a grilling session. It extends `.scratch/blank-canvas/`, which made Stage 1,
 Aspertia, a blank canvas, to every zone of the game. Terms are those of `GLOSSARY.md`, which the user asked to leave

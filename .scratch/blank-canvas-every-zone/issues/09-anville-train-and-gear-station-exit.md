@@ -18,7 +18,7 @@ reach.
 
 **Blocked by:** 07.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] Walking to Gear Station's exit takes the player back to Nimbasa City, in control, on a new save.
 - [x] The Anville platform's agent asks one question in Gauntlet's words and takes the player to Anville Town.
@@ -31,8 +31,8 @@ reach.
 
 **For the user to confirm in the emulator:**
 
-- [ ] Gear Station can be entered from Nimbasa City and left again.
-- [ ] The train runs to Anville Town and back.
+- [x] Gear Station can be entered from Nimbasa City and left again.
+- [x] The train runs to Anville Town and back.
 
 ## Comments
 
@@ -134,3 +134,5 @@ Vanilla's map script walked the player ten steps along the way in, of its eleven
 concourse with `PlayerSetRailPosition 2, 0, 1`, line 2 at `POINT_START`'s end: the jump across those two tiles. Without
 it the player would be stuck on the way in, so `GauntletGearStation_Init_WalkIn` and
 `GauntletNimbasaCity_Init_GearStationWalkIn` stay.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.

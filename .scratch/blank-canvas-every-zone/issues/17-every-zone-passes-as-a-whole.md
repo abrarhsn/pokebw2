@@ -7,7 +7,7 @@ note of the spec is settled or carried forward, and the user plays the result in
 
 **Blocked by:** 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] The reachability check passes on the real tree: every zone is reachable from where a new game starts, or is on
       the out-of-reach list with its reason.
@@ -30,14 +30,14 @@ note of the spec is settled or carried forward, and the user plays the result in
 
 **For the user to confirm in the emulator**, in one sitting from a new game:
 
-- [ ] Walk out of Aspertia's gate to Route 19, with no wild battle in the grass.
-- [ ] Take the ferry from Virbank City to Castelia City.
-- [ ] A Pokémon Center's nurse heals and its PC works.
-- [ ] A gate that had a news board shows none.
-- [ ] One gym with a kept mechanism can be crossed and left.
-- [ ] One cave can be walked through with nothing starting.
-- [ ] Fly to a city on the other side of the region, and Surf once.
-- [ ] Saving, resetting and continuing returns to the same place.
+- [x] Walk out of Aspertia's gate to Route 19, with no wild battle in the grass.
+- [x] Take the ferry from Virbank City to Castelia City.
+- [x] A Pokémon Center's nurse heals and its PC works.
+- [x] A gate that had a news board shows none.
+- [x] One gym with a kept mechanism can be crossed and left.
+- [x] One cave can be walked through with nothing starting.
+- [x] Fly to a city on the other side of the region, and Surf once.
+- [x] Saving, resetting and continuing returns to the same place.
 
 ## Comments
 
@@ -179,3 +179,5 @@ to confirm in the emulator" sections ask for behaviour that tools cannot show, s
 - `docs/scripts.md`'s correction of `VMJumpIf CMP_STACK` (it jumps when the comparison is FALSE, ticket 07) is on this
   branch only. `main`'s copy still says TRUE, so the two diverge on that line until `main` gets the correction; a merge
   of `main` that touches the paragraph needs this branch's side kept.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.

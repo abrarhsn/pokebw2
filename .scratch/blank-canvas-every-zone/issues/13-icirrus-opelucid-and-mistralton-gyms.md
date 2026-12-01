@@ -20,12 +20,12 @@ scripts, the events and the commands.
 
 **Blocked by:** 07.
 
-**Status:** ready-for-human
+**Status:** resolved
 
-- [ ] In Icirrus's gym each of the three switches flips, and the player can reach the far end.
-- [ ] In Opelucid's gym every statue step moves the statue, the button works, the statue starts in the right pose,
+- [x] In Icirrus's gym each of the three switches flips, and the player can reach the far end.
+- [x] In Opelucid's gym every statue step moves the statue, the button works, the statue starts in the right pose,
       and the player can reach the far end and come back.
-- [ ] In Mistralton's gym every cannon fires, and the player can reach the far end.
+- [x] In Mistralton's gym every cannon fires, and the player can reach the far end.
 - [x] Whether Mistralton's later cannons need a script, and whether Nimbasa's walkway needs its triggers, is written
       in this ticket's comments with what was done about each.
 - [x] No NPC appears and no battle starts in any of the four gyms.
@@ -34,7 +34,7 @@ scripts, the events and the commands.
 
 **For the user to confirm in the emulator:**
 
-- [ ] Cross one of the three gyms to its far end and come back to the door.
+- [x] Cross one of the three gyms to its far end and come back to the door.
 
 ## Comments
 
@@ -129,3 +129,5 @@ the work to 1. The first button's work is still set to 1 unless it is 2, so its 
 it, and the first trigger set is armed once it has been. Built, the reset entry starts `GimmickResetOpelucid` and then
 the work sets, with no `TrainerFlagSet`. compile_all builds all 1,793 files of b2_us with no warning, the style check
 and clang-format pass on the C file, the stage check passes, and the tests pass.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.

@@ -18,7 +18,7 @@ This waits for ticket 04 because a gate's vanilla scripts may use the board's co
 
 **Blocked by:** 04.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] None of the seventeen gates has a gimmick, and entering one draws no board.
 - [x] Join Avenue's two zones have no gimmick, and no NPC or visitor appears in them.
@@ -28,8 +28,8 @@ This waits for ticket 04 because a gate's vanilla scripts may use the board's co
 
 **For the user to confirm in the emulator:**
 
-- [ ] A gate that had a news board shows a blank wall, and can be walked through.
-- [ ] Join Avenue can be walked from end to end with nobody in it.
+- [x] A gate that had a news board shows a blank wall, and can be walked through.
+- [x] Join Avenue can be walked from end to end with nobody in it.
 
 ## Comments
 
@@ -81,3 +81,5 @@ shop slot (all of them on a new save) or to the occupant's shop. Put Gauntlet's 
 give the first eight to this function.
 
 For the user in the emulator: walking into a gate that had a board, and through Join Avenue and out by Route 4.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.

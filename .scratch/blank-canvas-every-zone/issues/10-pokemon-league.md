@@ -26,7 +26,7 @@ events and what is not yet traced.
 
 **Blocked by:** 07.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] Walking up Victory Road's last stretch takes the player into the League, in control, on a new save.
 - [x] The statue takes the player down with no condition, and the player can come back up.
@@ -42,8 +42,8 @@ events and what is not yet traced.
 
 **For the user to confirm in the emulator:**
 
-- [ ] Fly to the Pokémon League, take the statue down and come back up.
-- [ ] Enter one Elite Four room, cross it and leave by its pad.
+- [x] Fly to the Pokémon League, take the statue down and come back up.
+- [x] Enter one Elite Four room, cross it and leave by its pad.
 
 ## Comments
 
@@ -146,3 +146,5 @@ still serve as the arrival points of Victory Road 25's warps 3 to 5 into this zo
 off the map. So moving them would change nothing a player can reach, and they stay. `victory_road_18.s` has the same
 version switch for its warps 2 and 3 (to Victory Road 25 and 24, behind warps 0 and 1 on the same tiles); it is not
 this ticket's, and the same reading applies.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.

@@ -19,7 +19,7 @@ to the surface.
 
 **Blocked by:** 02, 07.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] Diving above the ruins in Undella Bay takes the player inside, on a new save.
 - [x] Each of the four entrances' triggers dives the player back out to Undella Bay.
@@ -33,7 +33,7 @@ to the surface.
 
 **For the user to confirm in the emulator:**
 
-- [ ] Dive into the ruins, climb one flight of stairs and come back to the surface.
+- [x] Dive into the ruins, climb one flight of stairs and come back to the surface.
 
 ## Comments
 
@@ -157,3 +157,5 @@ The user decided all three questions as recommended.
 
 Checks: the style check and clang-format are clean on the changed C, `compile_all` compiles all 1,794 files with no
 warnings, the ROM builds, the stage check passes, and the 95 Gauntlet tool tests pass.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.

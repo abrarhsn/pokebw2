@@ -14,7 +14,7 @@ Until ticket 05 lands, flying out of Aspertia puts the player in zones that are 
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] On a new game the party's three starters know Fly, Surf, Waterfall, Strength and Dive between them.
 - [x] All 24 Fly destinations can be chosen on the town map from the first step.
@@ -25,9 +25,9 @@ Until ticket 05 lands, flying out of Aspertia puts the player in zones that are 
 
 **For the user to confirm in the emulator**, from a new game:
 
-- [ ] The party menu offers Fly, and the town map shows every destination as selectable.
-- [ ] Flying to Castelia City works.
-- [ ] Surf starts from the party menu or by facing water.
+- [x] The party menu offers Fly, and the town map shows every destination as selectable.
+- [x] Flying to Castelia City works.
+- [x] Surf starts from the party menu or by facing water.
 
 ## Comments
 
@@ -85,3 +85,5 @@ done, and the box is ticked.
   passes after (`.venv/bin/python -m unittest tools.gauntlet.test_new_game_start`). It skips without a build.
 - **The build.** `python3 configure.py && ninja` builds `build/pokeblack2_us.nds` with no warnings, and the stage
   check passes. No C changed.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.

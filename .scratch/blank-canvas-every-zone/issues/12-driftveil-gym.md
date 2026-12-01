@@ -16,7 +16,7 @@ but the gimmick turns them off for one value of a story variable: that value on 
 
 **Blocked by:** 07.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] The switch in the entrance zone takes the player down into the gym, with the lift's movement, and the player
       arrives in control.
@@ -31,7 +31,7 @@ but the gimmick turns them off for one value of a story variable: that value on 
 
 **For the user to confirm in the emulator:**
 
-- [ ] Go down into the gym, ride one elevator and one pad, and come back up to the door.
+- [x] Go down into the gym, ride one elevator and one pad, and come back up to the door.
 
 ## Comments
 
@@ -88,3 +88,5 @@ through `gauntlet_driftveil_city_gym.s:28` (24 zones left out of reach). The bui
 background events under their Gauntlet labels, with no NPC, trigger or map script in either zone. The built scripts
 read back with the reserved arrivals' numbers and the map changes' zones and positions above, and both messages are
 defined in the built text headers.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.

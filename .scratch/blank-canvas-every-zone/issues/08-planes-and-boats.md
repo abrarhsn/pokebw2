@@ -19,7 +19,7 @@ with the user.
 
 **Blocked by:** 07.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] The cargo plane flies from Mistralton to Lentimas and back on a new save, with no story condition.
 - [x] The cargo plane flies from Mistralton to the Nature Preserve and back, with no item needed.
@@ -35,7 +35,7 @@ with the user.
 
 **For the user to confirm in the emulator:**
 
-- [ ] One plane trip and one boat trip, there and back.
+- [x] One plane trip and one boat trip, there and back.
 
 ## Comments
 
@@ -128,3 +128,5 @@ lists both attendants under their Gauntlet labels. The built binaries hold `Unit
 `#define` exists. The reachability check no longer lists `ZONE_UNITY_TOWER_3`, and `--no-fly` finds the elevator both
 ways. Not seen: the floor select's list with every floor open, the door animation and the ride. Those are for the
 emulator.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.

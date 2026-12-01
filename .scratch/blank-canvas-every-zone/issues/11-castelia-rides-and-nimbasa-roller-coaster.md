@@ -22,23 +22,23 @@ each numbered entry does.
 
 **Blocked by:** 01, 07.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] Each Gauntlet script file has a Gauntlet script at every number its gimmick starts, and a comment at the top
       of the file says which numbers are fixed and why.
-- [ ] In Castelia's gym every ride carries the player, including the rides into the second zone and back.
-- [ ] In Nimbasa's roller coaster zone every car can be boarded and ridden to its stop, and the four switches change
+- [x] In Castelia's gym every ride carries the player, including the rides into the second zone and back.
+- [x] In Nimbasa's roller coaster zone every car can be boarded and ridden to its stop, and the four switches change
       the track.
 - [x] No NPC appears and no battle starts in either gym.
-- [ ] Leaving and entering either gym again leaves the rides working.
+- [x] Leaving and entering either gym again leaves the rides working.
 - [x] Every script and message is Gauntlet's, and the stage check passes.
 - [x] The reachability tool no longer lists Castelia's second gym zone.
 - [x] The branch builds.
 
 **For the user to confirm in the emulator:**
 
-- [ ] Cross Castelia's gym to its last room and come back to the door.
-- [ ] Ride Nimbasa's roller coaster to the far platform and come back.
+- [x] Cross Castelia's gym to its last room and come back to the door.
+- [x] Ride Nimbasa's roller coaster to the far platform and come back.
 
 ## Comments
 
@@ -113,3 +113,5 @@ emulator shows. The boxes for the rides, the switches and re-entering are left f
 places, none of them this ticket's, 0 map changes not read). `--why ZONE_CASTELIA_CITY_GYM_2` reaches it by the gym's
 `MapChangeCore` (`gauntlet_castelia_city_gym.s:72`), also with `--from ZONE_CASTELIA_CITY_GYM --no-fly`.
 `ZONE_NIMBASA_CITY_17` is reached by its warp.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.

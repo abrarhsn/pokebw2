@@ -18,7 +18,7 @@ like without it, and raised with the user if it is not obvious.
 
 **Blocked by:** 04.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] An attendant stands at Virbank's pier and at Castelia's on a new save.
 - [x] Each asks one yes or no question in Gauntlet's words, and No leaves the player where they are.
@@ -32,8 +32,8 @@ like without it, and raised with the user if it is not obvious.
 
 **For the user to confirm in the emulator:**
 
-- [ ] The ferry runs from Virbank to Castelia and back.
-- [ ] Refusing does nothing, and nobody else is at either pier.
+- [x] The ferry runs from Virbank to Castelia and back.
+- [x] Refusing does nothing, and nobody else is at either pier.
 
 ## Comments
 
@@ -85,3 +85,5 @@ the ferry as its example, and the new rule. It also corrects one line: `VMJumpIf
 is FALSE (`ScriptCommand_Vm_VMJumpIf` jumps when the popped value is not 1), as `constants/field_script.h` already
 said. The document had it the other way round. That line is shared with `main`, where it is also wrong.
 `docs/stages.md`'s description of the stage check names the new rule.
+
+**2026-12-01, user.** Confirmed in the emulator: every check above holds.
