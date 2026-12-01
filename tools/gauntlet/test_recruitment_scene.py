@@ -1,0 +1,292 @@
+"""The Recruitment scene, read back from the built ROM's scripts and events: a new game leaves the scene to be played,
+the player's house starts it on that state and on no other, and every way through the scene's scripts, across both of
+its map changes, ends back in the house with the scene played, its outcome recorded and none of its actors left. It
+needs a build (`ninja`) and skips without one.
+
+    .venv/bin/python -m unittest tools.gauntlet.test_recruitment_scene
+
+The test plays a new game on the built data (`NewGame`): the new game's setup script, then the field of the zone
+where a new game starts, which runs a reserved script first and otherwise the zone's map script condition that holds
+(`CheckReserveEventScriptCall`, field/map/map_event.c), until the field is left to the player. A script is followed
+along every way it can go: a yes or no question both ways, and a comparison both ways unless the walk knows the
+variable. Saved works start at 0, as on a new save, and a script's own variables are unknown until it sets them.
+"""
+import struct
+import unittest
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+from tools.data.datajson import value
+from tools.data.event_data import events_json
+from tools.data.gen_constants import load, ordered_names
+from tools.data.narc import read_narc
+from tools.gauntlet.reachability_check import START
+from tools.script.field_script import ScriptFile, load_commands, script_header
+
+ROOT = Path(__file__).resolve().parents[2]
+BUILD = ROOT / "build/b2_us"
+NEW_GAME = BUILD / "res/field/scripts/global_new_game.bin"
+ZONE_HEADERS = BUILD / "files/a/0/1/2"
+SCRIPTS = BUILD / "files/a/0/5/6"
+EVENTS = BUILD / "files/a/1/2/6"
+# A zone header's size, and where it holds its script file and its events file
+ZONE_SIZE = 48
+ZONE_SCRIPTS = 6
+ZONE_EVENTS = 0x16
+
+HOUSE = "ZONE_ASPERTIA_CITY_2"
+CITY = "ZONE_ASPERTIA_CITY"
+SCENE = "EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE"
+# The scene's four states, as the spec has them. A save from before the scene existed has the work at 0
+NOT_IN_PLAY = 0
+TO_BE_PLAYED = 1
+WENT_WILLINGLY = 2
+TAKEN_BY_FORCE = 3
+OUTCOMES = {WENT_WILLINGLY, TAKEN_BY_FORCE}
+# YesNoWindow's answers, and the outcome each records
+YES = 0
+NO = 1
+OUTCOME_OF_ANSWER = {YES: WENT_WILLINGLY, NO: TAKEN_BY_FORCE}
+
+# The variables from which a script's own begin, which the walk doesn't know until the script sets them
+LOCAL_VARS_START = 0x8000
+# The comparisons of VMJumpIf and VMCallIf (constants/field_script.h), by the result of a comparison they accept
+COMPARISONS = {0: {"lt"}, 1: {"eq"}, 2: {"gt"}, 3: {"lt", "eq"}, 4: {"gt", "eq"}, 5: {"lt", "gt"}}
+# How far one way through may go before the walk calls it endless
+MAX_STEPS = 20000
+MAX_SCRIPTS = 16
+
+
+@dataclass(frozen=True)
+class Play:
+    """Where one way through a new game has got to"""
+    zone: str
+    works: tuple = ()  # (variable, value) pairs, the saved ones and the script's own
+    flags: frozenset = frozenset()
+    reserved: int | None = None
+    # The zones the player has been in, the scripts the field has started, and the answers given, in order
+    zones: tuple = ()
+    scripts: tuple = ()
+    answers: tuple = ()
+
+    def work(self, var: int) -> int | None:
+        found = dict(self.works)
+        if var in found:
+            return found[var]
+        return None if var >= LOCAL_VARS_START else 0
+
+    def with_work(self, var: int, number: int | None) -> "Play":
+        works = {**dict(self.works), var: number}
+        return replace(self, works=tuple(sorted((k, v) for k, v in works.items() if v is not None)))
+
+
+@dataclass
+class Thread:
+    """A script running: its file, where it is, its calls and the last comparison's result"""
+    file: str
+    pc: int
+    stack: tuple = ()
+    comparison: str | None = None
+    steps: int = 0
+
+
+class NewGame:
+    def __init__(self):
+        base, _, _, _ = load_commands()
+        self.commands = base
+        self.zones = ordered_names("zones")
+        (headers,) = read_narc(ZONE_HEADERS.read_bytes())
+        self.headers = headers
+        self.script_archive = read_narc(SCRIPTS.read_bytes())
+        self.event_archive = read_narc(EVENTS.read_bytes())
+        self.script_files = {number: name for name, number in load("field_scripts").items()}
+        self.files: dict[str, tuple[ScriptFile, list[int]]] = {}
+        self.add_file("SCRIPTS_GLOBAL_NEW_GAME", NEW_GAME.read_bytes())
+
+    def add_file(self, name: str, data: bytes):
+        entries, _, _ = script_header(data)
+        self.files[name] = (ScriptFile(data, self.commands, None), entries)
+
+    def header(self, zone: str, offset: int) -> int:
+        return struct.unpack_from("<H", self.headers, ZONE_SIZE * self.zones.index(zone) + offset)[0]
+
+    def zone_script_file(self, zone: str) -> str:
+        number = self.header(zone, ZONE_SCRIPTS)
+        name = self.script_files[number]
+        if name not in self.files:
+            self.add_file(name, self.script_archive[number])
+        return name
+
+    def events(self, zone: str) -> dict:
+        return events_json(self.event_archive[self.header(zone, ZONE_EVENTS)])
+
+    def conditions(self, zone: str) -> list[tuple[int, int, int]]:
+        """The zone's map script conditions: (variable, value, script ID)"""
+        return [(value(condition["var"], zone), condition["value"], condition["script"])
+                for script in self.events(zone)["init_scripts"] if script["type"] == 1
+                for condition in script["conditions"]]
+
+    # Playing
+
+    def setup(self) -> list[Play]:
+        """Every way the new game's setup can leave the save, before the first field"""
+        return self.run(Play(zone=START, zones=(START,)), Thread("SCRIPTS_GLOBAL_NEW_GAME",
+                                                                 self.files["SCRIPTS_GLOBAL_NEW_GAME"][1][0]))
+
+    def play(self) -> list[Play]:
+        """Every way a new game can go, up to where the field is left to the player"""
+        return [end for play in self.setup() for end in self.field(play)]
+
+    def field(self, play: Play) -> list[Play]:
+        """Every way the field can go from here, until no script starts"""
+        if len(play.scripts) > MAX_SCRIPTS:
+            raise AssertionError(f"scripts start one after another without end: {play.scripts}")
+        file = self.zone_script_file(play.zone)
+        if play.reserved is not None:
+            script = play.reserved
+            play = replace(play, reserved=None)
+        else:
+            script = next((script for var, number, script in self.conditions(play.zone)
+                           if play.work(var) == number), None)
+            if script is None:
+                return [play]
+        entries = self.files[file][1]
+        if not 1 <= script <= len(entries):
+            raise AssertionError(f"{play.zone} starts script {script}, which {file} doesn't have")
+        play = replace(play, scripts=(*play.scripts, (play.zone, script)))
+        return [end for ended in self.run(play, Thread(file, entries[script - 1])) for end in self.field(ended)]
+
+    def run(self, play: Play, thread: Thread) -> list[Play]:
+        """Every way a script can end, each with what it left"""
+        ends = []
+        pending = [(play, thread)]
+        while pending:
+            play, thread = pending.pop()
+            script = self.files[thread.file][0]
+            while True:
+                thread.steps += 1
+                if thread.steps > MAX_STEPS:
+                    raise AssertionError(f"a script of {thread.file} runs without end")
+                decoded = script.decode(thread.pc)
+                if decoded is None:
+                    raise AssertionError(f"{thread.file} has no command at {thread.pc:#x}")
+                command, args, end = decoded
+                name = command.name
+                thread.pc = end
+                if name in ("VMHalt", "RTEndGlobal"):
+                    ends.append(play)
+                    break
+                if name == "VMReturn":
+                    thread.pc, thread.stack = thread.stack[-1], thread.stack[:-1]
+                elif name == "VMCall":
+                    thread.pc, thread.stack = args[0], (*thread.stack, end)
+                elif name == "VMJump":
+                    thread.pc = args[0]
+                elif name in ("VMJumpIf", "VMCallIf"):
+                    taken = self.branch(thread.comparison, args[0])
+                    if taken is None:
+                        other = replace(thread)
+                        pending.append((play, other))
+                        taken = True
+                    if taken:
+                        if name == "VMCallIf":
+                            thread.stack = (*thread.stack, end)
+                        thread.pc = args[1]
+                elif name == "WorkSetConst":
+                    play = play.with_work(args[0], args[1])
+                elif name == "WorkCmpConst":
+                    known = play.work(args[0])
+                    thread.comparison = None if known is None else (
+                        "lt" if known < args[1] else "eq" if known == args[1] else "gt")
+                elif name in ("WorkSet", "WorkAdd"):
+                    if args[0] < LOCAL_VARS_START:
+                        raise AssertionError(f"the walk doesn't follow {name} on a saved work, in {thread.file}")
+                    play = play.with_work(args[0], None)
+                elif name == "YesNoWindow":
+                    pending.append((replace(play, answers=(*play.answers, NO)).with_work(args[0], NO),
+                                    replace(thread)))
+                    play = replace(play, answers=(*play.answers, YES)).with_work(args[0], YES)
+                elif name == "FlagSet":
+                    play = replace(play, flags=play.flags | {args[0]})
+                elif name == "FlagReset":
+                    play = replace(play, flags=play.flags - {args[0]})
+                elif name == "RTReserveScript":
+                    play = replace(play, reserved=args[0])
+                elif name.startswith("MapChange"):
+                    zone = self.zones[args[0]]
+                    play = replace(play, zone=zone, zones=(*play.zones, zone))
+                elif name in ("RTCallGlobal", "RTCall"):
+                    raise AssertionError(f"the walk doesn't follow {name}, in {thread.file}")
+        return ends
+
+    @staticmethod
+    def branch(comparison: str | None, condition: int) -> bool | None:
+        if comparison is None or condition not in COMPARISONS:
+            return None
+        return comparison in COMPARISONS[condition]
+
+
+@unittest.skipUnless(NEW_GAME.exists() and EVENTS.exists() and SCRIPTS.exists(), "needs a build of the Black 2 ROM")
+class RecruitmentScene(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.game = NewGame()
+        cls.scene = value(SCENE, "the test")
+        cls.ends = cls.game.play()
+
+    def test_a_new_game_starts_in_the_house(self):
+        self.assertEqual(START, HOUSE)
+
+    def test_a_new_game_leaves_the_scene_to_be_played(self):
+        for play in self.game.setup():
+            self.assertEqual(play.work(self.scene), TO_BE_PLAYED)
+
+    def test_the_house_starts_the_scene_on_its_state_alone(self):
+        on_scene = [(zone, number) for zone in (HOUSE, CITY)
+                    for var, number, _ in self.game.conditions(zone) if var == self.scene]
+        self.assertEqual(on_scene, [(HOUSE, TO_BE_PLAYED)])
+        for state in (NOT_IN_PLAY, WENT_WILLINGLY, TAKEN_BY_FORCE):
+            for zone in (HOUSE, CITY):
+                with self.subTest(state=state, zone=zone):
+                    play = Play(zone=zone).with_work(self.scene, state)
+                    self.assertEqual(self.game.field(play), [play], "no script starts")
+
+    def test_a_new_game_begins_with_the_scene(self):
+        scene_script = next(script for var, number, script in self.game.conditions(HOUSE)
+                            if var == self.scene and number == TO_BE_PLAYED)
+        for end in self.ends:
+            self.assertEqual(end.scripts[0], (HOUSE, scene_script))
+
+    def test_every_way_through_the_scene_ends_in_the_house_with_it_played(self):
+        self.assertTrue(self.ends)
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                self.assertEqual(end.zone, HOUSE, "the scene ends in the house")
+                self.assertIn(CITY, end.zones, "the scene goes through the city")
+                self.assertIn(end.work(self.scene), OUTCOMES)
+                self.assertIsNone(end.reserved, "no script is left reserved")
+
+    def test_an_answer_records_its_outcome(self):
+        for end in self.ends:
+            if end.answers:
+                with self.subTest(answers=end.answers):
+                    self.assertEqual(end.work(self.scene), OUTCOME_OF_ANSWER[end.answers[-1]])
+
+    def test_the_scene_leaves_none_of_its_actors(self):
+        for end in self.ends:
+            for zone in (HOUSE, CITY):
+                for npc in self.game.events(zone)["npcs"]:
+                    with self.subTest(zone=zone, npc=npc["id"], answers=end.answers):
+                        self.assertNotEqual(npc["flag"], 0, "the actor has a flag that hides it")
+                        self.assertIn(value(npc["flag"], zone), end.flags, "the actor is hidden")
+
+    def test_the_scene_does_not_start_again(self):
+        for end in self.ends:
+            for zone in (HOUSE, CITY):
+                with self.subTest(zone=zone, answers=end.answers):
+                    play = replace(end, zone=zone)
+                    self.assertEqual(self.game.field(play), [play], "no script starts")
+
+
+if __name__ == "__main__":
+    unittest.main()

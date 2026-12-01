@@ -1,0 +1,2 @@
+GauntletAspertiaCity2_Text_RecruitmentSceneHouse = (The Recruitment scene:\nthe house.)
+GauntletAspertiaCity2_Text_RecruitmentSceneBedroom = (The Recruitment scene:\nback in the bedroom.)

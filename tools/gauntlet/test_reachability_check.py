@@ -13,9 +13,9 @@ from pathlib import Path
 from tools.gauntlet import reachability_check
 from tools.gauntlet.zones import zone_stem
 
-# A made-up game: a new game starts in Aspertia City, as the real one does. Each test adds the zones it needs; a zone
-# that nothing leads to is out of reach.
-START = "ZONE_ASPERTIA_CITY"
+# A made-up game: a new game starts in the zone where the real one does, the player's house in Aspertia City. Each test
+# adds the zones it needs; a zone that nothing leads to is out of reach.
+START = reachability_check.START
 
 
 def warp(zone, number=0):
@@ -58,7 +58,7 @@ class ReachabilityTests(unittest.TestCase):
         self.assertEqual(self.unreachable(), [])
 
     def test_a_zone_across_a_border_of_the_matrix_is_reached(self):
-        # Route 1's cell is beside Aspertia's; the cave's touches only a corner of Route 1's and Lake's is past a gap,
+        # Route 1's cell is beside the start's; the cave's touches only a corner of Route 1's and Lake's is past a gap,
         # so the engine crosses into neither
         self.zone("ZONE_ROUTE_1")
         self.zone("ZONE_CAVE")
@@ -70,7 +70,7 @@ class ReachabilityTests(unittest.TestCase):
         self.assertEqual(self.unreachable(), ["ZONE_CAVE", "ZONE_LAKE"])
 
     def test_a_border_into_the_filler_map_of_trees_is_not_crossed(self):
-        # Route 10's cell is beside Aspertia's, but its map is the filler of trees, whose every tile is a wall
+        # Route 10's cell is beside the start's, but its map is the filler of trees, whose every tile is a wall
         self.zone("ZONE_ROUTE_10")
         self.write("res/field/matrices/overworld.json", {
             "maps": [["MAP_A", "MAP_MODEL_OVERWORLD_2_MAP_OUTTREE"]],
@@ -85,17 +85,17 @@ class ReachabilityTests(unittest.TestCase):
         self.assertEqual(self.unreachable(), ["ZONE_ROUTE_3_3"])
 
     def test_a_zone_a_gauntlet_script_changes_the_map_to_is_reached(self):
-        # The ferry's departure, in Aspertia's Gauntlet script file, takes the player to the dock. The vanilla script
+        # The ferry's departure, in the start's Gauntlet script file, takes the player to the dock. The vanilla script
         # file's map change to the island is out of play
         self.zone("ZONE_DOCK")
         self.zone("ZONE_ISLAND")
-        self.script("gauntlet_aspertia_city.s", "    ScriptEntry GauntletAspertiaCity_Npc_Ferry\n"
+        self.script(f"gauntlet_{zone_stem(START)}.s", "    ScriptEntry GauntletStart_Npc_Ferry\n"
                                                 "    ScriptEntriesEnd\n"
-                                                "GauntletAspertiaCity_Npc_Ferry:\n"
+                                                "GauntletStart_Npc_Ferry:\n"
                                                 "    RTReserveScript GauntletDock_Event_FadeIn\n"
                                                 "    MapChangeCore ZONE_DOCK, 6, 0, 5, 0\n"
                                                 "    VMHalt\n")
-        self.script("aspertia_city.s", "    MapChangeCore ZONE_ISLAND, 6, 0, 5, 0\n")
+        self.script(f"{zone_stem(START)}.s", "    MapChangeCore ZONE_ISLAND, 6, 0, 5, 0\n")
         self.assertEqual(self.unreachable(), ["ZONE_ISLAND"])
 
     def fly_place(self, zone, flag, shown_by=None):
@@ -103,7 +103,7 @@ class ReachabilityTests(unittest.TestCase):
                    {"zone": zone, "fly": True, "arrival_flag": flag, "shown_by": shown_by})
 
     def test_a_fly_destination_that_a_new_game_unlocks_is_reached(self):
-        # A new game arrives at the town, so it can be flown to from Aspertia. It does not arrive at the city, and the
+        # A new game arrives at the town, so it can be flown to from the start. It does not arrive at the city, and the
         # tower's place is hidden until a flag the new game does not set
         self.zone(START, place="PLACE_ASPERTIA_CITY", fly_from=True)
         for zone in ("ZONE_TOWN", "ZONE_CITY", "ZONE_TOWER"):
@@ -153,28 +153,27 @@ class ReachabilityTests(unittest.TestCase):
 
     def test_a_map_change_the_check_cannot_follow_is_reported(self):
         self.gauntlet_script(START, "MapChangeWarp 0x8000, 15, 70, 0", "ElevatorChangeMap 0x8010",
-                             "MapChangeCore ZONE_ASPERTIA_CITY, 1, 0, 1, 0")
+                             f"MapChangeCore {START}, 1, 0, 1, 0")
         result = reachability_check.check(self.root)
-        self.assertEqual(result.unread, [("res/field/scripts/gauntlet_aspertia_city.s", 2,
+        self.assertEqual(result.unread, [(f"res/field/scripts/gauntlet_{zone_stem(START)}.s", 2,
                                           "MapChangeWarp 0x8000, 15, 70, 0"),
-                                         ("res/field/scripts/gauntlet_aspertia_city.s", 3,
+                                         (f"res/field/scripts/gauntlet_{zone_stem(START)}.s", 3,
                                           "ElevatorChangeMap 0x8010")])
 
     def test_a_trip_can_be_checked_from_another_zone_and_without_fly(self):
-        # The ferry sails from Aspertia to the dock and back; the town can be flown to and has a warp to the dock. From
-        # the dock without Fly, only the way back reaches Aspertia, and nothing reaches the town
+        # The ferry sails from the start to the dock and back; the town can be flown to and has a warp to the dock.
+        # From the dock without Fly, only the way back reaches the start, and nothing reaches the town
         self.zone(START, fly_from=True)
         self.zone("ZONE_DOCK", fly_from=True)
         self.zone("ZONE_TOWN", [warp("ZONE_DOCK")])
         self.fly_place("ZONE_TOWN", "EVENT_FLAG_ARRIVED_TOWN")
         self.script("global_new_game.s", "    FlagSet EVENT_FLAG_ARRIVED_TOWN\n")
         self.gauntlet_script(START, "MapChangeCore ZONE_DOCK, 6, 0, 5, 0")
-        self.gauntlet_script("ZONE_DOCK", "MapChangeCore ZONE_ASPERTIA_CITY, 6, 0, 5, 0")
+        self.gauntlet_script("ZONE_DOCK", f"MapChangeCore {START}, 6, 0, 5, 0")
         self.assertEqual(reachability_check.check(self.root, start="ZONE_DOCK", fly=False).unreachable, ["ZONE_TOWN"])
         self.assertEqual(reachability_check.check(self.root, start="ZONE_DOCK").unreachable, [])
-        self.assertEqual(self.run_check(["ZONE_ASPERTIA_CITY"], start="ZONE_DOCK", fly=False), (0, (
-            "ZONE_ASPERTIA_CITY: ZONE_DOCK --MapChangeCore in res/field/scripts/gauntlet_dock.s:2-> "
-            "ZONE_ASPERTIA_CITY\n")))
+        self.assertEqual(self.run_check([START], start="ZONE_DOCK", fly=False), (0, (
+            f"{START}: ZONE_DOCK --MapChangeCore in res/field/scripts/gauntlet_dock.s:2-> {START}\n")))
 
     def test_a_hidden_grottos_way_out_leads_back_to_the_entrances(self):
         self.zone("ZONE_ROUTE_2", [warp(START)], bg_events=[{"script": "ExamineFlag_Global_Route2"}])
@@ -196,7 +195,7 @@ class ReachabilityTests(unittest.TestCase):
         self.zone("ZONE_TOWER", place="PLACE_TOWER")
         self.zone("ZONE_TOWER_2", place="PLACE_TOWER")
         self.zone("ZONE_CAVE", place="PLACE_CAVE")
-        self.assertEqual(self.run_check(), (1, "Out of reach from ZONE_ASPERTIA_CITY, by place:\n"
+        self.assertEqual(self.run_check(), (1, f"Out of reach from {START}, by place:\n"
                                          "PLACE_CAVE:\n"
                                          "    ZONE_CAVE\n"
                                          "PLACE_TOWER:\n"
@@ -225,7 +224,7 @@ class ReachabilityTests(unittest.TestCase):
         stamp = self.root / "build/reachability.ok"
         stamp.parent.mkdir()
         stamp.touch()
-        self.assertEqual(self.run_check(stamp=stamp), (1, "Out of reach from ZONE_ASPERTIA_CITY, by place:\n"
+        self.assertEqual(self.run_check(stamp=stamp), (1, f"Out of reach from {START}, by place:\n"
                                                          "PLACE_CAVE:\n"
                                                          "    ZONE_CAVE\n"
                                                          "1 zone out of reach in 1 place, 0 listed but reached, "
@@ -243,9 +242,9 @@ class ReachabilityTests(unittest.TestCase):
         self.script("global_new_game.s", "    FlagSet EVENT_FLAG_ARRIVED_TOWN\n")
         self.gauntlet_script("ZONE_TOWN", "MapChangeCore ZONE_ISLAND, 1, 0, 1, 0")
         self.assertEqual(self.run_check(["ZONE_ISLAND", "ZONE_PORT"]), (0, (
-            "ZONE_ISLAND: ZONE_ASPERTIA_CITY --Fly-> ZONE_TOWN "
+            f"ZONE_ISLAND: {START} --Fly-> ZONE_TOWN "
             "--MapChangeCore in res/field/scripts/gauntlet_town.s:2-> ZONE_ISLAND\n"
-            "ZONE_PORT: ZONE_ASPERTIA_CITY --warps[0]-> ZONE_PORT\n")))
+            f"ZONE_PORT: {START} --warps[0]-> ZONE_PORT\n")))
         self.assertEqual(self.run_check(["ZONE_STAGE"]),
                          (1, "ZONE_STAGE: out of reach, on the out-of-reach list: Rooms of one activity\n"))
 

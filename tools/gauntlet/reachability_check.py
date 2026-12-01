@@ -51,8 +51,8 @@ OUT_OF_REACH_SCHEMA = REPOSITORY / "res/gauntlet/out_of_reach.schema.json"
 EVENTS = Path("res/field/events")
 MATRICES = Path("res/field/matrices")
 SCRIPTS = Path("res/field/scripts")
-# Where a new game starts (LoadAspertiaCitySpawnInfo, system/zone/zone_spawn.c)
-START = "ZONE_ASPERTIA_CITY"
+# Where a new game starts, the player's house, in their bedroom (LoadAspertiaCitySpawnInfo, system/zone/zone_spawn.c)
+START = "ZONE_ASPERTIA_CITY_2"
 
 # A command that changes the map to the zone of its first argument (MapChangeCore, MapChangeWarp, MapChangeWarpPad,
 # MapChangeQuicksand, MapChangeRail, ...). One whose first argument is not a ZONE_ constant cannot be followed
