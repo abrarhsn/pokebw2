@@ -19,7 +19,7 @@ and the lens flare shows the time of day (the sky, lit windows).
 
 **Blocked by:** 02.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] With the console's clock at midday, the city is lit as at night for the whole of the scene's city part.
 - [x] The house is lit as at night during the scene, or the ticket's notes say that its lighting has no night.
