@@ -70,9 +70,10 @@ none since ticket 04. The function's bound was `entityCount >= index`, the origi
 passed with a count of 0 and wrote into the first record after the empty list, `warps[0]`, the exit to `ZONE_ROUTE_4`:
 on a new save its x, z, width and height became 0 in memory. Story 39 of the spec (the game never corrupts itself)
 puts it in scope, so `SetBGEntityLocation` (`field/event/event_data_system.c`) now checks `index < entityCount` in every
-build, a `// Gauntlet:` change marked `// BUG:` with the original kept under `#else`. Its only other caller is the
-script command that moves a background event, which only Gauntlet scripts can run now. With the fix, Join Avenue's
-warps stay as built.
+build, a plain `// Gauntlet:` hook whose comment quotes the original condition (first written as a `// BUG:` with
+`#if 1` and the original under `#else`; the user chose the plain hook in the code review, 2026-12-01). Its only other
+caller is the script command that moves a background event, which only Gauntlet scripts can run now. With the fix, Join
+Avenue's warps stay as built.
 
 For whoever builds a stage in Join Avenue: the fix only stops the write past the list. A stage that gives
 `join_avenue.json` background events still has events 0 to 7 moved each time the zone loads, to (0, 0) for an empty
