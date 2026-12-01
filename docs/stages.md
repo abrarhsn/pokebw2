@@ -87,7 +87,9 @@ use; and the story's flags and variables, which nothing in a blank canvas reads.
    calls to `EventScriptCall_Create`, `_Start`, `_Replace` and `FieldScript_Run` that pass a zone's own number. Ticket
    06 of `.scratch/blank-canvas/` lists every such call there was on 2026-11-30, with the zone each runs in. Each one
    that can run from inside the stage must be removed, as ticket 02 removed the new game's two, or be given a Gauntlet
-   entry at that position.
+   entry at that position. A kept gimmick's numbers go in the stage check's `STARTED_BY_NUMBER`, which then holds the
+   zone's Gauntlet script file to them, as it does for Castelia's gym rides and Nimbasa's roller coaster: their files
+   pad with entries where needed, and a comment at the top of each says which numbers are fixed.
 
 6. **Check the borders on foot.** The engine changes zones across a border of the map matrix
    (`res/field/matrices/`) without a warp, and the stage check sees only warps. For an outdoor zone, find its chunks
@@ -108,7 +110,9 @@ from being closed but for its exit. For every zone of the game: a header naming 
 the zone's Gauntlet ones, a header naming an encounter table, an event running a script that is neither an entry
 of the zone's `gauntlet_<zone>.s` nor an allowed global script, and a departure of `gauntlet_<zone>.s` whose reserved
 arrival is no entry of the Gauntlet script file of the zone its map change leads to ([Scripts](scripts.md) has the
-pattern for a trip). For a stage's zones: a zone that does not exist or is
+pattern for a trip), and a zone whose gimmick starts its scripts by number, listed with those numbers in the check's
+`STARTED_BY_NUMBER` (Castelia's gym, its second zone and Nimbasa's roller coaster), whose Gauntlet script file has no
+entry at one of them. For a stage's zones: a zone that does not exist or is
 in two stages, a warp out of the stage that is not its exit, and an exit that does not lead out. And an allowed global
 script that is no entry of a `global_*.s` file. A stage's zones come first, under the stage's name, then every other
 zone under "Outside any stage". It exits with 1 when it lists anything.
