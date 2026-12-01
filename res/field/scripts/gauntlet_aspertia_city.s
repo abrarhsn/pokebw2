@@ -96,11 +96,46 @@ GauntletAspertiaCity_Event_RecruitmentScene:
     RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY
     VMJump GauntletAspertiaCity_RecruitmentScene_End
 
-// The refusal, a plain fade for now, where the men's Machamp will carry the player and the Musharna off
+// The refusal: each man sends out a Machamp (227 and 228, created by the script like the scene's other actors), which
+// appear on the tiles left and right of the player, (35, 709) and (37, 709). The ball's opening sound is the one the
+// field's own Poké Ball effects play (SpecialPokemonEvent_Appear), played by SEPlay as any other sound effect. The
+// player looks from one Machamp to the other and jumps, then the Machamp carry the player and the Musharna off
 GauntletAspertiaCity_RecruitmentScene_Refuse:
+    // "...That's a shame.{be01}\nI wanted this to be pleasant.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_ThatsAShame, 225, 0, 0
+    MessageWindowCloseAll
+    // "We weren't really asking.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletAspertiaCity_Text_NotReallyAsking, 226, 0, 0
+    MessageWindowCloseAll
+    VMSleep 15
+    // The first man's Machamp, at the player's left
+    SEPlay SEQ_SE_BOWA2
+    ActorNew 35, 709, DIR_RIGHT, 227, OBJ_CODE_POKEMON_MACHAMP, MOVE_CODE_NONE
+    PVPlay SPECIES_MACHAMP, 0
+    PVWait
+    VMSleep 10
+    // The second man's, at the player's right
+    SEPlay SEQ_SE_BOWA2
+    ActorNew 37, 709, DIR_LEFT, 228, OBJ_CODE_POKEMON_MACHAMP, MOVE_CODE_NONE
+    PVPlay SPECIES_MACHAMP, 0
+    PVWait
+    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_5
+    ActorCommandWait
+    VMSleep 15
+    // The Machamp carry the player off backwards, the player's feet still, and the Musharna with them, crying, down
+    // the way the men came, behind the men; the screen and the music fade while they move
+    PVPlay SPECIES_MUSHARNA, 0
+    ActorCommandExec 225, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_2
+    ActorCommandExec 226, GauntletAspertiaCity_Movement_RecruitmentScene_ClerkM67_2
+    ActorCommandExec 227, GauntletAspertiaCity_Movement_RecruitmentScene_Machamp
+    ActorCommandExec 228, GauntletAspertiaCity_Movement_RecruitmentScene_Machamp
+    ActorCommandExec 255, GauntletAspertiaCity_Movement_RecruitmentScene_Player_6
+    ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_4
+    VMSleep 24
     FadeOutBlackQ
     BGMFadeOut 30
     FadeWait
+    ActorCommandWait
     RecruitmentSceneEndState RECRUITMENT_SCENE_TAKEN_BY_FORCE
 
 GauntletAspertiaCity_RecruitmentScene_End:
@@ -166,5 +201,38 @@ GauntletAspertiaCity_Movement_RecruitmentScene_Player_4:
     MoveEnd
 
 GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_3:
+    Move MOVEMENT_WALK_DOWN_8F, 6
+    MoveEnd
+
+// The player looks at the Machamp on the left, then at the one on the right, and jumps with fright
+GauntletAspertiaCity_Movement_RecruitmentScene_Player_5:
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
+    MoveEnd
+
+// Carried off backwards, facing the rail, with the walking animation held so that the player's feet don't move. Both
+// flags are cleared before the map changes, so the bedroom gets the player as usual
+GauntletAspertiaCity_Movement_RecruitmentScene_Player_6:
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_8F, 6
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    MoveEnd
+
+GauntletAspertiaCity_Movement_RecruitmentScene_Musharna_4:
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_8F, 6
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    MoveEnd
+
+// Each Machamp beside the player, down the way the men came
+GauntletAspertiaCity_Movement_RecruitmentScene_Machamp:
     Move MOVEMENT_WALK_DOWN_8F, 6
     MoveEnd
