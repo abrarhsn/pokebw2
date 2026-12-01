@@ -18,6 +18,30 @@
             }
         }
     ],
-    "triggers": [],
-    "init_scripts": []
+    "triggers": [
+        {
+            "script": "GauntletUndergroundRuins_Trigger_Doorway",
+            "var": 0,
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 13,
+                "z": 2,
+                "width": 5,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 4,
+            "script": "GauntletUndergroundRuins_Init_ShowNextChamber"
+        },
+        {
+            "type": 3,
+            "script": "GauntletUndergroundRuins_Init_ShowNextChamber"
+        }
+    ]
 }
