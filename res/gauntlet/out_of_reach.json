@@ -69,6 +69,10 @@
             ]
         },
         {
+            "reason": "White 2's town, which Black 2 shows as Black City: its town map place is shown only in Black City's stead on a save whose city is White Forest, and nothing else of Black 2 leads there. The user chose to list it on 2026-12-01",
+            "zones": [ "ZONE_WHITE_FOREST", "ZONE_WHITE_FOREST_2", "ZONE_WHITE_FOREST_POKEMON_CENTER", "ZONE_WHITE_TREEHOLLOW" ]
+        },
+        {
             "reason": "Unused, left over from Black and White: nothing of the game leads to it (no warp, script, matrix border or Fly place), and its map is a placeholder, the one-room house of MAP_MATRIX_BLACK_CITY_3",
             "zones": [
                 "ZONE_BLACK_CITY_3",
