@@ -4,9 +4,53 @@ This document is the `gauntlet` branch's own. It says how a stage is declared an
 stage is in before Gauntlet's own NPCs, scripts and dialogue are added to it: the maps and every door between its zones
 are there, the Pokémon Center's nurse and PC work, and nothing vanilla is left in play. Stage 1, Aspertia, was done this
 way (`.scratch/blank-canvas/`, whose tickets have the details). Then every zone of the game was made a blank canvas at
-once (`.scratch/blank-canvas-every-zone/`, 2026-11-30), so a later stage starts from zones that are already clean and
-follows only the steps that are a stage's own. The terms are those of `GLOSSARY.md`, and the Gauntlet files' naming is
-in [Scripts](scripts.md).
+once, with every way of travelling kept (`.scratch/blank-canvas-every-zone/`, 2026-11-30 to 2026-12-01), so a later
+stage starts from zones that are already clean and follows only the steps that are a stage's own. The terms are those
+of `GLOSSARY.md`, and the Gauntlet files' naming is in [Scripts](scripts.md).
+
+## What is already done for every zone
+
+All 615 zones are blank canvases, and the build keeps them so. Every zone has its own Gauntlet script file, map script
+file and text bank, which its header names, and no encounter table. Read back from the built events archive on
+2026-12-01 (`events_census.py`, below), the game's events are:
+
+- 117 NPCs: the 20 nurses (the 18 Pokémon Centers, the League's and Victory Road's), the 65 Strength boulders, the 23
+  NPCs that run a way of travelling (the ferry's, planes', boats', train's and Unity Tower's attendants and Clay
+  Tunnel's ten mine cart workers) and the 9 invisible objects that Icirrus's gym switches move.
+- 97 background events: the building elevators' 56 panel tiles, the Hidden Grottoes' 33 entrances, and 8 travel
+  switches of Driftveil's gym and the League.
+- 88 triggers and 27 map scripts, every one a Gauntlet script of travel or of a kept mechanism.
+- The 1,089 warps, as vanilla had them.
+
+A new game gives a placeholder party that knows Fly, Surf, Waterfall, Strength and Dive, and unlocks all 24 Fly
+destinations (`global_new_game.s`, marked as a placeholder). Nothing blocks the way between places: from Aspertia every
+zone of the game can be reached but the 137 on the out-of-reach list (below).
+
+## How travel is kept
+
+Travel is every way the vanilla game moves the player, between places and through a place.
+`.scratch/blank-canvas-every-zone/travel-inventory.md` lists every vanilla script that moves the player, with what
+runs it and what it tested, and the tickets beside it say how each was kept. In short:
+
+- **A trip between two zones** is two Gauntlet scripts: the departure, in the zone's own file, which asks one neutral
+  yes or no question where an NPC is asked, plays vanilla's boarding animation, reserves the arrival and changes the map;
+  and the arrival, in the destination's file, which fades back in. No trip tests a story flag, a price, an item or the
+  time of day. [Scripts](scripts.md) has the pattern, with the ferry as its example.
+- **A kept mechanism inside a place** (a gym's rides, switches and statues, the League's pads, the ruins' stairs and
+  door) runs Gauntlet scripts from vanilla's events, at vanilla's tiles. Where the engine starts a zone's script by
+  number, the Gauntlet file has a script at that number, and the stage check's `STARTED_BY_NUMBER` holds it there.
+  Where a mechanism needs state set when the zone loads, a Gauntlet map script does only that. No mechanism starts a
+  battle.
+- **Global scripts that are travel** stay global and their events stay as vanilla had them: the building elevators,
+  the Hidden Grottoes' entrances and the Strength boulders, each on `res/gauntlet/global_scripts.json` with what it is
+  kept for.
+- **Rooms that vanilla picked for the player** come in a fixed order, each doorway remembering its next room in a saved
+  work of Gauntlet's own (`EVENT_WORK_GAUNTLET_*` in `generated/vars.txt`).
+- **Thin hooks in the game's C**, each marked `// Gauntlet:`, where the data alone could not keep a way open: a script
+  that a file does not have runs nothing (`src/gauntlet/gauntlet_script.c`); Caitlin's room skips her missing actor;
+  Unity Tower's floor select opens every floor; Opelucid's gym tiers need only their buttons; the Abyssal Ruins' step
+  limit and the Flash and Strength offers at their old walls are off (`src/gauntlet/gauntlet_abyssal_ruins.c`); and
+  `SetBGEntityLocation`'s off-by-one is fixed in every build, since Join Avenue has no background events.
 
 ## What a blank canvas is
 
@@ -102,12 +146,26 @@ use; and the story's flags and variables, which nothing in a blank canvas reads.
    the player enters: no tile on the edge next to a zone outside the stage may be reached. Ticket 06 did this for
    Aspertia City. A border that is open is raised with the user before any map changes.
 
-7. **Build and play it.** `python3 configure.py && ninja` runs the stage check and builds the ROM, and
+7. **Build and play it.** `python3 configure.py && ninja` runs the two checks and builds the ROM, and
    `./melon-run.sh` opens it at a new game. In the emulator, every building is entered and left, every zone is walked
    in full with nothing vanilla starting, the nurse heals, the PC works, the stage cannot be left on foot but by its
    exit, and saving, resetting and continuing returns to the same place.
 
-## The stage check
+## The two checks
+
+Two checks run in every build, before the ROM is built, and each stops the build with its list when it fails:
+
+- **The stage check** tests that every zone is a blank canvas: what its header names, what its events run, its
+  gimmick, and that every trip's reserved arrival and every number the engine starts exists. For a declared stage it
+  also tests that the stage is closed but for its exit. So a zone that regains vanilla content, from a merge from
+  `main` or a mistake, stops the build.
+- **The reachability check** tests that every zone can be reached from where a new game starts, or is on the
+  out-of-reach list with its reason. So a place that drops out of reach, by a warp or a trip removed, stops the build.
+
+Neither sees what only the emulator shows: that a script does what it should on screen, or that a mechanism inside one
+zone can be crossed tile by tile.
+
+### The stage check
 
 `tools/gauntlet/stage_check.py` reads every zone header in `res/field/zones/` and every stage in
 `res/gauntlet/stages/`, and lists, by stage, zone and reason, what keeps a zone from being a blank canvas or a stage
@@ -132,7 +190,7 @@ build packed (`build/b2_us/files/a/1/2/6`, with the zone headers of `a/0/1/2`) a
 background events, triggers and map scripts by the script each runs, and the warps; `--zones` lists each zone's events
 but its warps. Its tests are `.venv/bin/python -m unittest tools.gauntlet.test_events_census`.
 
-## The reachability check
+### The reachability check
 
 `tools/gauntlet/reachability_check.py` answers "which zones can the player not reach?" from the source data. It builds
 the graph of zones from the warps, the borders of the matrices' grids of zones (`res/field/matrices/`), the map
@@ -154,10 +212,21 @@ Fly reaches every city from the first step, so a way of travelling between place
 the zone) is listed, since the check cannot follow it.
 
 `res/gauntlet/out_of_reach.json` (`out_of_reach.schema.json`) is the list of the zones meant to stay out of reach, in
-groups that share a reason: the activity rooms, the flashback and cutscene rooms, and the unused zones left over from
-Black and White. A zone that becomes a place of Gauntlet's leaves the list.
+groups that share a reason: the activity rooms, the flashback and cutscene rooms, White 2's town and White 2's room of
+the Plasma Frigate's pads, and the unused zones left over from Black and White, 137 zones in 14 groups on 2026-12-01.
+A zone that becomes a place of Gauntlet's leaves the list.
+
+The build runs it as `reachability_check.py --stamp build/reachability.ok`, beside the stage check, which prints nothing
+and writes the stamp when every zone is reached or listed, and the ROM depends on that stamp too (`configure.py`). So a
+zone that drops out of reach, a listed zone that becomes reachable, a map change the check cannot read and a mistake in
+the list each stop the build with the check's report.
 
 The check works on zones, not tiles, so it can overstate what is reachable: a warp or a border counts wherever its tile
-is, and a script's map change counts whether or not an event runs it. The tile-level flood fill (step 6 above) stays
-the tool for a stage's own border check. Its tests, on small made-up trees, are `.venv/bin/python -m unittest
+is, and a script's map change counts whether or not an event runs it. Two zones it counts as reached cannot be
+entered in the game: Route 10, which borders Opelucid City in the overworld's grid but whose three cells are the filler
+map of trees, with no walkable tile; and the Day Care (`ZONE_ROUTE_3_3`), whose one warp in Gauntlet's C skips
+(`IsWarpIntoDayCare`, `field/event/event_data_system.c`), since Gauntlet has no EXP. It understates in one place: a
+warp to zone 65535, which leads back to wherever the player came in, is not followed, so with `--no-fly` the League's
+plaza shows no way back out, though its door has one. The tile-level flood fill (step 6 above) stays the tool for a stage's own
+border check. Its tests, on small made-up trees, are `.venv/bin/python -m unittest
 tools.gauntlet.test_reachability_check`.

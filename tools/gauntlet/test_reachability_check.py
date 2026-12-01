@@ -201,6 +201,25 @@ class ReachabilityTests(unittest.TestCase):
         self.assertEqual(self.run_check(), (0, "Every zone can be reached or is on the out-of-reach list "
                                          "(3 zones: 2 reached, 1 listed)\n"))
 
+    def test_a_tree_that_passes_in_the_build_writes_the_stamp_and_prints_nothing(self):
+        self.zone(START, [warp("ZONE_HOUSE")])
+        self.zone("ZONE_HOUSE")
+        stamp = self.root / "build/reachability.ok"
+        self.assertEqual(self.run_check(stamp=stamp), (0, ""))
+        self.assertTrue(stamp.exists())
+
+    def test_a_zone_out_of_reach_in_the_build_removes_the_stamp_and_is_printed(self):
+        self.zone("ZONE_CAVE", place="PLACE_CAVE")
+        stamp = self.root / "build/reachability.ok"
+        stamp.parent.mkdir()
+        stamp.touch()
+        self.assertEqual(self.run_check(stamp=stamp), (1, "Out of reach from ZONE_ASPERTIA_CITY, by place:\n"
+                                                         "PLACE_CAVE:\n"
+                                                         "    ZONE_CAVE\n"
+                                                         "1 zone out of reach in 1 place, 0 listed but reached, "
+                                                         "0 map changes not read\n"))
+        self.assertFalse(stamp.exists())
+
     def test_why_prints_the_way_to_each_zone(self):
         self.zone(START, [warp("ZONE_PORT")], fly_from=True)
         self.zone("ZONE_PORT")

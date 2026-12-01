@@ -45,6 +45,9 @@ ARM7_BIOS = ROOT / "orig" / "bios7.bin"
 # Written when every Gauntlet stage is a blank canvas (tools/gauntlet/stage_check.py). The ROM depends on it, so a stage
 # that leaks or keeps vanilla content stops the build
 STAGES_OK = Path("build") / "stages.ok"
+# Written when every zone can be reached from where a new game starts or is on the out-of-reach list
+# (tools/gauntlet/reachability_check.py). The ROM depends on it too, so a zone that drops out of reach stops the build
+REACHABILITY_OK = Path("build") / "reachability.ok"
 
 # Upstream 1.2.0 predates the guest x87 initialization in decompals/wibo e8f4795. The fork's main is upstream
 # 420a75b, which has it, plus the imports that sjiswrap needs to load the compiler
@@ -883,7 +886,7 @@ def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) ->
     rom_config = build_dir / "build" / "rom_config.yaml"
     n.build([rom_config], "rom_config", [arm9_o], variables={"config": str(arm9_config)})
     bios = [ARM7_BIOS] if ARM7_BIOS.exists() else []
-    n.build([rom], "rom_build", [rom_config], implicit=[files_ok, *archives, *bios, STAGES_OK],
+    n.build([rom], "rom_build", [rom_config], implicit=[files_ok, *archives, *bios, STAGES_OK, REACHABILITY_OK],
             variables={"bios": " ".join(f"--arm7-bios {shlex.quote(str(path))}" for path in bios)})
 
     modules_ok = stamp_dir / "modules.ok"
@@ -1123,6 +1126,22 @@ def main():
                     *(ROOT / "res/field/scripts").glob("global_*.s"), *(ROOT / "generated").glob("*.txt")]
     n.build([STAGES_OK], "stage_check", sorted(str(p.relative_to(ROOT)) for p in stage_inputs),
             implicit=["tools/gauntlet/stage_check.py", "tools/data/datajson.py", "tools/data/event_data.py",
+                      "tools/data/gen_constants.py", "tools/data/narc.py", "tools/script/script_ids.py"])
+
+    # The reachability check reads every zone's header and events, the matrices' grids of zones, the zones' Gauntlet
+    # script files, the new game's script (the Fly destinations it unlocks), the town map's places, the out-of-reach
+    # list and the lists that name the constants
+    n.rule("reachability_check", "$python tools/gauntlet/reachability_check.py --stamp $out",
+           "Checking that every Gauntlet zone can be reached")
+    reachability_inputs = [*(ROOT / "res/gauntlet").glob("out_of_reach*.json"),
+                           *(ROOT / "res/field/zones").glob("*.json"), *(ROOT / "res/field/events").glob("*.json"),
+                           *(ROOT / "res/field/matrices").glob("*.json"),
+                           *(ROOT / "res/field/scripts").glob("gauntlet_*.s"),
+                           ROOT / "res/field/scripts/global_new_game.s", *(ROOT / "res/town_map").glob("*.json"),
+                           *(ROOT / "generated").glob("*.txt")]
+    n.build([REACHABILITY_OK], "reachability_check",
+            sorted(str(p.relative_to(ROOT)) for p in reachability_inputs),
+            implicit=["tools/gauntlet/reachability_check.py", "tools/data/datajson.py", "tools/data/event_data.py",
                       "tools/data/gen_constants.py", "tools/data/narc.py", "tools/script/script_ids.py"])
 
     checks, configs = [], []

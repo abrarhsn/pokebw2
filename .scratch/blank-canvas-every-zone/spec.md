@@ -380,16 +380,87 @@ The first two groups are what this spec keeps. What it showed:
 - **The Anville train is a global script with vanilla lines.** It is written again in its two zones' Gauntlet files
   like the other trips, so that it asks a Gauntlet question.
 
-Still to settle while building, each raised with the user if it turns into a decision:
+Still to settle while building, each raised with the user if it turns into a decision. Each item is marked with what
+the build found, on 2026-12-01 (ticket 17), and the ticket that has the details:
 
 - **Unity Tower's floors.** Its elevator lists floors from the Wi-Fi history's countries, which a new save does not
   have.
+  **Settled.** The user kept the floor select and opened every floor: a thin Gauntlet change in
+  `EventUnityTowerFloorSelect_Create` marks every country visited, and the attendants take the player up and back down
+  (ticket 08). Unity Tower is also on the town map, and can be flown to, on every save: its place's `shown_by` is
+  cleared (ticket 02).
 - **The Abyssal Ruins' step limit.** The engine counts steps there and, at the limit, starts a global script that
   washes the player out. It is vanilla's rule and not a way of travelling, and whether it stays is the user's to
   decide once it is seen what it does with the zone scripts gone.
+  **Settled.** The user switched it off: a Gauntlet hook in `UpdateAbyssalRuinsSteps` keeps counting but starts none
+  of the step scripts (the "Click!", the three warnings, the torrent). The Flash and Strength offers at the old walls,
+  which start vanilla's global lines too, are off with it. The entrances' underwater shimmer is back as Gauntlet map
+  scripts (ticket 15).
 - **Not traced:** whether the Abyssal Ruins' wall puzzles gate the stairs, whether Nimbasa's gym walkway needs its
   triggers, whether Mistralton's later cannons fire without a script, and what each Elite Four room's second trigger
   must do for the room to be crossed.
+  **Settled, each traced.** The ruins' walls were NPCs, gone with the rest, and a flood fill over each floor reaches
+  every stairs, so nothing of the puzzles is kept (ticket 15). Nimbasa's walkway is open ground and needs no trigger;
+  the gym is drawn foggy, as before its first trainer (ticket 13). Mistralton's gym has one cannon, which its step check
+  fires with no script; the trigger the inventory took for a cannon blew the gym guide at the player and is dropped
+  (ticket 13). Each Elite Four room's second trigger closes the stairs behind the player and sets the top's camera;
+  Gauntlet's keeps both, and drops the member's entrance (ticket 10).
 - **Kept mechanisms that read story state.** Driftveil's gym turns its pads off for one value of a story variable,
   and Opelucid's and Nimbasa's gyms take their starting state from a map script. Nimbasa's roller coaster plays a
   first ride with two trainer battles whenever its zone is entered fresh. Each is checked when its travel is written.
+  **Settled, each checked.** Nothing writes Driftveil's variable, so its pads work (ticket 12). Opelucid's statues are
+  reset by a Gauntlet map script, and the user chose a thin Gauntlet change so that a tier needs only its button and not
+  its Veterans' trainer flags (ticket 13). Nimbasa's gym only draws from its state, and nothing blocks (ticket 13). The
+  roller coaster's "first ride" was one trainer and no ride; a Gauntlet map script marks both stops seen, so every car
+  can be boarded at once (ticket 11).
+
+Found while building, and settled by the user (2026-11-30 to 2026-12-01):
+
+- **Icirrus's gym keeps its nine invisible barrier objects,** moved by the switch scripts as vanilla did, under a
+  Gauntlet "does nothing" NPC script (ticket 13).
+- **Victory Road 20's boulders follow vanilla Black 2:** a Gauntlet map script sets
+  `EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_B`, so boulders 0 and 1 show and 2 and 3 are hidden. Ticket 04
+  read the version switch backwards and gave `_A` (tickets 04 and 10).
+- **Join Avenue's off-by-one is fixed in every build:** `SetBGEntityLocation` wrote into the zone's first warp once
+  Join Avenue had no background events (ticket 05).
+- **White Forest is out of reach**, in a group of its own, and the PWT's and Pokéstar Studios' rooms stay reachable;
+  see the corrections below (ticket 06).
+
+Still open, carried forward to the stage that needs each:
+
+- **Clay Tunnel's mine cart workers are not reset** when Driftveil City, Mistralton Cave or Twist Mountain 6 is
+  entered, as vanilla's map scripts did there. Nothing strands the player today, since a cart is the only way off
+  Clay Tunnel 3's cart-only caves, but a stage that brings an Escape Rope, Dig, Teleport or a whiteout into the tunnel
+  must put the reset back, or the caves can be locked with both workers inside. The user accepted leaving it for then
+  (ticket 14).
+- **The reachability check's limits.** It does not follow a warp back to where the player came in (zone 65535), so with
+  `--no-fly` the League's plaza shows no way out, though its door has one (ticket 10). It counts two zones as reached
+  that the game does not let the player into: Route 10, whose cells in the overworld's grid are the filler map of
+  trees, and the Day Care (`ZONE_ROUTE_3_3`), whose one warp Gauntlet's C skips. Both are on this spec's list of what is
+  left as it is, and neither is on the out-of-reach list (ticket 17).
+- **What Anville Town's platform draws** with its map scripts gone was not read from the data (ticket 09).
+- **Castelia's gym shortcut stays shut:** the ride back to the ground floor no longer opens the cocoon that vanilla
+  opened the first time (ticket 11).
+- **Join Avenue's background events 0 to 7 are moved on every load** by its map's shops, so a stage there puts its own
+  from index 8 (ticket 05).
+- **The game clear starts script 0x20 of Aspertia City** (`event_game_clear.c`), which matters once a stage after the
+  League exists (ticket 06 of `.scratch/blank-canvas/`).
+
+Corrections to this spec, written on 2026-12-01 (ticket 17), where the agreed text above no longer holds:
+
+- **"The seventeen gates that still have it"** (Gimmicks): the news board was on eighteen gates, vanilla having
+  nineteen with Aspertia's. All eighteen lost it (ticket 05).
+- **"The PWT arena ... Pokéstar Studios' film sets"** (Not areas of the world): plain warps lead to the PWT's and
+  Pokéstar Studios' rooms, so they are reachable, empty rooms, and the user chose to leave them off the out-of-reach
+  list (ticket 06).
+- **"The 61 unused zones left over from Black and White"**: they are 96, counted as the zones that vanilla's own data
+  never leads to. White Forest's four zones, White 2's town, which Black 2 shows as Black City, are a group of their
+  own on the list, and so is White 2's room of the Plasma Frigate's pads. The list holds 137 zones in 14 groups
+  (tickets 06 and 14).
+- **"The building elevators, the Hidden Grottoes' entrances and the Strength boulders"** (Travel) are not all the
+  global scripts kept: the nurse's is too, and the PC's is allowed for its map tile. Unity Tower's elevator is not a
+  building elevator but its attendants' Gauntlet scripts (ticket 08).
+- **"No other engine change is planned"** (The engine): five thin Gauntlet changes to the game's C were made, each
+  where the data alone could not keep a way open or the game from corrupting itself: Caitlin's missing actor (ticket
+  10), Unity Tower's floors (08), Opelucid's tiers (13), the Abyssal Ruins' step limit and wall offers (15) and
+  `SetBGEntityLocation`'s off-by-one (05), beside the planned missing-entry check (01).

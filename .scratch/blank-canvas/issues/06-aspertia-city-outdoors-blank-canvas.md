@@ -83,3 +83,21 @@ bottom row is open (x 32 to 43 at z 703), Aspertia's top row is solid.
 **2026-11-30, user.** Confirmed in the emulator, on the ROM of `1f814ccd4c`, that the town works: walking it
 starts nothing and no NPC, sign or item is in it, every door opens, and Route 19 cannot be reached around the gate.
 The interiors' vanilla NPCs are tickets 07 and 08's. Whether to keep the gimmick is still open.
+
+**2026-12-01, corrections (ticket 17 of `.scratch/blank-canvas-every-zone/`).** Two readings in the table and the
+paragraph after it are wrong. Neither changes the conclusion for Stage 1, since no Stage 1 script can set the
+respawn index and the Abyssal Ruins are not in Stage 1, but nobody should build on them:
+
+- **The whiteout's script 2 belongs to Nuvema Town's respawn, not the League's.** `event_battle_lose.c` starts the
+  respawn zone's script 2 when `IsReturnLocationNonLeaguePokemonCenter` is false, that is when the return index equals
+  `GetLeaguePokemonCenterReturnLocationIdx()`, which returns 1 (`field/map/map_replace.c`). Index 1 is entry 0 of
+  `RESPAWN_ZONE_INFO` (`GetActualRespawnZoneIdx` subtracts 1, `field/encounter/encounter_respawn_zone.c`), which is
+  Nuvema Town's, not the League's Pokémon Center as the row says. Only a script can set that index
+  (`FieldSetTeleportZone`). So the
+  row should read: runs only when the respawn index is 1, Nuvema Town's, which only a script sets; a Gauntlet stage
+  that gives that respawn needs an entry 2 in the respawn zone's Gauntlet file, or the call changed.
+- **The Abyssal Ruins' table holds global script numbers, not a zone's own.** `ABYSSAL_RUINS_DULL_SOUND_SCRIPTS` in
+  `field/event/event_abyssal_ruins.c` gives 0x28e7 to 0x28eb (10471 to 10475), scripts of `global_abyssal_ruins.s`,
+  not numbers that come from emptied data. The paragraph above lists the table among the variable numbers; it belongs
+  with the global ones. Since 2026-12-01 the step limit that starts them is off (ticket 15 of the blank canvas for
+  every zone).
