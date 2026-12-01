@@ -15,6 +15,7 @@
 #include "demo/evolution/evolution_demo.h"
 #include "field/event/event_burmy_form.h"
 #include "field/player/player_state.h"
+#include "gauntlet/gauntlet_battle.h"
 #include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_random.h"
 #include "gfl/heap/heap.h"
@@ -188,7 +189,8 @@ static BOOL EventBattleReturn_Main(GameProc *proc, u32 *state, void *param, void
         boxes = GameData_GetBoxSaveAccessor(prm->gameData);
         work->evolveSlot = 0;
         work->evolveMask = 0;
-        if (prm->setup->battleType <= BTL_TYPE_TRAINER) {
+        // Gauntlet: a battle fought with a party of Gauntlet's own leaves the player's party as it was
+        if (prm->setup->battleType <= BTL_TYPE_TRAINER && !GauntletBattle_KeepsPlayerParty(prm->setup)) {
             EventBattleReturn_CheckLevelUps(work, prm);
             PokemonParty_Copy(prm->setup->party[0], party);
             pokerusHandler(party);

@@ -408,14 +408,19 @@ in and gives the player control, with nothing said. The bedroom's tile and facin
 `constants/gauntlet_recruitment_scene.h`, for the new game's spawn and the scene's end alike. The outcome is written before the last map change, so the house loads with the scene
 over and never starts it again. The city's part creates its actors itself (`ActorNew`, with ids from 224 up as
 vanilla's scripts give the actors they create: the Musharna 224, the man who talks 225, the one who watches the
-Musharna 226, and on a refusal the Machamp 227 and 228), so the city's events hold none of them and the map change at its end leaves none behind; its one
-question, the men's, records yes as went willingly and no as taken by force. `tools/gauntlet/test_recruitment_scene.py`
-plays a new game on the built data, every way through, and checks that it ends so and that both answers occur.
+Musharna 226, and the men's Krookodile 227, 228 and 229), so the city's events hold none of them and the map change at
+its end leaves none behind. Its one question, the men's, is a list menu of two ways of saying no, and every way
+through records taken by force; went willingly stays defined, unused. The Krookodile then win a rigged battle,
+`CallTrainerBattle` against the trainer `TRAINER_GAUNTLET_RECRUITMENT_SCENE_STRANGER` with the flag 1, which loses
+without whiting out or losing money and goes on with the script; Gauntlet's C (`gauntlet/gauntlet_battle.c`, asked by
+hooks in `EventTrainerBattleCall_Create` and the battle's return) gives that battle a party of the Musharna alone and
+keeps it from being copied back. `tools/gauntlet/test_recruitment_scene.py` plays a new game on the built data, every
+way through, and checks that it ends so and that both items occur.
 
 What the scene leaves behind is said in one place, the macro `RecruitmentSceneEndState` of
 `asm/gauntlet_recruitment_scene.inc`: the outcome, then the hide flag of every actor of the scene. The city's part ends
 with it, and so does the new game of a ROM built with the designer's switch, `configure.py --skip-recruitment-scene`
-(which `./melon-run.sh` passes on), with "went willingly": that new game starts in the bedroom with control, in the
+(which `./melon-run.sh` passes on), with "taken by force": that new game starts in the bedroom with control, in the
 state a player has after the scene. The switch reaches only the scripts, as the define
 `GAUNTLET_SKIP_RECRUITMENT_SCENE`, and build.ninja keeps it when ninja configures again; the test reads it there, and
 on that build checks that playing the scene on top of the new game changes nothing that is saved.
@@ -429,14 +434,16 @@ to day. The designer's switch's new game is never at night, since it never leave
 `tools/gauntlet/test_recruitment_night.py` checks that the hour is night in every season and lights the house and the
 city as at midnight.
 
-The scene's quiet track starts in the house and runs on unbroken into the city. A map change plays the destination's
-music unless that music is already playing, so while the work says the scene is to be played, Aspertia City's music
+The house plays its own theme throughout its part, and the scene's quiet track starts as the player steps outside: a
+map change plays the destination's music, and while the work says the scene is to be played, Aspertia City's music
 is the quiet track (`src/gauntlet/gauntlet_music.c`, asked by a `// Gauntlet:` hook in `GetZoneBGMOverrideID`,
-`system/sound/sound_field_sound.c`, which every choice of a zone's music goes through), and the city's part plays no
-music until the men appear. The two pieces of music are single values, `RECRUITMENT_SCENE_QUIET_BGM` and
-`RECRUITMENT_SCENE_TENSE_BGM` in `constants/gauntlet_recruitment_scene.h`. The Musharna's cries show its line in the
-box of a cry (`ScreamMessage`, as vanilla's Dreamyard shows the Latios and Latias), and the player's own lines
-outside are balloons on the player (actor 255) with no name, which vanilla never shows.
+`system/sound/sound_field_sound.c`, which every choice of a zone's music goes through). The city's part plays no
+music until the men come on screen, after the first man's call. The two pieces of music are single values,
+`RECRUITMENT_SCENE_QUIET_BGM` and `RECRUITMENT_SCENE_TENSE_BGM` in `constants/gauntlet_recruitment_scene.h`. Every box
+waits for a key with the advance sound: a text ending on `{be01}`, or `MessageWaitAdvance` after it (`LastKeyWait`
+waits silently). The Musharna's cry in the house is a balloon on it; its cry in the city shows its line in the box of
+a cry (`ScreamMessage`, as vanilla's Dreamyard shows the Latios and Latias). The player's own lines outside are
+balloons on the player (actor 255) with no name, which vanilla never shows.
 
 The scene's actors are zone events that stand in place before the first fade-in, each hidden by a flag of Gauntlet's
 own, which a new game leaves clear and `RecruitmentSceneEndState` sets. These are Gauntlet's first flags, renamed in

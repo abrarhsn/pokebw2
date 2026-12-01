@@ -8,8 +8,8 @@ needs a build (`ninja`) and skips without one.
 The test plays a new game on the built data (`NewGame`): the new game's setup script, then the field of the zone
 where a new game starts, which runs a reserved script first and otherwise the zone's map script condition that holds
 (`CheckReserveEventScriptCall`, field/map/map_event.c), until the field is left to the player. A script is followed
-along every way it can go: a yes or no question both ways, and a comparison both ways unless the walk knows the
-variable. Saved works start at 0, as on a new save, and a script's own variables are unknown until it sets them.
+along every way it can go: a yes or no question both ways, a list menu each of its items, and a comparison both ways
+unless the walk knows the variable. A trainer battle is heard, and the script goes on past it. Saved works start at 0, as on a new save, and a script's own variables are unknown until it sets them.
 
 A ROM built with the designer's switch (`configure.py --skip-recruitment-scene`) starts a new game past the scene, in
 the state the scene leaves. The test tells which build it reads from the way the build was configured, which
@@ -82,25 +82,32 @@ DOOR_OPENS = 0
 DOOR_CLOSES = 1
 # A warp's position in an events file, in sixteenths of a tile
 WARP_GRID = 16
-# YesNoWindow's answers, and the outcome each records
+# The answers of a yes or no question (YesNoWindow): the scene asks none, its menu offers two ways of saying no
 YES = 0
 NO = 1
-OUTCOME_OF_ANSWER = {YES: WENT_WILLINGLY, NO: TAKEN_BY_FORCE}
 # The two men of the city, by the ids docs/scripts.md gives them: the first does the talking, the second watches the
 # Musharna
 FIRST_MAN = 225
 SECOND_MAN = 226
-# What a refusal brings out: the sound of a Poké Ball opening, and the Pokémon whose cry follows it
+# What the men's answer brings out: the sound of a Poké Ball opening, and the Pokémon whose cry follows it
 POKE_BALL_OPENING = "SEQ_SE_BOWA2"
-MACHAMP = "SPECIES_MACHAMP"
+KROOKODILE = "SPECIES_KROOKODILE"
 MUSHARNA = "SPECIES_MUSHARNA"
-# The player, the city's Musharna and the Machamp, by their actor ids (docs/scripts.md)
+# The player, the Musharnas and the Krookodile, by their actor ids (docs/scripts.md)
 PLAYER = 255
+HOUSE_MUSHARNA = 2
 CITY_MUSHARNA = 224
-LEFT_MACHAMP = 227
-RIGHT_MACHAMP = 228
-# What the house's music fades into
-SILENCE = "SEQ_BGM_SILENCE_FIELD"
+LEFT_KROOKODILE = 227
+RIGHT_KROOKODILE = 228
+BACK_KROOKODILE = 229
+# The tense track, which starts when the men come on screen
+TENSE_BGM = SCENE_CONSTANTS.get("TENSE_BGM")
+# The battle the men's Krookodile win: its trainer, whose data is res/trainers/data/<name>.json, and CallTrainerBattle's
+# flag for a battle lost with no whiteout and no money lost (EventTrainerBattleCall_Create)
+TRAINERS = ROOT / "res/trainers/data"
+NO_BLACKOUT = 1
+# The gate to Route 19, where the Krookodile drag the player
+GATE = "ZONE_ASPERTIA_GATE"
 
 # The spec, whose dialogue the scene's words are, and the text banks of the zones the scene plays in, whose lines are
 # numbered in their order
@@ -176,11 +183,28 @@ def dialogue() -> tuple[dict[int, tuple], str]:
     return lines, cry
 
 
+def ways_of_saying_no() -> list[str]:
+    """The two items of the menu that the player answers the men with, as the spec's amendment words them"""
+    found = re.search(r'two ways of saying no,\s+"([^"]+)" and "([^"]+)"', SPEC.read_text())
+    return list(found.groups())
+
+
+def raw_text_bank(zone: str) -> list[str]:
+    """A zone's text bank, by text ID, each line as written"""
+    return [line.split(" = ", 1)[1] for line in TEXT_BANKS[zone].read_text().splitlines() if " = " in line]
+
+
 def text_bank(zone: str) -> list[str]:
     """A zone's text bank, by text ID, each line as it reads: without its pauses and new lines, and with the player's
     name as the spec writes it"""
-    return [re.sub(r"\{be0\d\}", "", line.split(" = ", 1)[1]).replace("\\n", " ").replace("{0100:0}", "{player}")
-            for line in TEXT_BANKS[zone].read_text().splitlines() if " = " in line]
+    return [re.sub(r"\{be0\d\}", "", line).replace("\\n", " ").replace("{0100:0}", "{player}")
+            for line in raw_text_bank(zone)]
+
+
+def trainer(number: int) -> dict:
+    """A trainer's data, by its number in generated/trainers.txt"""
+    name = ordered_names("trainers")[number]
+    return json.loads((TRAINERS / f"{name.removeprefix('TRAINER_').lower()}.json").read_text())
 
 
 def blocked_tiles(zone: str) -> set[tuple[int, int]]:
@@ -233,16 +257,20 @@ class Play:
     # ("sound", sound effect), ("cry", species), ("answer", answer), ("arrive", (zone, x, z, direction)) on a map
     # change, ("prop", (prop, x, z, animation)) for a prop's animation, which plays its sound, ("scream", (zone,
     # text)) for a line in the box of a Pokémon's cry, ("bgm", music) when a script plays music, ("bgm fade", frames)
-    # when it fades the music out, and ("camera", None) when the view moves
+    # when it fades the music out, ("camera", None) when the view moves, ("menu", texts) for a list menu's items, and
+    # ("battle", (trainer, flags)) for a trainer battle
     heard: tuple = ()
     # Where each actor the walk has placed stands and faces: (actor, (x, z, direction)) pairs. A map change places the
     # player, ActorNew and ActorSetGPosition an actor, and a movement list moves it
     positions: tuple = ()
-    # Each line shown, with where everyone stood: (zone, kind, actor or None, text, positions), the kind being
-    # "balloon" on an actor, "box" on none, or "scream" in the box of a cry
+    # Each line shown, and each battle, with where everyone stood: (zone, kind, actor or None, text, positions), the
+    # kind being "balloon" on an actor, "box" on none, "scream" in the box of a cry, or "battle" with the trainer for
+    # the text
     said: tuple = ()
     # Each tile an actor steps onto in a movement list, in order: (zone, actor, x, z)
     steps: tuple = ()
+    # Where everyone stood as each map change left a zone: (zone, positions)
+    departures: tuple = ()
 
     def at(self, actor: int) -> tuple | None:
         return dict(self.positions).get(actor)
@@ -289,6 +317,9 @@ class Thread:
     steps: int = 0
     # The props it has a handle on, by the variable that holds the handle: (prop, x, z)
     handles: tuple = ()
+    # The list menu it is building: the variable that gets the choice, and each item's (text, value)
+    menu_var: int | None = None
+    menu: tuple = ()
 
 
 class NewGame:
@@ -408,6 +439,23 @@ class NewGame:
                                     .with_work(args[0], NO), replace(thread)))
                     play = replace(play, answers=(*play.answers, YES),
                                    heard=(*play.heard, ("answer", YES))).with_work(args[0], YES)
+                elif name in ("ListMenuInitCommon", "ListMenuAnchorTopLeft", "ListMenuAnchorTopRight"):
+                    thread.menu_var, thread.menu = args[4], ()
+                elif name == "ListMenuAdd":
+                    thread.menu = (*thread.menu, (args[0], args[2]))
+                elif name == "ListMenuShow":
+                    # Every item is a way through; the menu's texts are what the player sees
+                    shown = replace(play, heard=(*play.heard, ("menu", tuple(text for text, _ in thread.menu))))
+                    for _, choice in thread.menu[1:]:
+                        pending.append((replace(shown, answers=(*shown.answers, choice),
+                                                heard=(*shown.heard, ("answer", choice)))
+                                        .with_work(thread.menu_var, choice), replace(thread)))
+                    choice = thread.menu[0][1]
+                    play = replace(shown, answers=(*shown.answers, choice),
+                                   heard=(*shown.heard, ("answer", choice))).with_work(thread.menu_var, choice)
+                elif name == "CallTrainerBattle":
+                    play = replace(play, heard=(*play.heard, ("battle", (args[0], args[2])))).saying(
+                        "battle", None, args[0])
                 elif name == "ActorMessage":
                     play = replace(play, heard=(*play.heard, ("line", args[2]))).saying("balloon", args[2], args[1])
                 elif name == "InfoMessage":
@@ -415,6 +463,8 @@ class NewGame:
                 elif name == "ScreamMessage":
                     play = replace(play, heard=(*play.heard, ("scream", (play.zone, args[0])))).saying(
                         "scream", None, args[0])
+                elif name in ("LastKeyWait", "MessageWaitAdvance"):
+                    play = replace(play, heard=(*play.heard, ("key wait", name)))
                 elif name == "BGMPlay":
                     play = replace(play, heard=(*play.heard, ("bgm", args[0])))
                 elif name == "BGMFadeOut":
@@ -453,6 +503,7 @@ class NewGame:
                         raise AssertionError(f"the walk doesn't follow {name}, in {thread.file}")
                     zone = self.zones[args[0]]
                     play = replace(play, zone=zone, zones=(*play.zones, zone), positions=(),
+                                   departures=(*play.departures, (play.zone, play.positions)),
                                    heard=(*play.heard, ("arrive", (zone, args[1], args[3], args[4]))))
                     play = play.with_position(PLAYER, (args[1], args[3], args[4]))
                 elif name in ("RTCallGlobal", "RTCall"):
@@ -571,50 +622,94 @@ class RecruitmentScene(unittest.TestCase):
                                    if event[0] == "prop" and event[1][1:3] == door]
                 self.assertEqual(door_animations, [DOOR_OPENS, DOOR_CLOSES])
 
-    def test_an_answer_records_its_outcome(self):
+    def test_every_way_through_is_taken_by_force(self):
         for end in self.ends:
-            if end.answers:
-                with self.subTest(answers=end.answers):
-                    self.assertEqual(end.work(self.scene), OUTCOME_OF_ANSWER[end.answers[-1]])
+            with self.subTest(answers=end.answers):
+                self.assertEqual(end.work(self.scene), TAKEN_BY_FORCE)
 
-    def test_the_player_answers_the_men_yes_or_no(self):
-        self.assertEqual({end.answers[-1] for end in self.ends if end.answers}, {YES, NO},
-                         "both answers are ways through the scene")
+    def test_the_player_says_no_one_of_two_ways(self):
+        # One menu of the spec's two ways of saying no, and no yes or no question; each item is a way through
+        bank = text_bank(CITY)
+        menus = set()
         for end in self.ends:
             with self.subTest(answers=end.answers):
                 self.assertEqual(len(end.answers), 1, "the scene asks one question")
+                (menu,) = [texts for kind, texts in end.heard if kind == "menu"]
+                menus.add(tuple(bank[text] for text in menu))
+        self.assertEqual(menus, {tuple(ways_of_saying_no())})
+        self.assertEqual(len({end.answers for end in self.ends}), 2, "both items are ways through the scene")
 
-    def test_yes_goes_willingly_and_no_is_taken_by_force(self):
-        outcomes = {answer: {end.work(self.scene) for end in self.ends if end.answers == (answer,)}
-                    for answer in (YES, NO)}
-        self.assertEqual(outcomes, {YES: {WENT_WILLINGLY}, NO: {TAKEN_BY_FORCE}})
-
-    def test_the_men_answer_a_refusal_before_anything_else_happens(self):
+    def test_the_men_answer_the_refusal_before_anything_else_happens(self):
         # The first man says it is a shame, the second that they weren't really asking, and only then a ball opens
         for end in self.ends:
-            if end.answers == (NO,):
-                with self.subTest(answers=end.answers):
-                    after = end.after_the_answer()
-                    first_sound = next((i for i, (kind, _) in enumerate(after) if kind != "line"), len(after))
-                    self.assertEqual(after[:first_sound], (("line", FIRST_MAN), ("line", SECOND_MAN)))
+            with self.subTest(answers=end.answers):
+                after = end.after_the_answer()
+                first_sound = next((i for i, (kind, _) in enumerate(after) if kind != "line"), len(after))
+                self.assertEqual(after[:first_sound], (("line", FIRST_MAN), ("line", SECOND_MAN)))
 
-    def test_a_refusal_brings_out_two_machamp_each_from_a_poke_ball(self):
+    def test_three_krookodile_come_out_each_from_a_poke_ball_before_the_battle(self):
         ball = ("sound", value(POKE_BALL_OPENING, "the test"))
-        machamp = ("cry", value(MACHAMP, "the test"))
+        krookodile = ("cry", value(KROOKODILE, "the test"))
         for end in self.ends:
-            if end.answers == (NO,):
-                with self.subTest(answers=end.answers):
-                    heard = [event for event in end.after_the_answer() if event in (ball, machamp)]
-                    self.assertEqual(heard, [ball, machamp, ball, machamp])
+            with self.subTest(answers=end.answers):
+                after = end.after_the_answer()
+                battle = next(i for i, (kind, _) in enumerate(after) if kind == "battle")
+                self.assertEqual([event for event in after[:battle] if event in (ball, krookodile)],
+                                 [ball, krookodile] * 3)
 
-    def test_going_willingly_brings_out_no_machamp(self):
-        ball = ("sound", value(POKE_BALL_OPENING, "the test"))
-        machamp = ("cry", value(MACHAMP, "the test"))
+    def battles(self, end: Play) -> list[tuple]:
+        return [detail for kind, detail in end.heard if kind == "battle"]
+
+    def test_one_battle_lost_without_whiting_out(self):
         for end in self.ends:
-            if end.answers == (YES,):
-                with self.subTest(answers=end.answers):
-                    self.assertNotIn(ball, end.heard)
-                    self.assertNotIn(machamp, end.heard)
+            with self.subTest(answers=end.answers):
+                (battle,) = self.battles(end)
+                _, flags = battle
+                self.assertTrue(flags & NO_BLACKOUT, "a loss neither whites out nor costs money")
+
+    def test_the_battle_is_a_triple_against_three_krookodile_of_a_stranger(self):
+        # Level 30, Crunch, Earthquake, Taunt and Protect, each; the suited man's class, not named a clerk
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                ((number, _),) = self.battles(end)
+                data = trainer(number)
+                self.assertEqual(data["battle_style"], "BTL_STYLE_TRIPLE")
+                self.assertEqual(data["class"], "TRAINER_CLASS_CLERK_M_67")
+                self.assertEqual(data["name"], "Stranger")
+                self.assertEqual([(pokemon["species"], pokemon["level"], pokemon["moves"]) for pokemon in data["party"]],
+                                 [(KROOKODILE, 30, ["MOVE_CRUNCH", "MOVE_EARTHQUAKE", "MOVE_TAUNT", "MOVE_PROTECT"])] * 3)
+
+    def test_the_player_cries_out_after_the_battle(self):
+        # The battle comes between the second man's last line and the player's cry
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                after = [event for event in end.after_the_answer() if event[0] in ("line", "battle")]
+                self.assertEqual([kind if kind == "battle" else actor for kind, actor in after],
+                                 [FIRST_MAN, SECOND_MAN, "battle", PLAYER])
+
+    def test_the_krookodile_drag_the_player_to_the_gate(self):
+        # When the screen goes black and the map changes, the first man, who leads, stands at the gate's door, and
+        # the player and the Musharna are close behind with the Krookodile
+        (door,) = [warp["grid"] for warp in self.game.events(CITY)["warps"] if warp["zone"] == GATE]
+        doors = {(door["x"] // WARP_GRID + i, door["z"] // WARP_GRID) for i in range(door["width"])}
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                (positions,) = [dict(positions) for zone, positions in end.departures if zone == CITY]
+                x, z, _ = positions[FIRST_MAN]
+                self.assertIn((x, z - 1), doors)
+                for actor in (PLAYER, CITY_MUSHARNA, LEFT_KROOKODILE, RIGHT_KROOKODILE, BACK_KROOKODILE, SECOND_MAN):
+                    ax, az, _ = positions[actor]
+                    self.assertLessEqual(abs(ax - x) + abs(az - z), 8, f"actor {actor} at ({ax}, {az})")
+
+    def test_no_two_actors_end_a_movement_on_one_tile(self):
+        # At each line, at the battle and when the map changes, everyone in the city stands on a tile of their own
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                moments = [positions for zone, _, _, _, positions in end.said if zone == CITY]
+                moments += [positions for zone, positions in end.departures if zone == CITY]
+                for positions in moments:
+                    tiles = [tile[:2] for _, tile in positions]
+                    self.assertEqual(len(tiles), len(set(tiles)), dict(positions))
 
     def test_the_scene_leaves_none_of_its_actors(self):
         for end in self.ends:
@@ -657,74 +752,85 @@ class RecruitmentScene(unittest.TestCase):
 
     def test_the_city_s_lines_are_the_spec_s_in_order_and_words(self):
         # The player's thought, the men's lines and the player's questions, each from a balloon on its speaker
+        # Every way through is a no: the spec's lines after a yes are gone (its amendment after the second emulator run)
         lines, _ = dialogue()
         bank = text_bank(CITY)
         for end in self.ends:
             with self.subTest(answers=end.answers):
                 expected = [(SPEAKERS[speaker], words) for number, (answer, speaker, words) in sorted(lines.items())
-                            if number >= FIRST_CITY_LINE and answer in (None, *end.answers)]
+                            if number >= FIRST_CITY_LINE and answer in (None, NO)]
                 shown = [(actor, bank[text]) for actor, text, _ in self.balloons(end, CITY)]
                 self.assertEqual(shown, expected)
 
-    def test_both_of_the_musharna_s_cries_show_its_line(self):
-        # Each cry of the Musharna shows its line in the box of a cry before anything else is said: once in the house,
-        # and again as it is carried off on a refusal
+    def test_the_musharna_s_cries_show_its_line(self):
+        # In the house, its cry is a balloon on the Musharna with the cry's words; in the city, after the battle, the
+        # cry's line in the box of a cry. Each is shown before anything else is said
         _, cry = dialogue()
         musharna = ("cry", value(MUSHARNA, "the test"))
         shown = ("line", "message", "scream")
         for end in self.ends:
             with self.subTest(answers=end.answers):
                 cries = [i for i, event in enumerate(end.heard) if event == musharna]
-                self.assertEqual(len(cries), {YES: 1, NO: 2}[end.answers[-1]])
-                for i in cries:
-                    kind, detail = next(event for event in end.heard[i + 1:] if event[0] in shown)
-                    self.assertEqual(kind, "scream")
-                    zone, text = detail
-                    self.assertEqual(text_bank(zone)[text], cry)
+                self.assertEqual(len(cries), 2)
+                house_cry, city_cry = [next(event for event in end.heard[i + 1:] if event[0] in shown) for i in cries]
+                self.assertEqual(house_cry, ("line", HOUSE_MUSHARNA))
+                (text,) = [text for zone, kind, actor, text, _ in end.said
+                           if zone == HOUSE and kind == "balloon" and actor == HOUSE_MUSHARNA]
+                self.assertEqual(text_bank(HOUSE)[text], cry.split(": ", 1)[1])
+                self.assertEqual(city_cry[0], "scream")
+                zone, text = city_cry[1]
+                self.assertEqual((zone, text_bank(zone)[text]), (CITY, cry))
 
     def house(self, end: Play) -> tuple:
         """What the player saw and heard in the house, up to the map change into the city"""
         return end.heard[:end.arrivals()[0][0]]
 
-    def test_the_house_s_music_plays_until_the_voices(self):
-        # Nothing silences the house's own music before the first line through the wall, which it fades out at
+    def test_the_house_s_music_plays_through_the_house(self):
+        # The house's own theme plays from the first frame to the map change: the house's part plays no music and
+        # fades none; the quiet track is the city's (gauntlet_music.c), which starts as the player steps outside
         for end in self.ends:
             with self.subTest(answers=end.answers):
-                house = self.house(end)
-                first_line = next(i for i, (kind, _) in enumerate(house) if kind == "message")
-                music = [event for event in house[:first_line] if event[0] in ("bgm", "bgm fade")]
-                self.assertEqual([kind for kind, _ in music], ["bgm fade"])
-                self.assertEqual(house[first_line - 1][0], "bgm fade", "the music fades out at the first line")
+                self.assertEqual([event for event in self.house(end) if event[0] in ("bgm", "bgm fade")], [])
 
-    def test_the_quiet_track_starts_when_the_view_shows_the_parents(self):
-        for end in self.ends:
-            with self.subTest(answers=end.answers):
-                house = self.house(end)
-                played = [i for i, (kind, _) in enumerate(house) if kind == "bgm"]
-                self.assertEqual([house[i] for i in played], [("bgm", QUIET_BGM)])
-                camera = next(i for i, (kind, _) in enumerate(house) if kind == "camera")
-                parents = next(i for i, (kind, _) in enumerate(house) if kind == "line")
-                self.assertTrue(camera < played[0] < parents, "between the view's move and the parents' first line")
-
-    def test_the_city_s_part_goes_on_with_the_quiet_track(self):
-        # The quiet track goes on into the city (gauntlet_music.c makes it the city's own while the scene is to be
-        # played), so the city's part neither plays it again nor plays anything before the player's thought
+    def test_the_tense_track_starts_after_the_first_man_s_call(self):
+        # The quiet track plays on through line 14, called from off screen; the tense track starts as the player
+        # turns back to the men and they come on screen, before the player's question
         for end in self.ends:
             with self.subTest(answers=end.answers):
                 (index, _), = [(i, arrival) for i, arrival in end.arrivals() if arrival[0] == CITY]
                 city = end.since_arriving(index)
                 self.assertNotIn(("bgm", QUIET_BGM), city)
-                first_line = next(i for i, (kind, _) in enumerate(city) if kind == "line")
-                self.assertEqual([event for event in city[:first_line] if event[0] in ("bgm", "bgm fade")], [])
+                music = [i for i, (kind, _) in enumerate(city) if kind in ("bgm", "bgm fade")]
+                self.assertEqual(city[music[0]], ("bgm", TENSE_BGM))
+                lines = [i for i, (kind, _) in enumerate(city) if kind == "line"]
+                calls = [i for i in lines if city[i] == ("line", FIRST_MAN)]
+                self.assertTrue(calls[0] < music[0] < next(i for i in lines if i > calls[0]))
 
-    def test_the_musharna_stands_beside_the_player_through_the_talk(self):
-        # Directly beside the player, on their right as the screen shows them, until the Machamp come out on a refusal
+    def test_every_box_makes_the_advance_sound(self):
+        # Each line the scene shows waits for a key with the advance sound, as every box of the game does: it ends on
+        # {be01}, or the script waits with MessageWaitAdvance; LastKeyWait waits silently. The question before the
+        # menu stays open over it
+        shown = ("line", "message", "scream")
         for end in self.ends:
             with self.subTest(answers=end.answers):
-                talk = self.talk(end)
-                if end.answers == (NO,):
-                    talk = talk[:-1]
-                for actor, text, positions in talk:
+                self.assertNotIn(("key wait", "LastKeyWait"), end.heard)
+                lines = [i for i, (kind, _) in enumerate(end.heard) if kind in shown]
+                # said holds one entry for each line heard, in order, and the battle's
+                said = [(zone, text) for zone, kind, _, text, _ in end.said if kind != "battle"]
+                for (zone, text), i in zip(said, lines):
+                    following = next((kind for kind, _ in end.heard[i + 1:] if kind in (*shown, "key wait", "menu")),
+                                     None)
+                    if following == "menu":
+                        continue
+                    self.assertTrue(raw_text_bank(zone)[text].endswith("{be01}") or following == "key wait",
+                                    f"{zone}'s text {text}: {raw_text_bank(zone)[text]}")
+
+    def test_the_musharna_stands_beside_the_player_through_the_talk(self):
+        # Directly beside the player, on their right as the screen shows them, until the Krookodile come out: the talk
+        # up to the player's cry after the battle
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                for actor, text, positions in self.talk(end)[:-1]:
                     x, z, _ = positions[PLAYER]
                     self.assertEqual(positions[CITY_MUSHARNA][:2], (x + 1, z), f"at text {text}")
 
@@ -741,27 +847,30 @@ class RecruitmentScene(unittest.TestCase):
                         self.assertFalse(left <= x < left + width and top <= z < top + height,
                                          f"the player stands at ({x}, {z}) in a camera area at text {text}")
 
-    def test_a_refusal_brings_the_machamp_either_side(self):
-        # As the player cries out, the Musharna has backed away behind them, between them and the rail, and the
-        # Machamp stand on the player's left and right
+    def test_the_krookodile_surround_the_player_for_the_battle(self):
+        # The Musharna has backed away behind the player, and the Krookodile stand on the player's left and right
+        # and behind the Musharna
         for end in self.ends:
-            if end.answers == (NO,):
-                with self.subTest(answers=end.answers):
-                    _, _, positions = [balloon for balloon in self.balloons(end, CITY) if balloon[0] == PLAYER][-1]
-                    x, z, _ = positions[PLAYER]
-                    self.assertEqual(positions[CITY_MUSHARNA][:2], (x, z - 1))
-                    self.assertEqual(positions[LEFT_MACHAMP][:2], (x - 1, z))
-                    self.assertEqual(positions[RIGHT_MACHAMP][:2], (x + 1, z))
+            with self.subTest(answers=end.answers):
+                (positions,) = [dict(positions) for _, kind, _, _, positions in end.said if kind == "battle"]
+                x, z, _ = positions[PLAYER]
+                self.assertEqual(positions[CITY_MUSHARNA][:2], (x, z - 1))
+                self.assertEqual(positions[LEFT_KROOKODILE][:2], (x - 1, z))
+                self.assertEqual(positions[RIGHT_KROOKODILE][:2], (x + 1, z))
+                self.assertEqual(positions[BACK_KROOKODILE][:2], (x, z - 2))
 
     def test_everyone_in_the_city_stands_on_walkable_tiles(self):
-        # Every tile an actor steps onto, and every actor's tile at each line, is one the terrain lets people walk on
+        # Every tile an actor steps onto, and every actor's tile at each line, at the battle and as the map changes,
+        # is one the terrain lets people walk on
         blocked = blocked_tiles(CITY)
         for end in self.ends:
             with self.subTest(answers=end.answers):
                 stepped = {(actor, x, z) for zone, actor, x, z in end.steps if zone == CITY and (x, z) in blocked}
                 self.assertEqual(stepped, set())
-                for actor, text, positions in self.balloons(end, CITY):
-                    standing = {who: tile[:2] for who, tile in positions.items() if tile[:2] in blocked}
+                moments = [(text, positions) for zone, _, _, text, positions in end.said if zone == CITY]
+                moments += [("the map change", positions) for zone, positions in end.departures if zone == CITY]
+                for text, positions in moments:
+                    standing = {who: tile[:2] for who, tile in positions if tile[:2] in blocked}
                     self.assertEqual(standing, {}, f"at text {text}")
 
 
@@ -781,17 +890,15 @@ class PastTheScene(unittest.TestCase):
             self.assertEqual(play.zone, HOUSE)
             self.assertEqual(self.game.field(play), [play], "no script starts")
 
-    def test_a_new_game_has_the_player_gone_willingly(self):
+    def test_a_new_game_has_the_player_taken_by_force(self):
         for play in self.starts:
-            self.assertEqual(play.work(self.scene), WENT_WILLINGLY)
+            self.assertEqual(play.work(self.scene), TAKEN_BY_FORCE)
 
-    def test_a_new_game_leaves_what_the_scene_leaves_on_yes(self):
+    def test_a_new_game_leaves_what_the_scene_leaves(self):
         # Playing the scene on top of the new game changes nothing that is saved: whatever the scene's end sets, the
-        # switch has set too. An answer of no records another outcome, so only the ways through without one or with
-        # yes are compared
+        # switch has set too, on every way through
         for play in self.starts:
-            ends = [end for end in self.game.field(play.with_work(self.scene, TO_BE_PLAYED))
-                    if not end.answers or end.answers[-1] == YES]
+            ends = self.game.field(play.with_work(self.scene, TO_BE_PLAYED))
             self.assertTrue(ends)
             for end in ends:
                 with self.subTest(answers=end.answers):
