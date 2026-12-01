@@ -406,13 +406,22 @@ in and gives the player control. The outcome is written before the last map chan
 over and never starts it again. `tools/gauntlet/test_recruitment_scene.py` plays a new game on the built data, every
 way through, and checks that it ends so.
 
+What the scene leaves behind is said in one place, the macro `RecruitmentSceneEndState` of
+`asm/gauntlet_recruitment_scene.inc`: the outcome, then the hide flag of every actor of the scene. The city's part ends
+with it, and so does the new game of a ROM built with the designer's switch, `configure.py --skip-recruitment-scene`
+(which `./melon-run.sh` passes on), with "went willingly": that new game starts in the bedroom with control, in the
+state a player has after the scene. The switch reaches only the scripts, as the define
+`GAUNTLET_SKIP_RECRUITMENT_SCENE`, and build.ninja keeps it when ninja configures again; the test reads it there, and
+on that build checks that playing the scene on top of the new game changes nothing that is saved.
+
 The scene plays at night whatever the console's clock says. While the work says it is to be played, the field's
 lighting, its lens flare and the props that change with the time of day (Aspertia City's sky) follow 23:00 instead of
 the clock (`src/gauntlet/gauntlet_night.c`, asked by `// Gauntlet:` hooks in `field/map/map.c` and
 `field/map/map_build_model.c`); nothing else that reads the time of day changes. The lighting follows the work on every
-frame, so the city's part writes the outcome only once the screen is black, or the player would see the city turn to
-day. `tools/gauntlet/test_recruitment_night.py` checks that the hour is night in every season and lights the house and
-the city as at midnight.
+frame, so the city's part expands the end state only once the screen is black, or the player would see the city turn
+to day. The designer's switch's new game is never at night, since it never leaves the scene to be played.
+`tools/gauntlet/test_recruitment_night.py` checks that the hour is night in every season and lights the house and the
+city as at midnight.
 
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes
