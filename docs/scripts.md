@@ -316,6 +316,17 @@ example (`gauntlet_virbank_city_5.s` and `gauntlet_castelia_city_10.s`):
           ActorsUnpauseAll
           VMHalt
 
+  Where vanilla's arrival walks the player off a boat, as at Castelia's piers, Liberty Garden and Unity Tower, the
+  arrival keeps that walk (`ActorCommandExec 255` with a movement of the file after its `.balign 4, 0`), since the
+  tile the player lands on is the boat's.
+
+Where one NPC offers several destinations, as Mistralton's cargo service does (`gauntlet_mistralton_city_3.s`), the
+question is a list menu in place of the yes or no: `ListMenuAnchorTopRight 31, 5, 0, 1, 0x8010`, then one
+`ListMenuAdd <message>, 65535, <value>` for each destination and one for Cancel, then `ListMenuShow`. The items are
+messages of the zone's Gauntlet text bank, the bank of the script that shows the menu. B sets `0xfffe`, so the script
+jumps to each destination's departure on its value and to the end on any other. Each departure reserves its own
+destination's arrival.
+
 A reserved script that the destination's file does not have runs nothing, so the screen would stay black. The stage
 check therefore stops the build at a `RTReserveScript` of a Gauntlet file that names a script by number, that no map
 change to a zone follows before the script's `VMHalt`, or whose label is no entry of the Gauntlet script file of the

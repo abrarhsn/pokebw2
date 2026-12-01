@@ -1,0 +1,1 @@
+GauntletUnityTower_Text_SailToCastelia = Would you like to sail to\nCastelia City?
