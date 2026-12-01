@@ -206,7 +206,7 @@ until then. A handler that serves commands of two numbers names each with its nu
 Our files take those names where the overlay has them, and otherwise follow them, as `field/script_facility/script_facility_script_command_badge_gate.c`.
 
 Conditions are computed on a stack: `VMStackPush 0x8010`, `VMStackPushConst 0`, `VMStackCmp CMP_EQ`, and then
-`VMJumpIf CMP_STACK` jumps if the result is TRUE. `VMJumpIf` can also test the comparison register that
+`VMJumpIf CMP_STACK` jumps if the result is FALSE, past the code that runs when it is TRUE. `VMJumpIf` can also test the comparison register that
 `WorkCmpConst` and the other Cmp commands set (`cmpResult` in `system/game/game_vm.h`). The comparisons are in
 `include/constants/field_script.h`. Arguments that take a value can take a variable instead: IDs from `0x4000` are
 saved event work and from `0x8000` the script's own work, and the scripts write them in hex.
@@ -266,6 +266,61 @@ entries and messages are named as the game's are, after the file: `GauntletAsper
 `GauntletAspertiaGate_Text_WayClosed`. An empty script file is `ScriptEntriesEnd` alone, an empty map script file
 `MapScriptsEnd`, and an empty text bank a file with no line.
 
+A trip, a way of travelling that Gauntlet keeps between two zones, is two Gauntlet scripts: the departure, in the zone
+the player leaves, and the arrival, in the zone they reach. The ferry between Virbank City and Castelia City is the
+example (`gauntlet_virbank_city_5.s` and `gauntlet_castelia_city_10.s`):
+
+- **The NPC or trigger** that runs the departure is an event of the zone's events file, where vanilla's stood, with
+  vanilla's id, model and facing, and no hide flag (`"flag": 0`), so that it is there from a new game.
+- **The question**, where an NPC is asked, is one yes or no question of the zone's Gauntlet text bank, in neutral words
+  and with no price or story: `ParentActorMessage`, then `YesNoWindow 0x8010`, which sets 0 for Yes and 1 for No.
+  No ends the script and leaves the player where they are:
+
+      GauntletVirbankCity5_Npc_FerryAttendant:
+          ActorsPauseAll
+          SEPlay SEQ_SE_MESSAGE
+          ActorSetEyeToEye
+          ParentActorMessage MSGFILE_SCRIPT, GauntletVirbankCity5_Text_SailToCastelia, 0, 0
+          YesNoWindow 0x8010
+          MessageWindowCloseAll
+          WorkCmpConst 0x8010, 1
+          VMJumpIf CMP_EQ, GauntletVirbankCity5_FerryAttendant_Stay
+
+- **The departure** fades the screen out and plays vanilla's boarding animation where vanilla has one, here the ship's
+  3D scene, between `FieldClose` and `FieldOpen`. It then reserves the arrival, by its label, and changes the map to
+  vanilla's tile and facing. It tests and sets no flag, variable, item or money:
+
+          FadeOutBlackQ
+          BGMFadeOut 30
+          FadeWait
+          FieldClose
+          Call3DDemo 26, 0
+          FieldOpen
+          RTReserveScript SCRIPT_ID(GauntletCasteliaCity10_Event_ArriveByFerry)
+          MapChangeCore ZONE_CASTELIA_CITY_10, 12, 0, 10, 2
+
+      GauntletVirbankCity5_FerryAttendant_Stay:
+          FinishAllEvents
+          ActorsUnpauseAll
+          VMHalt
+
+- **The arrival** is an entry of the destination zone's Gauntlet script file. The zone runs the reserved script on
+  arrival by its number in its own file, and the screen stays black until it fades in:
+
+      GauntletCasteliaCity10_Event_ArriveByFerry:
+          ActorsPauseAll
+          FadeInBlackQ
+          FadeWait
+          CallPlaceNameDisplay
+          FinishAllEvents
+          ActorsUnpauseAll
+          VMHalt
+
+A reserved script that the destination's file does not have runs nothing, so the screen would stay black. The stage
+check therefore stops the build at a `RTReserveScript` of a Gauntlet file that names a script by number, that no map
+change to a zone follows before the script's `VMHalt`, or whose label is no entry of the Gauntlet script file of the
+zone the map change leads to.
+
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes
 follow. `FieldScript_CreateVM` asks `GauntletScript_HasEntry` (`src/gauntlet/gauntlet_script.c`) first, which walks
@@ -302,7 +357,8 @@ A Gauntlet stage is declared in `res/gauntlet/stages/<stage>.json`: its name, it
 lists, by stage or "Outside any stage", zone and reason, what keeps any zone of the game from being a blank canvas: a
 header naming a script file or text bank other than the zone's Gauntlet ones, or an encounter table, and an event
 running a script that is neither an entry of the zone's `gauntlet_<zone>.s` nor one of the global scripts that
-`res/gauntlet/global_scripts.json` allows; and, for a stage's zones, a warp out of the stage that is not its exit and a
+`res/gauntlet/global_scripts.json` allows, and a departure whose reserved script is no entry of the zone it leads to
+(above); and, for a stage's zones, a warp out of the stage that is not its exit and a
 zone listed in two stages. It exits with 1 when anything is listed, and the build runs it before the ROM, so a zone
 that regains vanilla content stops the build. [Gauntlet's stages](stages.md) has the steps that make a stage, and the
 check's details. `tools/gauntlet/events_census.py` reads the built events archive back and counts every zone's events
