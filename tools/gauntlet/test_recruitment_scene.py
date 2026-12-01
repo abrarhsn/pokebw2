@@ -54,6 +54,13 @@ OUTCOMES = {WENT_WILLINGLY, TAKEN_BY_FORCE}
 YES = 0
 NO = 1
 OUTCOME_OF_ANSWER = {YES: WENT_WILLINGLY, NO: TAKEN_BY_FORCE}
+# The two men of the city, by the ids docs/scripts.md gives them: the first does the talking, the second watches the
+# Musharna
+FIRST_MAN = 225
+SECOND_MAN = 226
+# What a refusal brings out: the sound of a Poké Ball opening, and the Pokémon whose cry follows it
+POKE_BALL_OPENING = "SEQ_SE_BOWA2"
+MACHAMP = "SPECIES_MACHAMP"
 
 # The variables from which a script's own begin, which the walk doesn't know until the script sets them
 LOCAL_VARS_START = 0x8000
@@ -90,6 +97,14 @@ class Play:
     zones: tuple = ()
     scripts: tuple = ()
     answers: tuple = ()
+    # What the player has seen and heard, in order: ("line", actor), ("sound", sound effect), ("cry", species) and
+    # ("answer", answer)
+    heard: tuple = ()
+
+    def after_the_answer(self) -> tuple:
+        """What the player has seen and heard since the last answer"""
+        answers = [i for i, (kind, _) in enumerate(self.heard) if kind == "answer"]
+        return self.heard[answers[-1] + 1:] if answers else ()
 
     def work(self, var: int) -> int | None:
         found = dict(self.works)
@@ -225,9 +240,16 @@ class NewGame:
                         raise AssertionError(f"the walk doesn't follow {name} on a saved work, in {thread.file}")
                     play = play.with_work(args[0], None)
                 elif name == "YesNoWindow":
-                    pending.append((replace(play, answers=(*play.answers, NO)).with_work(args[0], NO),
-                                    replace(thread)))
-                    play = replace(play, answers=(*play.answers, YES)).with_work(args[0], YES)
+                    pending.append((replace(play, answers=(*play.answers, NO), heard=(*play.heard, ("answer", NO)))
+                                    .with_work(args[0], NO), replace(thread)))
+                    play = replace(play, answers=(*play.answers, YES),
+                                   heard=(*play.heard, ("answer", YES))).with_work(args[0], YES)
+                elif name == "ActorMessage":
+                    play = replace(play, heard=(*play.heard, ("line", args[2])))
+                elif name == "SEPlay":
+                    play = replace(play, heard=(*play.heard, ("sound", args[0])))
+                elif name == "PVPlay":
+                    play = replace(play, heard=(*play.heard, ("cry", args[0])))
                 elif name == "FlagSet":
                     play = replace(play, flags=play.flags | {args[0]})
                 elif name == "FlagReset":
@@ -311,6 +333,33 @@ class RecruitmentScene(unittest.TestCase):
         outcomes = {answer: {end.work(self.scene) for end in self.ends if end.answers == (answer,)}
                     for answer in (YES, NO)}
         self.assertEqual(outcomes, {YES: {WENT_WILLINGLY}, NO: {TAKEN_BY_FORCE}})
+
+    def test_the_men_answer_a_refusal_before_anything_else_happens(self):
+        # The first man says it is a shame, the second that they weren't really asking, and only then a ball opens
+        for end in self.ends:
+            if end.answers == (NO,):
+                with self.subTest(answers=end.answers):
+                    after = end.after_the_answer()
+                    first_sound = next((i for i, (kind, _) in enumerate(after) if kind != "line"), len(after))
+                    self.assertEqual(after[:first_sound], (("line", FIRST_MAN), ("line", SECOND_MAN)))
+
+    def test_a_refusal_brings_out_two_machamp_each_from_a_poke_ball(self):
+        ball = ("sound", value(POKE_BALL_OPENING, "the test"))
+        machamp = ("cry", value(MACHAMP, "the test"))
+        for end in self.ends:
+            if end.answers == (NO,):
+                with self.subTest(answers=end.answers):
+                    heard = [event for event in end.after_the_answer() if event in (ball, machamp)]
+                    self.assertEqual(heard, [ball, machamp, ball, machamp])
+
+    def test_going_willingly_brings_out_no_machamp(self):
+        ball = ("sound", value(POKE_BALL_OPENING, "the test"))
+        machamp = ("cry", value(MACHAMP, "the test"))
+        for end in self.ends:
+            if end.answers == (YES,):
+                with self.subTest(answers=end.answers):
+                    self.assertNotIn(ball, end.heard)
+                    self.assertNotIn(machamp, end.heard)
 
     def test_the_scene_leaves_none_of_its_actors(self):
         for end in self.ends:
