@@ -105,6 +105,7 @@ TENSE_BGM = SCENE_CONSTANTS.get("TENSE_BGM")
 # The battle the men's Krookodile win: its trainer, whose data is res/trainers/data/<name>.json, and CallTrainerBattle's
 # flag for a battle lost with no whiteout and no money lost (EventTrainerBattleCall_Create)
 TRAINERS = ROOT / "res/trainers/data"
+CLASSES = ROOT / "res/trainers/classes"
 NO_BLACKOUT = 1
 # The gate to Route 19, where the Krookodile drag the player
 GATE = "ZONE_ASPERTIA_GATE"
@@ -647,7 +648,8 @@ class RecruitmentScene(unittest.TestCase):
                 first_sound = next((i for i, (kind, _) in enumerate(after) if kind != "line"), len(after))
                 self.assertEqual(after[:first_sound], (("line", FIRST_MAN), ("line", SECOND_MAN)))
 
-    def test_three_krookodile_come_out_each_from_a_poke_ball_before_the_battle(self):
+    def test_one_poke_ball_sound_brings_the_krookodile_before_the_battle(self):
+        # One ball sound, then one Krookodile cry, and the three walk up together
         ball = ("sound", value(POKE_BALL_OPENING, "the test"))
         krookodile = ("cry", value(KROOKODILE, "the test"))
         for end in self.ends:
@@ -655,7 +657,7 @@ class RecruitmentScene(unittest.TestCase):
                 after = end.after_the_answer()
                 battle = next(i for i, (kind, _) in enumerate(after) if kind == "battle")
                 self.assertEqual([event for event in after[:battle] if event in (ball, krookodile)],
-                                 [ball, krookodile] * 3)
+                                 [ball, krookodile])
 
     def battles(self, end: Play) -> list[tuple]:
         return [detail for kind, detail in end.heard if kind == "battle"]
@@ -667,14 +669,17 @@ class RecruitmentScene(unittest.TestCase):
                 _, flags = battle
                 self.assertTrue(flags & NO_BLACKOUT, "a loss neither whites out nor costs money")
 
-    def test_the_battle_is_a_triple_against_three_krookodile_of_a_stranger(self):
-        # Level 30, Crunch, Earthquake, Taunt and Protect, each; the suited man's class, not named a clerk
+    def test_the_battle_is_a_single_against_three_krookodile_of_a_stranger(self):
+        # Level 30, Crunch, Earthquake, Taunt and Protect, each, in turn: the battle's triple screens assume three
+        # Pokémon on the player's side, and the Musharna is alone. The class whose battle sprite is the suited man
+        # with the briefcase (res/trainers/sprites/front/clerk_m_66), not named a clerk
         for end in self.ends:
             with self.subTest(answers=end.answers):
                 ((number, _),) = self.battles(end)
                 data = trainer(number)
-                self.assertEqual(data["battle_style"], "BTL_STYLE_TRIPLE")
-                self.assertEqual(data["class"], "TRAINER_CLASS_CLERK_M_67")
+                self.assertEqual(data["battle_style"], "BTL_STYLE_SINGLE")
+                self.assertEqual(data["class"], "TRAINER_CLASS_CLERK_M_66")
+                self.assertEqual(json.loads((CLASSES / "clerk_m_66.json").read_text())["name"], "Mysterious")
                 self.assertEqual(data["name"], "Stranger")
                 self.assertEqual([(pokemon["species"], pokemon["level"], pokemon["moves"]) for pokemon in data["party"]],
                                  [(KROOKODILE, 30, ["MOVE_CRUNCH", "MOVE_EARTHQUAKE", "MOVE_TAUNT", "MOVE_PROTECT"])] * 3)
@@ -858,6 +863,17 @@ class RecruitmentScene(unittest.TestCase):
                 self.assertEqual(positions[LEFT_KROOKODILE][:2], (x - 1, z))
                 self.assertEqual(positions[RIGHT_KROOKODILE][:2], (x + 1, z))
                 self.assertEqual(positions[BACK_KROOKODILE][:2], (x, z - 2))
+
+    def test_the_men_stand_aside_side_by_side_for_the_battle(self):
+        # Next to each other on one column, both facing west, so neither stands behind the other; that they stand on
+        # walkable tiles is test_everyone_in_the_city_stands_on_walkable_tiles's
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                (positions,) = [dict(positions) for _, kind, _, _, positions in end.said if kind == "battle"]
+                first, second = positions[FIRST_MAN], positions[SECOND_MAN]
+                self.assertEqual(first[0], second[0])
+                self.assertEqual(abs(first[1] - second[1]), 1)
+                self.assertEqual({first[2], second[2]}, {DIRECTIONS["DIR_LEFT"]})
 
     def test_everyone_in_the_city_stands_on_walkable_tiles(self):
         # Every tile an actor steps onto, and every actor's tile at each line, at the battle and as the map changes,

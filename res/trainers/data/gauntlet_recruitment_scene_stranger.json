@@ -1,8 +1,8 @@
 {
     "$schema": "trainer.schema.json",
     "name": "Stranger",
-    "class": "TRAINER_CLASS_CLERK_M_67",
-    "battle_style": "BTL_STYLE_TRIPLE",
+    "class": "TRAINER_CLASS_CLERK_M_66",
+    "battle_style": "BTL_STYLE_SINGLE",
     "items": [],
     "ai_flags": [ "AI_FLAG_BASIC", "AI_FLAG_EVAL_ATTACK", "AI_FLAG_EXPERT" ],
     "heals": false,
