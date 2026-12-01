@@ -315,6 +315,33 @@ The dialogue, as agreed, for the user to edit. `{player}` is the entered name:
 Lines 12, 13, 15, 17, 18, 20, 22, 25, 26, 28, 34 and 35 were added on 2026-12-01, after the user's first emulator
 run; the rest kept their words and were renumbered.
 
+### Amended after the user's second emulator run (2026-12-01)
+
+Agreed in a grilling session; ticket 10 builds it. Where this section and the text above disagree, this section wins.
+
+- **No yes.** Lines 30 and 31 and the yes ending are gone. After line 29 a two-item menu offers two ways of saying no,
+  "I'm not going anywhere with you." and "Stay away from me and my Musharna!"; both get lines 32 and 33. Every
+  playthrough records "taken by force", and so does the designer's switch. "Went willingly" stays defined, unused.
+- **Krookodile, not Machamp.** After line 33, three Poké Balls are heard opening off screen down the stairs, and three
+  Krookodile walk up into view: one to the player's left, one to the player's right, one behind the Musharna, which has
+  backed away behind the player.
+- **A rigged triple battle.** Then a triple battle: the player's Musharna alone (level 20; Psychic, Rest, Calm Mind,
+  Shadow Ball) against three Krookodile (level 30; Crunch, Earthquake, Taunt, Protect). Psychic cannot touch them
+  (Dark) and Shadow Ball lands at half damage, so it is lost. The opponent is one trainer shown as a stranger, with the
+  suited man's battle sprite and no other name, introduced in words like "You are challenged by a stranger!"; the
+  default trainer battle music. Losing does not white out or cost money, and the script goes on. Gauntlet's C gives
+  this one battle a party of just the Musharna and keeps the battle from copying it back: the player's real party is
+  never touched. If a triple battle will not start properly with one Pokémon, it falls back to a single battle against
+  the three Krookodile in turn.
+- **After the battle,** line 34, then the Krookodile drag the player and the Musharna to the gate to Route 19: a
+  Krookodile at each side of the player where the path is wide, single file through the one-tile lower stair, the third
+  pushing the Musharna; the player and the Musharna move without stepping, facing back the way they came; the men lead.
+  The screen is black as they reach the gate's door. The Musharna's cry there keeps the cry box.
+- **Music.** The house's own theme plays through the whole of the house's part. The quiet track starts as the player
+  steps outside, and keeps playing through line 14; the tense track starts the moment the men are on screen.
+- **The house.** The Musharna's cry in the house is a speech balloon on the Musharna, not the cry box. The two lines
+  through the wall make the same sound on advancing as every other box.
+
 The designer's switch:
 
 - **A flag of the configure step,** which `./melon-run.sh` passes through as it does every other, off by default. A

@@ -7,7 +7,7 @@ is put in, the documents say how things now stand, and each open note of the spe
 
 This ticket needs the user at the emulator, so an agent prepares it and cannot close it alone.
 
-**Blocked by:** 03, 04, 05, 06, 07, 09.
+**Blocked by:** 03, 04, 05, 06, 07, 09, 10.
 
 **Status:** ready-for-human
 
