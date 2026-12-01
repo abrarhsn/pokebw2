@@ -64,14 +64,19 @@ from the data, and no other C, event or allowed global script starts one. With t
 
 What still runs in Join Avenue without the gimmick reads the save, not the gimmick: `GameData_UpdateJoinAvenueForZone`
 (person lists, the season, an activity record), `map.c`'s season and records, and `Field_LoadJoinAvenue`, which draws
-each occupant's shop into the map (none on a new save) and moves the shops' background events. **Found, not caused by
-this ticket:** that last step, `JoinAvenueMapCreate_MoveShopEntities`, calls `SetBGEntityLocation` for background
-events 0 to 7, and Join Avenue has none since ticket 04. The function's bound is `entityCount >= index` (a vanilla
-off-by-one), so index 0 passes with a count of 0 and writes into the first record after the empty list, which is
-`warps[0]`, the exit to `ZONE_ROUTE_4`, in memory: on a new save its x, z, width and height become 0. From the code,
-the exit should still work, since `warps[1]` (to `ZONE_ROUTE_4_16`, Route 4's sub-zone, at the same tiles) takes it;
-the emulator check below covers it. A Gauntlet stage that
-puts a background event or an NPC into Join Avenue would have its first one moved instead. Raised with the session
-that runs the tickets.
+each occupant's shop into the map (none on a new save) and moves the shops' background events. **Found, and fixed
+here:** that last step, `JoinAvenueMapCreate_MoveShopEntities`, calls `SetBGEntityLocation` for background events 0 to 7, and Join Avenue has
+none since ticket 04. The function's bound was `entityCount >= index`, the original game's off-by-one, so index 0
+passed with a count of 0 and wrote into the first record after the empty list, `warps[0]`, the exit to `ZONE_ROUTE_4`:
+on a new save its x, z, width and height became 0 in memory. Story 39 of the spec (the game never corrupts itself)
+puts it in scope, so `SetBGEntityLocation` (`field/event/event_data_system.c`) now checks `index < entityCount` in every
+build, a `// Gauntlet:` change marked `// BUG:` with the original kept under `#else`. Its only other caller is the
+script command that moves a background event, which only Gauntlet scripts can run now. With the fix, Join Avenue's
+warps stay as built.
+
+For whoever builds a stage in Join Avenue: the fix only stops the write past the list. A stage that gives
+`join_avenue.json` background events still has events 0 to 7 moved each time the zone loads, to (0, 0) for an empty
+shop slot (all of them on a new save) or to the occupant's shop. Put Gauntlet's own background events from index 8, or
+give the first eight to this function.
 
 For the user in the emulator: walking into a gate that had a board, and through Join Avenue and out by Route 4.

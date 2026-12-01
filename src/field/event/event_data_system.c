@@ -556,7 +556,15 @@ void SetBGEntityLocation(EventData *data, u32 index, u16 x, u16 z, u16 y) {
     ZoneBGEntity *entity;
     s32 *coords;
 
+    // BUG: The bound lets index equal the count, one past the last entity, so in a zone with no background events
+    // the record after them, its first NPC or else its first warp, is moved
+    // Gauntlet: the fix is on in every build, not only with BUGFIX. Join Avenue has no background events, and
+    // JoinAvenueMapCreate_MoveShopEntities moves its events 0 to 7 each time it loads, which overwrote warps[0]
+#if 1
+    if (index < data->entityCount && data->entities != NULL) {
+#else
     if (data->entityCount >= index && data->entities != NULL) {
+#endif
         entities = data->entities;
         entity = &entities[index];
         if (entity->isRail == 0) {
