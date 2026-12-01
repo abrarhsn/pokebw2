@@ -32,9 +32,12 @@ plays out: they cannot pay, they have been refused more time, and at the end of 
 comes back, the Musharna cries softly, and the player crosses the room for the front door. Mom sees them and asks how
 much they heard. The player leaves without answering.
 
-Outside, the player and the Musharna walk through an empty Aspertia up to the outlook and stand at the rail. Two men
-in suits come up behind them. They know the player's name, they remark on the Musharna, they know about the debt, and
-they offer to make it disappear if the player and the Musharna come with them. The player answers yes or no. On yes,
+Outside, the player and the Musharna walk through an empty Aspertia towards the outlook. At the foot of its stairs
+the player stops and says to themselves that they wish they could help, and that they need to clear their head; then
+they climb to the rail and look out. A voice calls from behind: two men in suits have come up the stairs. The player
+turns, walks back to them, and asks who they are. The men know the player's name, they remark on the Musharna, they
+know about the debt, and they offer to make it disappear if the player and the Musharna come with them; the player
+answers each of these with a question. The player answers yes or no. On yes,
 the men lead the way and the player follows as the screen fades to black. On no, each man sends out a Machamp, the two
 appear at the player's left and right, the player looks from one to the other and jumps, and the player and the
 Musharna are carried off as the screen fades to black. The game remembers which answer was given.
@@ -73,12 +76,14 @@ The player, in the house:
 12. As a player, I want my parents to call me by the name I entered, so that the scene is about me.
 13. As a player, I want nothing in the parents' lines to call me a son or a daughter, so that the lines are right for
     either gender.
-14. As a player, I want my character to say nothing and to have no narration, so that their worry is shown and not
-    told.
+14. As a player, I want my character to say nothing in the house and to have no narration there, so that their worry
+    is shown and not told. (Amended on 2026-12-01, after the user's first emulator run: the character speaks outside,
+    stories 26a and 29a.)
 15. As a player, I want the view to come back to my character once the parents have finished, so that I see how they
     take it.
-16. As a player, I want the Musharna to cry softly in the house, and again as it is carried off on a refusal, so that
-    I feel it react to my character's distress.
+16. As a player, I want the Musharna to cry softly in the house, and again as it is carried off on a refusal, each
+    cry shown as a line in the box the game uses for a Pokémon's cry, so that I feel it react to my character's
+    distress.
 17. As a player, I want my character to walk across the main room to the front door, past the parents, so that
     leaving is a choice made in front of them.
 18. As a player, I want Mom to see my character and ask how much they heard, so that the parents know they were
@@ -92,16 +97,21 @@ The player, in the city:
     places join up.
 22. As a player, I want the city to be lit as at night, so that it is the same night as indoors.
 23. As a player, I want the city to be empty, so that the walk feels lonely.
-24. As a player, I want a quiet piece of music for the walk, so that the mood holds.
-25. As a player, I want my character to walk a set route up to the Aspertia outlook, with the Musharna following, so
-    that I am taken somewhere a troubled person would go.
+24. As a player, I want a quiet piece of music for the walk, starting in the house when I see my parents and running
+    on unbroken outside, so that the mood holds.
+25. As a player, I want my character to walk a set route up to the Aspertia outlook, down the middle of each street,
+    with the Musharna following, so that I am taken somewhere a troubled person would go.
 26. As a player, I want my character to stop at the outlook's rail for a moment before anything happens, so that the
     men interrupt a pause.
+26a. As a player, I want my character to stop at the foot of the outlook's stairs and say to themselves that they
+    wish they could help and need to clear their head, so that I know why they climb up there.
 27. As a player, I want two men in suits to come up behind my character, on the only way down, so that I feel
     cornered before they speak.
 28. As a player, I want the music to turn tense when the men appear, so that I know they are not friends.
-29. As a player, I want my character and the Musharna to turn to face the men, so that the talk reads as a
-    confrontation.
+29. As a player, I want my character to turn and walk back from the rail to the men, with the Musharna beside them,
+    so that the talk happens where I can see everyone and reads as a confrontation.
+29a. As a player, I want my character to answer the men with questions (who they are, how they know my name, what
+    they mean about my Musharna, how they know about the debt), so that the offer does not go unchallenged.
 30. As a player, I want the men's lines to come from speech balloons with no names, so that they stay anonymous.
 31. As a player, I want one man to do the talking and the other to watch the Musharna, so that the two are distinct.
 32. As a player, I want the men to know my name, so that I understand they came looking for me.
@@ -209,17 +219,27 @@ How it is staged:
   the kitchen along the main room's west wall, where the parents face each other across the dining table.
 - **The walk.** A fixed route from the front door to the outlook, which is part of the city's own zone: north through
   the city, up a lower stair one tile wide, across a terrace, up the upper stairs three tiles wide, to the rail at
-  the top, where there are free tiles on both sides of the player. It is 80 tiles; whether it is shown in full or
-  shortened with a cut is judged in the emulator. The men come up the same way, so they stand between the player and
-  the only way down.
+  the top. It goes down the middle of each street, not along its edges (amended on 2026-12-01, after the user's first
+  emulator run). It is about 80 tiles; whether it is shown in full or shortened with a cut is judged in the emulator.
+  The player stops at the foot of the lower stair for their two lines of thought. The men come up the same way, so
+  they stand between the player and the only way down.
+- **Where the talk happens** (amended on 2026-12-01). At the rail, Aspertia's camera widens to show the view, which
+  left the men at the edge of the screen under the text boxes. So the player pauses at the rail on that view, and when
+  the first man calls from behind, the player turns with an exclamation mark and walks a few tiles back to the men,
+  out of the wide view; everything after that happens where the camera is the field's usual one. The Musharna stands
+  directly beside the player, on their right, not diagonally behind.
 - **The answer.** The yes or no window the ferry's attendant already uses. Yes: two lines, the men turn and walk off,
-  the player and the Musharna follow, fade. No: two lines, then the Machamp appear on the tiles left and right of the
-  player, each on the Poké Ball's opening sound and with its cry, with no ball drawn (amended on 2026-12-01: the
-  field's ball effect needs 3D models that Aspertia does not load, so the balls are heard, not seen, for now); the
-  player faces left, faces right and jumps in place with the exclamation emote, then the Machamp, the player and the
-  Musharna move off together, fade.
-- **The player's worry** is staging only: emote bubbles, pauses, turning, the Musharna's cry. No narration box and no
-  line for the player.
+  the player and the Musharna follow, fade. No: two lines, then the Machamp appear on the outside, one on the
+  player's left and one on the Musharna's right, each on the Poké Ball's opening sound and with its cry, with no ball
+  drawn (amended on 2026-12-01: the field's ball effect needs 3D models that Aspertia does not load, so the balls are
+  heard, not seen, for now); the player faces left, faces right and jumps in place with the exclamation emote and
+  cries out, then the Machamp, the player and the Musharna move off together, fade.
+- **The player's worry** is staging only in the house: emote bubbles, pauses, turning, the Musharna's cry, and no line
+  for the player. Outside, the player speaks (amended on 2026-12-01, the user's call after the first emulator run):
+  two lines of thought at the foot of the stairs, questions to the men, and a cry on a refusal, each a speech balloon
+  on the player with no name, as the men's are. Still no narration box.
+- **The Musharna's cries** each show a line, "Musharna: Munnaa...", in the box the game uses for a Pokémon's cry
+  (vanilla's `ScreamMessage` with the cry), as vanilla shows the Latios and Latias at the Dreamyard.
 
 Night:
 
@@ -244,8 +264,10 @@ Who is in it:
 
 Sound:
 
-- **Music:** the house's theme stops at the first through-the-wall line; a quiet track plays for the walk; a tense
-  one starts when the men appear; it fades with the screen. The tracks are the user's choice by ear from the
+- **Music:** the house's own theme plays as the bedroom fades in and fades out at the first through-the-wall line; the
+  quiet track starts when the camera shows the parents and runs on unbroken through the map change into the walk; a
+  tense one starts when the men appear; it fades with the screen. (Amended on 2026-12-01: the first build silenced the
+  house from its first frame, so the house had no music at all.) The tracks are the user's choice by ear from the
   candidates below; provisional picks stand in until then.
 - **Sound effects:** the emotes' own sounds, which the emotes play by themselves; the front door's, which its
   animation plays; the Musharna's cry in the house, and again as it is carried off on the no branch (amended on
@@ -264,18 +286,33 @@ The dialogue, as agreed, for the user to edit. `{player}` is the entered name:
 9. Dad: Nothing. Not yet. Our kid shouldn't have to carry this.
 10. Mom, seeing the player: {player}...?
 11. Mom: Wait. How much did you hear?
-12. First man: Quite a view. Hard to enjoy with so much on your mind, I'd imagine.
-13. First man: {player}, isn't it? Don't be alarmed. We've been hoping to meet you.
-14. Second man: That's the one. Look at the mist coming off it.
-15. First man: Your Musharna is remarkable. It can do something no other Musharna can.
-16. First man: We represent people who need exactly that, and who pay for what they need.
-17. First man: We know about the notices. The end of the month. The house.
-18. First man: Help us, and your parents' debt disappears. All of it.
-19. First man: All we ask is that you and your Musharna come with us. Will you?
-20. Yes. First man: A sensible answer. Your parents raised you well.
-21. Yes. Second man: The car is waiting. This way.
-22. No. First man: ...That's a shame. I wanted this to be pleasant.
-23. No. Second man: We weren't really asking.
+12. Player, at the foot of the lower stair: ...I wish there was something I could do.
+13. Player: I can't think straight. Maybe the outlook will help.
+14. First man, from behind the player at the rail: Quite a view. Hard to enjoy with so much on your mind, I'd imagine.
+15. Player, having turned and walked back to the men: Wait... Who are you?
+16. First man: {player}, isn't it? Don't be alarmed. We've been hoping to meet you.
+17. Player: How do you know my name?
+18. First man: We make it our business to know things.
+19. Second man: That's the one. Look at the mist coming off it.
+20. Player: My Musharna...?
+21. First man: Your Musharna is remarkable. It can do something no other Musharna can.
+22. Player: What are you talking about?
+23. First man: We represent people who need exactly that, and who pay for what they need.
+24. First man: We know about the notices. The end of the month. The house.
+25. Player: Wait, what? How do you know about that?
+26. First man: That isn't important. What's important is that we can help.
+27. First man: Help us, and your parents' debt disappears. All of it.
+28. Player: ...All of it?
+29. First man: All we ask is that you and your Musharna come with us. Will you?
+30. Yes. First man: A sensible answer. Your parents raised you well.
+31. Yes. Second man: The car is waiting. This way.
+32. No. First man: ...That's a shame. I wanted this to be pleasant.
+33. No. Second man: We weren't really asking.
+34. No, as the Machamp appear: Player: H-hey! Let go!
+35. The Musharna, at each of its two cries: Musharna: Munnaa...
+
+Lines 12, 13, 15, 17, 18, 20, 22, 25, 26, 28, 34 and 35 were added on 2026-12-01, after the user's first emulator
+run; the rest kept their words and were renumbered.
 
 The designer's switch:
 
