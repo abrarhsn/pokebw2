@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "constants/gauntlet_recruitment_scene.h"
+#include "asm/gauntlet_recruitment_scene.inc"
 
     ScriptEntry NewGame_Global_Start
     ScriptEntry NewGame_Global_Continue
@@ -29,9 +29,15 @@ NewGame_Global_GauntletStartingState:
 
 // The story opens on the Recruitment scene, which the player's house starts on the first field: the player is in
 // their bedroom, where a new game starts (LoadAspertiaCitySpawnInfo, system/zone/zone_spawn.c), and has no control
-// until the scene's last part gives it back there
+// until the scene's last part gives it back there. A ROM built with the designer's switch,
+// `configure.py --skip-recruitment-scene`, starts past the scene instead, in the bedroom with control: the new game
+// leaves what the scene's end leaves (asm/gauntlet_recruitment_scene.inc), with the player gone willingly
 NewGame_Global_GauntletRecruitmentScene:
+#ifdef GAUNTLET_SKIP_RECRUITMENT_SCENE
+    RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY
+#else
     WorkSetConst EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE, RECRUITMENT_SCENE_TO_BE_PLAYED
+#endif
     VMReturn
 
 // A placeholder until the key-item field moves replace them: the starters know Fly, Surf, Waterfall, Strength and

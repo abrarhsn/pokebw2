@@ -406,8 +406,16 @@ in and gives the player control. The outcome is written before the last map chan
 over and never starts it again. `tools/gauntlet/test_recruitment_scene.py` plays a new game on the built data, every
 way through, and checks that it ends so.
 
+What the scene leaves behind is said in one place, the macro `RecruitmentSceneEndState` of
+`asm/gauntlet_recruitment_scene.inc`: the outcome, then the hide flag of every actor of the scene. The city's part ends
+with it, and so does the new game of a ROM built with the designer's switch, `configure.py --skip-recruitment-scene`
+(which `./melon-run.sh` passes on), with "went willingly": that new game starts in the bedroom with control, in the
+state a player has after the scene. The switch reaches only the scripts, as the define
+`GAUNTLET_SKIP_RECRUITMENT_SCENE`, and build.ninja keeps it when ninja configures again; the test reads it there, and
+on that build checks that playing the scene on top of the new game changes nothing that is saved.
+
 The scene's actors are zone events that stand in place before the first fade-in, each hidden by a flag of Gauntlet's
-own, which a new game leaves clear and the scene's end sets. These are Gauntlet's first flags, renamed in
+own, which a new game leaves clear and `RecruitmentSceneEndState` sets. These are Gauntlet's first flags, renamed in
 `generated/flags.txt` from unused ones after the same search as the works, by name, hex and decimal, in every script,
 events file, C file and header: the house's Mom, Dad and Musharna are `EVENT_FLAG_GAUNTLET_HIDE_RECRUITMENT_SCENE_MOM`
 (0x67), `_DAD` (0x68) and `_HOUSE_MUSHARNA` (0x6B). Their events in `res/field/events/aspertia_city_2.json` run no
