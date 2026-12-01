@@ -18,6 +18,44 @@
             }
         }
     ],
-    "triggers": [],
-    "init_scripts": []
+    "triggers": [
+        {
+            "script": "GauntletPokemonLeague7_Trigger_WarpPad",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 18,
+                "z": 9,
+                "width": 1,
+                "height": 1,
+                "y": 192
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletPokemonLeague7_Trigger_RoomChange",
+            "var": "EVENT_WORK_LOCAL_01",
+            "value": 0,
+            "type": 0,
+            "rail": {
+                "component": 0,
+                "front": 1,
+                "side": -1,
+                "front_span": 1,
+                "side_span": 3
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 4,
+            "script": "GauntletPokemonLeague7_Init_ShowPad"
+        },
+        {
+            "type": 3,
+            "script": "GauntletPokemonLeague7_Init_Load"
+        }
+    ]
 }
