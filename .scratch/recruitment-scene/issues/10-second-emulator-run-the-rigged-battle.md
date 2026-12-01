@@ -28,7 +28,7 @@ Facts found while grilling (from the code; the "inferred" ones need the emulator
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] The house's theme plays through the whole house part; the quiet track starts outside and plays through line 14;
       the tense track starts when the men come on screen.
