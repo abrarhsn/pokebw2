@@ -87,6 +87,8 @@ Built on branch `rs-04`, with `gauntlet` (ticket 03 included) merged in:
   1794 with no warnings; every `tools/gauntlet` test passes (118, 4 skipped that need the switch's build), and on a
   build configured with `--skip-recruitment-scene` too (3 skipped), after which the default build was restored.
   `docs/scripts.md` names the flags and where Dad's sprite is.
+- **Merged with ticket 05:** the city's Musharna (`ActorNew` in `gauntlet_aspertia_city.s`) follows the rename to
+  `OBJ_CODE_MUSHARNA`; the build and every `tools/gauntlet` test pass again after it (120, 4 skipped).
 
 Left unticked above, since only the emulator shows them: the first fade-in, the order as it plays, the
 balloons and the music. For the user to look at in the emulator:
