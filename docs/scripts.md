@@ -316,6 +316,22 @@ example (`gauntlet_virbank_city_5.s` and `gauntlet_castelia_city_10.s`):
           ActorsUnpauseAll
           VMHalt
 
+  Where vanilla's arrival walks the player off a boat, as at Castelia's piers, Liberty Garden and Unity Tower, the
+  arrival keeps that walk (`ActorCommandExec 255` with a movement of the file after its `.balign 4, 0`), since the
+  tile the player lands on is the boat's.
+
+Where one NPC offers several destinations, as Mistralton's cargo service does (`gauntlet_mistralton_city_3.s`), the
+question is a list menu in place of the yes or no: `ListMenuAnchorTopRight 31, 5, 0, 1, 0x8010`, then one
+`ListMenuAdd <message>, 65535, <value>` for each destination and one for Cancel, then `ListMenuShow`. The items are
+messages of the zone's Gauntlet text bank, the bank of the script that shows the menu. B sets `0xfffe`, so the script
+jumps to each destination's departure on its value and to the end on any other. Each departure reserves its own
+destination's arrival.
+
+A script goes on after its map change, in the zone it led to (the map change runs as the script's child event), and
+the reserved arrival runs once it ends. Unity Tower's elevator (`gauntlet_unity_tower_2.s` and `_3.s`) uses this as
+vanilla's does: the departure fades back in, waits for the ride and rings the bell, then the arrival opens the
+elevator's door, walks the player out and closes it.
+
 A trip keeps whatever else vanilla's needed to run, in Gauntlet's files. The Anville train (`gauntlet_gear_station_9.s`
 and `gauntlet_anville_town.s`) is a global script of vanilla's written again in its two zones. Its animation is the
 Battle Subway's plugin (`Tool`), which the station's zones load and Anville Town does not, so the plugin's commands stay on

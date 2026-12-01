@@ -1,0 +1,1 @@
+GauntletCasteliaCity8_Text_SailToLibertyGarden = Would you like to sail to\nLiberty Garden?

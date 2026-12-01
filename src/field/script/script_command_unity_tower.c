@@ -74,13 +74,10 @@ static GameEvent *EventUnityTowerFloorSelect_Create(GameSystem *gsys, u16 floor,
     work->floorResult = floorResult;
     work->countryResult = countryResult;
     survey = getUnityTower_SurveySaveBlkAddrress(GameData_GetSaveControl(GSYS_GetGameData(gsys)));
+    // Gauntlet: every floor can be chosen, where the original opens only the floors of the countries that trades and
+    // the GTS have met, of which a new game has none
     for (country = 1; country < UNITY_TOWER_COUNTRY_MAX + 1; country++) {
-        i = country - 1;
-        if (UnityTower_HasMetCountry(survey, country)) {
-            work->param.countryVisited[i] = TRUE;
-        } else {
-            work->param.countryVisited[i] = FALSE;
-        }
+        work->param.countryVisited[country - 1] = TRUE;
     }
     count = UnityTower_CountVisitors(survey);
     if (count > UNITY_TOWER_VISITOR_MAX) {

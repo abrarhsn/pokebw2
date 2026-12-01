@@ -1,0 +1,1 @@
+GauntletUnityTower2_Text_TakeElevatorUp = Would you like to take the elevator\nup the tower?
