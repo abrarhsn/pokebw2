@@ -106,3 +106,26 @@ back: `init_gauntlet_opelucid_city_gym.bin` is map script type 2 → entry 1, an
 (0x2a4) and five `TrainerFlagSet`s of 381 to 385, the Veterans. Every constant in the two files resolves in the built
 headers (an unknown name would assemble to 0): the three works are 0x40cf, 0x40d0 and 0x40d1, which the gimmick's C
 reads. Seeing the switches flip, the slides, the statues move and the cannon fire is for the emulator.
+
+### 2026-12-01, the user's two decisions, and what changed
+
+**Icirrus: the barriers' invisible objects are back.** The user chose to bring back the nine objects and move them in
+the switch scripts as vanilla did. They are vanilla's npcs 1 to 9 of icirrus_city_2 (`OBJ_CODE_0`, invisible, at
+vanilla's tiles and ids, flag 0), now run by `GauntletIcirrusCity2_Npc_Barrier`, entry 12, which does what vanilla's
+`System_Global_Passerby` did: nothing. Each switch script, after flipping its switch, moves two of its three objects
+by vanilla's positions and keeps vanilla's work for which way they stand (0x4001 to 0x4003). The works and the
+gimmick's switch state both reset on every zone change (`GameData_SetGimmickByZone`), so they stay in step, as in
+vanilla. No NPC is seen. The stage check passes them, since their script is the zone's own Gauntlet one, and the
+census lists all nine under that label.
+
+**Opelucid: the tiers no longer read the Veterans' trainer flags; the map script sets none.** The user chose a thin
+Gauntlet change in the gimmick's C over setting vanilla trainers' flags. `GymOpelucid_IsTier0Cleared` to `2` in
+`src/field/gimmick/gimmick_gym_opelucid.c` now test only their button's work for 2, marked `// Gauntlet:`, with the
+original's conditions in the comment (its includes are left in place to keep merges from `main` small). The map
+script no longer sets any trainer flag. It still does `GimmickResetOpelucid` (the statues back at the entrance and in
+their pose) and still sets the two upper buttons' works to 2: **the C still needs them**, because a tier is cleared
+only once its button work is 2, and vanilla's statues pressed those two buttons only when a Veteran's battle had set
+the work to 1. The first button's work is still set to 1 unless it is 2, so its trigger runs and the player presses
+it, and the first trigger set is armed once it has been. Built, the reset entry starts `GimmickResetOpelucid` and then
+the work sets, with no `TrainerFlagSet`. compile_all builds all 1,793 files of b2_us with no warning, the style check
+and clang-format pass on the C file, the stage check passes, and the tests pass.

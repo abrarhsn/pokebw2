@@ -11,19 +11,15 @@
 // Opelucid City's gym. Nothing starts these scripts by number: the map script runs from the events' map scripts, and
 // each other script from its triggers
 
-// When the zone loads: puts the statues back at the entrance, as vanilla's OpelucidCityGym_Init_ResetGimmick does, and
-// sets the state that vanilla's Veterans left once beaten. The statues climb a tier only once its Veterans are beaten
-// and its button pressed (src/field/gimmick/gimmick_gym_opelucid.c reads their trainer flags), so the five flags are
-// set and the upper tiers' buttons count as pressed. The first tier's button stays the player's to press: its trigger
-// runs while its work is 1, which vanilla's first Veteran set after the battle. The four works 0x4000 to 0x4003 arm the
-// four sets of statue triggers; at the entrance only the first, and only once the button is pressed
+// When the zone loads: puts the statues back at the entrance, in their pose, as vanilla's
+// OpelucidCityGym_Init_ResetGimmick does, and sets the buttons. Gauntlet's gimmick
+// (src/field/gimmick/gimmick_gym_opelucid.c) lets the statues climb a tier once its button is pressed, without the
+// Veterans' trainer flags. The upper tiers' buttons, which vanilla's statues pressed after their Veterans' battles,
+// count as pressed (2). The first tier's button stays the player's to press: its trigger runs while its work is 1,
+// which vanilla's first Veteran set after his battle. The four works 0x4000 to 0x4003 arm the four sets of statue
+// triggers; at the entrance only the first, and only once the button is pressed
 GauntletOpelucidCityGym_Init_Setup:
     GimmickResetOpelucid
-    TrainerFlagSet TRAINER_VETERAN_LUCIUS
-    TrainerFlagSet TRAINER_VETERAN_JERRY
-    TrainerFlagSet TRAINER_VETERAN_RHONA
-    TrainerFlagSet TRAINER_VETERAN_RON
-    TrainerFlagSet TRAINER_VETERAN_DENAE
     WorkSetConst EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_DEFENSE_OFFENSE_TALK, 2
     WorkSetConst EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_TRIPLE_ROTATION_TALK, 2
     WorkSetConst EVENT_WORK_LOCAL_00, 0
