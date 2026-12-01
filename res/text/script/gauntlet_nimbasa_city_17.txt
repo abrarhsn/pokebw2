@@ -1,0 +1,1 @@
+GauntletNimbasaCity17_Text_TrackSwitched = The track has switched!

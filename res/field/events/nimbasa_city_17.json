@@ -18,6 +18,72 @@
             }
         }
     ],
-    "triggers": [],
-    "init_scripts": []
+    "triggers": [
+        {
+            "script": "GauntletNimbasaCity17_Trigger_Switch1",
+            "var": "EVENT_WORK_LOCAL_0B",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 29,
+                "z": 33,
+                "width": 1,
+                "height": 1,
+                "y": 32
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletNimbasaCity17_Trigger_Switch2",
+            "var": "EVENT_WORK_LOCAL_0C",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 13,
+                "z": 16,
+                "width": 1,
+                "height": 1,
+                "y": 32
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletNimbasaCity17_Trigger_Switch3",
+            "var": "EVENT_WORK_LOCAL_0D",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 46,
+                "z": 41,
+                "width": 1,
+                "height": 1,
+                "y": 32
+            },
+            "unk14": 0
+        },
+        {
+            "script": "GauntletNimbasaCity17_Trigger_Switch4",
+            "var": "EVENT_WORK_LOCAL_0E",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 25,
+                "z": 9,
+                "width": 1,
+                "height": 1,
+                "y": 32
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "GauntletNimbasaCity17_Init_Setup"
+        },
+        {
+            "type": 3,
+            "script": "GauntletNimbasaCity17_Init_Ambience"
+        }
+    ]
 }

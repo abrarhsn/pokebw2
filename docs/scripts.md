@@ -330,6 +330,22 @@ check therefore stops the build at a `RTReserveScript` of a Gauntlet file that n
 change to a zone follows before the script's `VMHalt`, or whose label is no entry of the Gauntlet script file of the
 zone the map change leads to.
 
+Some ways of travelling fade out and back in by themselves and reserve no arrival: the League's statue lift
+(`CallLeagueLiftWarp`) and the warp pads (`MapChangeWarpPad`, whose spin out and in lands the player at the tile it
+names). A trigger that runs one (`gauntlet_victory_road_2.s`, the Elite Four's pads in `gauntlet_pokemon_league_5.s`
+to `_8.s`) keeps vanilla's position and fires on a local work that no script sets, `EVENT_WORK_LOCAL_0A` with value 0,
+so that it always fires; locals are 0 on entering a zone. Where a kept mechanism needs its state again when the field
+loads, a map script of `init_gauntlet_<zone>.s` does only that, with the same entry in the events file's
+`init_scripts`: the Elite Four's rooms keep their stairs closed and their camera once the player has reached the top.
+A script that uses the zone's plugin commands says so under its include, as the game's do.
+
+Two gimmicks start scripts of the current zone by number, and so need Gauntlet scripts at exactly those positions of
+the zone's file: Castelia's gym (`gimmick_gym_insect.c`) starts entries 1 to 5 of the gym's file and 1 and 2 of its
+second zone's, and Nimbasa's roller coaster (`gimmick_roller_coaster.c`) entries 6, 7, 10, 11 and 12. Their Gauntlet
+files keep each script at its number, with an entry that nothing starts where one is needed to pad, and say at the top
+which numbers are fixed. A ride between the gym and its second zone is no trip: its script changes the map with no
+reserve, and the gimmick goes on running the ride in the zone it reaches and starts that zone's end script by number.
+
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes
 follow. `FieldScript_CreateVM` asks `GauntletScript_HasEntry` (`src/gauntlet/gauntlet_script.c`) first, which walks
@@ -366,8 +382,9 @@ A Gauntlet stage is declared in `res/gauntlet/stages/<stage>.json`: its name, it
 lists, by stage or "Outside any stage", zone and reason, what keeps any zone of the game from being a blank canvas: a
 header naming a script file or text bank other than the zone's Gauntlet ones, or an encounter table, and an event
 running a script that is neither an entry of the zone's `gauntlet_<zone>.s` nor one of the global scripts that
-`res/gauntlet/global_scripts.json` allows, and a departure whose reserved script is no entry of the zone it leads to
-(above); and, for a stage's zones, a warp out of the stage that is not its exit and a
+`res/gauntlet/global_scripts.json` allows, a departure whose reserved script is no entry of the zone it leads to
+(above), and a zone whose gimmick's C starts its scripts by number (Castelia's gym rides, Nimbasa's roller coaster)
+whose Gauntlet script file has no entry at one of those numbers; and, for a stage's zones, a warp out of the stage that is not its exit and a
 zone listed in two stages. It exits with 1 when anything is listed, and the build runs it before the ROM, so a zone
 that regains vanilla content stops the build. [Gauntlet's stages](stages.md) has the steps that make a stage, and the
 check's details. `tools/gauntlet/events_census.py` reads the built events archive back and counts every zone's events

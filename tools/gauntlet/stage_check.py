@@ -13,7 +13,9 @@ Every zone (each header of res/field/zones/), in a stage or not, is a blank canv
   an entry of its Gauntlet script file (res/field/scripts/gauntlet_<zone>.s), or one of the global scripts that
   res/gauntlet/global_scripts.json allows;
 - each script that its Gauntlet script file reserves (RTReserveScript SCRIPT_ID(label)) before a map change is an
-  entry of the Gauntlet script file of the zone that the map change leads to, which runs it on arrival.
+  entry of the Gauntlet script file of the zone that the map change leads to, which runs it on arrival;
+- where its gimmick's C starts its scripts by number (STARTED_BY_NUMBER), its Gauntlet script file has an entry at each
+  of those numbers.
 Each zone of a stage also meets these:
 - each of its warps leads to a zone of the stage, or is the stage's exit;
 - it belongs to no other stage.
@@ -68,11 +70,31 @@ ENCOUNTERS = "encounter table"
 GIMMICK = "vanilla gimmick"
 EVENT_SCRIPT = "vanilla script"
 RESERVED_SCRIPT = "reserved script missing"
+STARTED_SCRIPT = "script the engine starts missing"
 WARP_OUT = "warp out of the stage"
 EXIT = "exit not a way out"
 ALLOWED_SCRIPT = "allowed script not global"
 REASONS = (NOT_A_ZONE, IN_TWO_STAGES, SCRIPT_FILE, TEXT_BANK, ENCOUNTERS, GIMMICK, EVENT_SCRIPT, RESERVED_SCRIPT,
-           WARP_OUT, EXIT, ALLOWED_SCRIPT)
+           STARTED_SCRIPT, WARP_OUT, EXIT, ALLOWED_SCRIPT)
+
+# The zones whose gimmick's C starts their scripts by number, each number with what the script is for. A number from 1
+# to 1999 is that entry of the current zone's script file (FieldScript_ResolveSCRID), so the zone's Gauntlet script file
+# must have an entry at each, or the gimmick runs nothing there
+STARTED_BY_NUMBER = {
+    # src/field/gimmick/gimmick_gym_insect.c: GymInsect_RideEvent starts 1 and then a ride's script + 2 (its script is
+    # 0 or 1), and GymInsect_RideEventZone488 starts a ride's script + 1 in the second zone and, after that script's
+    # map change, its script + 4 in the gym
+    "ZONE_CASTELIA_CITY_GYM": {1: "the start of every ride", 2: "the end of a ride within the gym",
+                               3: "the end of a ride to the second zone",
+                               4: "the end of the ride back to the ground floor",
+                               5: "the end of the ride back to the upper floor"},
+    "ZONE_CASTELIA_CITY_GYM_2": {1: "the start of the ride back to the ground floor",
+                                 2: "the start of the ride back to the upper floor"},
+    # src/field/gimmick/gimmick_roller_coaster.c: SCRIPT_RIDE_START, SCRIPT_RIDE_END, SCRIPT_INTRO_START,
+    # SCRIPT_INTRO_RIDE and SCRIPT_INTRO_END
+    "ZONE_NIMBASA_CITY_17": {10: "the start of a ride", 11: "the end of a ride", 12: "the start of a car's first stop",
+                             6: "a car's first stop", 7: "the end of a car's first stop"},
+}
 
 # A departure's lines: the start of a script, the reserve of the arrival's script, the map change to a zone that runs
 # it, and the end of the script
@@ -176,6 +198,12 @@ def check_zone(root: Path, zone: str, allowed: set[str], gimmicks: dict[str, lis
         problems.append((EVENT_SCRIPT, f"{what} runs {script_name(script)}, which is neither an entry of "
                                        f"{script_file} nor an allowed global script"))
     problems += [(RESERVED_SCRIPT, detail) for detail in check_reserves(root, root / SCRIPTS / script_file)]
+    count = len(entries(root / SCRIPTS / script_file))
+    for number, what in sorted(STARTED_BY_NUMBER.get(zone, {}).items()):
+        if number > count:
+            have = "no entry" if count == 0 else f"{count} entr{'y' if count == 1 else 'ies'}"
+            problems.append((STARTED_SCRIPT, f"the engine starts script {number} of {script_file} ({what}), which has "
+                                             f"{have}"))
     return problems
 
 

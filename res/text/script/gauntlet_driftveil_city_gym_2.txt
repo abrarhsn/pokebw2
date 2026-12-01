@@ -1,0 +1,1 @@
+GauntletDriftveilCityGym2_Text_PressedLiftSwitch = {0100:0} pressed the\nswitch on the elevator!
