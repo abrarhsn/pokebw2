@@ -234,8 +234,8 @@ enum {
     FIRST_DONE = 4,
 };
 
-// Gauntlet: a new game gives the player control in Aspertia once the field fades in, without Aspertia's two opening
-// scripts and the hiding of the player that they needed
+// Gauntlet: a new game fades the field in without Aspertia's two opening scripts and the hiding of the player that they
+// needed. The player's house, where it starts, then starts the Recruitment scene by its map script condition
 GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void *data) {
     EventFieldFirst *work = data;
     GameSystem *gsys = work->gsys;

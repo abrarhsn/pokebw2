@@ -1,4 +1,5 @@
 #include "asm/field_script.inc"
+#include "constants/gauntlet_recruitment_scene.h"
 
     ScriptEntry NewGame_Global_Start
     ScriptEntry NewGame_Global_Continue
@@ -11,6 +12,7 @@ NewGame_Global_Start:
     FieldSetTeleportZone 18
     MoneyAdd 3000
     VMCall NewGame_Global_GauntletStartingState
+    VMCall NewGame_Global_GauntletRecruitmentScene
     VMHalt
 
 // Gauntlet's starting state, a placeholder until the real starting party is designed: the three Unova starters at
@@ -23,6 +25,13 @@ NewGame_Global_GauntletStartingState:
     VMCall NewGame_Global_GauntletFlyDestinations
     GiveRunningShoes
     FlagSet EVENT_FLAG_FIELD_MENU_HAS_POKEMON
+    VMReturn
+
+// The story opens on the Recruitment scene, which the player's house starts on the first field: the player is in
+// their bedroom, where a new game starts (LoadAspertiaCitySpawnInfo, system/zone/zone_spawn.c), and has no control
+// until the scene's last part gives it back there
+NewGame_Global_GauntletRecruitmentScene:
+    WorkSetConst EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE, RECRUITMENT_SCENE_TO_BE_PLAYED
     VMReturn
 
 // A placeholder until the key-item field moves replace them: the starters know Fly, Surf, Waterfall, Strength and

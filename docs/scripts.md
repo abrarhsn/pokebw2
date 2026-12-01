@@ -392,6 +392,20 @@ in a range that the code reaches by an index (the actors' graphics works 0x4020 
 0x404C, the Monolith's 0x404D, the badge gates' 0x40E4 to 0x40EC). A later Gauntlet work takes another unused one the
 same way, after the same search.
 
+The Recruitment scene, the story's first, is the first of Gauntlet's own scenes. A new game starts in the player's
+bedroom (`LoadAspertiaCitySpawnInfo`, `system/zone/zone_spawn.c`), and its state is a fourth work of Gauntlet's,
+`EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE` (0x4053, found unused by the same search), whose four values are in
+`constants/gauntlet_recruitment_scene.h`: not in play (0, a save from before the scene), to be played, went willingly
+and taken by force. The new game's setup sets it to be played (`NewGame_Global_GauntletRecruitmentScene`), and the
+house's map script condition starts the scene on that value alone, on the first field before the player can move, as
+Gear Station's walk-in starts. The scene is three scripts over two map changes, each part a trip: the house's part
+(`GauntletAspertiaCity2_Init_RecruitmentScene`) reserves the city's and changes the map to the tile outside the front
+door; the city's part (`GauntletAspertiaCity_Event_RecruitmentScene`) writes the outcome, reserves the bedroom's
+arrival and changes the map back; and the arrival (`GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene`) fades
+in and gives the player control. The outcome is written before the last map change, so the house loads with the scene
+over and never starts it again. `tools/gauntlet/test_recruitment_scene.py` plays a new game on the built data, every
+way through, and checks that it ends so.
+
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes
 follow. `FieldScript_CreateVM` asks `GauntletScript_HasEntry` (`src/gauntlet/gauntlet_script.c`) first, which walks

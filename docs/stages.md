@@ -19,12 +19,16 @@ file and text bank, which its header names, and no encounter table. Read back fr
   Tunnel's ten mine cart workers) and the 9 invisible objects that Icirrus's gym switches move.
 - 97 background events: the building elevators' 56 panel tiles, the Hidden Grottoes' 33 entrances, and 8 travel
   switches of Driftveil's gym and the League.
-- 88 triggers and 27 map scripts, every one a Gauntlet script of travel or of a kept mechanism.
+- 88 triggers and 27 map scripts, every one a Gauntlet script of travel or of a kept mechanism. The player's house has
+  had a 28th since, the map script condition that starts the Recruitment scene.
 - The 1,089 warps, as vanilla had them.
 
-A new game gives a placeholder party that knows Fly, Surf, Waterfall, Strength and Dive, and unlocks all 24 Fly
-destinations (`global_new_game.s`, marked as a placeholder). Nothing blocks the way between places: from Aspertia every
-zone of the game can be reached but the 139 on the out-of-reach list (below).
+A new game starts in the player's bedroom, in their house in Aspertia City (`ZONE_ASPERTIA_CITY_2`, at the tile
+`LoadAspertiaCitySpawnInfo` gives in `system/zone/zone_spawn.c`), where the house starts the Recruitment scene and gives
+the player control back once it is over ([Scripts](scripts.md)). It gives a placeholder party that knows Fly, Surf,
+Waterfall, Strength and Dive, and unlocks all 24 Fly destinations (`global_new_game.s`, marked as a placeholder).
+Nothing blocks the way between places: from the house every zone of the game can be reached but the 139 on the
+out-of-reach list (below).
 
 ## How travel is kept
 
@@ -203,10 +207,10 @@ but its warps. Its tests are `.venv/bin/python -m unittest tools.gauntlet.test_e
 the graph of zones from the warps, the borders of the matrices' grids of zones (`res/field/matrices/`), the map
 changes in the zones' Gauntlet script files, the kept global scripts that change the map (the building elevators,
 whose floor tables list the zones whose panels share a set, and the Hidden Grottoes' entrances), Dive from Undella
-Bay, and Fly to each town map place whose arrival flag the new game sets. It starts where a new game starts, in
-Aspertia City, and prints by place every zone it cannot reach that is not on the out-of-reach list, then every zone on
-the list that it can reach, then every map change of a Gauntlet script whose destination it cannot read, and exits
-with 1 when it prints any:
+Bay, and Fly to each town map place whose arrival flag the new game sets. It starts where a new game starts, in the
+player's house in Aspertia City, and prints by place every zone it cannot reach that is not on the out-of-reach list,
+then every zone on the list that it can reach, then every map change of a Gauntlet script whose destination it cannot
+read, and exits with 1 when it prints any:
 
     .venv/bin/python tools/gauntlet/reachability_check.py
     .venv/bin/python tools/gauntlet/reachability_check.py --why ZONE_A ZONE_B    # the way to each, or why not

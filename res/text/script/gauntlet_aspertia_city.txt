@@ -1,0 +1,1 @@
+GauntletAspertiaCity_Text_RecruitmentSceneCity = (The Recruitment scene:\nthe city.)

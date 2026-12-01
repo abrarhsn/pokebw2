@@ -19,5 +19,16 @@
         }
     ],
     "triggers": [],
-    "init_scripts": []
+    "init_scripts": [
+        {
+            "type": 1,
+            "conditions": [
+                {
+                    "var": "EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE",
+                    "value": 1,
+                    "script": "GauntletAspertiaCity2_Init_RecruitmentScene"
+                }
+            ]
+        }
+    ]
 }
