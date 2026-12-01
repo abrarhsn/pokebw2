@@ -25,7 +25,7 @@ with the user.
 - [x] The cargo plane flies from Mistralton to the Nature Preserve and back, with no item needed.
 - [x] The boat sails from Castelia to Liberty Garden and back.
 - [x] The boat sails from Castelia to Unity Tower and back.
-- [ ] Unity Tower's elevator takes the player up and back down, and what it offers on a new save is written in this
+- [x] Unity Tower's elevator takes the player up and back down, and what it offers on a new save is written in this
       ticket's comments.
 - [x] Every trip asks in Gauntlet's words, refusing does nothing, and each arrival fades in with the player in
       control.
@@ -85,9 +85,46 @@ read back: each departure has `RTReserveScript 2`, the destination's arrival, an
 destination's zone number. The planes and Castelia's boats have their `Call3DDemo`, and Mistralton's list has its
 three `ListMenuAdd` of messages 1 to 3 of its bank. Every message `#define` exists in the generated headers. The
 reachability check (ticket 06, merged from `gauntlet`) no longer lists the Nature Preserve, Liberty Garden or Unity
-Tower; of Unity Tower's place, only the floor room `ZONE_UNITY_TOWER_3` is left. `--no-fly` with `--from` each end
+Tower; of Unity Tower's place, only the floor room `ZONE_UNITY_TOWER_3` is left. (Reached since the elevator, below.) `--no-fly` with `--from` each end
 finds each trip both ways. All 89 Gauntlet tool tests pass. Not seen: the trips themselves, the scenes, the list
 menu's look and the fade in, which are the user's emulator boxes.
 
 **Docs.** `docs/scripts.md`'s trip pattern now covers an arrival that walks the player off a boat, and a list menu
 where one NPC offers several destinations.
+
+### 2026-12-01, the implementer of ticket 08: Unity Tower's elevator
+
+**The user's decision (2026-12-01).** Keep Unity Tower's floor select, and make every floor selectable whatever the
+Wi-Fi history holds. This replaces the recommendation above.
+
+**What was changed.**
+- **The game's C, one thin Gauntlet change:** `EventUnityTowerFloorSelect_Create` (`src/field/script/script_command_unity_tower.c`)
+  marks all 232 countries as visited in the floor select's parameter. It no longer asks `UnityTower_HasMetCountry`.
+  The floor select app opens a floor when its country is marked visited, so all 130 floors show their country and can
+  be chosen on a new save. Which floors are open comes from this parameter, not from data, so the change is in C. The
+  latest visitors' marks still come from the survey save, and a new save has none.
+- **`gauntlet_unity_tower_2.s`:** the attendant asks "Would you like to take the elevator up the tower?" Yes fades out
+  and opens vanilla's floor select (`UnityTowerCallFloorSelect 1, ...`). Leaving the floor select fades back in where
+  the player stands. A floor chosen is recorded with `UnityTowerSetFloor`, as vanilla does. Then the departure plays
+  vanilla's elevator sound and reserves `GauntletUnityTower3_Event_ArriveByElevator`. It changes the map to
+  `UNITY_TOWER_3` 10,0,5 facing down and, as vanilla does, goes on in the floor room: it fades in, waits 60 frames for
+  the ride and rings the bell. The arrival then opens the elevator's door (the map prop at 10,6), walks the player out
+  two tiles and closes the door, as vanilla's `UnityTower3_Event_ElevatorArrive` does.
+- **`gauntlet_unity_tower_3.s`:** the attendant asks "Would you like to take the elevator down to the entrance?" Yes
+  goes down the same way to `UNITY_TOWER_2` 14,0,5, whose arrival opens the door at 14,6, walks the player out two
+  tiles and closes it.
+- **Dropped from vanilla:** the dialogue and the walks into the elevator, `EVENT_WORK_UNITY_TOWER_ELEVATOR_STATE`
+  (read only by the floors' map scripts, which Gauntlet doesn't run), and the floor room's "another floor" choice.
+  The way back is down to the entrance only, as decided.
+- **The attendants:** unity_tower_3's is vanilla's npc 6 at (9,7), facing down. unity_tower_2's is vanilla's npc 0, but
+  at (13,10) facing right, where vanilla's map script puts him on every entry but by the elevator. His event tile,
+  (14,11), is the one walkable tile between the hall and the elevator (the floor's `terrain_0.csv`). Standing there,
+  he would shut a player who comes back down between him and the elevator.
+
+**Checked by tools.** The build passes with no warnings, and compile_all compiles all 1,793 files. The style check and
+clang-format pass on the changed C. The stage check passes, and all 91 Gauntlet tool tests pass. The events census
+lists both attendants under their Gauntlet labels. The built binaries hold `UnityTowerCallFloorSelect 1, 0x8011,
+0x8012, 0x8010`, `UnityTowerSetFloor 0x8012, 0x8011`, `RTReserveScript 2` and the map changes above. Every message
+`#define` exists. The reachability check no longer lists `ZONE_UNITY_TOWER_3`, and `--no-fly` finds the elevator both
+ways. Not seen: the floor select's list with every floor open, the door animation and the ride. Those are for the
+emulator.
