@@ -354,8 +354,9 @@ reachability check's tests on small made-up trees; and the emulator checklists o
   the constants' header leaves out, so each name from there on stands for the action two entries earlier: the
   exclamation emote is the value 75, which the header calls a six-frame walk down, and vanilla's scripts use that
   value before every surprised line. The jumps in place, the waits, the emotes and the hidden flag are all past 44.
-  Until the header is put right, which is `main`'s work and comes here by a merge, each of the scene's emotes and
-  jumps is checked against the engine's table, not taken from its name.
+  Ticket 01 puts the header right first, which is `main`'s work and comes here by a merge, so that the scene's
+  emotes and jumps are written under names that stay true; until it lands, each is checked against the engine's
+  table, not taken from its name.
 - **Not checked, to watch in the emulator:**
   - Whether the house's interior lighting changes with the time of day at all. If it does not, night indoors is told
     by the dialogue alone, and the user decides whether that is enough.
