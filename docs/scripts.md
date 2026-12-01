@@ -399,10 +399,13 @@ bedroom (`LoadAspertiaCitySpawnInfo`, `system/zone/zone_spawn.c`), and its state
 and taken by force. The new game's setup sets it to be played (`NewGame_Global_GauntletRecruitmentScene`), and the
 house's map script condition starts the scene on that value alone, on the first field before the player can move, as
 Gear Station's walk-in starts. The scene is three scripts over two map changes, each part a trip: the house's part
-(`GauntletAspertiaCity2_Init_RecruitmentScene`) reserves the city's and changes the map to the tile outside the front
-door; the city's part (`GauntletAspertiaCity_Event_RecruitmentScene`) writes the outcome, reserves the bedroom's
+(`GauntletAspertiaCity2_Init_RecruitmentScene`) reserves the city's and changes the map to the city's tile of the front
+door, with the sound vanilla plays leaving a house; the city's part (`GauntletAspertiaCity_Event_RecruitmentScene`)
+opens that door with its own animation and sound (`BMHndAudioVisualAnimPlay`, as vanilla's arrival through a door
+does), lets the player and the Musharna out and closes it, and at its end writes the outcome, reserves the bedroom's
 arrival and changes the map back; and the arrival (`GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene`) fades
-in and gives the player control. The outcome is written before the last map change, so the house loads with the scene
+in and gives the player control, with nothing said. The bedroom's tile and facing are defined once, in
+`constants/gauntlet_recruitment_scene.h`, for the new game's spawn and the scene's end alike. The outcome is written before the last map change, so the house loads with the scene
 over and never starts it again. The city's part creates its actors itself (`ActorNew`, with ids from 224 up as
 vanilla's scripts give the actors they create: the Musharna 224, the man who talks 225, the one who watches the
 Musharna 226), so the city's events hold none of them and the map change at its end leaves none behind; its one
