@@ -3,6 +3,21 @@
     "bg_events": [],
     "npcs": [],
     "warps": [],
-    "triggers": [],
+    "triggers": [
+        {
+            "script": "GauntletUndergroundRuins2_Trigger_ExitToRuins",
+            "var": 0,
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 14,
+                "z": 60,
+                "width": 3,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
     "init_scripts": []
 }

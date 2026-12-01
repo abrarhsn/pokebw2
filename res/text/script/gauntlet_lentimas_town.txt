@@ -1,0 +1,1 @@
+GauntletLentimasTown_Text_FlyToMistralton = Would you like to fly to\nMistralton City?

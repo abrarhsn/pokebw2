@@ -316,6 +316,22 @@ example (`gauntlet_virbank_city_5.s` and `gauntlet_castelia_city_10.s`):
           ActorsUnpauseAll
           VMHalt
 
+  Where vanilla's arrival walks the player off a boat, as at Castelia's piers, Liberty Garden and Unity Tower, the
+  arrival keeps that walk (`ActorCommandExec 255` with a movement of the file after its `.balign 4, 0`), since the
+  tile the player lands on is the boat's.
+
+Where one NPC offers several destinations, as Mistralton's cargo service does (`gauntlet_mistralton_city_3.s`), the
+question is a list menu in place of the yes or no: `ListMenuAnchorTopRight 31, 5, 0, 1, 0x8010`, then one
+`ListMenuAdd <message>, 65535, <value>` for each destination and one for Cancel, then `ListMenuShow`. The items are
+messages of the zone's Gauntlet text bank, the bank of the script that shows the menu. B sets `0xfffe`, so the script
+jumps to each destination's departure on its value and to the end on any other. Each departure reserves its own
+destination's arrival.
+
+A script goes on after its map change, in the zone it led to (the map change runs as the script's child event), and
+the reserved arrival runs once it ends. Unity Tower's elevator (`gauntlet_unity_tower_2.s` and `_3.s`) uses this as
+vanilla's does: the departure fades back in, waits for the ride and rings the bell, then the arrival opens the
+elevator's door, walks the player out and closes it.
+
 A trip keeps whatever else vanilla's needed to run, in Gauntlet's files. The Anville train (`gauntlet_gear_station_9.s`
 and `gauntlet_anville_town.s`) is a global script of vanilla's written again in its two zones. Its animation is the
 Battle Subway's plugin (`Tool`), which the station's zones load and Anville Town does not, so the plugin's commands stay on
@@ -362,6 +378,18 @@ second zone's, and Nimbasa's roller coaster (`gimmick_roller_coaster.c`) entries
 files keep each script at its number, with an entry that nothing starts where one is needed to pad, and say at the top
 which numbers are fixed. A ride between the gym and its second zone is no trip: its script changes the map with no
 reserve, and the gimmick goes on running the ride in the zone it reaches and starts that zone's end script by number.
+
+Three doorways where vanilla picked the room lead to their rooms in a fixed order instead, the next room each time and
+after the last the first again: the Underground Ruins' door (`gauntlet_underground_ruins.s`) to its five chambers, and
+the warp pads of Big Stadium's and Small Court's lobbies (`gauntlet_nimbasa_city_3.s`, `_8.s`) to their three and two
+rooms. Each remembers its next room in a work of its own, which Gauntlet renamed from an unused one in
+`generated/vars.txt`: `EVENT_WORK_GAUNTLET_UNDERGROUND_RUINS_NEXT_CHAMBER` (0x4050),
+`EVENT_WORK_GAUNTLET_BIG_STADIUM_NEXT_ROOM` (0x4051) and `EVENT_WORK_GAUNTLET_SMALL_COURT_NEXT_ROOM` (0x4052). Works from
+0x4020 are saved and survive every map change (only 0x4000 to 0x401E are cleared, by `FieldScript_ResetMapLocalEvents`),
+and a new game starts them at 0, the first room. Before Gauntlet, nothing in the game read or wrote these three: no
+script file, no events file, no data and no C, by name or by number, and none falls in a range that the code reaches
+by an index (the actors' graphics works 0x4020 to 0x402F, the Memory Link's 0x4045 to 0x404C, the Monolith's 0x404D,
+the badge gates' 0x40E4 to 0x40EC). A later Gauntlet work takes another unused one the same way, after the same search.
 
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes

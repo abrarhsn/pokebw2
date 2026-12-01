@@ -1,0 +1,4 @@
+GauntletMistraltonCity3_Text_WhereToFly = Where would you like to fly?
+GauntletMistraltonCity3_Text_LentimasTown = Lentimas Town
+GauntletMistraltonCity3_Text_NaturePreserve = Nature Preserve
+GauntletMistraltonCity3_Text_Cancel = Cancel

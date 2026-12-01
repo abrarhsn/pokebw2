@@ -46,6 +46,21 @@
             }
         }
     ],
-    "triggers": [],
+    "triggers": [
+        {
+            "script": "GauntletNimbasaCity8_Trigger_WarpPad",
+            "var": "EVENT_WORK_LOCAL_0F",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 11,
+                "z": 8,
+                "width": 1,
+                "height": 1,
+                "y": -32
+            },
+            "unk14": 0
+        }
+    ],
     "init_scripts": []
 }
