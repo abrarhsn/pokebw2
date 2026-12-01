@@ -24,7 +24,7 @@ field of a new game before the player can move.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [ ] A new game fades in on the bedroom of the player's house with the player unable to move.
 - [ ] The three parts play in order, each with its placeholder line, across both map changes, and end with control in
