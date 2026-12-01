@@ -173,9 +173,15 @@ void GimmickCaitlin_DropActor(GameSystem *gsys, u32 actorId, u16 speed) {
 static void GimmickCaitlin_ShowSavedState(CaitlinRoomWork *work) {
     BOOL model34Played = GimmickCaitlin_GetModel34Played(work->state);
     BOOL model5Played = GimmickCaitlin_GetModel5Played(work->state);
+    FieldActor *caitlin;
 
     if (model5Played == FALSE) {
-        SetActorHidden(FindFieldActor(Field_GetActorSystem(work->field), 0), TRUE);
+        // Gauntlet: Caitlin, actor 0, is no longer in her room, so the gimmick hides her only if she is there, where
+        // the original writes through the null pointer that FindFieldActor returns
+        caitlin = FindFieldActor(Field_GetActorSystem(work->field), 0);
+        if (caitlin != NULL) {
+            SetActorHidden(caitlin, TRUE);
+        }
         GimmickCaitlin_ShowModel5(work);
         GimmickCaitlin_ShowModel1(work);
         if (model34Played == FALSE) {
