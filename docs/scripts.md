@@ -316,6 +316,15 @@ example (`gauntlet_virbank_city_5.s` and `gauntlet_castelia_city_10.s`):
           ActorsUnpauseAll
           VMHalt
 
+A trip keeps whatever else vanilla's needed to run, in Gauntlet's files. The Anville train (`gauntlet_gear_station_9.s`
+and `gauntlet_anville_town.s`) is a global script of vanilla's written again in its two zones. Its animation is the
+Battle Subway's plugin (`Tool`), which the station's zones load and Anville Town does not, so the plugin's commands stay on
+the station's side. The departure animates the train that the station's two map scripts start (`Tool 34`); without them
+`Tool 19` would find no train. A trigger in front of the agent asks the same question, as vanilla's did. Gear Station's way
+in and out are scripts too: Nimbasa City's door arrives on a rail of its own, so Nimbasa City's zone init sets
+`EVENT_WORK_GEAR_STATION_PLACE_NAME_STATE` and the station's map script condition on it walks the player in, and its
+way out is a trigger that walks them out and arrives in Nimbasa City.
+
 A reserved script that the destination's file does not have runs nothing, so the screen would stay black. The stage
 check therefore stops the build at a `RTReserveScript` of a Gauntlet file that names a script by number, that no map
 change to a zone follows before the script's `VMHalt`, or whose label is no entry of the Gauntlet script file of the
@@ -329,6 +338,13 @@ so that it always fires; locals are 0 on entering a zone. Where a kept mechanism
 loads, a map script of `init_gauntlet_<zone>.s` does only that, with the same entry in the events file's
 `init_scripts`: the Elite Four's rooms keep their stairs closed and their camera once the player has reached the top.
 A script that uses the zone's plugin commands says so under its include, as the game's do.
+
+Two gimmicks start scripts of the current zone by number, and so need Gauntlet scripts at exactly those positions of
+the zone's file: Castelia's gym (`gimmick_gym_insect.c`) starts entries 1 to 5 of the gym's file and 1 and 2 of its
+second zone's, and Nimbasa's roller coaster (`gimmick_roller_coaster.c`) entries 6, 7, 10, 11 and 12. Their Gauntlet
+files keep each script at its number, with an entry that nothing starts where one is needed to pad, and say at the top
+which numbers are fixed. A ride between the gym and its second zone is no trip: its script changes the map with no
+reserve, and the gimmick goes on running the ride in the zone it reaches and starts that zone's end script by number.
 
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes
@@ -366,8 +382,9 @@ A Gauntlet stage is declared in `res/gauntlet/stages/<stage>.json`: its name, it
 lists, by stage or "Outside any stage", zone and reason, what keeps any zone of the game from being a blank canvas: a
 header naming a script file or text bank other than the zone's Gauntlet ones, or an encounter table, and an event
 running a script that is neither an entry of the zone's `gauntlet_<zone>.s` nor one of the global scripts that
-`res/gauntlet/global_scripts.json` allows, and a departure whose reserved script is no entry of the zone it leads to
-(above); and, for a stage's zones, a warp out of the stage that is not its exit and a
+`res/gauntlet/global_scripts.json` allows, a departure whose reserved script is no entry of the zone it leads to
+(above), and a zone whose gimmick's C starts its scripts by number (Castelia's gym rides, Nimbasa's roller coaster)
+whose Gauntlet script file has no entry at one of those numbers; and, for a stage's zones, a warp out of the stage that is not its exit and a
 zone listed in two stages. It exits with 1 when anything is listed, and the build runs it before the ROM, so a zone
 that regains vanilla content stops the build. [Gauntlet's stages](stages.md) has the steps that make a stage, and the
 check's details. `tools/gauntlet/events_census.py` reads the built events archive back and counts every zone's events

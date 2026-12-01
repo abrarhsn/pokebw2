@@ -8,6 +8,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools.gauntlet import stage_check
 
@@ -313,6 +314,37 @@ class StageCheckTests(unittest.TestCase):
         self.assert_one_problem("ZONE_ROUTE_1", stage_check.RESERVED_SCRIPT,
                                 "GauntletRoute1_Npc_Ferry reserves GauntletSmallTown_Event_Arrive, and no map change "
                                 "to a zone follows it")
+
+    def start_by_number(self, numbers):
+        """Makes the engine start Route 1's scripts by the numbers given, as a gimmick's C does"""
+        patch = mock.patch.dict(stage_check.STARTED_BY_NUMBER,
+                                {"ZONE_ROUTE_1": {number: f"ride {number}" for number in numbers}}, clear=True)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def test_a_zone_with_an_entry_at_every_number_the_engine_starts_passes(self):
+        self.start_by_number([1])
+        self.assertEqual(self.problems(), [])
+
+    def test_a_zone_without_an_entry_at_a_number_the_engine_starts_fails(self):
+        self.start_by_number([1, 3])
+        self.assert_one_problem("ZONE_ROUTE_1", stage_check.STARTED_SCRIPT,
+                                "the engine starts script 3 of gauntlet_route_1.s (ride 3), which has 1 entry")
+
+    def test_a_zone_whose_gauntlet_script_file_is_missing_fails_at_every_number_the_engine_starts(self):
+        self.start_by_number([1, 2])
+        (self.root / "res/field/scripts/gauntlet_route_1.s").unlink()
+        self.assertEqual([problem[1:] for problem in self.problems()], [
+            (stage_check.STARTED_SCRIPT, "the engine starts script 1 of gauntlet_route_1.s (ride 1), which has no entry"),
+            (stage_check.STARTED_SCRIPT, "the engine starts script 2 of gauntlet_route_1.s (ride 2), which has no entry"),
+        ])
+
+    def test_the_engine_starts_castelias_gym_and_nimbasas_roller_coaster_scripts_by_number(self):
+        self.assertEqual({zone: sorted(numbers) for zone, numbers in stage_check.STARTED_BY_NUMBER.items()}, {
+            "ZONE_CASTELIA_CITY_GYM": [1, 2, 3, 4, 5],
+            "ZONE_CASTELIA_CITY_GYM_2": [1, 2],
+            "ZONE_NIMBASA_CITY_17": [6, 7, 10, 11, 12],
+        })
 
     def test_a_stage_definition_without_an_exit_is_refused(self):
         self.edit("res/gauntlet/stages/small_town.json", lambda data: data.pop("exit"))

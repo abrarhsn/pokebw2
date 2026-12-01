@@ -173,5 +173,10 @@
         }
     ],
     "triggers": [],
-    "init_scripts": []
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "GauntletNimbasaCity_Init_GearStationWalkIn"
+        }
+    ]
 }
