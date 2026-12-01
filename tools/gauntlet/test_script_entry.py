@@ -6,7 +6,6 @@ computer with clang and run on script files: small made-up ones, and every scrip
 The check is compiled with AddressSanitizer, so a read past the end of a file fails the test too. The archive reader
 that tells the check a file's length is a stub that returns the length of the file the test gives.
 """
-import re
 import shutil
 import struct
 import subprocess
@@ -14,12 +13,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from tools.gauntlet.script_pack import ENTRIES_END
+from tools.script.script_ids import ENTRY
+
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "src/gauntlet/gauntlet_script.c"
 SCRIPTS = ROOT / "res/field/scripts"
 ASSEMBLED = ROOT / "build/b2_us/res/field/scripts"
-ENTRY = re.compile(r"^\s+ScriptEntry (\w+)", re.M)
-ENTRIES_END = struct.pack("<H", 0xFD13)
+ENTRIES_END_MARK = struct.pack("<H", ENTRIES_END)
 
 # Reads each file it is given, and prints how many entries the check finds in it: the first entry it says the file
 # doesn't have. The stub archive reader returns the length of the file whose number the check asks for
@@ -66,7 +67,7 @@ int main(int argc, char **argv) {
 def script_file(offsets: list[int], end_mark: bool = True, code: bytes = b"") -> bytes:
     """A script file whose entries are the given offsets, each relative to its own end, then the end mark, then code."""
     table = b"".join(struct.pack("<I", offset) for offset in offsets)
-    return table + (ENTRIES_END if end_mark else b"") + code
+    return table + (ENTRIES_END_MARK if end_mark else b"") + code
 
 
 @unittest.skipUnless(shutil.which("clang"), "needs clang")

@@ -289,6 +289,8 @@ ARCHIVES = {
 # Gauntlet's packer of an assembled archive, in place of narc.py: the field scripts', which stops on an entry that the
 # engine's check for a missing script would read as the end of the entry table
 SCRIPT_PACKS = {"a/0/5/6": "tools/gauntlet/script_pack.py"}
+# The check of a Gauntlet script file's object for undefined names, and what it imports
+GAUNTLET_SCRIPT_SYMBOLS_TOOLS = ["tools/gauntlet/script_symbols.py", "tools/build/deadstrip.py"]
 
 # The constant list that names and orders each assembled archive's files, and the prefix of its constants. Members
 # past the list's end are numbered, NNN.s, and so are all of an archive without a list.
@@ -824,7 +826,11 @@ def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) ->
         n.build([obj], "as", [source], variables={"dep": obj.with_suffix(".d"), "defines": as_defines},
                 order_only=["constants_headers"])
         member = obj.with_suffix(".bin")
-        n.build([member], "objcopy_bin", [obj])
+        if source.parent == Path("res/field/scripts") and source.name.startswith(("gauntlet_", "init_gauntlet_")):
+            n.build([member], "gauntlet_script_bin", [obj], implicit=GAUNTLET_SCRIPT_SYMBOLS_TOOLS,
+                    variables={"source": str(source)})
+        else:
+            n.build([member], "objcopy_bin", [obj])
         return member
 
     for path, source_dir in ARCHIVES.items():
@@ -833,7 +839,8 @@ def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) ->
         if path in SCRIPT_PACKS:
             # It reads the members' sources, on which the members depend already
             n.build([archive], "script_pack", members, order_only=[files_ok],
-                    implicit=["tools/data/narc.py", SCRIPT_PACKS[path]],
+                    implicit=["tools/data/narc.py", "tools/data/gen_constants.py", "tools/script/script_ids.py",
+                              SCRIPT_PACKS[path]],
                     variables={"script": SCRIPT_PACKS[path], "sources": source_dir})
         else:
             n.build([archive], "narc", members, implicit=["tools/data/narc.py"], order_only=[files_ok])
@@ -1022,6 +1029,9 @@ def main():
     n.rule("as", f"{shlex.quote(clang)} --target=armv5te-none-eabi -x assembler-with-cpp -c $as_includes $defines "
            "-MD -MF $dep -o $out $in", "Assembling $in", depfile="$dep", deps="gcc")
     n.rule("objcopy_bin", f"{shlex.quote(llvm_objcopy)} -O binary $in $out", "Converting $in")
+    # A Gauntlet script file's object is checked first for names that nothing defines, which objcopy writes as 0
+    n.rule("gauntlet_script_bin", "$python tools/gauntlet/script_symbols.py $source $in && "
+           f"{shlex.quote(llvm_objcopy)} -O binary $in $out", "Converting $in")
     n.rule("narc", "$python tools/data/narc.py pack $out $in", "Packing $out")
     n.rule("script_pack", "$python $script --sources $sources $out $in", "Packing $out")
     n.rule("text_pack", "$python tools/text/text_data.py pack $dir $out", "Packing $out")
@@ -1125,8 +1135,9 @@ def main():
                     *(ROOT / "res/field/events").glob("*.json"), *(ROOT / "res/field/scripts").glob("gauntlet_*.s"),
                     *(ROOT / "res/field/scripts").glob("global_*.s"), *(ROOT / "generated").glob("*.txt")]
     n.build([STAGES_OK], "stage_check", sorted(str(p.relative_to(ROOT)) for p in stage_inputs),
-            implicit=["tools/gauntlet/stage_check.py", "tools/data/datajson.py", "tools/data/event_data.py",
-                      "tools/data/gen_constants.py", "tools/data/narc.py", "tools/script/script_ids.py"])
+            implicit=["tools/gauntlet/stage_check.py", "tools/gauntlet/zones.py", "tools/data/datajson.py",
+                      "tools/data/event_data.py", "tools/data/gen_constants.py", "tools/data/narc.py",
+                      "tools/script/script_ids.py"])
 
     # The reachability check reads every zone's header and events, the matrices' grids of zones, the zones' Gauntlet
     # script files, the new game's script (the Fly destinations it unlocks), the town map's places, the out-of-reach
@@ -1141,8 +1152,9 @@ def main():
                            *(ROOT / "generated").glob("*.txt")]
     n.build([REACHABILITY_OK], "reachability_check",
             sorted(str(p.relative_to(ROOT)) for p in reachability_inputs),
-            implicit=["tools/gauntlet/reachability_check.py", "tools/data/datajson.py", "tools/data/event_data.py",
-                      "tools/data/gen_constants.py", "tools/data/narc.py", "tools/script/script_ids.py"])
+            implicit=["tools/gauntlet/reachability_check.py", "tools/gauntlet/zones.py", "tools/data/datajson.py",
+                      "tools/data/event_data.py", "tools/data/gen_constants.py", "tools/data/narc.py",
+                      "tools/script/script_ids.py"])
 
     checks, configs = [], []
     for version in versions:

@@ -12,15 +12,14 @@ entries in its source, SOURCES/<member>.s, since the binary alone can't tell suc
 script files, init_*.s, have no entry table. The archive is written as tools/data/narc.py packs one, members in order.
 """
 import argparse
-import re
 import struct
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.data.narc import write_narc  # noqa: E402
+from tools.script.script_ids import ENTRY  # noqa: E402
 
-ENTRY = re.compile(r"^\s+ScriptEntry (\w+)", re.M)
 ENTRIES_END = 0xFD13
 ENTRY_SIZE = 4
 

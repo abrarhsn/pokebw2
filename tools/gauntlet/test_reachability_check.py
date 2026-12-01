@@ -11,14 +11,11 @@ import unittest
 from pathlib import Path
 
 from tools.gauntlet import reachability_check
+from tools.gauntlet.zones import zone_stem
 
 # A made-up game: a new game starts in Aspertia City, as the real one does. Each test adds the zones it needs; a zone
 # that nothing leads to is out of reach.
 START = "ZONE_ASPERTIA_CITY"
-
-
-def zone_stem(zone):
-    return zone.removeprefix("ZONE_").lower()
 
 
 def warp(zone, number=0):
@@ -71,6 +68,21 @@ class ReachabilityTests(unittest.TestCase):
             "zones": [[START, "ZONE_ROUTE_1", None], [None, None, "ZONE_CAVE"], [None, None, None],
                       ["ZONE_LAKE", None, None]]})
         self.assertEqual(self.unreachable(), ["ZONE_CAVE", "ZONE_LAKE"])
+
+    def test_a_border_into_the_filler_map_of_trees_is_not_crossed(self):
+        # Route 10's cell is beside Aspertia's, but its map is the filler of trees, whose every tile is a wall
+        self.zone("ZONE_ROUTE_10")
+        self.write("res/field/matrices/overworld.json", {
+            "maps": [["MAP_A", "MAP_MODEL_OVERWORLD_2_MAP_OUTTREE"]],
+            "zones": [[START, "ZONE_ROUTE_10"]]})
+        self.assertEqual(self.unreachable(), ["ZONE_ROUTE_10"])
+
+    def test_the_day_cares_warp_is_not_followed_as_gauntlets_c_skips_it(self):
+        # Route 3's door into the Day Care is closed in the game (IsWarpIntoDayCare), and the warp back out still leads
+        self.zone(START, [warp("ZONE_ROUTE_3")])
+        self.zone("ZONE_ROUTE_3", [warp(START), warp("ZONE_ROUTE_3_3")])
+        self.zone("ZONE_ROUTE_3_3", [warp("ZONE_ROUTE_3", 1)])
+        self.assertEqual(self.unreachable(), ["ZONE_ROUTE_3_3"])
 
     def test_a_zone_a_gauntlet_script_changes_the_map_to_is_reached(self):
         # The ferry's departure, in Aspertia's Gauntlet script file, takes the player to the dock. The vanilla script

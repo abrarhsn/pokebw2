@@ -112,3 +112,25 @@ Anville Town or any Gear Station zone. It reaches Anville Town without Fly, by t
 Anville Town it reaches the platform and Nimbasa City. The branch builds with no compiler warnings after merging tickets 06 and 05, and the 91 Gauntlet tool tests pass. Not
 seen: anything on screen. The walk-in, the trains' animations, the fades and what Anville's platform draws are the
 user's emulator boxes.
+
+### 2026-12-01, the code review's fixes
+
+**The walk-in is needed: the arrival's rail does not join the concourse, traced from the station's rail data.** The
+review asked for the assumption above to be traced. Gear Station has rail ID 4 (`ZONE_RAIL_ASSIGNMENTS`,
+`system/zone/zone_data.c`), whose header names rail file 2 (`res/field/rails/headers.json`, `002.json`). A rail
+position's component is a line of that file (`FieldRailSystem_NormalizePosition`), and the player moves from one line
+to another only at a point both lines meet at. The file has two parts that share no point:
+
+- The concourse: lines 0 to 3 (`RE_LINE_1` to `RE_LINE_4`, 16 tiles long, 9 across), a loop through points 0 to 3
+  (`POINT_START`, `POINT_01`, `POINT_02`, `POINT_03`). The platforms' warps (components 0 to 3) and the exit's trigger
+  (component 2, front 0) are on it.
+- The way in: line 5 (`div_6_RE_LINE_STAIRS`, 3 tiles) from `POINT_ENTRANCE` to point 6, line 4 (`RE_LINE_STAIRS`, 6
+  tiles) to point 5 (`POINT_setsuzoku`), and line 6 (`RE_LINE_6`, 2 tiles) to point 7 (`RE_POINT_7`). Nimbasa City's
+  door arrives at warp 8, on component 5, line 5. Every tile of the three lines is walkable (no collision flag, bit 16
+  of the tile type), but point 7 meets line 6 alone, so the way in is a dead end. Point 7 is at z 1867776, two tiles
+  from `POINT_START` at z 1736704, with no line between them.
+
+Vanilla's map script walked the player ten steps along the way in, of its eleven tiles, and then put them on the
+concourse with `PlayerSetRailPosition 2, 0, 1`, line 2 at `POINT_START`'s end: the jump across those two tiles. Without
+it the player would be stuck on the way in, so `GauntletGearStation_Init_WalkIn` and
+`GauntletNimbasaCity_Init_GearStationWalkIn` stay.

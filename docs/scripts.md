@@ -206,10 +206,10 @@ until then. A handler that serves commands of two numbers names each with its nu
 Our files take those names where the overlay has them, and otherwise follow them, as `field/script_facility/script_facility_script_command_badge_gate.c`.
 
 Conditions are computed on a stack: `VMStackPush 0x8010`, `VMStackPushConst 0`, `VMStackCmp CMP_EQ`, and then
-`VMJumpIf CMP_STACK` jumps if the result is FALSE, past the code that runs when it is TRUE. `VMJumpIf` can also test the comparison register that
-`WorkCmpConst` and the other Cmp commands set (`cmpResult` in `system/game/game_vm.h`). The comparisons are in
-`include/constants/field_script.h`. Arguments that take a value can take a variable instead: IDs from `0x4000` are
-saved event work and from `0x8000` the script's own work, and the scripts write them in hex.
+`VMJumpIf CMP_STACK` jumps if the result is FALSE, past the code that runs when it is TRUE. `VMJumpIf` can also test the
+comparison register that `WorkCmpConst` and the other Cmp commands set (`cmpResult` in `system/game/game_vm.h`). The
+comparisons are in `include/constants/field_script.h`. Arguments that take a value can take a variable instead: IDs from
+`0x4000` are saved event work and from `0x8000` the script's own work, and the scripts write them in hex.
 
 Arguments are written as constants where the handler shows what they are: items, moves, species, abilities and types,
 and `MSGFILE_SCRIPT` for the script's own text file. Each command that shows a message has its text as a comment,
@@ -259,12 +259,12 @@ first runs it and the actor it moves (`Player`, `Follower`, the NPC's model, or 
 name), numbered when there are several: `Route4_Movement_ColressBattle_Player_2`.
 
 Gauntlet's files follow the game's in the lists, so that no file of the game changes its number. Every zone of the
-game is disconnected, and has a script file `gauntlet_<zone>.s` (`SCRIPTS_GAUNTLET_<ZONE>`), its map script file right after it,
-`init_gauntlet_<zone>.s` (`SCRIPTS_INIT_GAUNTLET_<ZONE>`), and a text bank `res/text/script/gauntlet_<zone>.txt`
-(`SCRIPT_TEXT_GAUNTLET_<ZONE>`), and its header names them in place of the vanilla ones, which stay as they are. Their
-entries and messages are named as the game's are, after the file: `GauntletAspertiaGate_Npc_ExitGuard` and
-`GauntletAspertiaGate_Text_WayClosed`. An empty script file is `ScriptEntriesEnd` alone, an empty map script file
-`MapScriptsEnd`, and an empty text bank a file with no line.
+game is disconnected, and has a script file `gauntlet_<zone>.s` (`SCRIPTS_GAUNTLET_<ZONE>`), its map script file right
+after it, `init_gauntlet_<zone>.s` (`SCRIPTS_INIT_GAUNTLET_<ZONE>`), and a text bank
+`res/text/script/gauntlet_<zone>.txt` (`SCRIPT_TEXT_GAUNTLET_<ZONE>`), and its header names them in place of the vanilla
+ones, which stay as they are. Their entries and messages are named as the game's are, after the file:
+`GauntletAspertiaGate_Npc_ExitGuard` and `GauntletAspertiaGate_Text_WayClosed`. An empty script file is
+`ScriptEntriesEnd` alone, an empty map script file `MapScriptsEnd`, and an empty text bank a file with no line.
 
 A trip, a way of travelling that Gauntlet keeps between two zones, is two Gauntlet scripts: the departure, in the zone
 the player leaves, and the arrival, in the zone they reach. The ferry between Virbank City and Castelia City is the
@@ -334,12 +334,12 @@ elevator's door, walks the player out and closes it.
 
 A trip keeps whatever else vanilla's needed to run, in Gauntlet's files. The Anville train (`gauntlet_gear_station_9.s`
 and `gauntlet_anville_town.s`) is a global script of vanilla's written again in its two zones. Its animation is the
-Battle Subway's plugin (`Tool`), which the station's zones load and Anville Town does not, so the plugin's commands stay on
-the station's side. The departure animates the train that the station's two map scripts start (`Tool 34`); without them
-`Tool 19` would find no train. A trigger in front of the agent asks the same question, as vanilla's did. Gear Station's way
-in and out are scripts too: Nimbasa City's door arrives on a rail of its own, so Nimbasa City's zone init sets
-`EVENT_WORK_GEAR_STATION_PLACE_NAME_STATE` and the station's map script condition on it walks the player in, and its
-way out is a trigger that walks them out and arrives in Nimbasa City.
+Battle Subway's plugin (`Tool`), which the station's zones load and Anville Town does not, so the plugin's commands stay
+on the station's side. The departure animates the train that the station's two map scripts start (`Tool 34`); without
+them `Tool 19` would find no train. A trigger in front of the agent asks the same question, as vanilla's did. Gear
+Station's way in and out are scripts too: Nimbasa City's door arrives on a rail of its own, so Nimbasa City's zone init
+sets `EVENT_WORK_GEAR_STATION_PLACE_NAME_STATE` and the station's map script condition on it walks the player in, and
+its way out is a trigger that walks them out and arrives in Nimbasa City.
 
 Diving needs no arrival script. The engine itself starts the global Dive prompt on the four spots of Undella Bay
 above the Abyssal Ruins, and each entrance's way out (`gauntlet_abyssal_ruins.s` and its three siblings) is a trigger
@@ -384,12 +384,13 @@ after the last the first again: the Underground Ruins' door (`gauntlet_undergrou
 the warp pads of Big Stadium's and Small Court's lobbies (`gauntlet_nimbasa_city_3.s`, `_8.s`) to their three and two
 rooms. Each remembers its next room in a work of its own, which Gauntlet renamed from an unused one in
 `generated/vars.txt`: `EVENT_WORK_GAUNTLET_UNDERGROUND_RUINS_NEXT_CHAMBER` (0x4050),
-`EVENT_WORK_GAUNTLET_BIG_STADIUM_NEXT_ROOM` (0x4051) and `EVENT_WORK_GAUNTLET_SMALL_COURT_NEXT_ROOM` (0x4052). Works from
-0x4020 are saved and survive every map change (only 0x4000 to 0x401E are cleared, by `FieldScript_ResetMapLocalEvents`),
-and a new game starts them at 0, the first room. Before Gauntlet, nothing in the game read or wrote these three: no
-script file, no events file, no data and no C, by name or by number, and none falls in a range that the code reaches
-by an index (the actors' graphics works 0x4020 to 0x402F, the Memory Link's 0x4045 to 0x404C, the Monolith's 0x404D,
-the badge gates' 0x40E4 to 0x40EC). A later Gauntlet work takes another unused one the same way, after the same search.
+`EVENT_WORK_GAUNTLET_BIG_STADIUM_NEXT_ROOM` (0x4051) and `EVENT_WORK_GAUNTLET_SMALL_COURT_NEXT_ROOM` (0x4052). Works
+from 0x4020 are saved and survive every map change (only 0x4000 to 0x401E are cleared, by
+`FieldScript_ResetMapLocalEvents`), and a new game starts them at 0, the first room. Before Gauntlet, nothing in the
+game read or wrote these three: no script file, no events file, no data and no C, by name or by number, and none falls
+in a range that the code reaches by an index (the actors' graphics works 0x4020 to 0x402F, the Memory Link's 0x4045 to
+0x404C, the Monolith's 0x404D, the badge gates' 0x40E4 to 0x40EC). A later Gauntlet work takes another unused one the
+same way, after the same search.
 
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes
@@ -402,24 +403,30 @@ whose offset has `0xFD13` as its low 16 bits; moving the script by a few bytes f
 `.venv/bin/python -m unittest tools.gauntlet.test_script_entry tools.gauntlet.test_script_pack`; the first compiles the
 check with clang for the computer it runs on and needs a build for its test over every assembled script file.
 
+A name that nothing defines stops the build too. The assembler takes an unknown name, a misspelled message, label,
+`ZONE_` constant or `SCRIPT_ID(label)`, for a symbol that a linker would resolve, and objcopy writes 0 in its place,
+with no warning. So before objcopy, the build runs `tools/gauntlet/script_symbols.py` on each Gauntlet script file's
+object, which prints each undefined name with the file and stops (`tools.gauntlet.test_script_symbols`).
+
 `tools/gauntlet/disconnect_zone.py ZONE...` disconnects zones (`ZONE_ASPERTIA_CITY_2` or `aspertia_city_2`), and
 `disconnect_zone.py --all` every zone of the game; it is how a zone becomes a blank canvas. Every zone of the game was
-disconnected with `--all` on 2026-11-30, so it is for a zone that comes back vanilla, as from a merge. For each zone it creates the three Gauntlet files where they are missing,
-empty, and lists them where they are not listed, at the end of the lists with the map script file right after the
-script file; it points the header at the Gauntlet script file and text bank, and sets its `encounters` to `null`,
-leaving the encounter table's file as it is; and it empties the zone's events but for its warps and the NPCs and
-background events that run a global script that `res/gauntlet/global_scripts.json` marks with `keep`. No trigger or map
-script is left. A script marked `"keep": "as vanilla"` keeps its events exactly as vanilla has them, id included: the
-Strength boulders, whose saved positions are found by zone and NPC id, the building elevators and the Hidden Grottoes'
-entrances. One marked `"keep": "with id 0"`, the nurse, keeps her NPC with id 0 and nothing else changed, since the
-whiteout's healing scene finds her by her tile. Files that exist and are listed, as Stage 1's reserved ones, are used as
-they are. It never changes the vanilla script file, text bank or encounter table. A zone whose header already names its
-Gauntlet files is left alone, encounters included, so running it again keeps what Gauntlet has put in the zone. A
-zone's gimmick is not an event, so it is left too, and the command says so. It checks every zone it is given before it
-changes anything, and stops with a message, changing nothing, at a zone that does not exist, a header that names one of
-its two Gauntlet files, a map script file listed apart from its script file, or kept NPCs that would share an id. What
-it kept, removed and renumbered is printed per zone, with a count of the zones at the end when it was given several,
-and a warp out of the stage is left for the stage check below to list. Its tests are
+disconnected with `--all` on 2026-11-30, so it is for a zone that comes back vanilla, as from a merge. For each zone it
+creates the three Gauntlet files where they are missing, empty, and lists them where they are not listed, at the end of
+the lists with the map script file right after the script file; it points the header at the Gauntlet script file and
+text bank, and sets its `encounters` to `null`, leaving the encounter table's file as it is; and it empties the zone's
+events but for its warps and the NPCs and background events that run a global script that
+`res/gauntlet/global_scripts.json` marks with `keep`. No trigger or map script is left. A script marked
+`"keep": "as vanilla"` keeps its events exactly as vanilla has them, id included: the Strength boulders, whose saved
+positions are found by zone and NPC id, the building elevators and the Hidden Grottoes' entrances. One marked
+`"keep": "with id 0"`, the nurse, keeps her NPC with id 0 and nothing else changed, since the whiteout's healing scene
+finds her by her tile. Files that exist and are listed, as Stage 1's reserved ones, are used as they are. It never
+changes the vanilla script file, text bank or encounter table. A zone whose header already names its Gauntlet files is
+left alone, encounters included, so running it again keeps what Gauntlet has put in the zone. A zone's gimmick is not an
+event, so it is left too, and the command says so. It checks every zone it is given before it changes anything, and
+stops with a message, changing nothing, at a zone that does not exist, a header that names one of its two Gauntlet
+files, a map script file listed apart from its script file, or kept NPCs that would share an id. What it kept, removed
+and renumbered is printed per zone, with a count of the zones at the end when it was given several, and a warp out of
+the stage is left for the stage check below to list. Its tests are
 `.venv/bin/python -m unittest tools.gauntlet.test_disconnect_zone`.
 
 A Gauntlet stage is declared in `res/gauntlet/stages/<stage>.json`: its name, its zones and its exit, the one warp
@@ -429,8 +436,8 @@ header naming a script file or text bank other than the zone's Gauntlet ones, or
 running a script that is neither an entry of the zone's `gauntlet_<zone>.s` nor one of the global scripts that
 `res/gauntlet/global_scripts.json` allows, a departure whose reserved script is no entry of the zone it leads to
 (above), and a zone whose gimmick's C starts its scripts by number (Castelia's gym rides, Nimbasa's roller coaster)
-whose Gauntlet script file has no entry at one of those numbers; and, for a stage's zones, a warp out of the stage that is not its exit and a
-zone listed in two stages. It exits with 1 when anything is listed, and the build runs it before the ROM, so a zone
-that regains vanilla content stops the build. [Gauntlet's stages](stages.md) has the steps that make a stage, and the
-check's details. `tools/gauntlet/events_census.py` reads the built events archive back and counts every zone's events
-by the script each runs (`--zones` lists them zone by zone), to see what the ROM holds.
+whose Gauntlet script file has no entry at one of those numbers; and, for a stage's zones, a warp out of the stage that
+is not its exit and a zone listed in two stages. It exits with 1 when anything is listed, and the build runs it before
+the ROM, so a zone that regains vanilla content stops the build. [Gauntlet's stages](stages.md) has the steps that make
+a stage, and the check's details. `tools/gauntlet/events_census.py` reads the built events archive back and counts every
+zone's events by the script each runs (`--zones` lists them zone by zone), to see what the ROM holds.

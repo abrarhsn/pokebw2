@@ -184,6 +184,14 @@
         {
             "reason": "Unused, left over from Black and White: a second zone of the champion's side's map (MAP_MATRIX_POKEMON_LEAGUE_3), which nothing of the game leads to",
             "zones": [ "ZONE_POKEMON_LEAGUE_4" ]
+        },
+        {
+            "reason": "Closed by its collision: Route 10, whose three cells in the overworld's grid of zones, beside Opelucid City, are the filler map of trees, every tile of which is a wall, so its border is never crossed. The spec of the blank canvas for every zone leaves it closed",
+            "zones": [ "ZONE_ROUTE_10" ]
+        },
+        {
+            "reason": "Closed by the no EXP work: the Day Care, which grows Pokémon by steps, and whose one way in, Route 3's warp 2, Gauntlet's C skips (IsWarpIntoDayCare, field/event/event_data_system.c)",
+            "zones": [ "ZONE_ROUTE_3_3" ]
         }
     ]
 }

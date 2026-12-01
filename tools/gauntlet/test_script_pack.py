@@ -12,7 +12,7 @@ from pathlib import Path
 from tools.data.narc import read_narc
 from tools.gauntlet import script_pack
 
-END = struct.pack("<H", 0xFD13)
+END = struct.pack("<H", script_pack.ENTRIES_END)
 
 
 class ScriptPackTest(unittest.TestCase):

@@ -1,6 +1,6 @@
-// Which of the engine's own Abyssal Ruins rules Gauntlet keeps. Neither runs from an event, so emptying the ruins'
-// zones left both as vanilla had them, showing vanilla's global text. The user switched both off on 2026-12-01
-// (ticket 15 of .scratch/blank-canvas-every-zone/):
+// Which of the engine's own Abyssal Ruins rules Gauntlet keeps: neither. Both start global scripts from the engine
+// rather than from an event, so the ruins' zones, emptied of their events, would still run them, with vanilla's text.
+// docs/stages.md records the decision.
 //
 // - The step limit: event_abyssal_ruins.c starts global_abyssal_ruins.s's scripts at the 0th, 100th, 300th and 450th
 //   step on the floors, and at the 500th and every step after it the torrent that washes the player out to Undella

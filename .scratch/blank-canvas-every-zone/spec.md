@@ -437,7 +437,9 @@ Still open, carried forward to the stage that needs each:
   `--no-fly` the League's plaza shows no way out, though its door has one (ticket 10). It counts two zones as reached
   that the game does not let the player into: Route 10, whose cells in the overworld's grid are the filler map of
   trees, and the Day Care (`ZONE_ROUTE_3_3`), whose one warp Gauntlet's C skips. Both are on this spec's list of what is
-  left as it is, and neither is on the out-of-reach list (ticket 17).
+  left as it is, and neither is on the out-of-reach list (ticket 17). The second half was settled on 2026-12-01 by the
+  code review of this work: the check crosses no border with a cell of a filler map and skips the Day Care's warp as
+  the C does, and both zones are on the out-of-reach list with their reasons, 139 zones in 16 groups.
 - **What Anville Town's platform draws** with its map scripts gone was not read from the data (ticket 09).
 - **Castelia's gym shortcut stays shut:** the ride back to the ground floor no longer opens the cocoon that vanilla
   opened the first time (ticket 11).
