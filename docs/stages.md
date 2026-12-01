@@ -122,3 +122,33 @@ are `.venv/bin/python -m unittest tools.gauntlet.test_stage_check`.
 build packed (`build/b2_us/files/a/1/2/6`, with the zone headers of `a/0/1/2`) and counts, over every zone, the NPCs,
 background events, triggers and map scripts by the script each runs, and the warps; `--zones` lists each zone's events
 but its warps. Its tests are `.venv/bin/python -m unittest tools.gauntlet.test_events_census`.
+
+## The reachability check
+
+`tools/gauntlet/reachability_check.py` answers "which zones can the player not reach?" from the source data. It builds
+the graph of zones from the warps, the borders of the matrices' grids of zones (`res/field/matrices/`), the map
+changes in the zones' Gauntlet script files, the kept global scripts that change the map (the building elevators,
+whose floor tables list the zones whose panels share a set, and the Hidden Grottoes' entrances), Dive from Undella
+Bay, and Fly to each town map place whose arrival flag the new game sets. It starts where a new game starts, in
+Aspertia City, and prints by place every zone it cannot reach that is not on the out-of-reach list, then every zone on
+the list that it can reach, then every map change of a Gauntlet script whose destination it cannot read, and exits
+with 1 when it prints any:
+
+    .venv/bin/python tools/gauntlet/reachability_check.py
+    .venv/bin/python tools/gauntlet/reachability_check.py --why ZONE_A ZONE_B    # the way to each, or why not
+    .venv/bin/python tools/gauntlet/reachability_check.py --from ZONE_A --no-fly --why ZONE_B
+
+Fly reaches every city from the first step, so a way of travelling between places changes nothing in the report;
+`--from` and `--no-fly` check it on its own, both ways. A Gauntlet script's map change is read when its command is a
+`MapChange` command to a `ZONE_` constant, or one whose destination the engine fixes (`CallLeagueLiftWarp`,
+`HiddenHollowCallWarpIn` and `HiddenHollowCallWarpOut`, `CallDiving`); any other (`ElevatorChangeMap`, a variable for
+the zone) is listed, since the check cannot follow it.
+
+`res/gauntlet/out_of_reach.json` (`out_of_reach.schema.json`) is the list of the zones meant to stay out of reach, in
+groups that share a reason: the activity rooms, the flashback and cutscene rooms, and the unused zones left over from
+Black and White. A zone that becomes a place of Gauntlet's leaves the list.
+
+The check works on zones, not tiles, so it can overstate what is reachable: a warp or a border counts wherever its tile
+is, and a script's map change counts whether or not an event runs it. The tile-level flood fill (step 6 above) stays
+the tool for a stage's own border check. Its tests, on small made-up trees, are `.venv/bin/python -m unittest
+tools.gauntlet.test_reachability_check`.
