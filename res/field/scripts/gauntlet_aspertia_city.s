@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
+#include "asm/gauntlet_recruitment_scene.inc"
 #include "constants/directions.h"
-#include "constants/gauntlet_recruitment_scene.h"
 #include "constants/move_codes.h"
 #include "constants/obj_codes.h"
 #include "text/script/gauntlet_aspertia_city.h"
@@ -11,9 +11,11 @@
 // The Recruitment scene's second part, in the city, which the house's part reserves: the screen is black, and the
 // player stands outside their front door, at (47, 762). The Musharna (224) and the two men (225, who talks, and 226,
 // who watches the Musharna) are actors the script creates, so that the zone's events hold none of them and the map
-// change at the end leaves none behind. The player and the Musharna walk to the outlook's rail, the Musharna a step
-// behind, and the men come up the same way and ask the player to come with them. The answer is the outcome, written
-// before the map changes back, so that the house loads without the scene, and the bedroom's arrival,
+// change at the end leaves none behind; none has a hide flag. The player and the Musharna walk to the outlook's rail,
+// the Musharna a step behind, and the men come up the same way and ask the player to come with them. The answer is
+// the outcome. The scene's end state, the outcome and whatever else the scene leaves
+// (asm/gauntlet_recruitment_scene.inc), is written before the map changes back, so that the house loads without the
+// scene, and the bedroom's arrival,
 // GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene, gives the player control
 GauntletAspertiaCity_Event_RecruitmentScene:
     ActorsPauseAll
@@ -91,7 +93,7 @@ GauntletAspertiaCity_Event_RecruitmentScene:
     BGMFadeOut 30
     FadeWait
     ActorCommandWait
-    WorkSetConst EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE, RECRUITMENT_SCENE_WENT_WILLINGLY
+    RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY
     VMJump GauntletAspertiaCity_RecruitmentScene_End
 
 // The refusal, a plain fade for now, where the men's Machamp will carry the player and the Musharna off
@@ -99,7 +101,7 @@ GauntletAspertiaCity_RecruitmentScene_Refuse:
     FadeOutBlackQ
     BGMFadeOut 30
     FadeWait
-    WorkSetConst EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE, RECRUITMENT_SCENE_TAKEN_BY_FORCE
+    RecruitmentSceneEndState RECRUITMENT_SCENE_TAKEN_BY_FORCE
 
 GauntletAspertiaCity_RecruitmentScene_End:
     RTReserveScript SCRIPT_ID(GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene)

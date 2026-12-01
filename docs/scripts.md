@@ -409,6 +409,14 @@ Musharna 226), so the city's events hold none of them and the map change at its 
 question, the men's, records yes as went willingly and no as taken by force. `tools/gauntlet/test_recruitment_scene.py`
 plays a new game on the built data, every way through, and checks that it ends so and that both answers occur.
 
+What the scene leaves behind is said in one place, the macro `RecruitmentSceneEndState` of
+`asm/gauntlet_recruitment_scene.inc`: the outcome, then the hide flag of every actor of the scene. The city's part ends
+with it, and so does the new game of a ROM built with the designer's switch, `configure.py --skip-recruitment-scene`
+(which `./melon-run.sh` passes on), with "went willingly": that new game starts in the bedroom with control, in the
+state a player has after the scene. The switch reaches only the scripts, as the define
+`GAUNTLET_SKIP_RECRUITMENT_SCENE`, and build.ninja keeps it when ninja configures again; the test reads it there, and
+on that build checks that playing the scene on top of the new game changes nothing that is saved.
+
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes
 follow. `FieldScript_CreateVM` asks `GauntletScript_HasEntry` (`src/gauntlet/gauntlet_script.c`) first, which walks

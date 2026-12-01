@@ -10,8 +10,15 @@ where a new game starts, which runs a reserved script first and otherwise the zo
 (`CheckReserveEventScriptCall`, field/map/map_event.c), until the field is left to the player. A script is followed
 along every way it can go: a yes or no question both ways, and a comparison both ways unless the walk knows the
 variable. Saved works start at 0, as on a new save, and a script's own variables are unknown until it sets them.
+
+A ROM built with the designer's switch (`configure.py --skip-recruitment-scene`) starts a new game past the scene, in
+the state the scene leaves. The test tells which build it reads from the way the build was configured, which
+build.ninja's rule that configures it again keeps. On that build the scene's scripts are still there, so the scene is
+played from its start instead, and `PastTheScene` checks that the new game leaves what the scene leaves.
 """
+import re
 import struct
+import tempfile
 import unittest
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -55,6 +62,21 @@ COMPARISONS = {0: {"lt"}, 1: {"eq"}, 2: {"gt"}, 3: {"lt", "eq"}, 4: {"gt", "eq"}
 # How far one way through may go before the walk calls it endless
 MAX_STEPS = 20000
 MAX_SCRIPTS = 16
+
+# The configure step's flag that starts a new game past the scene, the designer's switch
+SWITCH = "--skip-recruitment-scene"
+
+
+def built_past_the_scene(ninja: Path = ROOT / "build.ninja") -> bool:
+    """Whether the build was configured with the designer's switch, as build.ninja's rule that configures it again
+    keeps every flag the configure step was given"""
+    if not ninja.exists():
+        return False
+    command = re.search(r"^rule configure\n  command = (.*)$", ninja.read_text(), re.MULTILINE)
+    return command is not None and SWITCH in command.group(1).split()
+
+
+PAST_THE_SCENE = built_past_the_scene()
 
 
 @dataclass(frozen=True)
@@ -232,11 +254,16 @@ class RecruitmentScene(unittest.TestCase):
     def setUpClass(cls):
         cls.game = NewGame()
         cls.scene = value(SCENE, "the test")
-        cls.ends = cls.game.play()
+        starts = cls.game.setup()
+        if PAST_THE_SCENE:
+            # The new game starts past the scene, whose scripts are still built: the scene is played from its start
+            starts = [play.with_work(cls.scene, TO_BE_PLAYED) for play in starts]
+        cls.ends = [end for play in starts for end in cls.game.field(play)]
 
     def test_a_new_game_starts_in_the_house(self):
         self.assertEqual(START, HOUSE)
 
+    @unittest.skipIf(PAST_THE_SCENE, f"the build starts a new game past the scene ({SWITCH})")
     def test_a_new_game_leaves_the_scene_to_be_played(self):
         for play in self.game.setup():
             self.assertEqual(play.work(self.scene), TO_BE_PLAYED)
@@ -251,6 +278,7 @@ class RecruitmentScene(unittest.TestCase):
                     play = Play(zone=zone).with_work(self.scene, state)
                     self.assertEqual(self.game.field(play), [play], "no script starts")
 
+    @unittest.skipIf(PAST_THE_SCENE, f"the build starts a new game past the scene ({SWITCH})")
     def test_a_new_game_begins_with_the_scene(self):
         scene_script = next(script for var, number, script in self.game.conditions(HOUSE)
                             if var == self.scene and number == TO_BE_PLAYED)
@@ -298,6 +326,73 @@ class RecruitmentScene(unittest.TestCase):
                 with self.subTest(zone=zone, answers=end.answers):
                     play = replace(end, zone=zone)
                     self.assertEqual(self.game.field(play), [play], "no script starts")
+
+
+@unittest.skipUnless(NEW_GAME.exists() and EVENTS.exists() and SCRIPTS.exists(), "needs a build of the Black 2 ROM")
+@unittest.skipUnless(PAST_THE_SCENE, f"the build plays the scene; configure.py {SWITCH} starts a new game past it")
+class PastTheScene(unittest.TestCase):
+    """A new game of a ROM built with the designer's switch"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.game = NewGame()
+        cls.scene = value(SCENE, "the test")
+        cls.starts = cls.game.setup()
+
+    def test_a_new_game_gives_control_in_the_house_at_once(self):
+        for play in self.starts:
+            self.assertEqual(play.zone, HOUSE)
+            self.assertEqual(self.game.field(play), [play], "no script starts")
+
+    def test_a_new_game_has_the_player_gone_willingly(self):
+        for play in self.starts:
+            self.assertEqual(play.work(self.scene), WENT_WILLINGLY)
+
+    def test_a_new_game_leaves_what_the_scene_leaves_on_yes(self):
+        # Playing the scene on top of the new game changes nothing that is saved: whatever the scene's end sets, the
+        # switch has set too. An answer of no records another outcome, so only the ways through without one or with
+        # yes are compared
+        for play in self.starts:
+            ends = [end for end in self.game.field(play.with_work(self.scene, TO_BE_PLAYED))
+                    if not end.answers or end.answers[-1] == YES]
+            self.assertTrue(ends)
+            for end in ends:
+                with self.subTest(answers=end.answers):
+                    self.assertEqual(end.zone, play.zone)
+                    self.assertEqual(saved(end.works), saved(play.works))
+                    self.assertEqual(end.flags, play.flags)
+
+    def test_a_new_game_shows_none_of_the_scenes_actors(self):
+        for play in self.starts:
+            for zone in (HOUSE, CITY):
+                for npc in self.game.events(zone)["npcs"]:
+                    with self.subTest(zone=zone, npc=npc["id"]):
+                        self.assertNotEqual(npc["flag"], 0, "the actor has a flag that hides it")
+                        self.assertIn(value(npc["flag"], zone), play.flags, "the actor is hidden")
+
+
+class HowTheBuildWasConfigured(unittest.TestCase):
+    """Telling the switch's build from build.ninja, on small made-up files"""
+
+    def configured(self, command: str) -> bool:
+        with tempfile.TemporaryDirectory() as directory:
+            ninja = Path(directory) / "build.ninja"
+            ninja.write_text(f"rule configure\n  command = $python configure.py {command}\n  generator = 1\n")
+            return built_past_the_scene(ninja)
+
+    def test_the_switch_is_read_from_the_rule_that_configures_again(self):
+        self.assertTrue(self.configured(SWITCH))
+        self.assertTrue(self.configured(f"--bugfix {SWITCH} --no-download"))
+
+    def test_a_build_without_the_switch_plays_the_scene(self):
+        self.assertFalse(self.configured(""))
+        self.assertFalse(self.configured("--bugfix"))
+        self.assertFalse(built_past_the_scene(Path("/nonexistent/build.ninja")))
+
+
+def saved(works: tuple) -> tuple:
+    """The saved works of a way through, without the scripts' own variables"""
+    return tuple((var, number) for var, number in works if var < LOCAL_VARS_START)
 
 
 if __name__ == "__main__":
