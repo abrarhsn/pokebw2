@@ -403,8 +403,11 @@ Gear Station's walk-in starts. The scene is three scripts over two map changes, 
 door; the city's part (`GauntletAspertiaCity_Event_RecruitmentScene`) writes the outcome, reserves the bedroom's
 arrival and changes the map back; and the arrival (`GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene`) fades
 in and gives the player control. The outcome is written before the last map change, so the house loads with the scene
-over and never starts it again. `tools/gauntlet/test_recruitment_scene.py` plays a new game on the built data, every
-way through, and checks that it ends so.
+over and never starts it again. The city's part creates its actors itself (`ActorNew`, with ids from 224 up as
+vanilla's scripts give the actors they create: the Musharna 224, the man who talks 225, the one who watches the
+Musharna 226), so the city's events hold none of them and the map change at its end leaves none behind; its one
+question, the men's, records yes as went willingly and no as taken by force. `tools/gauntlet/test_recruitment_scene.py`
+plays a new game on the built data, every way through, and checks that it ends so and that both answers occur.
 
 What the scene leaves behind is said in one place, the macro `RecruitmentSceneEndState` of
 `asm/gauntlet_recruitment_scene.inc`: the outcome, then the hide flag of every actor of the scene. The city's part ends

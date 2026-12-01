@@ -1,1 +1,10 @@
-GauntletAspertiaCity_Text_RecruitmentSceneCity = (The Recruitment scene:\nthe city.)
+GauntletAspertiaCity_Text_QuiteAView = Quite a view.{be01}\nHard to enjoy with so much\non your mind, I'd imagine.{be01}
+GauntletAspertiaCity_Text_HopingToMeetYou = {0100:0}, isn't it?\nDon't be alarmed.{be01}\nWe've been hoping to meet you.{be01}
+GauntletAspertiaCity_Text_ThatsTheOne = That's the one.\nLook at the mist coming off it.{be01}
+GauntletAspertiaCity_Text_MusharnaIsRemarkable = Your Musharna is remarkable.{be01}\nIt can do something no other\nMusharna can.{be01}
+GauntletAspertiaCity_Text_PeopleWhoNeedThat = We represent people who need\nexactly that,{be01}\nand who pay for what they need.{be01}
+GauntletAspertiaCity_Text_WeKnowAboutTheNotices = We know about the notices.{be01}\nThe end of the month.\nThe house.{be01}
+GauntletAspertiaCity_Text_DebtDisappears = Help us, and your parents'\ndebt disappears.{be01}\nAll of it.{be01}
+GauntletAspertiaCity_Text_ComeWithUs = All we ask is that you and your\nMusharna come with us.{be01}\nWill you?
+GauntletAspertiaCity_Text_SensibleAnswer = A sensible answer.{be01}\nYour parents raised you well.{be01}
+GauntletAspertiaCity_Text_CarIsWaiting = The car is waiting.\nThis way.{be01}
