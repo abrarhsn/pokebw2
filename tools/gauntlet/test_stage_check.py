@@ -264,8 +264,8 @@ class StageCheckTests(unittest.TestCase):
                   lambda data: data["zones"].extend([{"zone": "ZONE_SMALL_TOWN_HOUSE", "gimmick": 33},
                                                      {"zone": "ZONE_SMALL_TOWN_GATE", "gimmick": 34}]))
         problems = self.problems()
-        self.assertEqual([problem[:2] for problem in problems],
-                         [("ZONE_SMALL_TOWN_HOUSE", stage_check.GIMMICK), ("ZONE_SMALL_TOWN_GATE", stage_check.GIMMICK)])
+        self.assertEqual([problem[:2] for problem in problems], [("ZONE_SMALL_TOWN_HOUSE", stage_check.GIMMICK),
+                                                                 ("ZONE_SMALL_TOWN_GATE", stage_check.GIMMICK)])
         self.assertIn("gimmick 33, Join Avenue's", problems[0][2])
         self.assertIn("gimmick 34, Join Avenue's", problems[1][2])
 
@@ -282,6 +282,37 @@ class StageCheckTests(unittest.TestCase):
             "    encounter table: the header names ENCOUNTERS_ROUTE_1, whose wild Pokémon would appear",
             "2 problems in 2 zones",
         ])
+
+    def write_departure(self, reserve, change="    MapChangeCore ZONE_SMALL_TOWN, 4, 0, 3, 1\n"):
+        """Makes Route 1's ferry a departure for Small Town, which reserves the script reserve and then changes the map
+        by the line change, and gives Small Town an arrival script"""
+        path = self.root / "res/field/scripts/gauntlet_small_town.s"
+        path.write_text(path.read_text().replace("    ScriptEntriesEnd",
+                                                 "    ScriptEntry GauntletSmallTown_Event_Arrive\n    ScriptEntriesEnd"))
+        (self.root / "res/field/scripts/gauntlet_route_1.s").write_text(
+            "    ScriptEntry GauntletRoute1_Npc_Ferry\n    ScriptEntriesEnd\n\nGauntletRoute1_Npc_Ferry:\n"
+            f"    FadeWait\n    RTReserveScript {reserve}\n{change}    FinishAllEvents\n    VMHalt\n")
+
+    def test_a_departure_reserving_a_script_of_the_zone_it_changes_to_passes(self):
+        self.write_departure("SCRIPT_ID(GauntletSmallTown_Event_Arrive)")
+        self.assertEqual(self.problems(), [])
+
+    def test_a_departure_reserving_a_script_that_the_zone_it_changes_to_does_not_have_fails(self):
+        self.write_departure("SCRIPT_ID(GauntletRoute1_Npc_Ferry)")
+        self.assert_one_problem("ZONE_ROUTE_1", stage_check.RESERVED_SCRIPT,
+                                "GauntletRoute1_Npc_Ferry reserves GauntletRoute1_Npc_Ferry, which is no entry of "
+                                "gauntlet_small_town.s, the file of ZONE_SMALL_TOWN, where its map change leads")
+
+    def test_a_departure_reserving_a_script_by_number_fails(self):
+        self.write_departure("1")
+        self.assert_one_problem("ZONE_ROUTE_1", stage_check.RESERVED_SCRIPT,
+                                "GauntletRoute1_Npc_Ferry reserves script 1, not a script by its label")
+
+    def test_a_reserved_script_with_no_map_change_after_it_fails(self):
+        self.write_departure("SCRIPT_ID(GauntletSmallTown_Event_Arrive)", change="")
+        self.assert_one_problem("ZONE_ROUTE_1", stage_check.RESERVED_SCRIPT,
+                                "GauntletRoute1_Npc_Ferry reserves GauntletSmallTown_Event_Arrive, and no map change "
+                                "to a zone follows it")
 
     def test_a_stage_definition_without_an_exit_is_refused(self):
         self.edit("res/gauntlet/stages/small_town.json", lambda data: data.pop("exit"))

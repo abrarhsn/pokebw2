@@ -110,8 +110,10 @@ use; and the story's flags and variables, which nothing in a blank canvas reads.
 `tools/gauntlet/stage_check.py` reads every zone header in `res/field/zones/` and every stage in
 `res/gauntlet/stages/`, and lists, by stage, zone and reason, what keeps a zone from being a blank canvas or a stage
 from being closed but for its exit. For every zone of the game: a header naming another script file or text bank than
-the zone's Gauntlet ones, a header naming an encounter table, and an event running a script that is neither an entry
-of the zone's `gauntlet_<zone>.s` nor an allowed global script. For a stage's zones: a zone that does not exist or is
+the zone's Gauntlet ones, a header naming an encounter table, an event running a script that is neither an entry
+of the zone's `gauntlet_<zone>.s` nor an allowed global script, and a departure of `gauntlet_<zone>.s` whose reserved
+arrival is no entry of the Gauntlet script file of the zone its map change leads to ([Scripts](scripts.md) has the
+pattern for a trip). For a stage's zones: a zone that does not exist or is
 in two stages, a warp out of the stage that is not its exit, and an exit that does not lead out. And an allowed global
 script that is no entry of a `global_*.s` file. A stage's zones come first, under the stage's name, then every other
 zone under "Outside any stage". It exits with 1 when it lists anything.

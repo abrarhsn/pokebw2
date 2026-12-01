@@ -11,7 +11,9 @@ Every zone (each header of res/field/zones/), in a stage or not, is a blank canv
   board or Join Avenue's two;
 - each of its events (res/field/events/<zone>.json: background events, NPCs, triggers and map scripts) runs no script,
   an entry of its Gauntlet script file (res/field/scripts/gauntlet_<zone>.s), or one of the global scripts that
-  res/gauntlet/global_scripts.json allows.
+  res/gauntlet/global_scripts.json allows;
+- each script that its Gauntlet script file reserves (RTReserveScript SCRIPT_ID(label)) before a map change is an
+  entry of the Gauntlet script file of the zone that the map change leads to, which runs it on arrival.
 Each zone of a stage also meets these:
 - each of its warps leads to a zone of the stage, or is the stage's exit;
 - it belongs to no other stage.
@@ -24,6 +26,7 @@ stops the build: a pass then writes STAMP and prints nothing, and a failure remo
 """
 import argparse
 import json
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -64,11 +67,19 @@ TEXT_BANK = "vanilla text bank"
 ENCOUNTERS = "encounter table"
 GIMMICK = "vanilla gimmick"
 EVENT_SCRIPT = "vanilla script"
+RESERVED_SCRIPT = "reserved script missing"
 WARP_OUT = "warp out of the stage"
 EXIT = "exit not a way out"
 ALLOWED_SCRIPT = "allowed script not global"
-REASONS = (NOT_A_ZONE, IN_TWO_STAGES, SCRIPT_FILE, TEXT_BANK, ENCOUNTERS, GIMMICK, EVENT_SCRIPT, WARP_OUT, EXIT,
-           ALLOWED_SCRIPT)
+REASONS = (NOT_A_ZONE, IN_TWO_STAGES, SCRIPT_FILE, TEXT_BANK, ENCOUNTERS, GIMMICK, EVENT_SCRIPT, RESERVED_SCRIPT,
+           WARP_OUT, EXIT, ALLOWED_SCRIPT)
+
+# A departure's lines: the start of a script, the reserve of the arrival's script, the map change to a zone that runs
+# it, and the end of the script
+SCRIPT_LABEL = re.compile(r"^(\w+):")
+RESERVE = re.compile(r"^\s+RTReserveScript\s+(?:SCRIPT_ID\((\w+)\)|(\S+))")
+MAP_CHANGE = re.compile(r"^\s+MapChange\w*\s+(ZONE_\w+)")
+SCRIPT_END = re.compile(r"^\s+VMHalt\b")
 
 
 @dataclass(frozen=True)
@@ -164,6 +175,37 @@ def check_zone(root: Path, zone: str, allowed: set[str], gimmicks: dict[str, lis
             continue
         problems.append((EVENT_SCRIPT, f"{what} runs {script_name(script)}, which is neither an entry of "
                                        f"{script_file} nor an allowed global script"))
+    problems += [(RESERVED_SCRIPT, detail) for detail in check_reserves(root, root / SCRIPTS / script_file)]
+    return problems
+
+
+def check_reserves(root: Path, path: Path) -> list[str]:
+    """What is wrong with the departures of a Gauntlet script file: a departure reserves the arrival's script, which the
+    zone that its map change leads to runs on arrival by its number in that zone's file, so it must be an entry of the
+    target zone's Gauntlet script file, named by its label. A script that the target does not have runs nothing, and
+    the screen that the departure faded out stays black"""
+    if not path.exists():
+        return []
+    problems = []
+    script = path.name
+    reserved = None
+    for line in path.read_text().splitlines():
+        if match := SCRIPT_LABEL.match(line):
+            script = match[1]
+        elif match := RESERVE.match(line):
+            if match[1] is None:
+                problems.append(f"{script} reserves script {match[2]}, not a script by its label")
+            else:
+                reserved = match[1]
+        elif reserved and (match := MAP_CHANGE.match(line)):
+            target = f"gauntlet_{zone_stem(match[1])}.s"
+            if reserved not in entries(root / SCRIPTS / target):
+                problems.append(f"{script} reserves {reserved}, which is no entry of {target}, the file of {match[1]}, "
+                                f"where its map change leads")
+            reserved = None
+        elif reserved and SCRIPT_END.match(line):
+            problems.append(f"{script} reserves {reserved}, and no map change to a zone follows it")
+            reserved = None
     return problems
 
 
@@ -222,7 +264,8 @@ def check(root: Path) -> tuple[list[Problem], int]:
         problems += stage_problems
     for zone in every_zone(root):
         if zone not in owners:
-            problems += [Problem("", zone, reason, detail) for reason, detail in check_zone(root, zone, allowed, gimmicks)]
+            problems += [Problem("", zone, reason, detail)
+                         for reason, detail in check_zone(root, zone, allowed, gimmicks)]
     return problems, len(stages)
 
 
