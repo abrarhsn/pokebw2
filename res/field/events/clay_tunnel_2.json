@@ -39,6 +39,25 @@
                 "z": 22,
                 "y": 0
             }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_WORKER_26",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CLAY_TUNNEL_2_HIDE_WORKER_RIDE",
+            "script": "GauntletClayTunnel2_Npc_CartWorkerToTunnel",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 28,
+                "z": 14,
+                "y": 0
+            }
         }
     ],
     "warps": [

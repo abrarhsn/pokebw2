@@ -3,6 +3,21 @@
     "bg_events": [],
     "npcs": [],
     "warps": [],
-    "triggers": [],
+    "triggers": [
+        {
+            "script": "GauntletHiddenGrotto_Trigger_WarpOut",
+            "var": "EVENT_WORK_LOCAL_00",
+            "value": 0,
+            "type": 2,
+            "grid": {
+                "x": 15,
+                "z": 27,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
     "init_scripts": []
 }
