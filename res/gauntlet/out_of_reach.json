@@ -1,0 +1,185 @@
+{
+    "$schema": "out_of_reach.schema.json",
+    "groups": [
+        {
+            "reason": "An activity room: a Battle Subway car, which the subway's challenge puts the player in",
+            "zones": [ "ZONE_BATTLE_SUBWAY", "ZONE_BATTLE_SUBWAY_2" ]
+        },
+        {
+            "reason": "An activity room: a floor of Black Tower, which its challenge puts the player in",
+            "zones": [
+                "ZONE_BLACK_TOWER_2",
+                "ZONE_BLACK_TOWER_3",
+                "ZONE_BLACK_TOWER_4",
+                "ZONE_BLACK_TOWER_5",
+                "ZONE_BLACK_TOWER_6"
+            ]
+        },
+        {
+            "reason": "An activity room: a floor of White Treehollow, which its challenge puts the player in",
+            "zones": [
+                "ZONE_WHITE_TREEHOLLOW_2",
+                "ZONE_WHITE_TREEHOLLOW_3",
+                "ZONE_WHITE_TREEHOLLOW_4",
+                "ZONE_WHITE_TREEHOLLOW_5",
+                "ZONE_WHITE_TREEHOLLOW_6"
+            ]
+        },
+        {
+            "reason": "An activity room: the Musical's stage and its backstage, which the Musical and its prop case scene put the player in",
+            "zones": [ "ZONE_MUSICAL_THEATER_2", "ZONE_MUSICAL_THEATER_3" ]
+        },
+        {
+            "reason": "An activity room: the Royal Unova, which its evening cruise puts the player on",
+            "zones": [ "ZONE_ROYAL_UNOVA" ]
+        },
+        {
+            "reason": "An activity room: the Entralink and the Entree Forest, which the Entralink puts the player in",
+            "zones": [
+                "ZONE_ENTRALINK",
+                "ZONE_ENTREE_FOREST",
+                "ZONE_ENTREE_FOREST_2",
+                "ZONE_ENTREE_FOREST_3",
+                "ZONE_ENTREE_FOREST_4",
+                "ZONE_ENTREE_FOREST_5",
+                "ZONE_ENTREE_FOREST_6",
+                "ZONE_ENTREE_FOREST_7",
+                "ZONE_ENTREE_FOREST_8",
+                "ZONE_ENTREE_FOREST_9"
+            ]
+        },
+        {
+            "reason": "An activity room: the Union Room and its colosseums, which the Wireless Club puts the player in",
+            "zones": [ "ZONE_UNION_ROOM", "ZONE_UNION_ROOM_COLOSSEUM", "ZONE_UNION_ROOM_COLOSSEUM_2" ]
+        },
+        {
+            "reason": "An activity room: the Hall of Fame, which the champion's battle ends in",
+            "zones": [ "ZONE_POKEMON_LEAGUE_10" ]
+        },
+        {
+            "reason": "A flashback or cutscene room, which only a story script led to: the Memory Link's flashbacks and the story's scenes",
+            "zones": [
+                "ZONE_CHARGESTONE_CAVE_5",
+                "ZONE_DRIFTVEIL_CITY_17",
+                "ZONE_FLOCCESY_TOWN_5",
+                "ZONE_NACRENE_CITY_11",
+                "ZONE_OPELUCID_CITY_12",
+                "ZONE_STRIATON_CITY_10",
+                "ZONE_UNDELLA_TOWN_5"
+            ]
+        },
+        {
+            "reason": "White 2's town, which Black 2 shows as Black City: its town map place is shown only in Black City's stead on a save whose city is White Forest, and nothing else of Black 2 leads there. The user chose to list it on 2026-12-01",
+            "zones": [ "ZONE_WHITE_FOREST", "ZONE_WHITE_FOREST_2", "ZONE_WHITE_FOREST_POKEMON_CENTER", "ZONE_WHITE_TREEHOLLOW" ]
+        },
+        {
+            "reason": "Unused, left over from Black and White: nothing of the game leads to it (no warp, script, matrix border or Fly place), and its map is a placeholder, the one-room house of MAP_MATRIX_BLACK_CITY_3",
+            "zones": [
+                "ZONE_BLACK_CITY_3",
+                "ZONE_BLACK_CITY_4",
+                "ZONE_CHALLENGERS_CAVE",
+                "ZONE_CHALLENGERS_CAVE_2",
+                "ZONE_CHALLENGERS_CAVE_3",
+                "ZONE_LOSTLORN_FOREST_2",
+                "ZONE_NIMBASA_GATE",
+                "ZONE_NS_CASTLE",
+                "ZONE_NS_CASTLE_GATE",
+                "ZONE_NS_CASTLE_GATE_10",
+                "ZONE_NS_CASTLE_GATE_2",
+                "ZONE_NS_CASTLE_GATE_3",
+                "ZONE_NS_CASTLE_GATE_4",
+                "ZONE_NS_CASTLE_GATE_5",
+                "ZONE_NS_CASTLE_GATE_6",
+                "ZONE_NS_CASTLE_GATE_7",
+                "ZONE_NS_CASTLE_GATE_8",
+                "ZONE_NS_CASTLE_GATE_9",
+                "ZONE_OPELUCID_GATE_GATE",
+                "ZONE_RELIC_CASTLE_10",
+                "ZONE_RELIC_CASTLE_11",
+                "ZONE_RELIC_CASTLE_12",
+                "ZONE_RELIC_CASTLE_13",
+                "ZONE_RELIC_CASTLE_14",
+                "ZONE_RELIC_CASTLE_15",
+                "ZONE_RELIC_CASTLE_18",
+                "ZONE_RELIC_CASTLE_20",
+                "ZONE_RELIC_CASTLE_24",
+                "ZONE_RELIC_CASTLE_25",
+                "ZONE_RELIC_CASTLE_26",
+                "ZONE_RELIC_CASTLE_27",
+                "ZONE_RELIC_CASTLE_28",
+                "ZONE_RELIC_CASTLE_29",
+                "ZONE_RELIC_CASTLE_3",
+                "ZONE_RELIC_CASTLE_30",
+                "ZONE_RELIC_CASTLE_31",
+                "ZONE_RELIC_CASTLE_4",
+                "ZONE_RELIC_CASTLE_5",
+                "ZONE_RELIC_CASTLE_6",
+                "ZONE_RELIC_CASTLE_7",
+                "ZONE_RELIC_CASTLE_8",
+                "ZONE_RELIC_CASTLE_9",
+                "ZONE_ROUTE_10_10",
+                "ZONE_ROUTE_10_2",
+                "ZONE_ROUTE_10_3",
+                "ZONE_ROUTE_10_4",
+                "ZONE_ROUTE_10_5",
+                "ZONE_ROUTE_10_6",
+                "ZONE_ROUTE_10_7",
+                "ZONE_ROUTE_10_8",
+                "ZONE_ROUTE_10_9",
+                "ZONE_TRIAL_CHAMBER",
+                "ZONE_UNDELLA_TOWN_4",
+                "ZONE_VICTORY_ROAD_10",
+                "ZONE_VICTORY_ROAD_11",
+                "ZONE_VICTORY_ROAD_12",
+                "ZONE_VICTORY_ROAD_13",
+                "ZONE_VICTORY_ROAD_14",
+                "ZONE_VICTORY_ROAD_15",
+                "ZONE_VICTORY_ROAD_3",
+                "ZONE_VICTORY_ROAD_4",
+                "ZONE_VICTORY_ROAD_5",
+                "ZONE_VICTORY_ROAD_6",
+                "ZONE_VICTORY_ROAD_7",
+                "ZONE_VICTORY_ROAD_8",
+                "ZONE_VICTORY_ROAD_9",
+                "ZONE_VILLAGE_BRIDGE_8"
+            ]
+        },
+        {
+            "reason": "Unused, left over from Black and White: a zone of the overworld's second grid of zones (overworld_2.json, the overworld's maps under other zones), or a gate warped to only from those, which nothing else of the game leads to",
+            "zones": [
+                "ZONE_BLACK_CITY_GATE",
+                "ZONE_CHARGESTONE_CAVE_GATE",
+                "ZONE_COLD_STORAGE",
+                "ZONE_DRAGONSPIRAL_TOWER_GATE",
+                "ZONE_DRIFTVEIL_CITY_GATE",
+                "ZONE_DRIFTVEIL_DRAWBRIDGE_GATE",
+                "ZONE_GIANT_CHASM_GATE",
+                "ZONE_ICIRRUS_CITY_GATE",
+                "ZONE_LACUNOSA_TOWN_GATE",
+                "ZONE_MARVELOUS_BRIDGE_GATE",
+                "ZONE_MISTRALTON_CITY_GATE",
+                "ZONE_NIMBASA_CITY_GATE",
+                "ZONE_OPELUCID_CITY_GATE",
+                "ZONE_ROUTE_11_GATE",
+                "ZONE_ROUTE_12_GATE",
+                "ZONE_ROUTE_13_GATE",
+                "ZONE_ROUTE_14_GATE",
+                "ZONE_ROUTE_15_GATE",
+                "ZONE_ROUTE_16_GATE",
+                "ZONE_ROUTE_5_GATE",
+                "ZONE_ROUTE_6_GATE",
+                "ZONE_ROUTE_7_GATE",
+                "ZONE_ROUTE_8_GATE",
+                "ZONE_ROUTE_9_GATE",
+                "ZONE_TUBELINE_BRIDGE_GATE",
+                "ZONE_TWIST_MOUNTAIN_GATE",
+                "ZONE_UNDELLA_TOWN_GATE",
+                "ZONE_WHITE_FOREST_GATE"
+            ]
+        },
+        {
+            "reason": "Unused, left over from Black and White: a second zone of the champion's side's map (MAP_MATRIX_POKEMON_LEAGUE_3), which nothing of the game leads to",
+            "zones": [ "ZONE_POKEMON_LEAGUE_4" ]
+        }
+    ]
+}
