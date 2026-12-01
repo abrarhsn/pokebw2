@@ -18,6 +18,30 @@
             }
         }
     ],
-    "triggers": [],
-    "init_scripts": []
+    "triggers": [
+        {
+            "script": "GauntletAbyssalRuins_Trigger_DiveOut",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 0,
+            "rail": {
+                "component": 5,
+                "front": 2,
+                "side": -1,
+                "front_span": 1,
+                "side_span": 3
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 4,
+            "script": "GauntletAbyssalRuins_Init_UnderwaterEffect"
+        },
+        {
+            "type": 3,
+            "script": "GauntletAbyssalRuins_Init_UnderwaterEffect"
+        }
+    ]
 }

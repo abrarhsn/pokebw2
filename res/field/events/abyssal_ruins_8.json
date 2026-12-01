@@ -3,6 +3,21 @@
     "bg_events": [],
     "npcs": [],
     "warps": [],
-    "triggers": [],
+    "triggers": [
+        {
+            "script": "GauntletAbyssalRuins8_Trigger_ClimbDown",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 12,
+                "z": 21,
+                "width": 3,
+                "height": 1,
+                "y": 48
+            },
+            "unk14": 0
+        }
+    ],
     "init_scripts": []
 }

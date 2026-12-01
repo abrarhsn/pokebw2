@@ -19,6 +19,7 @@
 #include "field/player/player.h"
 #include "field/player/player_state.h"
 #include "field/script/script.h"
+#include "gauntlet/gauntlet_abyssal_ruins.h"
 #include "gfl/heap/heap.h"
 #include "nitro/os.h"
 #include "system/game/game_data.h"
@@ -92,7 +93,8 @@ void CalculationPlayerActionPossibilities(Field *field, PlayerActionPossibilitie
     if (GetAbyssalRuinsDiveZoneID(field, &diveZone) == TRUE) {
         action->flags |= 1 << HM_EVENT_DIVE;
     }
-    if (IsZoneAbyssalRuinsInside(action->zoneId)) {
+    // Gauntlet: Flash and Strength are offered at the ruins' old walls only while Gauntlet keeps the walls' scripts
+    if (IsZoneAbyssalRuinsInside(action->zoneId) && GauntletAbyssalRuins_OffersWallMoves()) {
         FieldPlayer_GetGPosition(Field_GetPlayer(action->field), &x, &y, &z);
         if (IsZoneAbyssalRuinsFlashRock(action->zoneId) &&
             HiddenArea_ContainsUnlessFlag(&ABYSSAL_RUINS_FLASH_ROCK_RADIUS, x, z, 0xd7, field)) {

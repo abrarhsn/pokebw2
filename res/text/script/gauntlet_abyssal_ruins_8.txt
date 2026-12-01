@@ -1,0 +1,1 @@
+GauntletAbyssalRuins8_Text_ClimbDown = Stairs lead down from here.\nClimb to the floor below?
