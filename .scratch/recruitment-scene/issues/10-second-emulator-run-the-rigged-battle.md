@@ -157,3 +157,43 @@ For the user to look at in the emulator, from a new game:
     animation and locked facing looks right at the turns, and whether the screen is black as the first man reaches
     the gate. To make it black earlier or later, change the `VMSleep 270` before `FadeOutBlackQ`.
 11. A ROM of the designer's switch starts in the bedroom as before.
+
+### 2026-12-01, the fixer of the user's emulator findings on ticket 10
+
+Built on `rs-10b`, merged with `gauntlet`'s tip, not pushed.
+
+- **The crash: a triple battle with one Pokémon on the player's side.** The Musharna-only party is sound (a full
+  `PokemonParty_CreatePkm` with stats and HP, four moves with their PP, the player's ID and name, count 1, copied
+  into the battle's own party on its heap and freed after). The battle's server guards empty positions, but its view
+  doesn't in triple-only code that vanilla never reaches with fewer than three Pokémon:
+  `BattleViewUpperScreen_StepPlayerSendOutTriple` (`src/battle/view/view_upper_screen.c`) runs right when the player
+  sends out. It calls `GetMonID` and `IsFainted` on `PokemonCon_GetPositionMonInner` for all three positions, NULL for
+  the two empty ones, unlike the double version beside it, which checks for NULL. On the DS, address 0 reads as
+  ITCM, so this reads garbage and goes on to hand garbage to the sprite code. The command screen
+  (`view_lower_screen.c`, the triple's sixth view position) and the target list (`view_lower_screen.c`,
+  `BattleMon_GetViewSrcData` of each position) do the same, so a fix there is not one small change. **The fix is the
+  agreed fallback:** `battle_style` `BTL_STYLE_SINGLE`, the Musharna against the three Krookodile in turn. A single
+  battle with one Pokémon is vanilla's everyday path.
+- **The sprite.** `TRAINER_CLASS_CLERK_M_67`'s battle sprite is the grey-haired man; `TRAINER_CLASS_CLERK_M_66`'s
+  (`res/trainers/sprites/front/clerk_m_66`) is the suited man with the briefcase. The stranger is now class 66, which
+  is named "Mysterious" in its place. Class 67 is back to vanilla's "Clerk ⑭". Both have the same music. The
+  overworld men are unchanged (`OBJ_CODE_CLERK_M_67`).
+- **One ball.** One `SEQ_SE_BOWA2`, the three Krookodile created together, one cry, and then they walk up together.
+- **The men stand aside.** Walls close the stairs' sides from z 715 to 723, so the only room is the stairs' own three
+  lanes. The men step to the east lane, the first to (38, 719) and the second to (38, 718), next to each other and
+  both facing west. The left and back Krookodile come up x 36 as before. The right one comes up the middle lane,
+  x 37, past the men, and round through (38, 717) to (38, 716). The men's drag now starts from x 38, one tile shorter
+  each way, so the first man reaches the gate's door 16 frames sooner than before. I checked the timing step by step
+  by hand: no two actors share a tile.
+- **The test** checks one ball sound and one cry before the battle, the single battle, class 66 and its display name,
+  and the men on one column, next to each other and facing west, at the battle. The existing checks cover their
+  tiles being walkable.
+
+Checked: `python3 configure.py && ninja`; compile_all 1797 of 1797 with no warnings; no C changed. Every
+`tools/gauntlet` test passes: 141, 4 skipped. With `--skip-recruitment-scene` they pass too, 3 skipped, then I
+configured again without it and ran `ninja`.
+
+Not verified (needs the emulator): the battle itself now that it is single (it follows vanilla's path, but nobody
+has played it); the intro "You are challenged by Mysterious Stranger!" with the suited man; whether the men's step
+and the right Krookodile's turn at (38, 717) look natural; that the scene's actors survive the battle; and the fade's
+timing, now that the men arrive 16 frames sooner.
