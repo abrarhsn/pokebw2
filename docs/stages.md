@@ -20,12 +20,15 @@ Every zone of the game, in a stage or not, meets these, and the stage check (bel
   `res/gauntlet/global_scripts.json` allows, each with what it is kept for. Those of them marked `keep` are the ones
   whose events the disconnect command keeps: the 20 nurses, the 65 Strength boulders, the building elevators' panels and
   the Hidden Grottoes' entrances.
+- It has no gimmick that shows vanilla content by itself (`res/field/zone_gimmicks/zone_gimmicks.json`): the gate's
+  news board, gimmick 12, or Join Avenue's two, gimmicks 33 and 34, which spawn its shops' NPCs and visitors. The stage
+  check lists these three in `VANILLA_GIMMICKS`.
 
 Each zone of a declared stage also meets these. The stage check tests the first, and that the zone exists and belongs
 to one stage only:
 
 - Its warps lead to zones of the stage, except the one warp that is the stage's exit.
-- Its gimmick, if it has one, has been decided (below).
+- Its gimmick, if it has one, is one that Gauntlet wants there (below).
 - No C code starts a script of the zone by number from inside the stage (below).
 - The player cannot walk out of the stage across a border, which no warp shows (below).
 
@@ -70,10 +73,12 @@ use; and the story's flags and variables, which nothing in a blank canvas reads.
    on every zone of the game. [Scripts](scripts.md) has the rest.
 
    The command prints a line for each zone that has a gimmick (`res/field/zone_gimmicks/zone_gimmicks.json`). A
-   gimmick is not an event, so it stays until it is decided with the user. One that draws or plays vanilla content
-   by itself goes, by removing the zone's entry from that file: the gate's news board, gimmick 12, went that way.
-   One that does nothing unless a script asks draws nothing in a blank canvas, and Gauntlet may want it later:
-   Aspertia City's seasonal models, gimmick 53, are still in place, with the decision open.
+   gimmick is not an event, so emptying the events leaves it running. One that draws or plays vanilla content by
+   itself goes, by removing the zone's entry from that file, one line each to put back: the gates' news boards,
+   gimmick 12, and Join Avenue's two, gimmicks 33 and 34, went that way on 2026-12-01, and the stage check stops the
+   build if one comes back. Every other gimmick stays, since it does nothing unless a script asks or is part of the
+   map, and Gauntlet may want it later. Aspertia City's seasonal models, gimmick 53, stay: the user settled that on
+   2026-11-30.
 
 4. **Check what a Pokémon Center keeps.** This too is done for every zone. The command keeps the nurse, the NPC whose `script` is
    `PokemonCenter_Global_Nurse`, with `id` 0 at her vanilla tile and facing: the script moves only the actor talked

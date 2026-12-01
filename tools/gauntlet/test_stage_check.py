@@ -55,6 +55,8 @@ ZONES = {
 STAGE = {"name": "Small Town", "zones": ["ZONE_SMALL_TOWN", "ZONE_SMALL_TOWN_HOUSE", "ZONE_SMALL_TOWN_GATE"],
          "exit": {"zone": "ZONE_SMALL_TOWN_GATE", "warp": 1}}
 ALLOWED = {"scripts": [{"script": "PokemonCenter_Global_Nurse", "for": "the nurse"}]}
+# The town keeps a gimmick that draws nothing unless a script asks, as Aspertia City's seasonal models do
+GIMMICKS = {"zones": [{"zone": "ZONE_SMALL_TOWN", "gimmick": 53}]}
 
 
 class StageCheckTests(unittest.TestCase):
@@ -72,6 +74,7 @@ class StageCheckTests(unittest.TestCase):
             path.write_text("".join(f"    ScriptEntry {label}\n" for label in labels) + "    ScriptEntriesEnd\n")
         self.write("res/gauntlet/stages/small_town.json", STAGE)
         self.write("res/gauntlet/global_scripts.json", ALLOWED)
+        self.write("res/field/zone_gimmicks/zone_gimmicks.json", GIMMICKS)
 
     def write(self, relative, data):
         path = self.root / relative
@@ -249,6 +252,22 @@ class StageCheckTests(unittest.TestCase):
     def test_a_zone_of_a_stage_naming_an_encounter_table_fails(self):
         self.edit("res/field/zones/small_town.json", lambda data: data.update(encounters="ENCOUNTERS_SMALL_TOWN"))
         self.assert_one_problem("ZONE_SMALL_TOWN", stage_check.ENCOUNTERS, "the header names ENCOUNTERS_SMALL_TOWN")
+
+    def test_a_zone_outside_any_stage_with_the_gates_news_board_fails(self):
+        self.edit("res/field/zone_gimmicks/zone_gimmicks.json",
+                  lambda data: data["zones"].append({"zone": "ZONE_ROUTE_1", "gimmick": 12}))
+        self.assert_one_problem("ZONE_ROUTE_1", stage_check.GIMMICK,
+                                "gimmick 12, the gate's news board, which scrolls vanilla news")
+
+    def test_a_zone_of_a_stage_with_join_avenues_gimmicks_fails(self):
+        self.edit("res/field/zone_gimmicks/zone_gimmicks.json",
+                  lambda data: data["zones"].extend([{"zone": "ZONE_SMALL_TOWN_HOUSE", "gimmick": 33},
+                                                     {"zone": "ZONE_SMALL_TOWN_GATE", "gimmick": 34}]))
+        problems = self.problems()
+        self.assertEqual([problem[:2] for problem in problems], [("ZONE_SMALL_TOWN_HOUSE", stage_check.GIMMICK),
+                                                                 ("ZONE_SMALL_TOWN_GATE", stage_check.GIMMICK)])
+        self.assertIn("gimmick 33, Join Avenue's", problems[0][2])
+        self.assertIn("gimmick 34, Join Avenue's", problems[1][2])
 
     def test_zones_outside_any_stage_are_reported_after_the_stages_under_their_own_name(self):
         self.edit("res/field/zones/route_1.json", lambda data: data.update(encounters="ENCOUNTERS_ROUTE_1"))

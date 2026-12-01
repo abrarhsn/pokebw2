@@ -7,6 +7,8 @@ from the zones' source data and the stages' definitions (res/gauntlet/stages/).
 Every zone (each header of res/field/zones/), in a stage or not, is a blank canvas when it meets these:
 - its header (res/field/zones/<zone>.json) names its Gauntlet script file and text bank, SCRIPTS_GAUNTLET_<ZONE> and
   SCRIPT_TEXT_GAUNTLET_<ZONE>, and not the vanilla ones, and names no encounter table;
+- it has no gimmick that shows vanilla content by itself (res/field/zone_gimmicks/zone_gimmicks.json): the gate's news
+  board or Join Avenue's two;
 - each of its events (res/field/events/<zone>.json: background events, NPCs, triggers and map scripts) runs no script,
   an entry of its Gauntlet script file (res/field/scripts/gauntlet_<zone>.s), or one of the global scripts that
   res/gauntlet/global_scripts.json allows;
@@ -42,9 +44,18 @@ GLOBAL_SCRIPTS = Path("res/gauntlet/global_scripts.json")
 ZONES = Path("res/field/zones")
 EVENTS = Path("res/field/events")
 SCRIPTS = Path("res/field/scripts")
+GIMMICKS = Path("res/field/zone_gimmicks/zone_gimmicks.json")
 # The schemas are the repository's, whichever tree is checked
 STAGE_SCHEMA = REPOSITORY / STAGES / "stage.schema.json"
 GLOBAL_SCRIPTS_SCHEMA = REPOSITORY / "res/gauntlet/global_scripts.schema.json"
+
+# The gimmicks that show vanilla content with no script asking, by their number in GIMMICK_OVERLAY_INFO
+# (field/gimmick/gimmick.c). Every other gimmick draws nothing unless a script asks, or is part of the map, and stays
+VANILLA_GIMMICKS = {
+    12: "the gate's news board, which scrolls vanilla news on entering",
+    33: "Join Avenue's, which spawns its shops' NPCs and visitors with global scripts",
+    34: "Join Avenue's second, which spawns its shops' NPCs and visitors with global scripts",
+}
 
 # The heading of a zone that no stage lists
 OUTSIDE = "Outside any stage"
@@ -54,13 +65,14 @@ IN_TWO_STAGES = "in two stages"
 SCRIPT_FILE = "vanilla script file"
 TEXT_BANK = "vanilla text bank"
 ENCOUNTERS = "encounter table"
+GIMMICK = "vanilla gimmick"
 EVENT_SCRIPT = "vanilla script"
 RESERVED_SCRIPT = "reserved script missing"
 WARP_OUT = "warp out of the stage"
 EXIT = "exit not a way out"
 ALLOWED_SCRIPT = "allowed script not global"
-REASONS = (NOT_A_ZONE, IN_TWO_STAGES, SCRIPT_FILE, TEXT_BANK, ENCOUNTERS, EVENT_SCRIPT, RESERVED_SCRIPT, WARP_OUT, EXIT,
-           ALLOWED_SCRIPT)
+REASONS = (NOT_A_ZONE, IN_TWO_STAGES, SCRIPT_FILE, TEXT_BANK, ENCOUNTERS, GIMMICK, EVENT_SCRIPT, RESERVED_SCRIPT,
+           WARP_OUT, EXIT, ALLOWED_SCRIPT)
 
 # A departure's lines: the start of a script, the reserve of the arrival's script, the map change to a zone that runs
 # it, and the end of the script
@@ -104,6 +116,17 @@ def allowed_scripts(root: Path) -> list[str]:
     return [entry["script"] for entry in load(root / GLOBAL_SCRIPTS, load_schema(GLOBAL_SCRIPTS_SCHEMA))["scripts"]]
 
 
+def zone_gimmicks(root: Path) -> dict[str, list[int]]:
+    """The gimmicks of each zone that has one, none in a tree without the file. The file's packer checks it against
+    its schema"""
+    gimmicks: dict[str, list[int]] = {}
+    if not (root / GIMMICKS).exists():
+        return gimmicks
+    for entry in json.loads((root / GIMMICKS).read_text())["zones"]:
+        gimmicks.setdefault(entry["zone"], []).append(entry["gimmick"])
+    return gimmicks
+
+
 def event_scripts(events: dict):
     """Each script that a zone's events run, with the event that runs it, for a message"""
     for key in ("bg_events", "npcs", "triggers"):
@@ -130,7 +153,7 @@ def script_name(script) -> str:
     return script
 
 
-def check_zone(root: Path, zone: str, allowed: set[str]) -> list[tuple[str, str]]:
+def check_zone(root: Path, zone: str, allowed: set[str], gimmicks: dict[str, list[int]]) -> list[tuple[str, str]]:
     """What keeps one zone, in a stage or not, from being a blank canvas, as (reason, detail)"""
     header = json.loads((root / ZONES / f"{zone_stem(zone)}.json").read_text())
     events = json.loads((root / EVENTS / f"{zone_stem(zone)}.json").read_text())
@@ -142,6 +165,9 @@ def check_zone(root: Path, zone: str, allowed: set[str]) -> list[tuple[str, str]
         problems.append((TEXT_BANK, f"the header names {header['text']}, not {text}"))
     if header["encounters"] is not None:
         problems.append((ENCOUNTERS, f"the header names {header['encounters']}, whose wild Pokémon would appear"))
+    for gimmick in gimmicks.get(zone, []):
+        if gimmick in VANILLA_GIMMICKS:
+            problems.append((GIMMICK, f"{GIMMICKS} gives it gimmick {gimmick}, {VANILLA_GIMMICKS[gimmick]}"))
     script_file = f"gauntlet_{zone_stem(zone)}.s"
     own = set(entries(root / SCRIPTS / script_file))
     for what, script in event_scripts(events):
@@ -213,6 +239,7 @@ def check(root: Path) -> tuple[list[Problem], int]:
                                                 f"({SCRIPTS}/global_*.s)")
                 for script in allowed if script not in global_entries]
     allowed = set(allowed)
+    gimmicks = zone_gimmicks(root)
     stages = load_stages(root)
     owners: dict[str, str] = {}
     for file, stage in stages:
@@ -230,14 +257,15 @@ def check(root: Path) -> tuple[list[Problem], int]:
             if not (root / ZONES / f"{zone_stem(zone)}.json").exists():
                 stage_problems.append(Problem(name, zone, NOT_A_ZONE, f"{ZONES}/{zone_stem(zone)}.json does not exist"))
                 continue
-            found = check_zone(root, zone, allowed) + check_stage_zone(root, stage, zone)
+            found = check_zone(root, zone, allowed, gimmicks) + check_stage_zone(root, stage, zone)
             stage_problems += [Problem(name, zone, reason, detail) for reason, detail in found]
         order = {zone: i for i, zone in enumerate(stage["zones"])}
         stage_problems.sort(key=lambda problem: (order.get(problem.zone, -1), REASONS.index(problem.reason)))
         problems += stage_problems
     for zone in every_zone(root):
         if zone not in owners:
-            problems += [Problem("", zone, reason, detail) for reason, detail in check_zone(root, zone, allowed)]
+            problems += [Problem("", zone, reason, detail)
+                         for reason, detail in check_zone(root, zone, allowed, gimmicks)]
     return problems, len(stages)
 
 
