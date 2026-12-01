@@ -24,7 +24,7 @@ file and text bank, which its header names, and no encounter table. Read back fr
 
 A new game gives a placeholder party that knows Fly, Surf, Waterfall, Strength and Dive, and unlocks all 24 Fly
 destinations (`global_new_game.s`, marked as a placeholder). Nothing blocks the way between places: from Aspertia every
-zone of the game can be reached but the 137 on the out-of-reach list (below).
+zone of the game can be reached but the 139 on the out-of-reach list (below).
 
 ## How travel is kept
 
@@ -220,8 +220,8 @@ the zone) is listed, since the check cannot follow it.
 
 `res/gauntlet/out_of_reach.json` (`out_of_reach.schema.json`) is the list of the zones meant to stay out of reach, in
 groups that share a reason: the activity rooms, the flashback and cutscene rooms, White 2's town and White 2's room of
-the Plasma Frigate's pads, and the unused zones left over from Black and White, 137 zones in 14 groups on 2026-12-01.
-A zone that becomes a place of Gauntlet's leaves the list.
+the Plasma Frigate's pads, the unused zones left over from Black and White, Route 10 and the Day Care, 139 zones in 16
+groups on 2026-12-01. A zone that becomes a place of Gauntlet's leaves the list.
 
 The build runs it as `reachability_check.py --stamp build/reachability.ok`, beside the stage check, which prints nothing
 and writes the stamp when every zone is reached or listed, and the ROM depends on that stamp too (`configure.py`). So a
@@ -229,11 +229,12 @@ zone that drops out of reach, a listed zone that becomes reachable, a map change
 the list each stop the build with the check's report.
 
 The check works on zones, not tiles, so it can overstate what is reachable: a warp or a border counts wherever its tile
-is, and a script's map change counts whether or not an event runs it. Two zones it counts as reached cannot be
-entered in the game: Route 10, which borders Opelucid City in the overworld's grid but whose three cells are the filler
-map of trees, with no walkable tile; and the Day Care (`ZONE_ROUTE_3_3`), whose one warp in Gauntlet's C skips
-(`IsWarpIntoDayCare`, `field/event/event_data_system.c`), since Gauntlet has no EXP. It understates in one place: a
-warp to zone 65535, which leads back to wherever the player came in, is not followed, so with `--no-fly` the League's
-plaza shows no way back out, though its door has one. The tile-level flood fill (step 6 above) stays the tool for a stage's own
-border check. Its tests, on small made-up trees, are `.venv/bin/python -m unittest
-tools.gauntlet.test_reachability_check`.
+is, and a script's map change counts whether or not an event runs it. Two zones that the data alone would lead to cannot
+be entered in the game, and the check follows the game: Route 10, which borders Opelucid City in the overworld's grid
+but whose three cells are the filler map of trees, every tile a wall, so the check crosses no border with a cell of a
+filler map (`FILLER_MAPS`); and the Day Care (`ZONE_ROUTE_3_3`), whose one warp Gauntlet's C skips (`IsWarpIntoDayCare`,
+`field/event/event_data_system.c`), since Gauntlet has no EXP, and so does the check. Both are on the out-of-reach list.
+It understates in one place: a warp to zone 65535, which leads back to wherever the player came in, is not followed, so
+with `--no-fly` the League's plaza shows no way back out, though its door has one. The tile-level flood fill (step 6
+above) stays the tool for a stage's own border check. Its tests, on small made-up trees, are `.venv/bin/python -m
+unittest tools.gauntlet.test_reachability_check`.

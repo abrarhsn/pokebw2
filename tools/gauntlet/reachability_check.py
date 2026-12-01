@@ -5,8 +5,9 @@ source data.
     reachability_check.py [--root ROOT] [--from ZONE] [--no-fly] [--why ZONE ...] [--stamp STAMP]
 
 It builds the graph of zones from every way the player can go from one zone to another:
-- each zone's warps (res/field/events/<zone>.json);
-- the borders of a matrix's grid of zones (res/field/matrices/), which the engine crosses without a warp, both ways;
+- each zone's warps (res/field/events/<zone>.json), but those into the Day Care, which Gauntlet's C skips;
+- the borders of a matrix's grid of zones (res/field/matrices/), which the engine crosses without a warp, both ways,
+  but a border with a cell of a filler map of trees, every tile of which is a wall;
 - the map changes in each zone's Gauntlet script file (res/field/scripts/gauntlet_<zone>.s): a MapChange command to
   a ZONE_ constant, and the commands whose destination the engine fixes (MAP_COMMANDS);
 - the kept global scripts that events run: a building elevator takes the player to every floor of its set, and a
@@ -65,6 +66,13 @@ DIVE_SPOTS = ("ZONE_UNDELLA_BAY", ["ZONE_ABYSSAL_RUINS", "ZONE_ABYSSAL_RUINS_2",
 # Diving out goes back to where the player dove from (EventMapChangeDiveOut_Create, field/event/event_map_change.c)
 DIVE_OUT = "ZONE_UNDELLA_BAY"
 HIDDEN_GROTTO = "ZONE_HIDDEN_GROTTO"
+# The filler maps of trees, every tile of which has the collision flag (TILE_FLAG_COLLISION, bit 16 of each tile_type
+# of their terrain_0.csv), so a border into or out of a cell of one is never crossed. Route 10's three cells beside
+# Opelucid City are of one
+FILLER_MAPS = {"MAP_MODEL_OVERWORLD_2_MAP_OUTTREE", "MAP_MODEL_OVERWORLD_2_MAP_OUTTREE1"}
+# The Day Care, whose warps Gauntlet's C skips, since it grows Pokémon by steps and Gauntlet has no EXP
+# (IsWarpIntoDayCare, field/event/event_data_system.c)
+DAY_CARE = "ZONE_ROUTE_3_3"
 # The commands whose destination the engine fixes, by command, each a function of the arguments to the zones it may
 # lead to, or None when the arguments do not say
 MAP_COMMANDS = {
@@ -135,13 +143,24 @@ def data_files(directory: Path) -> list[Path]:
 
 def borders(root: Path):
     """Each pair of zones whose cells touch by a side in a matrix's grid of zones, which the engine crosses without a
-    warp, both ways"""
+    warp, both ways, unless either cell's map is a filler"""
     for path in data_files(root / MATRICES):
-        grid = json.loads(path.read_text()).get("zones", [])
+        matrix = json.loads(path.read_text())
+        grid = matrix.get("zones", [])
+        maps = matrix.get("maps", [])
+
+        def cell(z: int, x: int) -> str | None:
+            """The zone of a cell, or None where it has none or its map is a filler"""
+            if z >= len(grid) or x >= len(grid[z]):
+                return None
+            if z < len(maps) and x < len(maps[z]) and maps[z][x] in FILLER_MAPS:
+                return None
+            return grid[z][x]
+
         for z, row in enumerate(grid):
-            for x, zone in enumerate(row):
-                for neighbour in (row[x + 1] if x + 1 < len(row) else None,
-                                  grid[z + 1][x] if z + 1 < len(grid) and x < len(grid[z + 1]) else None):
+            for x in range(len(row)):
+                zone = cell(z, x)
+                for neighbour in (cell(z, x + 1), cell(z + 1, x)):
                     if zone and neighbour and neighbour != zone:
                         yield zone, neighbour, f"the border in {path.name}"
                         yield neighbour, zone, f"the border in {path.name}"
@@ -199,7 +218,7 @@ def ways(root: Path, zones: list[str], places: dict, unread: list) -> dict[str, 
             graph[zone].append((FLY, "Fly"))
         events = json.loads((root / EVENTS / f"{zone_stem(zone)}.json").read_text())
         for i, warp in enumerate(events["warps"]):
-            if warp["zone"] != NO_ZONE:
+            if warp["zone"] not in (NO_ZONE, DAY_CARE):
                 graph[zone].append((warp["zone"], f"warps[{i}]"))
         for event in events["bg_events"] + events["npcs"]:
             if not isinstance(event["script"], str):

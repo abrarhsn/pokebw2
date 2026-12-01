@@ -148,3 +148,15 @@ checks in it. `compile_all.py --version b2_us -j 6`: 1794 of 1794 compiled, no w
 `unittest discover -s tools/gauntlet -t .`: 97 tests, OK. `unittest discover -s tools -t .`: 363 tests, one error,
 `tools/build/test_restore_dsprot_veneers.py`, which can't import its module from the root, as ticket 03 found before
 this work; run from `tools/build` its 8 tests pass. Nothing was pushed anywhere.
+
+### 2026-12-01, the code review's fixes
+
+**Route 10 and the Day Care are out of reach, as in the game.** The review asked for the list to be exact, which
+settles what this ticket carried forward. The reachability check now skips a warp into the Day Care (`DAY_CARE`, as
+`IsWarpIntoDayCare` does in the C) and crosses no border with a cell whose map is a filler of trees (`FILLER_MAPS`:
+`MAP_MODEL_OVERWORLD_2_MAP_OUTTREE` and `..._OUTTREE1`, whose `terrain_0.csv` tiles are all `0x810001`, with the
+collision flag, bit 16, set on every one). Only Route 10's three cells hold a zone on those maps; the other 60 filler
+cells have none. Both zones are on `res/gauntlet/out_of_reach.json`, each in a group of its own with its reason (Route
+10 closed by its collision, the Day Care's door closed by the no EXP work), and the check prints `Every zone can be
+reached or is on the out-of-reach list (615 zones: 476 reached, 139 listed)`. Two tests on made-up trees cover the
+filler border and the Day Care's warp. `docs/stages.md` and the spec's open item say the same.
