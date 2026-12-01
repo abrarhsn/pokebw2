@@ -26,7 +26,7 @@ to the surface.
 - [x] Each of the eight stairs takes the player to its floor and back, in control on arrival.
 - [x] Every floor can be reached, and how the wall puzzles work and what was kept of them is written in this
       ticket's comments.
-- [ ] What the step limit does now is written in this ticket's comments, and the user has decided whether it stays.
+- [x] What the step limit does now is written in this ticket's comments, and the user has decided whether it stays.
 - [x] Every script and message of the ruins' zones is Gauntlet's, and the stage check passes.
 - [x] The reachability tool no longer lists any of the ruins' zones.
 - [x] The branch builds.
@@ -136,3 +136,24 @@ warnings, and the 95 Gauntlet tool tests pass. The step-limit box stays open unt
    every map script that isn't travel, so it is gone and the entrances are drawn without the shimmer. The
    recommendation is to bring it back as a one-line Gauntlet map script in each entrance, since the spec also wants the
    maps to look as they always did. It is cheap to add either way.
+
+### 2026-12-01, the user's decisions, built by the implementer of ticket 15
+
+The user decided all three questions as recommended.
+
+1. **The step limit is off.** `src/gauntlet/gauntlet_abyssal_ruins.c` holds the rule:
+   `GauntletAbyssalRuins_StartsStepScripts` returns FALSE. Its hook in `UpdateAbyssalRuinsSteps` (`map_event.c`,
+   marked `// Gauntlet:`) skips `CheckAbyssalRuinsStepEvent` but keeps counting, so the "Click!", the three warnings
+   and the torrent no longer start, and the count stays in the player save for a stage to use.
+2. **Flash and Strength at the old walls are off.** `GauntletAbyssalRuins_OffersWallMoves` returns FALSE. Its hook
+   (`event_hm_event.c`, marked `// Gauntlet:`) skips the ruins' block that offers them at the walls' spots. Nothing
+   else offers them there: no ruins zone is in the Flash table (`res/field/flash/flash.json`), and no NPC boulder is
+   left in the ruins. So the global scripts #7 and #8 can no longer start. The new file is registered after
+   `gauntlet_script.c` in ov012's delinks; the map shows both functions linked.
+3. **The underwater shimmer is back.** Each entrance's Gauntlet file has `GauntletAbyssalRuins<N>_Init_UnderwaterEffect`
+   (entry 2, `StartUnderwaterEffect`, plugin 5, which these zones load). Its `init_gauntlet_abyssal_ruins<N>.s` and the
+   events' `init_scripts` run it on reload (type 4) and on new load (type 3), as vanilla's two map scripts did, without
+   the town map's flag. The built events archive shows both map scripts in each entrance.
+
+Checks: the style check and clang-format are clean on the changed C, `compile_all` compiles all 1,794 files with no
+warnings, the ROM builds, the stage check passes, and the 95 Gauntlet tool tests pass.

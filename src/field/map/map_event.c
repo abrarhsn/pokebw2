@@ -52,6 +52,7 @@
 #include "field/rail/rail_field_rail.h"
 #include "field/script/script.h"
 #include "field/script/script_event.h"
+#include "gauntlet/gauntlet_abyssal_ruins.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
 #include "gfl/input/input_key.h"
@@ -1020,7 +1021,10 @@ static GameEvent *UpdateAbyssalRuinsSteps(GameSystem *gsys, Field *field, u16 zo
     GameEvent *event = NULL;
 
     if (IsZoneAbyssalRuinsInside(zoneId)) {
-        event = CheckAbyssalRuinsStepEvent(gsys, field);
+        // Gauntlet: the step limit's scripts start only while Gauntlet keeps them, and the steps are counted anyway
+        if (GauntletAbyssalRuins_StartsStepScripts()) {
+            event = CheckAbyssalRuinsStepEvent(gsys, field);
+        }
         PlayerSave_SetAbyssalRuinsStepCounter(save, PlayerSave_GetAbyssalRuinsStepCounter(save) + 1);
     }
     return event;

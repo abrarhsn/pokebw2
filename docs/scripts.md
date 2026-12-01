@@ -328,7 +328,8 @@ way out is a trigger that walks them out and arrives in Nimbasa City.
 Diving needs no arrival script. The engine itself starts the global Dive prompt on the four spots of Undella Bay
 above the Abyssal Ruins, and each entrance's way out (`gauntlet_abyssal_ruins.s` and its three siblings) is a trigger
 whose `CallDiving 1` surfaces in Undella Bay at the spot that the `FieldSetNextZone` just before it sets. The ruins'
-stairs are ordinary trips between their floors.
+stairs are ordinary trips between their floors. The engine's own ruins rules, the step limit's scripts and
+Flash and Strength at the old walls, are switched off in `src/gauntlet/gauntlet_abyssal_ruins.c`.
 
 Clay Tunnel's mine carts (`gauntlet_clay_tunnel.s`, `_2.s` and `_3.s`) are the exception to the hide flag: each ride
 has a worker at each end, and only one of the two stands at a time. A ride hides the worker the player talked to and

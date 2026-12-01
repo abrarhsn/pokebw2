@@ -34,5 +34,14 @@
             "unk14": 0
         }
     ],
-    "init_scripts": []
+    "init_scripts": [
+        {
+            "type": 4,
+            "script": "GauntletAbyssalRuins2_Init_UnderwaterEffect"
+        },
+        {
+            "type": 3,
+            "script": "GauntletAbyssalRuins2_Init_UnderwaterEffect"
+        }
+    ]
 }
