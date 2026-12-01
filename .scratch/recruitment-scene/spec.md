@@ -1,6 +1,9 @@
 # Recruitment scene: the debt overheard, the walk, the firm's offer
 
-Status: ready-for-agent
+Status: ready-for-human
+
+Built on 2026-12-01, with the code review's fixes. Ticket 01 is resolved; 02 to 07 wait for the user's emulator
+checks, and 08 is the user's own.
 
 Agreed with the user on 2026-12-01, in a grilling session. Terms are those of `GLOSSARY.md`, where **Recruitment
 scene** and **Real world** were added in the same session and **New game opening** was changed to end where this scene
