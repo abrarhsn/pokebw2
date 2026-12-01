@@ -316,6 +316,15 @@ example (`gauntlet_virbank_city_5.s` and `gauntlet_castelia_city_10.s`):
           ActorsUnpauseAll
           VMHalt
 
+A trip keeps whatever else vanilla's needed to run, in Gauntlet's files. The Anville train (`gauntlet_gear_station_9.s`
+and `gauntlet_anville_town.s`) is a global script of vanilla's written again in its two zones. Its animation is the
+Battle Subway's plugin (`Tool`), which the station's zones load and Anville Town does not, so the plugin's commands stay on
+the station's side. The departure animates the train that the station's two map scripts start (`Tool 34`); without them
+`Tool 19` would find no train. A trigger in front of the agent asks the same question, as vanilla's did. Gear Station's way
+in and out are scripts too: Nimbasa City's door arrives on a rail of its own, so Nimbasa City's zone init sets
+`EVENT_WORK_GEAR_STATION_PLACE_NAME_STATE` and the station's map script condition on it walks the player in, and its
+way out is a trigger that walks them out and arrives in Nimbasa City.
+
 A reserved script that the destination's file does not have runs nothing, so the screen would stay black. The stage
 check therefore stops the build at a `RTReserveScript` of a Gauntlet file that names a script by number, that no map
 change to a zone follows before the script's `VMHalt`, or whose label is no entry of the Gauntlet script file of the

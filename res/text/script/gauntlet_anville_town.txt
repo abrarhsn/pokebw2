@@ -1,0 +1,1 @@
+GauntletAnvilleTown_Text_TrainToNimbasa = Would you like to take the train to\nNimbasa City?
