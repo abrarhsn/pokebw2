@@ -16,6 +16,7 @@ the state the scene leaves. The test tells which build it reads from the way the
 build.ninja's rule that configures it again keeps. On that build the scene's scripts are still there, so the scene is
 played from its start instead, and `PastTheScene` checks that the new game leaves what the scene leaves.
 """
+import json
 import re
 import struct
 import tempfile
@@ -50,10 +51,16 @@ DIRECTIONS_HEADER = ROOT / "include/constants/directions.h"
 
 
 def defines(header: Path, prefix: str, others: dict[str, int] | None = None) -> dict[str, int]:
-    """The header's `#define PREFIXNAME value` lines, by NAME, a value being a number or a name of `others`"""
+    """The header's `#define PREFIXNAME value` lines, by NAME, a value being a number, a name of `others` or a
+    generated constant's name"""
     found = {}
     for name, number in re.findall(rf"^#define {prefix}(\w+) (\w+)$", header.read_text(), re.MULTILINE):
-        found[name] = int(number, 0) if number[0].isdigit() else (others or {})[number]
+        if number[0].isdigit():
+            found[name] = int(number, 0)
+        elif number in (others or {}):
+            found[name] = others[number]
+        else:
+            found[name] = value(number, str(header))
     return found
 
 
@@ -67,6 +74,8 @@ TAKEN_BY_FORCE = SCENE_CONSTANTS["TAKEN_BY_FORCE"]
 OUTCOMES = {WENT_WILLINGLY, TAKEN_BY_FORCE}
 # The bedroom's tile and facing, where a new game starts and where the scene ends: (x, z, direction)
 BEDROOM = (SCENE_CONSTANTS["BEDROOM_X"], SCENE_CONSTANTS["BEDROOM_Z"], SCENE_CONSTANTS["BEDROOM_DIRECTION"])
+# The quiet track, which starts in the house when the view shows the parents and goes on into the city
+QUIET_BGM = SCENE_CONSTANTS.get("QUIET_BGM")
 # A door's animations (FieldPropHandle_CallAnimCommand's), which play its sound too
 DOOR_OPENS = 0
 DOOR_CLOSES = 1
@@ -83,6 +92,39 @@ SECOND_MAN = 226
 # What a refusal brings out: the sound of a Poké Ball opening, and the Pokémon whose cry follows it
 POKE_BALL_OPENING = "SEQ_SE_BOWA2"
 MACHAMP = "SPECIES_MACHAMP"
+MUSHARNA = "SPECIES_MUSHARNA"
+# The player, the city's Musharna and the Machamp, by their actor ids (docs/scripts.md)
+PLAYER = 255
+CITY_MUSHARNA = 224
+LEFT_MACHAMP = 227
+RIGHT_MACHAMP = 228
+# What the house's music fades into
+SILENCE = "SEQ_BGM_SILENCE_FIELD"
+
+# The spec, whose dialogue the scene's words are, and the text banks of the zones the scene plays in, whose lines are
+# numbered in their order
+SPEC = ROOT / ".scratch/recruitment-scene/spec.md"
+TEXT_BANKS = {HOUSE: ROOT / "res/text/script/gauntlet_aspertia_city_2.txt",
+              CITY: ROOT / "res/text/script/gauntlet_aspertia_city.txt"}
+# Who says the spec's lines in the city, by actor id
+SPEAKERS = {"Player": PLAYER, "First man": FIRST_MAN, "Second man": SECOND_MAN}
+# The first of the dialogue's lines spoken in the city: the player's thought at the foot of the outlook's stairs
+FIRST_CITY_LINE = 12
+
+# The field's camera areas, by the zone that has them (ZONE_CAMERA_ASSIGNMENTS, system/zone/zone_data.c): rectangles
+# of tiles where the camera leaves the field's usual one (tools/data/camera_area_data.py)
+ZONE_DATA_C = ROOT / "src/system/zone/zone_data.c"
+CAMERA_AREAS = ROOT / "res/field/cameras/areas"
+
+# The movements a movement list holds (constants/movements.h): facing, walking and walking on the spot, each four in
+# DIR_ order, and the flag that keeps the facing while walking
+MOVEMENTS = defines(ROOT / "include/constants/movements.h", "MOVEMENT_")
+MOVEMENT_END = 0xFE
+FACES = range(MOVEMENTS["FACE_UP"], MOVEMENTS["FACE_RIGHT"] + 1)
+WALKS = range(MOVEMENTS["WALK_UP_32F"], MOVEMENTS["WALK_RIGHT_2F"] + 1)
+STAYS = range(MOVEMENTS["STAY_WALK_UP_32F"], MOVEMENTS["STAY_WALK_RIGHT_2F"] + 1)
+STEPS = {DIRECTIONS["DIR_UP"]: (0, -1), DIRECTIONS["DIR_DOWN"]: (0, 1), DIRECTIONS["DIR_LEFT"]: (-1, 0),
+         DIRECTIONS["DIR_RIGHT"]: (1, 0)}
 
 # The variables from which a script's own begin, which the walk doesn't know until the script sets them
 LOCAL_VARS_START = 0x8000
@@ -107,6 +149,49 @@ def built_past_the_scene(ninja: Path = ROOT / "build.ninja") -> bool:
 
 PAST_THE_SCENE = built_past_the_scene()
 
+# A line of the spec's dialogue: an answer it follows, if any, its speaker with what the spec says of them, and its
+# words
+DIALOGUE_LINE = re.compile(r"^(?:(Yes|No)[.,] (?:[^:]*: )?)?(Player|First man|Second man|Dad|Mom)[^:]*: (.*)$")
+
+
+def dialogue() -> tuple[dict[int, tuple], str]:
+    """The spec's dialogue: its spoken lines by number, each (the answer it follows or None, speaker, words), and the
+    words the box of the Musharna's cry shows"""
+    section = SPEC.read_text().split("The dialogue, as agreed", 1)[1].split("\n\n", 2)[1]
+    lines, cry = {}, None
+    for number, text in re.findall(r"^(\d+)\. (.*)$", section, re.MULTILINE):
+        match = DIALOGUE_LINE.match(text)
+        if match is None:
+            cry = text.split(": ", 1)[1]
+            continue
+        answer, speaker, words = match.groups()
+        lines[int(number)] = ({"Yes": YES, "No": NO}.get(answer), speaker, words)
+    return lines, cry
+
+
+def text_bank(zone: str) -> list[str]:
+    """A zone's text bank, by text ID, each line as it reads: without its pauses and new lines, and with the player's
+    name as the spec writes it"""
+    return [re.sub(r"\{be0\d\}", "", line.split(" = ", 1)[1]).replace("\\n", " ").replace("{0100:0}", "{player}")
+            for line in TEXT_BANKS[zone].read_text().splitlines() if " = " in line]
+
+
+def camera_rectangles(zone: str) -> list[tuple[int, int, int, int]]:
+    """The rectangles of tiles where the zone's camera leaves the field's usual one: (x, z, width, height)"""
+    match = re.search(rf"\{{ {zone}, (\d+) \}}", ZONE_DATA_C.read_text())
+    if match is None:
+        return []
+    rectangles = []
+    for area in json.loads((CAMERA_AREAS / f"{int(match.group(1)):03}.json").read_text())["areas"]:
+        if area["shape"] != "rect":
+            raise AssertionError(f"{zone}'s camera has a ring, which the test doesn't read")
+        # A rectangle one tile wide gives its width and height in the next two fields (FieldCameraAreaCalculation_
+        # RECT_CheckColl)
+        width, height = ((area["grid_h"], area["unk06"]) if area["grid_w"] == 1
+                         else (area["grid_w"], area["grid_h"]))
+        rectangles.append((area["grid_x"], area["grid_z"], width, height))
+    return rectangles
+
 
 @dataclass(frozen=True)
 class Play:
@@ -121,8 +206,26 @@ class Play:
     answers: tuple = ()
     # What the player has seen and heard, in order: ("line", actor), ("message", text) for a box on no actor,
     # ("sound", sound effect), ("cry", species), ("answer", answer), ("arrive", (zone, x, z, direction)) on a map
-    # change, and ("prop", (prop, x, z, animation)) for a prop's animation, which plays its sound
+    # change, ("prop", (prop, x, z, animation)) for a prop's animation, which plays its sound, ("scream", (zone,
+    # text)) for a line in the box of a Pokémon's cry, ("bgm", music) when a script plays music, ("bgm fade", frames)
+    # when it fades the music out, and ("camera", None) when the view moves
     heard: tuple = ()
+    # Where each actor the walk has placed stands and faces: (actor, (x, z, direction)) pairs. A map change places the
+    # player, ActorNew and ActorSetGPosition an actor, and a movement list moves it
+    positions: tuple = ()
+    # Each line shown, with where everyone stood: (zone, kind, actor or None, text, positions), the kind being
+    # "balloon" on an actor, "box" on none, or "scream" in the box of a cry
+    said: tuple = ()
+
+    def at(self, actor: int) -> tuple | None:
+        return dict(self.positions).get(actor)
+
+    def with_position(self, actor: int, position: tuple | None) -> "Play":
+        positions = {**dict(self.positions), actor: position}
+        return replace(self, positions=tuple(sorted((k, v) for k, v in positions.items() if v is not None)))
+
+    def saying(self, kind: str, actor: int | None, text: int) -> "Play":
+        return replace(self, said=(*self.said, (self.zone, kind, actor, text, self.positions)))
 
     def after_the_answer(self) -> tuple:
         """What the player has seen and heard since the last answer"""
@@ -279,9 +382,26 @@ class NewGame:
                     play = replace(play, answers=(*play.answers, YES),
                                    heard=(*play.heard, ("answer", YES))).with_work(args[0], YES)
                 elif name == "ActorMessage":
-                    play = replace(play, heard=(*play.heard, ("line", args[2])))
+                    play = replace(play, heard=(*play.heard, ("line", args[2]))).saying("balloon", args[2], args[1])
                 elif name == "InfoMessage":
-                    play = replace(play, heard=(*play.heard, ("message", args[0])))
+                    play = replace(play, heard=(*play.heard, ("message", args[0]))).saying("box", None, args[0])
+                elif name == "ScreamMessage":
+                    play = replace(play, heard=(*play.heard, ("scream", (play.zone, args[0])))).saying(
+                        "scream", None, args[0])
+                elif name == "BGMPlay":
+                    play = replace(play, heard=(*play.heard, ("bgm", args[0])))
+                elif name == "BGMFadeOut":
+                    play = replace(play, heard=(*play.heard, ("bgm fade", args[0])))
+                elif name == "EvCameraMoveTo":
+                    play = replace(play, heard=(*play.heard, ("camera", None)))
+                elif name == "ActorNew":
+                    x, z, direction, actor = args[:4]
+                    play = play.with_position(actor, (x, z, direction))
+                elif name == "ActorSetGPosition":
+                    actor, x, _, z, direction = args
+                    play = play.with_position(actor, (x, z, direction))
+                elif name == "ActorCommandExec":
+                    play = play.with_position(args[0], self.moved(thread.file, args[1], play.at(args[0])))
                 elif name == "BMCreateHandleByGPosition":
                     thread.handles = (*thread.handles, (args[0], tuple(args[1:4])))
                 elif name == "BMHndAudioVisualAnimPlay":
@@ -303,11 +423,38 @@ class NewGame:
                     if name != "MapChangeCore":
                         raise AssertionError(f"the walk doesn't follow {name}, in {thread.file}")
                     zone = self.zones[args[0]]
-                    play = replace(play, zone=zone, zones=(*play.zones, zone),
+                    play = replace(play, zone=zone, zones=(*play.zones, zone), positions=(),
                                    heard=(*play.heard, ("arrive", (zone, args[1], args[3], args[4]))))
+                    play = play.with_position(PLAYER, (args[1], args[3], args[4]))
                 elif name in ("RTCallGlobal", "RTCall"):
                     raise AssertionError(f"the walk doesn't follow {name}, in {thread.file}")
         return ends
+
+    def moved(self, file: str, movement: int, position: tuple | None) -> tuple | None:
+        """Where an actor stands after the movement list at that offset of the file, from where it stood; an actor the
+        walk hasn't placed stays unplaced. A scripted movement checks no collision, so it goes where it is drawn"""
+        if position is None:
+            return None
+        data = self.files[file][0].data
+        x, z, facing = position
+        locked = False
+        while True:
+            action, count = struct.unpack_from("<HH", data, movement)
+            movement += 4
+            if action == MOVEMENT_END:
+                return x, z, facing
+            if action == MOVEMENTS["SET_FACE_DIRECTION_LOCK_FLAG"]:
+                locked = True
+            elif action == MOVEMENTS["CLEAR_FACE_DIRECTION_LOCK_FLAG"]:
+                locked = False
+            elif action in FACES:
+                facing = action - FACES.start
+            elif action in WALKS or action in STAYS:
+                direction = (action - (WALKS.start if action in WALKS else STAYS.start)) % len(STEPS)
+                if action in WALKS:
+                    x, z = x + STEPS[direction][0] * count, z + STEPS[direction][1] * count
+                if not locked:
+                    facing = direction
 
     @staticmethod
     def branch(comparison: str | None, condition: int) -> bool | None:
@@ -460,6 +607,113 @@ class RecruitmentScene(unittest.TestCase):
                 with self.subTest(zone=zone, answers=end.answers):
                     play = replace(end, zone=zone)
                     self.assertEqual(self.game.field(play), [play], "no script starts")
+
+    # What the city shows and the house plays, against the spec
+
+    @staticmethod
+    def balloons(end: Play, zone: str) -> list[tuple]:
+        """The balloons shown in the zone, in order: (actor, text, where everyone stood)"""
+        return [(actor, text, dict(positions)) for shown_zone, kind, actor, text, positions in end.said
+                if shown_zone == zone and kind == "balloon"]
+
+    def talk(self, end: Play) -> list[tuple]:
+        """The city's balloons from the first man's first line on, the talk: (actor, text, where everyone stood)"""
+        balloons = self.balloons(end, CITY)
+        first = next(i for i, (actor, _, _) in enumerate(balloons) if actor == FIRST_MAN)
+        return balloons[first:]
+
+    def test_the_city_s_lines_are_the_spec_s_in_order_and_words(self):
+        # The player's thought, the men's lines and the player's questions, each from a balloon on its speaker
+        lines, _ = dialogue()
+        bank = text_bank(CITY)
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                expected = [(SPEAKERS[speaker], words) for number, (answer, speaker, words) in sorted(lines.items())
+                            if number >= FIRST_CITY_LINE and answer in (None, *end.answers)]
+                shown = [(actor, bank[text]) for actor, text, _ in self.balloons(end, CITY)]
+                self.assertEqual(shown, expected)
+
+    def test_both_of_the_musharna_s_cries_show_its_line(self):
+        # Each cry of the Musharna shows its line in the box of a cry before anything else is said: once in the house,
+        # and again as it is carried off on a refusal
+        _, cry = dialogue()
+        musharna = ("cry", value(MUSHARNA, "the test"))
+        shown = ("line", "message", "scream")
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                cries = [i for i, event in enumerate(end.heard) if event == musharna]
+                self.assertEqual(len(cries), {YES: 1, NO: 2}[end.answers[-1]])
+                for i in cries:
+                    kind, detail = next(event for event in end.heard[i + 1:] if event[0] in shown)
+                    self.assertEqual(kind, "scream")
+                    zone, text = detail
+                    self.assertEqual(text_bank(zone)[text], cry)
+
+    def house(self, end: Play) -> tuple:
+        """What the player saw and heard in the house, up to the map change into the city"""
+        return end.heard[:end.arrivals()[0][0]]
+
+    def test_the_house_s_music_plays_until_the_voices(self):
+        # Nothing silences the house's own music before the first line through the wall, which it fades out at
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                house = self.house(end)
+                first_line = next(i for i, (kind, _) in enumerate(house) if kind == "message")
+                music = [event for event in house[:first_line] if event[0] in ("bgm", "bgm fade")]
+                self.assertEqual([kind for kind, _ in music], ["bgm fade"])
+                self.assertEqual(house[first_line - 1][0], "bgm fade", "the music fades out at the first line")
+
+    def test_the_quiet_track_starts_when_the_view_shows_the_parents(self):
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                house = self.house(end)
+                played = [i for i, (kind, _) in enumerate(house) if kind == "bgm"]
+                self.assertEqual([house[i] for i in played], [("bgm", QUIET_BGM)])
+                camera = next(i for i, (kind, _) in enumerate(house) if kind == "camera")
+                parents = next(i for i, (kind, _) in enumerate(house) if kind == "line")
+                self.assertTrue(camera < played[0] < parents, "between the view's move and the parents' first line")
+
+    def test_the_city_s_part_goes_on_with_the_quiet_track(self):
+        # The quiet track goes on into the city (gauntlet_music.c makes it the city's own while the scene is to be
+        # played), so the city's part neither plays it again nor plays anything before the player's thought
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                (index, _), = [(i, arrival) for i, arrival in end.arrivals() if arrival[0] == CITY]
+                city = end.since_arriving(index)
+                self.assertNotIn(("bgm", QUIET_BGM), city)
+                first_line = next(i for i, (kind, _) in enumerate(city) if kind == "line")
+                self.assertEqual([event for event in city[:first_line] if event[0] in ("bgm", "bgm fade")], [])
+
+    def test_the_musharna_stands_beside_the_player_through_the_talk(self):
+        # Directly beside the player, on their right as the screen shows them
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                for actor, text, positions in self.talk(end):
+                    x, z, _ = positions[PLAYER]
+                    self.assertEqual(positions[CITY_MUSHARNA][:2], (x + 1, z), f"at text {text}")
+
+    def test_the_talk_happens_where_the_camera_is_the_field_s_usual_one(self):
+        # The first man calls from behind while the player looks out from the rail, where Aspertia's camera widens to
+        # the view; the player walks back from it, and everything after happens with the field's usual camera
+        rectangles = camera_rectangles(CITY)
+        self.assertTrue(rectangles, "Aspertia's camera widens somewhere")
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                for actor, text, positions in self.talk(end)[1:]:
+                    x, z, _ = positions[PLAYER]
+                    for left, top, width, height in rectangles:
+                        self.assertFalse(left <= x < left + width and top <= z < top + height,
+                                         f"the player stands at ({x}, {z}) in a camera area at text {text}")
+
+    def test_a_refusal_brings_the_machamp_either_side(self):
+        # As the player cries out, the Machamp stand on the outside: on the player's left and on the Musharna's right
+        for end in self.ends:
+            if end.answers == (NO,):
+                with self.subTest(answers=end.answers):
+                    _, _, positions = [balloon for balloon in self.balloons(end, CITY) if balloon[0] == PLAYER][-1]
+                    x, z, _ = positions[PLAYER]
+                    self.assertEqual(positions[LEFT_MACHAMP][:2], (x - 1, z))
+                    self.assertEqual(positions[RIGHT_MACHAMP][:2], (x + 2, z))
 
 
 @unittest.skipUnless(NEW_GAME.exists() and EVENTS.exists() and SCRIPTS.exists(), "needs a build of the Black 2 ROM")

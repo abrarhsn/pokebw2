@@ -6,6 +6,7 @@
 #include "types.h"
 #include "constants/sound.h"
 #include "field/player/player_state.h"
+#include "gauntlet/gauntlet_music.h"
 #include "system/game/game_data.h"
 #include "system/game/game_event_work.h"
 #include "system/sound/interactive_sound/interactive_sound_3d_sound_system.h"
@@ -127,7 +128,12 @@ static u32 GetZoneBGMOverrideID(GameData *gameData, s32 zoneId) {
     EventWork *eventWork = GameData_GetEventWork(gameData);
     u32 i;
     u16 parentZone;
+    u32 bgm;
 
+    // Gauntlet: the music a scene gives the zone, such as the Recruitment scene's quiet track in Aspertia City
+    if (GauntletMusic_ZoneBGM(eventWork, zoneId, &bgm)) {
+        return bgm;
+    }
     for (i = 0; i < NELEMS(ZONE_WORK_BGM_MAP); i++) {
         if (zoneId == ZONE_WORK_BGM_MAP[i].zoneId && EventWork_FlagGet(eventWork, ZONE_WORK_BGM_MAP[i].flag) == TRUE) {
             return ZONE_WORK_BGM_MAP[i].bgm;
