@@ -85,9 +85,12 @@ Built on branch `rs-05`, in `res/field/scripts/gauntlet_aspertia_city.s` and its
 - **The test**: `test_recruitment_scene.py` gains `test_the_player_answers_the_men_yes_or_no` (both answers are ways
   through, one question each, as ticket 02 asked) and `test_yes_goes_willingly_and_no_is_taken_by_force`. Both failed on
   the skeleton and pass now. `docs/scripts.md` names the actors' ids and the question.
-- **Checked**: `ninja` builds with the stage check (615 blank canvases) and the reachability check (476 reached, 139
-  listed) passing; `compile_all.py --version b2_us` compiles 1794 of 1794 with no warnings; all 113 tests of
-  `tools/gauntlet` pass.
+- **Ticket 03 merged in**: both answers end with its end state, `RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY`
+  and `..._TAKEN_BY_FORCE`, in place of a `WorkSetConst`; the city adds no `FlagSet` to the macro, having no hide flag.
+- **Checked** after that merge: `ninja` builds with the stage check (615 blank canvases) and the reachability check
+  (476 reached, 139 listed) passing; `compile_all.py --version b2_us` compiles 1794 of 1794 with no warnings; all 119
+  tests of `tools/gauntlet` pass (the 4 skipped are those of the designer's switch). On a build with
+  `configure.py --skip-recruitment-scene`, `test_recruitment_scene` passes too (16 run, 2 skipped).
 
 For the user to look at in the emulator, from a new game:
 
