@@ -33,9 +33,9 @@ Travel is every way the vanilla game moves the player, between places and throug
 runs it and what it tested, and the tickets beside it say how each was kept. In short:
 
 - **A trip between two zones** is two Gauntlet scripts: the departure, in the zone's own file, which asks one neutral
-  yes or no question where an NPC is asked, plays vanilla's boarding animation, reserves the arrival and changes the map;
-  and the arrival, in the destination's file, which fades back in. No trip tests a story flag, a price, an item or the
-  time of day. [Scripts](scripts.md) has the pattern, with the ferry as its example.
+  yes or no question where an NPC is asked, plays vanilla's boarding animation, reserves the arrival and changes the
+  map; and the arrival, in the destination's file, which fades back in. No trip tests a story flag, a price, an item or
+  the time of day. [Scripts](scripts.md) has the pattern, with the ferry as its example.
 - **A kept mechanism inside a place** (a gym's rides, switches and statues, the League's pads, the ruins' stairs and
   door) runs Gauntlet scripts from vanilla's events, at vanilla's tiles. Where the engine starts a zone's script by
   number, the Gauntlet file has a script at that number, and the stage check's `STARTED_BY_NUMBER` holds it there.
@@ -131,11 +131,11 @@ use; and the story's flags and variables, which nothing in a blank canvas reads.
    map, and Gauntlet may want it later. Aspertia City's seasonal models, gimmick 53, stay: the user settled that on
    2026-11-30.
 
-4. **Check what a Pokémon Center keeps.** This too is done for every zone. The command keeps the nurse, the NPC whose `script` is
-   `PokemonCenter_Global_Nurse`, with `id` 0 at her vanilla tile and facing: the script moves only the actor talked
-   to and the player, and the whiteout's healing scene finds her by position. She stands behind the reception counter,
-   which is in the map. The PC needs no event: its map tile starts `PcAccess_Global_UsePc`. The mart clerks, the Medal
-   Rally's, Wi-Fi and Mystery Gift NPCs and the tutorial go with the rest.
+4. **Check what a Pokémon Center keeps.** This too is done for every zone. The command keeps the nurse, the NPC whose
+   `script` is `PokemonCenter_Global_Nurse`, with `id` 0 at her vanilla tile and facing: the script moves only the actor
+   talked to and the player, and the whiteout's healing scene finds her by position. She stands behind the reception
+   counter, which is in the map. The PC needs no event: its map tile starts `PcAccess_Global_UsePc`. The mart clerks,
+   the Medal Rally's, Wi-Fi and Mystery Gift NPCs and the tutorial go with the rest.
 
 5. **Look for scripts started by number.** A script number from 1 to 1999 means that entry of the current zone's
    script file (`FieldScript_ResolveSCRID`), so C code that starts a zone's script by number runs whatever the
