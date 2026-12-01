@@ -1115,9 +1115,10 @@ def main():
     n.build(["constants_headers"], "phony", constant_headers)
 
     # The stage check reads the stages, the allowed global scripts, every zone's header and events (a stage may list
-    # any zone), the Gauntlet and global script files, and the lists that name the constants
+    # any zone), the zones' gimmicks, the Gauntlet and global script files, and the lists that name the constants
     n.rule("stage_check", "$python tools/gauntlet/stage_check.py --stamp $out", "Checking the Gauntlet stages")
     stage_inputs = [*(ROOT / "res/gauntlet").rglob("*.json"), *(ROOT / "res/field/zones").glob("*.json"),
+                    ROOT / "res/field/zone_gimmicks/zone_gimmicks.json",
                     *(ROOT / "res/field/events").glob("*.json"), *(ROOT / "res/field/scripts").glob("gauntlet_*.s"),
                     *(ROOT / "res/field/scripts").glob("global_*.s"), *(ROOT / "generated").glob("*.txt")]
     n.build([STAGES_OK], "stage_check", sorted(str(p.relative_to(ROOT)) for p in stage_inputs),

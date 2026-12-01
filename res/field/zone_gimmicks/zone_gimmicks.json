@@ -50,50 +50,6 @@
             "gimmick": 11
         },
         {
-            "zone": "ZONE_UNDELLA_GATE",
-            "gimmick": 12
-        },
-        {
-            "zone": "ZONE_ACCUMULA_GATE",
-            "gimmick": 12
-        },
-        {
-            "zone": "ZONE_NIMBASA_GATE_GATE",
-            "gimmick": 12
-        },
-        {
-            "zone": "ZONE_NIMBASA_GATE_GATE_2",
-            "gimmick": 12
-        },
-        {
-            "zone": "ZONE_NACRENE_GATE",
-            "gimmick": 12
-        },
-        {
-            "zone": "ZONE_BLACK_GATE",
-            "gimmick": 12
-        },
-        {
-            "zone": "ZONE_OPELUCID_GATE",
-            "gimmick": 12
-        },
-        {
-            "zone": "ZONE_OPELUCID_GATE_GATE_2",
-            "gimmick": 12
-        },
-        {
-            "zone": "ZONE_BRIDGE_GATE_2",
-            "gimmick": 12
-        },
-        {
-            "zone": "ZONE_BRIDGE_GATE_GATE",
-            "gimmick": 12
-        },
-        {
-            "zone": "ZONE_CASTELIA_GATE",
-            "gimmick": 12
-        },
-        {
             "zone": "ZONE_CHARGESTONE_CAVE_2",
             "gimmick": 13
         },
@@ -112,10 +68,6 @@
         {
             "zone": "ZONE_POKEMON_LEAGUE_3",
             "gimmick": 15
-        },
-        {
-            "zone": "ZONE_ROUTE_GATE",
-            "gimmick": 12
         },
         {
             "zone": "ZONE_GEAR_STATION_2",
@@ -152,22 +104,6 @@
         {
             "zone": "ZONE_BATTLE_SUBWAY_2",
             "gimmick": 24
-        },
-        {
-            "zone": "ZONE_ROUTE_GATE_GATE",
-            "gimmick": 12
-        },
-        {
-            "zone": "ZONE_BLACK_GATE_GATE",
-            "gimmick": 12
-        },
-        {
-            "zone": "ZONE_BRIDGE_GATE_GATE_4",
-            "gimmick": 12
-        },
-        {
-            "zone": "ZONE_BRIDGE_GATE_GATE_5",
-            "gimmick": 12
         },
         {
             "zone": "ZONE_ROUTE_4",
@@ -212,14 +148,6 @@
         {
             "zone": "ZONE_ROUTE_1",
             "gimmick": 32
-        },
-        {
-            "zone": "ZONE_JOIN_AVENUE",
-            "gimmick": 33
-        },
-        {
-            "zone": "ZONE_JOIN_AVENUE_2",
-            "gimmick": 34
         },
         {
             "zone": "ZONE_WHITE_TREEHOLLOW",
@@ -280,10 +208,6 @@
         {
             "zone": "ZONE_VIRBANK_CITY_GYM_2",
             "gimmick": 37
-        },
-        {
-            "zone": "ZONE_VIRBANK_GATE",
-            "gimmick": 12
         },
         {
             "zone": "ZONE_HUMILAU_CITY_GYM",
@@ -372,10 +296,6 @@
         {
             "zone": "ZONE_UNDERGROUND_RUINS",
             "gimmick": 55
-        },
-        {
-            "zone": "ZONE_VIRBANK_GATE_GATE",
-            "gimmick": 12
         },
         {
             "zone": "ZONE_POKEMON_LEAGUE_4",
