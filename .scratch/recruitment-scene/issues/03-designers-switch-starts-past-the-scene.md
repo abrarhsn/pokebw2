@@ -12,7 +12,7 @@ too, from the same place, so the two cannot drift apart.
 
 **Blocked by:** 02.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] The configure step accepts the flag and rejects nothing it accepted before.
 - [x] A ROM built with the flag starts a new game in the bedroom with control, the scene's state at "went willingly".
