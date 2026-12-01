@@ -265,8 +265,9 @@ A completely original story uncovered stage by stage. Direction agreed; details 
 
 - Unova's old champion is in a coma (could be Alder, or an original champion).
 - Team Plasma is regrouping for an invasion, and only the champion knows how they were stopped before.
-- A neuro-research firm uses a Musharna-based machine to let someone walk through his memories of Unova and restore them, so he can lead the fight back.
-- **The player's motive:** their family owes the firm a large debt (for example, medical bills). Restoring the champion wipes it.
+- A neuro-research firm has a machine that lets someone walk through his memories of Unova and restore them, so he can lead the fight back. The machine needs a Musharna, and the firm has none: the player's own Musharna can do something no other can, which is why the firm needs the player.
+- **The player's motive:** their family has a large debt it cannot pay (for example, medical bills). Restoring the champion wipes it. Who the debt is owed to is not said at the start; whether the firm is behind it is open.
+- **How it starts:** at home in Aspertia, at night, the player overhears their parents talking about the debt and walks out with their Musharna. Two of the firm's men find them and offer to make the debt disappear if the player and the Musharna come with them. Saying no changes nothing but the manner: the player is taken by force. The game remembers which it was.
 
 ### How the mechanics fit the story
 

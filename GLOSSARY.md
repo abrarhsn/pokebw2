@@ -43,9 +43,22 @@ _Avoid_: Empty stage, wiped zone
 ### Starting a game
 
 **New game opening**:
-Everything a player sees between choosing New Game and first taking control in the first **Stage**: choosing a
-gender, entering a name, and the fade into the stage.
+Everything a player sees between choosing New Game and the start of the **Recruitment scene**: choosing a gender,
+entering a name, and the fade into the scene.
 _Avoid_: Intro, prologue, opening demo
+
+**Recruitment scene**:
+The scripted scene that opens the story, in the **Real world**: the player overhears their parents' debt, walks out
+into the night, and leaves with the firm's men, willingly or by force. It follows the **New game opening** and ends
+in a fade to black.
+_Avoid_: Opening scene, opening cutscene, intro, prologue
+
+### The story's world
+
+**Real world**:
+Unova as the player lives in it, outside the champion's memories. No **Stage** is played there, even where it uses
+the same **Zones** as one.
+_Avoid_: Present day, overworld, outside world
 
 ### Trainers
 
