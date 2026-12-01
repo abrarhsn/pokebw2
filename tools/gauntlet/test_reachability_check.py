@@ -11,14 +11,11 @@ import unittest
 from pathlib import Path
 
 from tools.gauntlet import reachability_check
+from tools.gauntlet.zones import zone_stem
 
 # A made-up game: a new game starts in Aspertia City, as the real one does. Each test adds the zones it needs; a zone
 # that nothing leads to is out of reach.
 START = "ZONE_ASPERTIA_CITY"
-
-
-def zone_stem(zone):
-    return zone.removeprefix("ZONE_").lower()
 
 
 def warp(zone, number=0):

@@ -37,13 +37,13 @@ REPOSITORY = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPOSITORY))
 from tools.data.datajson import DataError, load, load_schema  # noqa: E402
 from tools.data.event_data import NO_ZONE  # noqa: E402
+from tools.gauntlet.zones import ZONES, every_zone, zone_stem  # noqa: E402
 from tools.script.script_ids import ENTRY  # noqa: E402
 
 # What the check reads. The build's edge for it (configure.py, stage_check) lists the same files and this tool's
 # imports as its inputs, so a file read here that is not listed there leaves the build's stamp stale
 STAGES = Path("res/gauntlet/stages")
 GLOBAL_SCRIPTS = Path("res/gauntlet/global_scripts.json")
-ZONES = Path("res/field/zones")
 EVENTS = Path("res/field/events")
 SCRIPTS = Path("res/field/scripts")
 GIMMICKS = Path("res/field/zone_gimmicks/zone_gimmicks.json")
@@ -110,11 +110,6 @@ class Problem:
     zone: str
     reason: str
     detail: str
-
-
-def zone_stem(zone: str) -> str:
-    """The name of a zone's files without their extension: ZONE_ASPERTIA_GATE's are aspertia_gate.json"""
-    return zone.removeprefix("ZONE_").lower()
 
 
 def gauntlet_names(zone: str) -> tuple[str, str]:
@@ -295,12 +290,6 @@ def check(root: Path) -> tuple[list[Problem], int]:
             problems += [Problem("", zone, reason, detail)
                          for reason, detail in check_zone(root, zone, allowed, gimmicks)]
     return problems, len(stages)
-
-
-def every_zone(root: Path) -> list[str]:
-    """Every zone of the tree, by its header's file"""
-    return ["ZONE_" + path.stem.upper() for path in sorted((root / ZONES).glob("*.json"))
-            if not path.name.endswith(".schema.json")]
 
 
 def report(problems: list[Problem], stages: int, zones: int) -> str:

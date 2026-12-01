@@ -42,11 +42,11 @@ REPOSITORY = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPOSITORY))
 from tools.data.datajson import DataError, load, load_schema  # noqa: E402
 from tools.data.event_data import NO_ZONE  # noqa: E402
+from tools.gauntlet.zones import ZONES, every_zone, zone_stem  # noqa: E402
 
 OUT_OF_REACH = Path("res/gauntlet/out_of_reach.json")
 # The schema is the repository's, whichever tree is checked
 OUT_OF_REACH_SCHEMA = REPOSITORY / "res/gauntlet/out_of_reach.schema.json"
-ZONES = Path("res/field/zones")
 EVENTS = Path("res/field/events")
 MATRICES = Path("res/field/matrices")
 SCRIPTS = Path("res/field/scripts")
@@ -125,17 +125,6 @@ class Result:
     # Each zone's place, and the out-of-reach list's reason for each zone it names
     places: dict[str, str] = field(default_factory=dict)
     listed: dict[str, str] = field(default_factory=dict)
-
-
-def zone_stem(zone: str) -> str:
-    """The name of a zone's files without their extension: ZONE_ASPERTIA_GATE's are aspertia_gate.json"""
-    return zone.removeprefix("ZONE_").lower()
-
-
-def every_zone(root: Path) -> list[str]:
-    """Every zone of the tree, by its header's file"""
-    return ["ZONE_" + path.stem.upper() for path in sorted((root / ZONES).glob("*.json"))
-            if not path.name.endswith(".schema.json")]
 
 
 def data_files(directory: Path) -> list[Path]:

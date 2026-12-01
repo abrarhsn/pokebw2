@@ -833,7 +833,8 @@ def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int) ->
         if path in SCRIPT_PACKS:
             # It reads the members' sources, on which the members depend already
             n.build([archive], "script_pack", members, order_only=[files_ok],
-                    implicit=["tools/data/narc.py", SCRIPT_PACKS[path]],
+                    implicit=["tools/data/narc.py", "tools/data/gen_constants.py", "tools/script/script_ids.py",
+                              SCRIPT_PACKS[path]],
                     variables={"script": SCRIPT_PACKS[path], "sources": source_dir})
         else:
             n.build([archive], "narc", members, implicit=["tools/data/narc.py"], order_only=[files_ok])
@@ -1125,8 +1126,9 @@ def main():
                     *(ROOT / "res/field/events").glob("*.json"), *(ROOT / "res/field/scripts").glob("gauntlet_*.s"),
                     *(ROOT / "res/field/scripts").glob("global_*.s"), *(ROOT / "generated").glob("*.txt")]
     n.build([STAGES_OK], "stage_check", sorted(str(p.relative_to(ROOT)) for p in stage_inputs),
-            implicit=["tools/gauntlet/stage_check.py", "tools/data/datajson.py", "tools/data/event_data.py",
-                      "tools/data/gen_constants.py", "tools/data/narc.py", "tools/script/script_ids.py"])
+            implicit=["tools/gauntlet/stage_check.py", "tools/gauntlet/zones.py", "tools/data/datajson.py",
+                      "tools/data/event_data.py", "tools/data/gen_constants.py", "tools/data/narc.py",
+                      "tools/script/script_ids.py"])
 
     # The reachability check reads every zone's header and events, the matrices' grids of zones, the zones' Gauntlet
     # script files, the new game's script (the Fly destinations it unlocks), the town map's places, the out-of-reach
@@ -1141,8 +1143,9 @@ def main():
                            *(ROOT / "generated").glob("*.txt")]
     n.build([REACHABILITY_OK], "reachability_check",
             sorted(str(p.relative_to(ROOT)) for p in reachability_inputs),
-            implicit=["tools/gauntlet/reachability_check.py", "tools/data/datajson.py", "tools/data/event_data.py",
-                      "tools/data/gen_constants.py", "tools/data/narc.py", "tools/script/script_ids.py"])
+            implicit=["tools/gauntlet/reachability_check.py", "tools/gauntlet/zones.py", "tools/data/datajson.py",
+                      "tools/data/event_data.py", "tools/data/gen_constants.py", "tools/data/narc.py",
+                      "tools/script/script_ids.py"])
 
     checks, configs = [], []
     for version in versions:

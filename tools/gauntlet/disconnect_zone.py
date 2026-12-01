@@ -35,8 +35,9 @@ from pathlib import Path
 REPOSITORY = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPOSITORY))
 from tools.data.datajson import DataError, load, load_schema, write  # noqa: E402
-from tools.gauntlet.stage_check import (EVENTS, GLOBAL_SCRIPTS, GLOBAL_SCRIPTS_SCHEMA, SCRIPTS, ZONES,  # noqa: E402
-                                        gauntlet_names, zone_stem)
+from tools.gauntlet.stage_check import (EVENTS, GLOBAL_SCRIPTS, GLOBAL_SCRIPTS_SCHEMA, SCRIPTS,  # noqa: E402
+                                        gauntlet_names)
+from tools.gauntlet.zones import ZONES, every_zone, zone_stem  # noqa: E402
 
 TEXT_BANKS = Path("res/text/script")
 SCRIPT_LIST = Path("generated/field_scripts.txt")
@@ -209,12 +210,6 @@ def run(root: Path, arguments: list[str]) -> int:
         alone = sum(left_alone.values())
         print(f"disconnected {count(len(zones) - alone, 'zone', 'zones')} and left {alone} alone")
     return 0
-
-
-def every_zone(root: Path) -> list[str]:
-    """Every zone of the tree, by its header's file"""
-    return [zone_constant(path.name) for path in sorted((root / ZONES).glob("*.json"))
-            if not path.name.endswith(".schema.json")]
 
 
 def main(argv: list[str] | None = None) -> int:
