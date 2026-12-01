@@ -1,0 +1,1 @@
+GauntletVirbankCity5_Text_SailToCastelia = Would you like to sail to\nCastelia City?
