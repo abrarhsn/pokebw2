@@ -330,6 +330,17 @@ above the Abyssal Ruins, and each entrance's way out (`gauntlet_abyssal_ruins.s`
 whose `CallDiving 1` surfaces in Undella Bay at the spot that the `FieldSetNextZone` just before it sets. The ruins'
 stairs are ordinary trips between their floors.
 
+Clay Tunnel's mine carts (`gauntlet_clay_tunnel.s`, `_2.s` and `_3.s`) are the exception to the hide flag: each ride
+has a worker at each end, and only one of the two stands at a time. A ride hides the worker the player talked to and
+shows the one at the far end, with vanilla's flags, which the new game's setup sets to their first state, so that a
+worker waits wherever a ride leaves the player. Two of Clay Tunnel 3's rides stay inside the zone and change no map:
+the worker is swapped (`ActorDelete`, `ActorAdd`) and the player moved (`ActorSetGPosition`) while the screen is faded.
+Vanilla also reset all the flags when the player entered Driftveil City, Mistralton Cave or Twist Mountain 6; Gauntlet
+does not, which is safe only while a cart is the one way off the caves that carts alone reach (no Escape Rope, Dig,
+Teleport or whiteout). Some map changes need no arrival script, since the command fades in itself:
+`MapChangeWarpPad` (the Plasma Frigate's pads), `MapChangeQuicksand` (Relic Castle's quicksand, which needs the trigger
+under the player for its effect) and `HiddenHollowCallWarpOut` (a Hidden Grotto's way out).
+
 A reserved script that the destination's file does not have runs nothing, so the screen would stay black. The stage
 check therefore stops the build at a `RTReserveScript` of a Gauntlet file that names a script by number, that no map
 change to a zone follows before the script's `VMHalt`, or whose label is no entry of the Gauntlet script file of the
