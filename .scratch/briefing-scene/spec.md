@@ -1,9 +1,10 @@
 # Briefing scene: the lab, Alder's apology, the dream machine
 
-Status: ready-for-human
+Status: resolved
 
-Built on 2026-12-02 in tickets 01 to 03, with the code review's fixes; every check the built data allows passes. All
-four tickets wait for the user's emulator pass, which is ticket 04.
+Built on 2026-12-02 in tickets 01 to 03, with the code review's fixes, and confirmed by the user in the emulator the
+same day (ticket 04), after line 0 was dropped. The provisional picks (the two pieces of music, where the last starts,
+the shake's strength) and the dialogue stand as built.
 
 Agreed with the user on 2026-12-02, in a grilling session of 31 questions. Terms are those of `GLOSSARY.md`, where
 **Briefing scene**, **Dream machine** and **Alder's men** were added in the same session and the **Recruitment

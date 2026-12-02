@@ -30,7 +30,7 @@ screen and whether the bedside reads as the place to stand, and the strength of 
 
 **Blocked by:** 02.
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] Lines 18 to 64 play in order on both branches, 54 only when taken by force and 55 only when gone willingly,
       and the text bank's words match the spec's.
@@ -41,7 +41,7 @@ screen and whether the bedside reads as the place to stand, and the strength of 
 - [x] The player steps forward before line 57, and the scene shows no yes or no window and no menu.
 - [x] The player stops at the bedside, the Musharna by the tank and Fennel at the console, and nobody stands on the
       bed.
-- [ ] The Musharna cries, the room shakes once, and the screen and the music fade to white.
+- [x] The Musharna cries, the room shakes once, and the screen and the music fade to white.
 - [x] Every tile an actor steps on is walkable on the lab's terrain, and nobody ends on another actor's tile.
 - [x] Both branches end in the state ticket 01 gave: the bedroom, the Briefing scene played, the Recruitment
       scene's outcome unchanged.

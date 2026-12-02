@@ -29,10 +29,10 @@ designer's switch. Its notes list one thing to settle here: whether a box is rea
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] On either answer, the Recruitment scene's fade leads to the lab's upper floor, not to the bedroom.
-- [ ] The lab fades in empty, silent and lit as at night with the console's clock at midday, the placeholder line
+- [x] The lab fades in empty, silent and lit as at night with the console's clock at midday, the placeholder line
       shows, and the screen fades to white.
 - [x] The player fades in from white with control in the bedroom, on the real clock, with the placeholder starting
       state unchanged.

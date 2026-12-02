@@ -25,12 +25,12 @@ sprite has three frames nobody has identified.
 
 **Blocked by:** 01.
 
-**Status:** ready-for-human
+**Status:** resolved
 
-- [ ] The lab fades in with Alder, Fennel and Burgh in place, and nobody pops into view.
-- [ ] The men walk the player and the Musharna in, line 1 plays with the entered name, Alder dismisses them, and
+- [x] The lab fades in with Alder, Fennel and Burgh in place, and nobody pops into view.
+- [x] The men walk the player and the Musharna in, line 1 plays with the entered name, Alder dismisses them, and
       they leave by the stairs.
-- [ ] Alder turns and walks up; the player steps back and the Musharna moves in front of them.
+- [x] Alder turns and walks up; the player steps back and the Musharna moves in front of them.
 - [x] Taken by force: lines 2, 4 and 7 to 11 play and none of 5, 12 and 13; Burgh ends between Alder and the player,
       and Fennel has turned round.
 - [x] Went willingly: lines 5, 12 and 13 play and none of 2, 4 and 7 to 11; Burgh and Fennel stay where they are.

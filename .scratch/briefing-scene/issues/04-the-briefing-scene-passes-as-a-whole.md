@@ -10,21 +10,27 @@ This ticket needs the user at the emulator, so an agent prepares it and cannot c
 
 **Blocked by:** 03.
 
-**Status:** ready-for-human
+**Status:** resolved
 
-- [ ] The spec's checklist of fifteen items (`.scratch/briefing-scene/spec.md`, Testing Decisions) passes in the
+- [x] The spec's checklist of fifteen items (`.scratch/briefing-scene/spec.md`, Testing Decisions) passes in the
       emulator, played by the user, on both branches and for both genders.
-- [ ] The explanation's music and the dive's music are the user's choices, and so is where the dive's starts.
-- [ ] The shake's strength is the user's choice.
-- [ ] The dialogue is as the user edited it, in the text bank, including whether lines 25, 37 and 46 stay, and it
+- [x] The explanation's music and the dive's music are the user's choices, and so is where the dive's starts.
+- [x] The shake's strength is the user's choice.
+- [x] The dialogue is as the user edited it, in the text bank, including whether lines 25, 37 and 46 stay, and it
       still does not say how the men knew of the debt, who it is owed to or what caused it.
-- [ ] Each of the spec's "not checked" notes has its answer written beside it, and anything the user chose to leave
+- [x] Each of the spec's "not checked" notes has its answer written beside it, and anything the user chose to leave
       is carried forward by name.
-- [ ] The built-data test passes, and so do the night's test, the new game's test, the stage check and the
+- [x] The built-data test passes, and so do the night's test, the new game's test, the stage check and the
       reachability check.
-- [ ] The scripts and stages documents say what follows the Recruitment scene, what the Briefing scene is, and what
+- [x] The scripts and stages documents say what follows the Recruitment scene, what the Briefing scene is, and what
       saved work it has.
-- [ ] The branch builds with no compiler warnings, with the designer's switch and without it.
-- [ ] The spec's status and every ticket's say that the work is resolved.
+- [x] The branch builds with no compiler warnings, with the designer's switch and without it.
+- [x] The spec's status and every ticket's say that the work is resolved.
 
 ## Comments
+
+### 2026-12-02: passed
+
+The user played the scene in melonDS after line 0 was dropped (ticket 01's note) and confirmed it works, keeping
+everything as built: both pieces of music (`SEQ_BGM_E_N_SWAN` for the explanation, `SEQ_BGM_D_01` from line 53),
+the shake's strength, the staging, and the dialogue with lines 25, 37 and 46. The spec and every ticket are resolved.
