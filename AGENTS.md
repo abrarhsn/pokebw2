@@ -18,8 +18,9 @@ hidden safe havens. HMs become key items, and Fly becomes free flight within a s
 (fodder, elite, hidden challenge, boss, mini boss) and in Ultrakill-style variants, each with one behaviour and one
 counter. Exploration pays off through secrets: collectibles, secret exits, switch puzzles, ability-gated returns, safe
 havens, challenge battles, rule challenges and story fragments, with reward Pokémon found only there. The story frames
-all of it: the player walks through the memories of Unova's comatose former champion to restore them and wipe their
-family's debt. As the stages go on, those memories show that he lied, and the service NPCs turn out to be the villains.
+all of it: the player walks through the memories of Alder, Unova's former champion, whose memory is failing, to
+restore them and wipe their family's debt. As the stages go on, those memories show that he lied, and the service NPCs
+turn out to be the villains.
 
 **`BRAINSTORM.md` is the guiding philosophy, not a specification.** It records the intent, the feel and the decisions
 taken so far, and it marks plenty as undecided. When implementing, follow its spirit, treat anything marked "to be
@@ -39,7 +40,7 @@ decision. Fly's free flight builds on the `flight` branch's existing work.
 | Enemy trainers | The five tiers, the fight-style variants, suggested variants | [Enemy trainer tiers](BRAINSTORM.md#enemy-trainer-tiers), [Trainer variants](BRAINSTORM.md#trainer-variants) |
 | Stage rewards | The upgrades offered after clearing a stage | [End-of-stage upgrades](BRAINSTORM.md#end-of-stage-upgrades) |
 | Secrets | The eight secret types and how each is meant to work | [Secrets](BRAINSTORM.md#secrets) |
-| Story | The comatose champion, the memories, how the mechanics map to the story, the twist, the NPCs' betrayal | [Story](BRAINSTORM.md#story) |
+| Story | Alder's failing memory, the memories, how the mechanics map to the story, the twist, the NPCs' betrayal | [Story](BRAINSTORM.md#story) |
 | Still open | Every decision not yet made | [Open questions](BRAINSTORM.md#open-questions) |
 
 ## The gauntlet branch

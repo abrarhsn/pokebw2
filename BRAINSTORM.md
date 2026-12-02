@@ -263,11 +263,15 @@ A completely original story uncovered stage by stage. Direction agreed; details 
 
 ### Setup
 
-- Unova's old champion is in a coma (could be Alder, or an original champion).
-- Team Plasma is regrouping for an invasion, and only the champion knows how they were stopped before.
-- A neuro-research firm has a machine that lets someone walk through his memories of Unova and restore them, so he can lead the fight back. The machine needs a Musharna, and the firm has none: the player's own Musharna can do something no other can, which is why the firm needs the player.
-- **The player's motive:** their family has a large debt it cannot pay (for example, medical bills). Restoring the champion wipes it. Who the debt is owed to is not said at the start; whether the firm is behind it is open.
-- **How it starts:** at home in Aspertia, at night, the player overhears their parents talking about the debt and walks out with their Musharna. Two of the firm's men find them and offer to make the debt disappear if the player and the Musharna come with them. Saying no changes nothing but the manner: the player is taken by force. The game remembers which it was.
+- The champion is Alder, Unova's former champion: retired, and still the one Unova would turn to. He is not in a coma. He is awake and losing his memory in patches, worse by the week, and he goes under in the dream machine each time the player goes in.
+- Team Plasma is regrouping for an invasion, and only Alder knows how they were stopped before. That is among what he has already lost.
+- Nobody has been told, since Plasma would move at once if Unova learned its champion's mind was failing. Burgh is the only gym leader who knows: an old friend who noticed and would not let it drop.
+- Professor Fennel's dream machine, in her old lab in Striaton City, lets someone walk through Alder's memories of Unova and restore them, so he can lead the fight back. The machine needs a Musharna whose Dream Mist opens a dream for a waking person to walk into, where every other Musharna's only shows dreams. The player's own is the only one Fennel has found, which is why the player is needed. The Musharna stays at the machine during a dive and never joins the party.
+- The player walks the memories as themselves, a visitor passing through, not as Alder.
+- There is no firm. The two men in suits are Alder's, he ordered the player brought whatever it took, and he is behind all of it.
+- **The player's motive:** their family has a large debt it cannot pay (for example, medical bills). Alder promises to pay all of it himself if the player helps. Who the debt is owed to is not said. How his men knew of it he does not explain, beyond having had the family looked into.
+- **How it starts (the Recruitment scene):** at home in Aspertia, at night, the player overhears their parents talking about the debt and walks out with their Musharna. Two of Alder's men find them and offer to make the debt disappear if the player and the Musharna come with them. Saying no changes nothing but the manner: the player is taken by force. The game remembers which it was.
+- **What follows (the Briefing scene):** before dawn the same night, the men bring the player to Fennel's old lab. Alder apologises and owns the order; Burgh, who knew nothing of the men or the debt, takes the player's side; Fennel says what the Musharna can do and how the memories work, and will not start the machine on someone who has not agreed. Alder's memory fails in front of the player, which is what turns them. The player agrees and goes in.
 
 ### How the mechanics fit the story
 
@@ -286,6 +290,7 @@ A completely original story uncovered stage by stage. Direction agreed; details 
 
 - The champion was not as truthful as everyone believed. The main path shows the heroic legend; buried memories slowly reveal twists about who he really is.
 - **To discuss:** how the champion wronged the player's family and directly caused the debt. A key thread, not yet decided.
+- The Briefing scene plants two small seeds and explains neither: Alder does not say how his men knew of the debt, and he asks the player to bring back whatever they find "as it was", at which Burgh looks at him a moment too long.
 
 ### The service NPCs' betrayal
 

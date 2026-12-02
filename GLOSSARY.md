@@ -49,16 +49,30 @@ _Avoid_: Intro, prologue, opening demo
 
 **Recruitment scene**:
 The scripted scene that opens the story, in the **Real world**: the player overhears their parents' debt, walks out
-into the night, and leaves with the firm's men, willingly or by force. It follows the **New game opening** and ends
+into the night, and leaves with **Alder's men**, willingly or by force. It follows the **New game opening** and ends
 in a fade to black.
 _Avoid_: Opening scene, opening cutscene, intro, prologue
+
+**Briefing scene**:
+The scripted scene that follows the **Recruitment scene**, in the **Real world**: in Fennel's old lab in Striaton
+City, Alder, Burgh and Fennel tell the player what is wrong with Alder and what is asked of them, and the player
+agrees. It ends in a fade to white as the **Dream machine** starts.
+_Avoid_: Lab scene, second cutscene, explanation scene
 
 ### The story's world
 
 **Real world**:
-Unova as the player lives in it, outside the champion's memories. No **Stage** is played there, even where it uses
-the same **Zones** as one.
+Unova as the player lives in it, outside Alder's memories. No **Stage** is played there, even where it uses the same
+**Zones** as one.
 _Avoid_: Present day, overworld, outside world
+
+**Dream machine**:
+Fennel's device, which with the player's Musharna lets a waking person walk through Alder's memories.
+_Avoid_: Memory machine, the device, the firm's machine
+
+**Alder's men**:
+The two men in suits who bring the player to Alder. They answer to him alone; no firm stands behind them.
+_Avoid_: The firm's men, the businessmen, the suits
 
 ### Trainers
 
