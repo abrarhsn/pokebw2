@@ -45,7 +45,7 @@ designer's switch. Its notes list one thing to settle here: whether a box is rea
 - [x] A ROM built with the designer's switch starts a new game in the state the two scenes leave.
 - [x] The extended test passes on every way through both scenes, and so do the night's test, the new game's test,
       the stage check and the reachability check.
-- [ ] Whether a box shows over black is settled, and line 0 is in or dropped accordingly.
+- [x] Whether a box shows over black is settled, and line 0 is in or dropped accordingly.
 - [x] The documents describe the new ending of the Recruitment scene, the Briefing scene and its saved work, and
       say that the designer's switch records went willingly.
 - [x] The branch builds with no compiler warnings, with the designer's switch and without it.
@@ -102,3 +102,10 @@ unchanged), but the emulator pass should still watch the white fade, the bedroom
 bottom layer BG1 is not covered by the blend, so if the sub screen draws anything on BG1 it shows for the moment
 between `FadeEx 2` and the end of the blend's fade-in.
 
+
+### 2026-12-02: the user's first emulator runs
+
+The first two runs stayed black after the Recruitment scene's fade, at line 0: the box over the brightness blend
+waited for a key that could not be seen. Line 0 is dropped (`53201531f9`), the lab fades in with `FadeInBlack`, and
+the spec says so. On the third run the user confirmed that the lab fades in and the scene plays. The night, the
+silence and the rest of the checklist are still to be confirmed in ticket 04.
