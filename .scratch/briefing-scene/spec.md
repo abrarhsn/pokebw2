@@ -1,6 +1,9 @@
 # Briefing scene: the lab, Alder's apology, the dream machine
 
-Status: ready-for-agent
+Status: ready-for-human
+
+Built on 2026-12-02 in tickets 01 to 03, with the code review's fixes; every check the built data allows passes. All
+four tickets wait for the user's emulator pass, which is ticket 04.
 
 Agreed with the user on 2026-12-02, in a grilling session of 31 questions. Terms are those of `GLOSSARY.md`, where
 **Briefing scene**, **Dream machine** and **Alder's men** were added in the same session and the **Recruitment
