@@ -303,13 +303,14 @@ How it is staged:
 - **The Musharna is an actor of the scene only,** as in the Recruitment scene. It is not in the party before, during
   or after.
 - **Speech.** Every line is a speech balloon on its speaker with no name shown, the player's included, as the
-  Recruitment scene's lines outside are. The one exception is line 0, a plain box over the black screen. The
-  Musharna's two cries are balloons on the Musharna with its cry played, as its cry in the house is. A line too long
-  for one balloon is split into consecutive balloons on the same speaker; the text bank holds each piece.
-- **Line 0 is a box over black, settled from the code in ticket 01.** The Recruitment scene's fade is the master
-  brightness of both screens, which hides a box too; the field's other black, a brightness blend of every layer but
-  BG1, where a box is drawn, leaves a box readable, as vanilla's Route 21 shows its gangplank's line. The lab's script
-  turns the one black into the other before line 0, so line 0 is in; the emulator confirms it.
+  Recruitment scene's lines outside are. The Musharna's two cries are balloons on the Musharna with its cry played,
+  as its cry in the house is. A line too long for one balloon is split into consecutive balloons on the same speaker;
+  the text bank holds each piece.
+- **Line 0 is dropped** (amended on 2026-12-02, after the user's first emulator run). Ticket 01 put it in as a box
+  over black, turning the Recruitment scene's black (the master brightness of both screens, which hides a box) into
+  the field's other black (a brightness blend of every layer but BG1, where a box is drawn), as vanilla's Route 21
+  does. In the emulator the screen stayed black at that point, with the box waiting for a key, so the lab now simply
+  fades in from the city's black.
 - **No choice.** There is no yes or no window and no menu in the scene.
 
 Night:
@@ -352,7 +353,7 @@ Sound:
 The dialogue, as agreed, for the user to edit. `{player}` is the entered name. **F** lines play only when the outcome
 is taken by force, **W** only when it is went willingly:
 
-0. Plain box, over black: Hours later...
+0. (Dropped on 2026-12-02, after the user's first emulator run.) Hours later...
 1. First man: Sir. {player}, and the Musharna.
 2. F. Second man: This one didn't come quietly.
 3. Alder, not turning: ...Thank you. That will be all.

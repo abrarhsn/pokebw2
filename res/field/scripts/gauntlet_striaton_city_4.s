@@ -43,24 +43,12 @@ GauntletStriatonCity4_Event_BriefingScene:
     ActorCommandExec 224, GauntletStriatonCity4_Movement_BriefingScene_Hide
     ActorCommandExec 226, GauntletStriatonCity4_Movement_BriefingScene_Hide
     ActorCommandWait
-    // Line 0, a box over black. The screen comes black from the city's fade, the master brightness of both screens,
-    // which hides a box too. A box shows over the field's other black, a brightness blend of every layer but BG1,
-    // where the box is drawn, as vanilla's Route 21 shows its gangplank's line: so the blend darkens both screens
-    // under the master brightness (CallFieldFadeOut with 0, which leaves the master brightness alone), and the main
-    // screen's master brightness lifts (FadeEx on the main screen's black, 1), with nothing but the box to show
-    CallFieldFadeOut 1, 0
-    FadeEx BRIEFING_SCENE_FADE_MAIN_BLACK, 16, 0, 0
-    FadeExWait
+    // The lab fades in from the city's black. The spec's line 0, "Hours later..." over black, is dropped: in the
+    // user's emulator run on 2026-12-02 the screen stayed black here, where a box drawn under a brightness blend waited
+    // for a key that nobody could see to press
     VMSleep 30
-    // "Hours later..."
-    InfoMessage GauntletStriatonCity4_Text_HoursLater, 2
-    MessageWaitAdvance
-    InfoMessageClose
-    VMSleep 30
-    // The lab fades in: the sub screen's master brightness lifts (FadeEx on its black, 2), and the blend on both
-    // screens fades out with CallFieldFadeIn, which waits for both
-    FadeEx BRIEFING_SCENE_FADE_SUB_BLACK, 16, 0, 0
-    CallFieldFadeIn 1, 0
+    FadeInBlack
+    FadeWait
     VMSleep 30
     // The men walk the player and the Musharna in, in single file down the corridor from the stairs: the first man
     // to (11, 7), the player to (11, 6), the Musharna to (11, 5) and the second man to (11, 4)

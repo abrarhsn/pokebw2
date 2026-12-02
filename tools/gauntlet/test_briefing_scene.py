@@ -38,7 +38,7 @@ NOT_IN_PLAY = BRIEFING_CONSTANTS["NOT_IN_PLAY"]
 TO_BE_PLAYED = BRIEFING_CONSTANTS["TO_BE_PLAYED"]
 PLAYED = BRIEFING_CONSTANTS["PLAYED"]
 SILENCE = "SEQ_BGM_SILENCE_FIELD"
-# The spec, whose line 0 is a box over the black screen before the lab appears
+# The spec, whose numbered dialogue the lab's lines follow
 SPEC = ROOT / ".scratch/briefing-scene/spec.md"
 ZONES_JSON = ROOT / "res/field/zones"
 
@@ -164,17 +164,16 @@ class BriefingScene(unittest.TestCase):
         (index,) = [i for i, arrival in end.arrivals() if arrival[0] == LAB]
         return end.since_arriving(index)
 
-    def test_line_0_shows_over_black_before_the_lab_fades_in(self):
-        # A box on no actor, with the spec's words, before the screen fades in from black
-        bank = text_bank(LAB)
+    def test_the_lab_fades_in_from_black_before_anything_is_said(self):
+        # Line 0, a box over black, was dropped after the user's emulator run: the screen stayed black at it. Nothing is
+        # shown or said in the lab until the screen has faded in, which a key nobody can see would otherwise hold up
         for end in self.ends:
             with self.subTest(answers=end.answers):
                 lab = self.lab(end)
                 first_line = next(i for i, (kind, _) in enumerate(lab) if kind in ("line", "message"))
                 fade_in = lab.index(("fade", ("in", "black")))
-                self.assertLess(first_line, fade_in)
-                self.assertEqual(lab[first_line][0], "message")
-                self.assertEqual(bank[lab[first_line][1]], spec_line(0))
+                self.assertLess(fade_in, first_line)
+                self.assertNotIn(("fade", ("out", "black")), lab[:fade_in], "no second black before the fade in")
 
     def test_the_lab_fades_to_white_and_the_bedroom_in_from_white(self):
         for end in self.ends:
@@ -278,13 +277,13 @@ class BriefingScene(unittest.TestCase):
                 self.assertIn(DIALOGUE[5][2], shown)
                 self.assertNotIn(DIALOGUE[4][2], shown)
 
-    def test_the_lab_shows_no_box_but_line_0(self):
-        # Every other line is a balloon on its speaker; the skeleton's placeholder is gone
+    def test_the_lab_shows_no_box(self):
+        # Every line is a balloon on its speaker; the skeleton's placeholder and line 0 are gone
         bank = text_bank(LAB)
         for end in self.ends:
             with self.subTest(answers=end.answers):
                 boxes = [bank[text] for zone, kind, _, text, _ in end.said if zone == LAB and kind != "balloon"]
-                self.assertEqual(boxes, [spec_line(0)])
+                self.assertEqual(boxes, [])
 
     def test_the_text_bank_says_nothing_of_the_player_s_gender(self):
         for words in text_bank(LAB):

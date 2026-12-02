@@ -53,11 +53,9 @@
 #define BRIEFING_SCENE_SHAKE_DECAY_START 1
 #define BRIEFING_SCENE_SHAKE_DECAY_INTERVAL 5
 
-// The screens FadeEx fades, and to which colour: the values of FADE_ENGINE_A_BLACK, FADE_ENGINE_B_BLACK,
-// FADE_ENGINE_A_WHITE and FADE_ENGINE_B_WHITE (gfl/graphics/graphics_fade.h), repeated here because that header
-// declares C and a script cannot include it. The main screen is engine A, the sub screen engine B
-#define BRIEFING_SCENE_FADE_MAIN_BLACK 0x1
-#define BRIEFING_SCENE_FADE_SUB_BLACK 0x2
+// The screens FadeEx fades to white: the values of FADE_ENGINE_A_WHITE and FADE_ENGINE_B_WHITE
+// (gfl/graphics/graphics_fade.h), repeated here because that header declares C and a script cannot include it. The
+// main screen is engine A, the sub screen engine B
 #define BRIEFING_SCENE_FADE_MAIN_WHITE 0x4
 #define BRIEFING_SCENE_FADE_SUB_WHITE 0x8
 #define BRIEFING_SCENE_FADE_BOTH_WHITE (BRIEFING_SCENE_FADE_MAIN_WHITE | BRIEFING_SCENE_FADE_SUB_WHITE)

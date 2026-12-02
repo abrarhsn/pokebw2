@@ -1,4 +1,3 @@
-GauntletStriatonCity4_Text_HoursLater = Hours later...
 GauntletStriatonCity4_Text_SirAndTheMusharna = Sir. {0100:0},\nand the Musharna.{be01}
 GauntletStriatonCity4_Text_DidntComeQuietly = This one didn't come\nquietly.{be01}
 GauntletStriatonCity4_Text_ThatWillBeAll = ...Thank you.\nThat will be all.{be01}

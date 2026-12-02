@@ -461,13 +461,10 @@ work of Gauntlet's, `EVENT_WORK_GAUNTLET_BRIEFING_SCENE` (0x4054, found unused b
 are in `constants/gauntlet_briefing_scene.h`: not in play (0, a new game and a save from before the scene), to be played
 and played. The Recruitment scene's end sets it to be played on its black screen; the scene is the lab's reserved
 arrival (`GauntletStriatonCity4_Event_BriefingScene`), which only that end reserves, so the lab has no map script for it
-and no state of the work starts it. The player arrives beside the stairs without control. Line 0, "Hours later...", is a
-box over black: the city's fade is the master brightness of both screens, which hides a box too, so the lab's script
-first darkens every layer but BG1, where a box is drawn, with the field's brightness blend (`CallFieldFadeOut 1, 0`,
-which leaves the master brightness alone), then lifts the main screen's master brightness (`FadeEx` with
-`BRIEFING_SCENE_FADE_MAIN_BLACK`), as vanilla's Route 21 shows its gangplank's line over that blend; the lab then fades
-in with `FadeEx` on `BRIEFING_SCENE_FADE_SUB_BLACK` for the sub screen and `CallFieldFadeIn 1, 0` for the blend. The
-scene ends, after the Musharna's last cry, with one shake of the camera (`EvCameraShake`, mostly vertical, its strength
+and no state of the work starts it. The player arrives beside the stairs without control, and the lab fades in from
+the city's black (`FadeInBlack`). The spec's line 0, "Hours later..." in a box over black, is dropped: it turned the
+master brightness's black into the field's brightness blend, under which vanilla's Route 21 shows a box, but in the
+user's emulator run the screen stayed black there, the box waiting for a key. The scene ends, after the Musharna's last cry, with one shake of the camera (`EvCameraShake`, mostly vertical, its strength
 `BRIEFING_SCENE_SHAKE_STRENGTH`) and a slow fade of both screens' master brightness to white (`FadeEx` on
 `BRIEFING_SCENE_FADE_BOTH_WHITE` with `BRIEFING_SCENE_DIVE_FADE_SLOWNESS`) with the music fading out alongside
 (`BGMFadeOut`). On the white screen it writes `BriefingSceneEndState` (`asm/gauntlet_briefing_scene.inc`: the work
@@ -475,7 +472,7 @@ played; the scene's actors are ones it creates, so none needs a hide flag), rese
 the map to the bedroom's tile; the arrival (`GauntletAspertiaCity2_Event_ArriveAfterBriefingScene`) fades in from white
 and gives the player control, with nothing said. The Recruitment scene's outcome is never overwritten.
 
-The scene creates its cast before the box over black (`ActorNew`, ids from 224 up as the city's part gives them): the
+The scene creates its cast on the black screen (`ActorNew`, ids from 224 up as the city's part gives them): the
 Musharna 224, the man who announces the player 225, the one who remarks on how they came 226, Alder 227, Burgh 228 and
 Fennel 229, whose sprite is the single value `BRIEFING_SCENE_FENNEL_OBJ_CODE`. Alder, Burgh and Fennel stand in place at
 the fade-in (at the east window with his back to the room, by the desk and at the console). The men, the player and the
