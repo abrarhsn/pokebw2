@@ -4,7 +4,7 @@
 #include "text/script/gauntlet_aspertia_city_2.h"
 
     ScriptEntry GauntletAspertiaCity2_Init_RecruitmentScene
-    ScriptEntry GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene
+    ScriptEntry GauntletAspertiaCity2_Event_ArriveAfterBriefingScene
     ScriptEntriesEnd
 
 // The Recruitment scene's first part, in the house: the debt overheard. Its map script condition starts it while the
@@ -129,12 +129,12 @@ GauntletAspertiaCity2_Init_RecruitmentScene:
     ActorsUnpauseAll
     VMHalt
 
-// The end of the Recruitment scene, which the city's part reserves once it has written the outcome: the screen is
-// black, and fades in on the bedroom, where a new game starts, and the player has control again, as on a new game of
-// the designer's switch. It stands in for where the story's next part takes the player
-GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene:
+// After the Briefing scene, which the lab's part reserves once it has set the scene played: the screen is white, and
+// fades in on the bedroom, where a new game starts, and the player has control again, as on a new game of the
+// designer's switch. It stands in for the first Stage, where the dive into Alder's memory will take the player
+GauntletAspertiaCity2_Event_ArriveAfterBriefingScene:
     ActorsPauseAll
-    FadeInBlackQ
+    FadeInWhite
     FadeWait
     FinishAllEvents
     ActorsUnpauseAll

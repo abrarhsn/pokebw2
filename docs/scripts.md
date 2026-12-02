@@ -398,15 +398,15 @@ bedroom (`LoadAspertiaCitySpawnInfo`, `system/zone/zone_spawn.c`), and its state
 `constants/gauntlet_recruitment_scene.h`: not in play (0, a save from before the scene), to be played, went willingly
 and taken by force. The new game's setup sets it to be played (`NewGame_Global_GauntletRecruitmentScene`), and the
 house's map script condition starts the scene on that value alone, on the first field before the player can move, as
-Gear Station's walk-in starts. The scene is three scripts over two map changes, each part a trip: the house's part
+Gear Station's walk-in starts. The scene is three scripts over three map changes, each part a trip: the house's part
 (`GauntletAspertiaCity2_Init_RecruitmentScene`) reserves the city's and changes the map to the city's tile of the front
 door, with the sound vanilla plays leaving a house; the city's part (`GauntletAspertiaCity_Event_RecruitmentScene`)
 opens that door with its own animation and sound (`BMHndAudioVisualAnimPlay`, as vanilla's arrival through a door
-does), lets the player and the Musharna out and closes it, and at its end writes the outcome, reserves the bedroom's
-arrival and changes the map back; and the arrival (`GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene`) fades
-in and gives the player control, with nothing said. The bedroom's tile and facing are defined once, in
-`constants/gauntlet_recruitment_scene.h`, for the new game's spawn and the scene's end alike. The outcome is written before the last map change, so the house loads with the scene
-over and never starts it again. The city's part creates its actors itself (`ActorNew`, with ids from 224 up as
+does), lets the player and the Musharna out and closes it, and at its end, on its black screen, writes the outcome,
+sets the Briefing scene to be played, reserves the lab's arrival and changes the map to the lab, where the Briefing
+scene goes on (below). The bedroom's tile and facing are defined once, in `constants/gauntlet_recruitment_scene.h`, for
+the new game's spawn and the Briefing scene's end alike. The outcome is written before the map change, so nothing
+loads with the scene still to be played, and the house never starts it again. The city's part creates its actors itself (`ActorNew`, with ids from 224 up as
 vanilla's scripts give the actors they create: the Musharna 224, the man who talks 225, the one who watches the
 Musharna 226, and the men's Krookodile 227, 228 and 229), so the city's events hold none of them and the map change at
 its end leaves none behind. Its one question, the men's, is a yes or no: yes records went willingly, no taken by
@@ -420,19 +420,20 @@ way through, and checks that it ends so and that both answers occur.
 What the scene leaves behind is said in one place, the macro `RecruitmentSceneEndState` of
 `asm/gauntlet_recruitment_scene.inc`: the outcome, then the hide flag of every actor of the scene. The city's part ends
 with it, and so does the new game of a ROM built with the designer's switch, `configure.py --skip-recruitment-scene`
-(which `./melon-run.sh` passes on), with "taken by force": that new game starts in the bedroom with control, in the
-state a player has after the scene. The switch reaches only the scripts, as the define
+(which `./melon-run.sh` passes on), with "went willingly", followed by the Briefing scene's `BriefingSceneEndState`:
+that new game starts in the bedroom with control, in the state a player has after both scenes. The switch reaches only the scripts, as the define
 `GAUNTLET_SKIP_RECRUITMENT_SCENE`, and build.ninja keeps it when ninja configures again; the test reads it there, and
 on that build checks that playing the scene on top of the new game changes nothing that is saved.
 
-The scene plays at night whatever the console's clock says. While the work says it is to be played, the field's
-lighting, its lens flare and the props that change with the time of day (Aspertia City's sky) follow 23:00 instead of
-the clock (`src/gauntlet/gauntlet_night.c`, asked by `// Gauntlet:` hooks in `field/map/map.c` and
+The scene plays at night whatever the console's clock says, and so does the Briefing scene. While either scene's work
+says it is to be played, the field's lighting, its lens flare and the props that change with the time of day (Aspertia
+City's sky) follow 23:00 instead of the clock (`src/gauntlet/gauntlet_night.c`, asked by `// Gauntlet:` hooks in `field/map/map.c` and
 `field/map/map_build_model.c`); nothing else that reads the time of day changes. The lighting follows the work on every
 frame, so the city's part expands the end state only once the screen is black, or the player would see the city turn
 to day. The designer's switch's new game is never at night, since it never leaves the scene to be played.
-`tools/gauntlet/test_recruitment_night.py` checks that the hour is night in every season and lights the house and the
-city as at midnight.
+`tools/gauntlet/test_recruitment_night.py` checks that the hour is night in every season and lights the house, the
+city and the lab as at midnight, and, compiling `gauntlet_night.c` with clang, that the night holds while either scene
+is to be played and only then.
 
 The house plays its own theme throughout its part, and the scene's quiet track starts as the player steps outside: a
 map change plays the destination's music, and while the work says the scene is to be played, Aspertia City's music
@@ -452,6 +453,26 @@ events file, C file and header: the house's Mom, Dad and Musharna are `EVENT_FLA
 (0x67), `_DAD` (0x68) and `_HOUSE_MUSHARNA` (0x6B). Their events in `res/field/events/aspertia_city_2.json` run no
 script, since the player never has control while they stand. Dad's sprite is the one value of his event's `"model"`;
 `.scratch/recruitment-scene/dad-candidates.png` shows the unnamed sprites to choose from.
+
+The Briefing scene, the story's second, follows the Recruitment scene's fade to black, on the upper floor of Fennel's
+old lab in Striaton City (`ZONE_STRIATON_CITY_4`, `gauntlet_striaton_city_4.s` and its text bank). Its state is a fifth
+work of Gauntlet's, `EVENT_WORK_GAUNTLET_BRIEFING_SCENE` (0x4054, found unused by the same search), whose three values
+are in `constants/gauntlet_briefing_scene.h`: not in play (0, a new game and a save from before the scene), to be
+played and played. The Recruitment scene's end sets it to be played on its black screen; the scene is the lab's
+reserved arrival (`GauntletStriatonCity4_Event_BriefingScene`), which only that end reserves, so the lab has no map
+script for it and no state of the work starts it. The player arrives beside the stairs without control. Line 0, "Hours
+later...", is a box over black: the city's fade is the master brightness of both screens, which hides a box too, so
+the lab's script first darkens every layer but BG1, where a box is drawn, with the field's brightness blend
+(`CallFieldFadeOut 1, 0`, which leaves the master brightness alone), then lifts the main screen's master brightness
+(`FadeEx 1, 16, 0, 0`), as vanilla's Route 21 shows its gangplank's line over that blend; the lab then fades in with
+`FadeEx 2` for the sub screen and `CallFieldFadeIn 1, 0` for the blend. The scene ends on a white screen
+(`FadeOutWhite`), writes `BriefingSceneEndState` (`asm/gauntlet_briefing_scene.inc`: the work played; the scene's
+actors are ones it creates, so none needs a hide flag), reserves the bedroom's arrival and changes the map to the
+bedroom's tile; the arrival (`GauntletAspertiaCity2_Event_ArriveAfterBriefingScene`) fades in from white and gives the
+player control, with nothing said. The Recruitment scene's outcome is never overwritten. While the scene is to be
+played the night holds and the lab's music is silence (`BRIEFING_SCENE_LAB_BGM`, `gauntlet/gauntlet_music.c`), and
+afterwards the lab plays the town's theme from its header. `tools/gauntlet/test_briefing_scene.py` plays a new game
+through both scenes on the built data, every way through, and asks the compiled music C for the lab's music.
 
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes

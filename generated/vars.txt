@@ -83,7 +83,7 @@ EVENT_WORK_GAUNTLET_UNDERGROUND_RUINS_NEXT_CHAMBER  # Gauntlet's, unused by the 
 EVENT_WORK_GAUNTLET_BIG_STADIUM_NEXT_ROOM  # Gauntlet's, unused by the game
 EVENT_WORK_GAUNTLET_SMALL_COURT_NEXT_ROOM  # Gauntlet's, unused by the game
 EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE  # Gauntlet's, unused by the game: the Recruitment scene's state
-EVENT_WORK_0x4054
+EVENT_WORK_GAUNTLET_BRIEFING_SCENE  # Gauntlet's, unused by the game: the Briefing scene's state
 EVENT_WORK_0x4055
 EVENT_WORK_0x4056
 EVENT_WORK_0x4057

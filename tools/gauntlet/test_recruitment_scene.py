@@ -114,7 +114,8 @@ GATE = "ZONE_ASPERTIA_GATE"
 # numbered in their order
 SPEC = ROOT / ".scratch/recruitment-scene/spec.md"
 TEXT_BANKS = {HOUSE: ROOT / "res/text/script/gauntlet_aspertia_city_2.txt",
-              CITY: ROOT / "res/text/script/gauntlet_aspertia_city.txt"}
+              CITY: ROOT / "res/text/script/gauntlet_aspertia_city.txt",
+              "ZONE_STRIATON_CITY_4": ROOT / "res/text/script/gauntlet_striaton_city_4.txt"}
 # Who says the spec's lines in the city, by actor id
 SPEAKERS = {"Player": PLAYER, "First man": FIRST_MAN, "Second man": SECOND_MAN}
 # The first of the dialogue's lines spoken in the city, the first of the player's three thoughts on the walk, and the
@@ -146,6 +147,12 @@ WALKS = range(MOVEMENTS["WALK_UP_32F"], MOVEMENTS["WALK_RIGHT_2F"] + 1)
 STAYS = range(MOVEMENTS["STAY_WALK_UP_32F"], MOVEMENTS["STAY_WALK_RIGHT_2F"] + 1)
 STEPS = {DIRECTIONS["DIR_UP"]: (0, -1), DIRECTIONS["DIR_DOWN"]: (0, 1), DIRECTIONS["DIR_LEFT"]: (-1, 0),
          DIRECTIONS["DIR_RIGHT"]: (1, 0)}
+
+# The script commands that fade the screen, by what the player sees: ("out" or "in", "black" or "white")
+FADES = {"FadeOutBlackQ": ("out", "black"), "FadeOutBlack": ("out", "black"), "FadeInBlackQ": ("in", "black"),
+         "FadeInBlack": ("in", "black"), "FadeOutWhiteQ": ("out", "white"), "FadeOutWhite": ("out", "white"),
+         "FadeInWhiteQ": ("in", "white"), "FadeInWhite": ("in", "white"), "CallFieldFadeOut": ("out", "black"),
+         "CallFieldFadeIn": ("in", "black")}
 
 # The variables from which a script's own begin, which the walk doesn't know until the script sets them
 LOCAL_VARS_START = 0x8000
@@ -259,7 +266,7 @@ class Play:
     # change, ("prop", (prop, x, z, animation)) for a prop's animation, which plays its sound, ("scream", (zone,
     # text)) for a line in the box of a Pokémon's cry, ("bgm", music) when a script plays music, ("bgm fade", frames)
     # when it fades the music out, ("camera", None) when the view moves, ("menu", texts) for a list menu's items, and
-    # ("battle", (trainer, flags)) for a trainer battle
+    # ("battle", (trainer, flags)) for a trainer battle, and ("fade", (direction, colour)) when the screen fades
     heard: tuple = ()
     # Where each actor the walk has placed stands and faces: (actor, (x, z, direction)) pairs. A map change places the
     # player, ActorNew and ActorSetGPosition an actor, and a movement list moves it
@@ -272,6 +279,8 @@ class Play:
     steps: tuple = ()
     # Where everyone stood as each map change left a zone: (zone, positions)
     departures: tuple = ()
+    # The works as each map change reached a zone: (zone, works)
+    landings: tuple = ()
 
     def at(self, actor: int) -> tuple | None:
         return dict(self.positions).get(actor)
@@ -489,6 +498,12 @@ class NewGame:
                     if prop is None:
                         raise AssertionError(f"{thread.file} animates a prop it has no handle on")
                     play = replace(play, heard=(*play.heard, ("prop", (*prop, args[1]))))
+                elif name in FADES:
+                    direction, colour = FADES[name]
+                    # CallFieldFadeOut and CallFieldFadeIn fade to or from black on 1, white otherwise
+                    if name.startswith("CallFieldFade") and args[0] != 1:
+                        colour = "white"
+                    play = replace(play, heard=(*play.heard, ("fade", (direction, colour))))
                 elif name == "SEPlay":
                     play = replace(play, heard=(*play.heard, ("sound", args[0])))
                 elif name == "PVPlay":
@@ -505,6 +520,7 @@ class NewGame:
                     zone = self.zones[args[0]]
                     play = replace(play, zone=zone, zones=(*play.zones, zone), positions=(),
                                    departures=(*play.departures, (play.zone, play.positions)),
+                                   landings=(*play.landings, (zone, play.works)),
                                    heard=(*play.heard, ("arrive", (zone, args[1], args[3], args[4]))))
                     play = play.with_position(PLAYER, (args[1], args[3], args[4]))
                 elif name in ("RTCallGlobal", "RTCall"):

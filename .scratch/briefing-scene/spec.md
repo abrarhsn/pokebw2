@@ -303,8 +303,10 @@ How it is staged:
   Recruitment scene's lines outside are. The one exception is line 0, a plain box over the black screen. The
   Musharna's two cries are balloons on the Musharna with its cry played, as its cry in the house is. A line too long
   for one balloon is split into consecutive balloons on the same speaker; the text bank holds each piece.
-- **Line 0 depends on a check.** Whether a box can be read while the screen is faded to black was not confirmed from
-  the code. If it cannot, line 0 is dropped and the lab simply fades in.
+- **Line 0 is a box over black, settled from the code in ticket 01.** The Recruitment scene's fade is the master
+  brightness of both screens, which hides a box too; the field's other black, a brightness blend of every layer but
+  BG1, where a box is drawn, leaves a box readable, as vanilla's Route 21 shows its gangplank's line. The lab's script
+  turns the one black into the other before line 0, so line 0 is in; the emulator confirms it.
 - **No choice.** There is no yes or no window and no menu in the scene.
 
 Night:

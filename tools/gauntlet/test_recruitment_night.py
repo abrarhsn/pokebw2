@@ -10,7 +10,10 @@ When the night is forced is the C's to decide, from the scene's saved work, whic
 """
 import json
 import re
+import shutil
 import struct
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -28,6 +31,8 @@ NIGHT = PERIODS.index("DAY_PERIOD_NIGHT")
 MIDNIGHT = PERIODS.index("DAY_PERIOD_MIDNIGHT")
 # The area files of the scene's zones in each season: the house has no seasons, the city one area for each
 HOUSE_AREAS = {season: "aspertia_city_2" for season in SEASONS}
+# The Briefing scene's zone, the old lab's upper floor in Striaton City, which has no seasons either
+LAB_AREAS = {season: "striaton_city_4" for season in SEASONS}
 CITY_AREAS = {"spring": "aspertia_city", "summer": "aspertia_city_summer", "autumn": "aspertia_city_autumn",
               "winter": "aspertia_city_winter"}
 # A light file's setting (FieldLightEntry, field/weather/weather_light.c): the period and minutes that it ends at,
@@ -88,7 +93,7 @@ class NightLights(unittest.TestCase):
     def test_the_scene_is_lit_as_at_midnight(self):
         archive = read_narc(LIGHTS.read_bytes())
         seconds = night_hour() * 3600
-        for zone, areas in (("house", HOUSE_AREAS), ("city", CITY_AREAS)):
+        for zone, areas in (("house", HOUSE_AREAS), ("city", CITY_AREAS), ("lab", LAB_AREAS)):
             for index, season in enumerate(SEASONS):
                 with self.subTest(zone=zone, season=season):
                     area = json.loads((AREAS / f"{areas[season]}.json").read_text())
@@ -96,6 +101,93 @@ class NightLights(unittest.TestCase):
                     midnight = next(lights[i + ENTRY_SETUP:i + ENTRY_SIZE] for i in range(0, len(lights), ENTRY_SIZE)
                                     if struct.unpack_from("<H", lights, i)[0] == MIDNIGHT)
                     self.assertEqual(setup_at(lights, index, seconds), midnight)
+
+
+# Prints, for each line of input `recruitment briefing`, the seconds into the day that the field shows at noon with the
+# two scenes' works so
+NIGHT_DRIVER = r"""
+#include <stdio.h>
+#include "constants/vars.h"
+#include "gauntlet/gauntlet_night.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_rtc.h"
+#include "system/save_data/save_data_save_control.h"
+
+static u16 works[0x10000];
+
+u16 *EventWork_GetWorkPtr(EventWork *eventWork, u16 work) {
+    (void)eventWork;
+    return &works[work];
+}
+
+SaveControl *SaveControl_GetInstance(void) {
+    return NULL;
+}
+
+EventWork *getConstDataBlock(SaveControl *save) {
+    (void)save;
+    return NULL;
+}
+
+u16 GetDayPeriod(int season, u32 hour) {
+    (void)season;
+    return (u16)hour;
+}
+
+int main(void) {
+    int recruitment, briefing;
+
+    while (scanf("%d %d", &recruitment, &briefing) == 2) {
+        works[EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE] = recruitment;
+        works[EVENT_WORK_GAUNTLET_BRIEFING_SCENE] = briefing;
+        printf("%d\n", GauntletNight_DaySeconds(12 * 3600));
+    }
+    return 0;
+}
+"""
+GENERATED = ROOT / "build/include/generated"
+SCENE_HEADERS = {"recruitment": ROOT / "include/constants/gauntlet_recruitment_scene.h",
+                 "briefing": ROOT / "include/constants/gauntlet_briefing_scene.h"}
+
+
+def scene_states(scene: str) -> dict[str, int]:
+    prefix = f"{scene.upper()}_SCENE_"
+    return {name: int(number) for name, number in
+            re.findall(rf"^#define {prefix}(\w+) (\d+)$", SCENE_HEADERS[scene].read_text(), re.MULTILINE)}
+
+
+@unittest.skipUnless(shutil.which("clang"), "needs clang")
+@unittest.skipUnless((GENERATED / "constants/vars.h").exists(), "needs the generated headers of a build")
+class WhenTheNightIsForced(unittest.TestCase):
+    """Gauntlet's C, compiled for this computer with clang and asked with the saved works stubbed: the night holds
+    while either scene is to be played, and the clock rules otherwise"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.directory = tempfile.TemporaryDirectory()
+        build = Path(cls.directory.name)
+        (build / "driver.c").write_text(NIGHT_DRIVER)
+        cls.program = build / "driver"
+        includes = [arg for d in ("include", "lib/nitro/include", "lib/nnsys/include", GENERATED)
+                    for arg in ("-iquote", ROOT / d)]
+        result = subprocess.run(["clang", "-std=c99", "-Wno-macro-redefined", *includes, "-o", cls.program,
+                                 build / "driver.c", NIGHT_C], capture_output=True, text=True)
+        if result.returncode != 0:
+            raise RuntimeError(f"compiling the night failed:\n{result.stderr}")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.directory.cleanup()
+
+    def test_the_night_holds_while_either_scene_is_to_be_played(self):
+        recruitment, briefing = scene_states("recruitment"), scene_states("briefing")
+        cases = [(r, b) for r in recruitment.values() for b in briefing.values()]
+        lines = "".join(f"{r} {b}\n" for r, b in cases)
+        result = subprocess.run([str(self.program)], input=lines, capture_output=True, text=True, check=True)
+        for (r, b), seconds in zip(cases, map(int, result.stdout.split())):
+            with self.subTest(recruitment=r, briefing=b):
+                forced = r == recruitment["TO_BE_PLAYED"] or b == briefing["TO_BE_PLAYED"]
+                self.assertEqual(seconds, night_hour() * 3600 if forced else 12 * 3600)
 
 
 if __name__ == "__main__":

@@ -24,9 +24,10 @@ file and text bank, which its header names, and no encounter table. Read back fr
 - The 1,089 warps, as vanilla had them.
 
 A new game starts in the player's bedroom, in their house in Aspertia City (`ZONE_ASPERTIA_CITY_2`, at the tile
-`LoadAspertiaCitySpawnInfo` gives in `system/zone/zone_spawn.c`), where the house starts the Recruitment scene and gives
-the player control back once it is over ([Scripts](scripts.md)); a ROM built with `configure.py
---skip-recruitment-scene` starts there past the scene, with control. It gives a placeholder party that knows Fly, Surf,
+`LoadAspertiaCitySpawnInfo` gives in `system/zone/zone_spawn.c`), where the house starts the Recruitment scene, which
+leads to the Briefing scene in Striaton City's old lab, which gives the player control back in the bedroom once it is
+over ([Scripts](scripts.md)); a ROM built with `configure.py --skip-recruitment-scene` starts there past both scenes,
+with control. It gives a placeholder party that knows Fly, Surf,
 Waterfall, Strength and Dive, and unlocks all 24 Fly destinations (`global_new_game.s`, marked as a placeholder).
 Nothing blocks the way between places: from the house every zone of the game can be reached but the 139 on the
 out-of-reach list (below).
@@ -55,7 +56,7 @@ runs it and what it tested, and the tickets beside it say how each was kept. In 
   that a file does not have runs nothing (`src/gauntlet/gauntlet_script.c`); Caitlin's room skips her missing actor;
   Unity Tower's floor select opens every floor; Opelucid's gym tiers need only their buttons; the Abyssal Ruins' step
   limit and the Flash and Strength offers at their old walls are off (`src/gauntlet/gauntlet_abyssal_ruins.c`); the
-  field shows night while the Recruitment scene is to be played (`src/gauntlet/gauntlet_night.c`); and
+  field shows night while the Recruitment scene or the Briefing scene is to be played (`src/gauntlet/gauntlet_night.c`); and
   `SetBGEntityLocation`'s off-by-one is fixed in every build, since Join Avenue has no background events.
 
 The Abyssal Ruins' two engine rules were switched off by the user on 2026-12-01 (ticket 15 of the blank canvas for

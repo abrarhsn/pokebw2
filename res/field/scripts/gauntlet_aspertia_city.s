@@ -1,4 +1,5 @@
 #include "asm/field_script.inc"
+#include "asm/gauntlet_briefing_scene.inc"
 #include "asm/gauntlet_recruitment_scene.inc"
 #include "constants/directions.h"
 #include "constants/move_codes.h"
@@ -21,8 +22,8 @@
 // Krookodile come up either way: on yes they escort the player and the Musharna, walking, to the gate to Route 19; on
 // no they first win a rigged battle against the Musharna alone and drag the two there in the same file. The scene's
 // end state, the outcome, and whatever else the scene leaves (asm/gauntlet_recruitment_scene.inc), is written
-// before the map changes back, so that the house loads without the scene, and the bedroom's arrival,
-// GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene, gives the player control. Every balloon of the talk is at
+// on the black screen, before the map changes to the lab, so that nothing loads with the scene still to be played,
+// and the lab's arrival, the Briefing scene (GauntletStriatonCity4_Event_BriefingScene), goes on. Every balloon of the talk is at
 // the top of the screen (the position 1), clear of the player, the Musharna and the men below them
 GauntletAspertiaCity_Event_RecruitmentScene:
     ActorsPauseAll
@@ -214,9 +215,13 @@ GauntletAspertiaCity_RecruitmentScene_Refuse:
     ActorCommandExec 224, GauntletAspertiaCity_Movement_RecruitmentScene_DragMusharna
     VMCall GauntletAspertiaCity_RecruitmentScene_EscortEnd
     RecruitmentSceneEndState RECRUITMENT_SCENE_TAKEN_BY_FORCE
+// On the black screen, after either answer's outcome: the Briefing scene is to be played, which keeps the night and
+// silences the lab (gauntlet/gauntlet_night.c, gauntlet_music.c), and the map changes to the lab's upper floor in
+// Striaton City, where the reserved arrival is the Briefing scene
 GauntletAspertiaCity_RecruitmentScene_End:
-    RTReserveScript SCRIPT_ID(GauntletAspertiaCity2_Event_ArriveAfterRecruitmentScene)
-    MapChangeCore ZONE_ASPERTIA_CITY_2, RECRUITMENT_SCENE_BEDROOM_X, 0, RECRUITMENT_SCENE_BEDROOM_Z, RECRUITMENT_SCENE_BEDROOM_DIRECTION
+    WorkSetConst EVENT_WORK_GAUNTLET_BRIEFING_SCENE, BRIEFING_SCENE_TO_BE_PLAYED
+    RTReserveScript SCRIPT_ID(GauntletStriatonCity4_Event_BriefingScene)
+    MapChangeCore ZONE_STRIATON_CITY_4, BRIEFING_SCENE_LAB_X, 0, BRIEFING_SCENE_LAB_Z, BRIEFING_SCENE_LAB_DIRECTION
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
