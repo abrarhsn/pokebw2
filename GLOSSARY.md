@@ -59,6 +59,24 @@ City, Alder, Burgh and Fennel tell the player what is wrong with Alder and what 
 agrees. It ends in a fade to white as the **Dream machine** starts.
 _Avoid_: Lab scene, second cutscene, explanation scene
 
+### Debugging
+
+**Debug mode**:
+A game started by answering Yes to the question asked before the **New game opening**. It skips the opening and both
+scenes and starts on the **Debug island**. It is the designer's tool, not part of the story, and a build for players
+does not ask the question.
+_Avoid_: Dev mode, test mode, cheat mode
+
+**Debug island**:
+The **Zone** a **Debug mode** game starts in, flat and empty, where mechanics are tried. It is not a **Stage**: it has
+no **Memory Shard**, no exit and no **Whiteout**.
+_Avoid_: Test map, debug room, sandbox
+
+**Sparring Pokémon**:
+One of the Pokémon that stand on the **Debug island** to be talked to and fought any number of times. Each is one
+fixed Pokémon with one fixed set, and is neither a trainer of any tier nor a wild Pokémon.
+_Avoid_: Training dummy, test Pokémon, wild Pokémon
+
 ### The story's world
 
 **Real world**:
