@@ -90,5 +90,13 @@ For the user to check in `./melon-run.sh` (New Game, Yes):
 4. It can't be caught (no Poké Ball use in a trainer battle) or run from.
 5. After a win: the party is fully healed, with no EXP, no level up and no money, and the same one can be fought again
    at once.
-6. After a loss: no whiteout message, no Pokémon Center, the same tile, the party healed.
+6. After a loss: no whiteout message, no Pokémon Center, no money taken, the same tile, the party healed.
 
+Review, 2026-12-02: `adjustPkmLvForChallengeKeys` runs after `GauntletBattle_SetParties` and moves the opponent's
+levels (parties 1 and 3, never the player's) by the zone's `easy_level` in Challenge or Easy Mode, so a Sparring
+Pokémon could have been level 45 or 55 in such a save. The Debug island's `easy_level` is now 0, which exempts it
+with data alone; the Recruitment scene's Musharna is the player's side, which the adjustment never touches. A set
+read from the save out of range now falls back to the first. A loss takes no money: the trainer battle's exit
+skips its loss-money step under `BATTLE_SETUP_FLAG_NO_BLACKOUT`, and that step's `CalculationLossMoney` is the only
+writer of `lossMoney`, which starts each battle at 0, so the battle's `moneyChange` on a loss is 0. Item 15 of the
+spec's checklist now names it.

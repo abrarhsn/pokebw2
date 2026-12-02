@@ -30,7 +30,7 @@ is fixed here or written up as a ticket of its own.
 ## Comments
 
 Built the build half in 6fcba87133. The option is `configure.py --no-debug-mode`, off by default. It compiles only
-`src/demo/intro/intro_script.c` with `GAUNTLET_NO_DEBUG_MODE` (`NO_DEBUG_MODE_SOURCES` in `configure.py`, so toggling
+`src/demo/intro/intro_script.c` with `GAUNTLET_NO_DEBUG_MODE` (`GAUNTLET_NO_DEBUG_MODE_SOURCES` in `configure.py`, so toggling
 it recompiles one file), whose `sScriptStart` is then the opening as it was before Debug mode: the fade-in with the
 gender selector opening during it. No script of the intro then leads to `INTRO_SCRIPT_DEBUG_MODE`, so the result
 `INTRO_RESULT_DEBUG_MODE` is never set, and with it the new game's proc never sets the flag and the first field never
@@ -54,3 +54,11 @@ the default configuration.
 and the Sparring slot with its saved work were described by tickets 01 to 03. The fifth criterion stays open for the
 spec's Status line, which is left for the user, and the sixth for the spec's checklist of 18 items in the emulator,
 item 18 being the release build: `./melon-run.sh --no-debug-mode`, New Game, then the gender selector with no question.
+
+Review fixes, 2026-12-02: the setup scripts named by `SCRIPT_ID(...)` from the generated `constants/script_ids.h`
+(the C compiles already wait on the generated headers); `GauntletDebugMode_IsOn` static; the Sparring set bounded
+against `DEBUG_SET_COUNT`; the island's `easy_level` 0, so Challenge and Easy Mode leave the Sparring Pokémon at 50;
+a comment on `BC_WF_ZONES` saying why the island there is harmless; one helper for a game start name in
+`title_game_start.c` and one for replacing a battle party in `gauntlet_battle.c`;
+`GAUNTLET_NO_DEBUG_MODE_SOURCES`; the normal setup's original order restored; the checklist's item 15 adding no
+money taken after a loss, which the code confirms (ticket 03's Comments).

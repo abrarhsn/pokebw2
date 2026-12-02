@@ -126,6 +126,13 @@ static BOOL GauntletBattle_IsRecruitmentScene(u32 trainerId) {
     return trainerId == TRAINER_GAUNTLET_RECRUITMENT_SCENE_STRANGER;
 }
 
+// Makes the party just the Pokémon, and frees the Pokémon, which the party holds a copy of
+static void GauntletBattle_ReplaceParty(PokemonParty *party, PartyPkm *pkm) {
+    PokemonParty_Init(party);
+    PokemonParty_AddPkm(party, pkm);
+    GFL_HeapFree(pkm);
+}
+
 // The Recruitment scene's party for the player: the player's own Musharna, by their ID and name, so that it obeys
 // them, with the spec's four moves
 static void GauntletBattle_SetMusharnaParty(BattleSetup *setup, GameData *gameData, HeapID heapId) {
@@ -137,19 +144,19 @@ static void GauntletBattle_SetMusharnaParty(BattleSetup *setup, GameData *gameDa
     PokemonParty_SetMove(pkm, MOVE_REST, 1);
     PokemonParty_SetMove(pkm, MOVE_CALM_MIND, 2);
     PokemonParty_SetMove(pkm, MOVE_SHADOW_BALL, 3);
-    PokemonParty_Init(setup->party[0]);
-    PokemonParty_AddPkm(setup->party[0], pkm);
-    GFL_HeapFree(pkm);
+    GauntletBattle_ReplaceParty(setup->party[0], pkm);
 }
 
-// The Sparring trainer's party: the one Pokémon of the set that the Sparring Pokémon's script chose
+// The Sparring trainer's party: the one Pokémon of the set that the Sparring Pokémon's script chose. The set comes
+// from the save, so one out of range, from a stale or edited save, falls back to the first rather than reading past
+// the table
 static void GauntletBattle_SetSparringParty(BattleSetup *setup, GameData *gameData, HeapID heapId) {
     u16 set = *EventWork_GetWorkPtr(GameData_GetEventWork(gameData), EVENT_WORK_GAUNTLET_SPARRING_SET);
-    PartyPkm *pkm = GauntletBattle_NewDebugSetPkm(set, 0, heapId);
 
-    PokemonParty_Init(setup->party[1]);
-    PokemonParty_AddPkm(setup->party[1], pkm);
-    GFL_HeapFree(pkm);
+    if (set >= DEBUG_SET_COUNT) {
+        set = 0;
+    }
+    GauntletBattle_ReplaceParty(setup->party[1], GauntletBattle_NewDebugSetPkm(set, 0, heapId));
 }
 
 void GauntletBattle_SetParties(BattleSetup *setup, GameData *gameData, u32 trainerId, HeapID heapId) {

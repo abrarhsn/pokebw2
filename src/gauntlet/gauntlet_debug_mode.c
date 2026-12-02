@@ -14,6 +14,7 @@
 #include "constants/flags.h"
 #include "constants/gauntlet_debug_mode.h"
 #include "constants/moves.h"
+#include "constants/script_ids.h"
 #include "constants/zones.h"
 #include "field/field_grid.h"
 #include "gauntlet/gauntlet_battle.h"
@@ -28,11 +29,6 @@
 #include "system/save_data/save_data_save_control.h"
 #include "system/zone/zone_data.h"
 
-// The new game's setup scripts, entries of res/field/scripts/global_new_game.s, whose script IDs start at 9600
-// (field/script/script_system.c): NewGame_Global_Start, its first, and NewGame_Global_DebugModeStart, its fourth
-#define NEW_GAME_SETUP_SCRIPT 9600
-#define DEBUG_MODE_SETUP_SCRIPT 9603
-
 // The slot of Fire Punch in Flygon's set, which the debug party's Flygon knows Fly in place of, so that the designer
 // can fly from the island, until Fly becomes a key item. The Sparring Flygon keeps Fire Punch
 #define DEBUG_PARTY_FLY_SLOT 3
@@ -41,15 +37,16 @@ void GauntletDebugMode_Start(SaveControl *save) {
     EventWork_FlagSet(getConstDataBlock(save), EVENT_FLAG_GAUNTLET_DEBUG_MODE);
 }
 
-BOOL GauntletDebugMode_IsOn(void) {
+// Whether the game is a Debug mode game
+static BOOL GauntletDebugMode_IsOn(void) {
     return EventWork_FlagGet(getConstDataBlock(SaveControl_GetInstance()), EVENT_FLAG_GAUNTLET_DEBUG_MODE);
 }
 
 u16 GauntletDebugMode_NewGameSetupScript(void) {
     if (GauntletDebugMode_IsOn()) {
-        return DEBUG_MODE_SETUP_SCRIPT;
+        return SCRIPT_ID(NewGame_Global_DebugModeStart);
     }
-    return NEW_GAME_SETUP_SCRIPT;
+    return SCRIPT_ID(NewGame_Global_Start);
 }
 
 void GauntletDebugMode_LoadNewGameSpawn(ZoneSpawnInfo *spawn) {

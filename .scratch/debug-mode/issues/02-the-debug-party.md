@@ -62,3 +62,8 @@ For the user to check in `./melon-run.sh` (New Game, Yes):
 4. Nidoking shows Sheer Force and Sableye Prankster.
 5. Flygon can fly from the island to a city.
 6. NO still gives the three starters.
+
+Review, 2026-12-02: the normal setup's order is restored. Ticket 02 had moved Gauntlet's starting state (every Fly
+destination, the Running Shoes, the menu's Pokémon entry) into the shared start, before the starters; now
+`NewGame_Global_CommonStart` holds only vanilla's hidden actors and survey answers and the money, and both setups
+call `NewGame_Global_GauntletStartingState` after it, the normal one after the placeholder party as before.

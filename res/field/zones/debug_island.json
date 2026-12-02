@@ -24,7 +24,7 @@
     "entralink_warp": false,
     "cam_bound": 65535,
     "name_icon": 15,
-    "easy_level": 5,
+    "easy_level": 0,
     "fly": {
         "x": 16,
         "y": 0,

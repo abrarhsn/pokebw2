@@ -172,6 +172,8 @@ static const u16 BC_WF_LOBBY_ZONES[4] = {
 };
 
 // The two tables that no code of the ROM reads are globals, read by the functions the original link dropped
+// Gauntlet: ZONE_DEBUG_ISLAND is the placeholder zone that was ZONE_BLACK_CITY_4, repurposed for Debug mode. Only
+// IsZoneBlackCityOrWhiteForest reads this table, and nothing calls it, so the island is never taken for Black City
 // clang-format off
 const u16 BC_WF_ZONES[9] = {
     ZONE_BLACK_CITY,   ZONE_BLACK_CITY_POKEMON_CENTER, ZONE_BLACK_CITY_2,

@@ -124,6 +124,8 @@ static BOOL Continue_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static void NewGame_SetUpPlayer(PlayerInfo *info, StringBuf *name, u32 gender);
 static void NewGame_EraseOutsideKeys(SaveControl *save);
 static void NewGame_ImportOutsideData(SaveControl *save);
+// Gauntlet: a name from the game start's text bank
+static StringBuf *NewGame_LoadName(u32 messageId);
 static BOOL DebugGameStart_Init(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL DebugGameStart_Exit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL DebugGameStart_Main(GameProc *proc, u32 *state, void *param, void *work);
@@ -317,11 +319,9 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *data) {
         // Gauntlet: the intro ends after the player's name, and the rival keeps the default name, Hugh, without a
         // name entry of his own, in a Debug mode game too
         if (work->introParam.result == INTRO_RESULT_DONE || work->introParam.result == INTRO_RESULT_DEBUG_MODE) {
-            messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START, HEAPID_USER);
-            name = GFL_MessageDataLoadStringBufferNew(messageData, GameStart_Text_Hugh);
+            name = NewGame_LoadName(GameStart_Text_Hugh);
             GFL_StringBufStoreString(name, work->rivalName, NELEMS(work->rivalName));
             GFL_StringBufFree(name);
-            GFL_MessageDataFree(messageData);
             *state = NEW_GAME_END;
         } else if (work->introParam.result == INTRO_RESULT_ENTER_RIVAL_NAME) {
             *state = NEW_GAME_RIVAL_NAME_ENTRY;
@@ -369,11 +369,9 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *data) {
         return TRUE;
     case NEW_GAME_DEBUG_MODE:
         // Gauntlet: the player is named Debug, with the gender that the intro set, a girl's
-        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START, HEAPID_USER);
-        name = GFL_MessageDataLoadStringBufferNew(messageData, GameStart_Text_Debug);
+        name = NewGame_LoadName(GameStart_Text_Debug);
         NewGame_SetUpPlayer(work->newPlayerInfo, name, getTrainerGender(work->newPlayerInfo));
         GFL_StringBufFree(name);
-        GFL_MessageDataFree(messageData);
         *state = NEW_GAME_AFTER_PLAYER_NAMED;
         break;
     }
@@ -503,6 +501,16 @@ static void NewGame_ImportOutsideData(SaveControl *save) {
         SaveOutside_Free(data);
         GFL_OvlUnload(OVERLAY_ID(331));
     }
+}
+
+// Gauntlet: allocates the message of the game start's text bank, a name, which the caller frees
+static StringBuf *NewGame_LoadName(u32 messageId) {
+    MessageData *messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START, HEAPID_USER);
+    StringBuf *name = GFL_MessageDataLoadStringBufferNew(messageData, messageId);
+
+    GFL_MessageDataFree(messageData);
+    return name;
 }
 
 static BOOL DebugGameStart_Init(GameProc *proc, u32 *state, void *param, void *data) {

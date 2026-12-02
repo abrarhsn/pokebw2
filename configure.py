@@ -666,7 +666,7 @@ def get_dsd(tools_dir: Path, from_source: bool) -> Path:
 
 # The build option for players removes Debug mode's question, which only the intro's scripts know, so that only they
 # compile again when the option changes; with it, nothing leads to Debug mode (src/demo/intro/intro_script.c)
-NO_DEBUG_MODE_SOURCES = {"src/demo/intro/intro_script.c"}
+GAUNTLET_NO_DEBUG_MODE_SOURCES = {"src/demo/intro/intro_script.c"}
 
 
 def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int, skip_recruitment_scene: bool,
@@ -744,7 +744,7 @@ def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int, sk
             stripped = source.as_posix() in DEADSTRIP
             compiler_obj = build_dir / "unstripped" / source.with_suffix(".o") if stripped else obj
             source_defines = defines
-            if no_debug_mode and source.as_posix() in NO_DEBUG_MODE_SOURCES:
+            if no_debug_mode and source.as_posix() in GAUNTLET_NO_DEBUG_MODE_SOURCES:
                 source_defines += " -d GAUNTLET_NO_DEBUG_MODE"
             variables = {"defines": source_defines, "dep": compiler_obj.with_suffix(".d")}
             variables["flags"] = " ".join(settings.flags)

@@ -510,12 +510,12 @@ The first field asks Gauntlet's C (`src/gauntlet/gauntlet_debug_mode.c`, in over
 from boot) twice: where a new game starts, through a `// Gauntlet:` hook in `EventFieldFirst_Create`
 (`field/event/event_map_change.c`), the island's start in `constants/gauntlet_debug_mode.h` for a Debug mode game and
 the bedroom otherwise; and which setup script to run, through one in `FieldScript_CallPlayerInitSetup`
-(`field/script/script_system.c`): `NewGame_Global_Start` (9600) otherwise and `NewGame_Global_DebugModeStart` (9603),
-the fourth entry of `global_new_game.s`, for a Debug mode game. Both run `NewGame_Global_CommonStart`, vanilla's hidden
-actors and survey answers, the starting money and Gauntlet's starting state, the Running Shoes, the menu's Pokémon
-entry and every Fly destination. The normal setup then gives the placeholder party
-(`NewGame_Global_GauntletPlaceholderParty`, the three starters and the field moves they know); the Debug mode setup gives
-no Pokémon and leaves both scenes as their ends leave them (`RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY`
+(`field/script/script_system.c`): `NewGame_Global_Start` otherwise and `NewGame_Global_DebugModeStart`, the fourth
+entry of `global_new_game.s`, for a Debug mode game, by their `SCRIPT_ID` from `constants/script_ids.h`. Both run
+`NewGame_Global_CommonStart`, vanilla's hidden actors and survey answers and the starting money, and then Gauntlet's
+starting state, every Fly destination, the Running Shoes and the menu's Pokémon entry. The normal setup gives the
+placeholder party between the two (`NewGame_Global_GauntletPlaceholderParty`, the three starters and the field moves
+they know), in the order it always had; the Debug mode setup gives no Pokémon and leaves both scenes as their ends leave them (`RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY`
 and `BriefingSceneEndState`, as the designer's switch does), so neither scene starts nor lights the field as night
 anywhere it flies. The normal setup is otherwise unchanged, and the designer's switch is independent of Debug mode.
 
@@ -556,7 +556,7 @@ along every way, the battle both won and lost, and, compiling the battle C with 
 for each set.
 
 A build for players does not ask the question: `configure.py --no-debug-mode`, off by default, compiles the intro's
-scripts with `GAUNTLET_NO_DEBUG_MODE` (`NO_DEBUG_MODE_SOURCES` in `configure.py`, so that only they compile again when
+scripts with `GAUNTLET_NO_DEBUG_MODE` (`GAUNTLET_NO_DEBUG_MODE_SOURCES` in `configure.py`, so that only they compile again when
 the option changes), whose `sScriptStart` then fades in straight to the gender selector as it did before Debug mode.
 No script of the intro leads to `INTRO_SCRIPT_DEBUG_MODE`, so the intro never sets `INTRO_RESULT_DEBUG_MODE`, the new
 game's proc never sets the Debug mode flag, and the first field never reaches the island or the Debug mode setup. The

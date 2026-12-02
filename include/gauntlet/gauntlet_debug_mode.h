@@ -11,8 +11,6 @@
 // Marks the save that a new game is filling as a Debug mode game, once and for good
 void GauntletDebugMode_Start(SaveControl *save);
 
-// Whether the game is a Debug mode game
-BOOL GauntletDebugMode_IsOn(void);
 // The script that sets up a new game on its first field: a Debug mode game's own, or the new game's
 u16 GauntletDebugMode_NewGameSetupScript(void);
 // Where a new game starts: on the Debug island for a Debug mode game, in the player's bedroom otherwise

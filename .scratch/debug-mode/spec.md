@@ -323,7 +323,7 @@ Three seams, all of which exist, agreed with the user:
   13. After a win the party is fully healed, HP, status and PP, and the Sparring Pokémon is still there and can be
       fought again at once.
   14. After a loss the player is on the same tile, healed, with no whiteout message and no Pokémon Center.
-  15. No EXP, no level up and no money after a win.
+  15. No EXP, no level up and no money after a win, and no money taken after a loss.
   16. Fly from the island reaches a city; entering the player's house in Aspertia starts nothing, and no zone is lit
       as night by day.
   17. Saving on the island, resetting and continuing returns to the same tile with the same party.

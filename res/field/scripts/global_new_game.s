@@ -11,25 +11,27 @@
 NewGame_Global_Start:
     VMCall NewGame_Global_CommonStart
     VMCall NewGame_Global_GauntletPlaceholderParty
+    VMCall NewGame_Global_GauntletStartingState
     VMCall NewGame_Global_GauntletRecruitmentScene
     VMHalt
 
-// What every new game starts with, a Debug mode game's too: vanilla's hidden actors and survey answers, the starting
-// money and Gauntlet's starting state
+// What every new game starts with, a Debug mode game's too, before its party: vanilla's hidden actors and survey
+// answers and the starting money. Gauntlet's starting state follows the party in both setups
 NewGame_Global_CommonStart:
     VMCall L_0024
     VMCall L_0324
     FieldSetTeleportZone 18
     MoneyAdd 3000
-    VMCall NewGame_Global_GauntletStartingState
     VMReturn
 
 // A Debug mode game's setup, which Gauntlet's C runs in place of NewGame_Global_Start (gauntlet/gauntlet_debug_mode.c),
-// with the player on the Debug island: what every new game starts with, and both scenes left as their ends leave them,
-// as the designer's switch leaves them, so that nothing of either scene starts or lights the field as night. Gauntlet's
-// C has already set the Debug mode flag, and gives the debug party in place of the placeholder party after this script
+// with the player on the Debug island: what every new game starts with, Gauntlet's starting state, and both scenes
+// left as their ends leave them, as the designer's switch leaves them, so that nothing of either scene starts or lights
+// the field as night. Gauntlet's C has already set the Debug mode flag, and gives the debug party in place of the
+// placeholder party after this script
 NewGame_Global_DebugModeStart:
     VMCall NewGame_Global_CommonStart
+    VMCall NewGame_Global_GauntletStartingState
     RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY
     BriefingSceneEndState
     VMHalt

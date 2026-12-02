@@ -100,3 +100,6 @@ For the user to check in `./melon-run.sh` (New Game):
 Resolved on 2026-12-02: the user ran the ROM in the emulator and said "it works", then asked for the island to be a
 quarter of its size. It was shrunk to the middle 16 by 16 tiles of its map (commit 4445714b1f), and the user confirmed
 the smaller island in a second run: "looks good".
+
+Review, 2026-12-02: the island's header has `"cycling": true`, which the spec did not ask for. It is left on, being harmless
+and useful for crossing the island; the island's `easy_level` was set to 0 by ticket 03's review fix.
