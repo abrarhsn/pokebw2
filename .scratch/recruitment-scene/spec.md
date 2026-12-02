@@ -287,8 +287,9 @@ The dialogue, as agreed, for the user to edit. `{player}` is the entered name:
 9. Dad: Nothing. Not yet. Our kid shouldn't have to carry this.
 10. Mom, seeing the player: {player}...?
 11. Mom: Wait. How much did you hear?
-12. Player, at the foot of the lower stair: ...I wish there was something I could do.
-13. Player: I can't think straight. Maybe the outlook will help.
+12. Player, early on the walk, at a short stop: ...I wish there was something I could do.
+13. Player, halfway along the walk, at a short stop: I can't think straight.
+13b. Player, near the outlook's stairs, at a short stop: Maybe the outlook will help.
 14. First man, from behind the player at the rail: Quite a view. Hard to enjoy with so much on your mind, I'd imagine.
 15. Player, having turned and walked back to the men: Wait... Who are you?
 16. First man: {player}, isn't it? Don't be alarmed. We've been hoping to meet you.
@@ -313,7 +314,9 @@ The dialogue, as agreed, for the user to edit. `{player}` is the entered name:
 35. The Musharna, at each of its two cries: Musharna: Munnaa...
 
 Lines 12, 13, 15, 17, 18, 20, 22, 25, 26, 28, 34 and 35 were added on 2026-12-01, after the user's first emulator
-run; the rest kept their words and were renumbered.
+run; the rest kept their words and were renumbered. Line 13b is line 13's second sentence, said at a stop of its own
+since 2026-12-02. Lines 30 and 31, gone after the second emulator run, are back since 2026-12-02, after line
+29's yes or no.
 
 ### Amended after the user's second emulator run (2026-12-01)
 
@@ -341,6 +344,24 @@ Agreed in a grilling session; ticket 10 builds it. Where this section and the te
   steps outside, and keeps playing through line 14; the tense track starts the moment the men are on screen.
 - **The house.** The Musharna's cry in the house is a speech balloon on the Musharna, not the cry box. The two lines
   through the wall make the same sound on advancing as every other box.
+
+### Amended after the user's third emulator run (2026-12-02)
+
+Where this section and the text above disagree, this section wins.
+
+- **The escort is single file.** All the way to the gate: one Krookodile in front of the player, one behind the player,
+  the Musharna, then one Krookodile behind the Musharna, the men leading. It replaces the wide and narrow formation.
+- **The player's thoughts spread over the walk.** Lines 12, 13 and 13b are said at three short stops spaced evenly
+  along the walk from the front door to the outlook: early, halfway, and near the stairs. Line 13b is the old line 13's
+  second sentence; no words are new.
+- **Yes or no again.** After line 29, a yes or no in place of the two ways of saying no. Both answers end with the
+  Krookodile escorting the player and the Musharna to the gate in the same file and the same fade, black at the gate's
+  door.
+  - **Yes:** lines 30 and 31, the one ball sound, the three Krookodile walk up, then the escort. No battle, no line 34,
+    no Musharna cry; the player and the Musharna walk on their own feet. The outcome is "went willingly".
+  - **No:** lines 32 and 33, the ball sound, the Krookodile, the battle, line 34, the Musharna's cry, then the escort
+    with the player and the Musharna moved without stepping. The outcome is "taken by force".
+  - The designer's switch records "went willingly" again.
 
 The designer's switch:
 

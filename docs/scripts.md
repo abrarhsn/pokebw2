@@ -409,13 +409,13 @@ in and gives the player control, with nothing said. The bedroom's tile and facin
 over and never starts it again. The city's part creates its actors itself (`ActorNew`, with ids from 224 up as
 vanilla's scripts give the actors they create: the Musharna 224, the man who talks 225, the one who watches the
 Musharna 226, and the men's Krookodile 227, 228 and 229), so the city's events hold none of them and the map change at
-its end leaves none behind. Its one question, the men's, is a list menu of two ways of saying no, and every way
-through records taken by force; went willingly stays defined, unused. The Krookodile then win a rigged battle,
+its end leaves none behind. Its one question, the men's, is a yes or no: yes records went willingly, no taken by
+force, and the designer's switch records went willingly. On no the Krookodile first win a rigged battle,
 `CallTrainerBattle` against the trainer `TRAINER_GAUNTLET_RECRUITMENT_SCENE_STRANGER` with the flag 1, which loses
 without whiting out or losing money and goes on with the script; Gauntlet's C (`gauntlet/gauntlet_battle.c`, asked by
 hooks in `EventTrainerBattleCall_Create` and the battle's return) gives that battle a party of the Musharna alone and
 keeps it from being copied back. `tools/gauntlet/test_recruitment_scene.py` plays a new game on the built data, every
-way through, and checks that it ends so and that both items occur.
+way through, and checks that it ends so and that both answers occur.
 
 What the scene leaves behind is said in one place, the macro `RecruitmentSceneEndState` of
 `asm/gauntlet_recruitment_scene.inc`: the outcome, then the hide flag of every actor of the scene. The city's part ends
