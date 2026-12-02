@@ -33,24 +33,24 @@ ground are read from code and not yet seen: the textures, the camera and the edg
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] New Game fades in and asks "Enter debug mode?" with Yes and No, the cursor on Yes, readable, with nobody on
+- [x] New Game fades in and asks "Enter debug mode?" with Yes and No, the cursor on Yes, readable, with nobody on
       screen.
-- [ ] No, and B, lead to the gender selector, the name entry and the Recruitment scene exactly as before.
-- [ ] Yes leads, with no gender selector and no name entry, to a fade out and a fade in on the Debug island with
+- [x] No, and B, lead to the gender selector, the name entry and the Recruitment scene exactly as before.
+- [x] Yes leads, with no gender selector and no name entry, to a fade out and a fade in on the Debug island with
       control.
-- [ ] The debug player is a girl, named "Debug" on the trainer card, and the rival's name in the save is "Hugh".
-- [ ] The island's ground draws with its texture and the void around it is clean.
-- [ ] The camera follows the player to every edge, and the player cannot step off any of the four.
-- [ ] The time of day is the console's and the island's music plays; no zone is lit as the scenes' night.
+- [x] The debug player is a girl, named "Debug" on the trainer card, and the rival's name in the save is "Hugh".
+- [x] The island's ground draws with its texture and the void around it is clean.
+- [x] The camera follows the player to every edge, and the player cannot step off any of the four.
+- [x] The time of day is the console's and the island's music plays; no zone is lit as the scenes' night.
 - [x] The Debug mode flag is set in a Debug mode game and clear in a normal one.
-- [ ] Flying from the island reaches a city, and entering the player's house in Aspertia starts nothing.
-- [ ] Saving on the island, resetting and continuing returns to the same tile.
+- [x] Flying from the island reaches a city, and entering the player's house in Aspertia starts nothing.
+- [x] Saving on the island, resetting and continuing returns to the same tile.
 - [x] The game has 615 zones, the stage check and the reachability check pass, and the three tests that play a new
       game pass unedited.
 - [x] The build has no compiler warnings.
-- [ ] The user has seen the island in the emulator and confirmed the ground, the camera and the edge.
+- [x] The user has seen the island in the emulator and confirmed the ground, the camera and the edge.
 
 ## Comments
 
@@ -96,3 +96,7 @@ For the user to check in `./melon-run.sh` (New Game):
 7. Fly from the island reaches a city; entering the player's house in Aspertia starts nothing, and nothing is lit as
    night by day.
 8. Saving on the island, resetting and continuing returns to the same tile (and the Continue screen names the place).
+
+Resolved on 2026-12-02: the user ran the ROM in the emulator and said "it works", then asked for the island to be a
+quarter of its size. It was shrunk to the middle 16 by 16 tiles of its map (commit 4445714b1f), and the user confirmed
+the smaller island in a second run: "looks good".
