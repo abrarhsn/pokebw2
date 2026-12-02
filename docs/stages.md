@@ -37,7 +37,9 @@ renamed with `rename_constant.py` so that its Gauntlet script file, map script f
 after the island (`gauntlet_debug_island.s`, `init_gauntlet_debug_island.s`,
 `res/text/script/gauntlet_debug_island.txt`, `res/field/events/debug_island.json`), so the game keeps its 615 zones. Its
 header (`res/field/zones/debug_island.json`) names one of the ROM's unused flat grounds, `MAP_MATRIX_M_BBUILL03`: one
-map of 32 by 32 tiles, every tile walkable, with no props, drawn with `AREA_0`, an outdoor area that no zone used, whose
+map of 32 by 32 tiles with no props, whose plane is only its middle 16 by 16 tiles, at the user's request on 2026-12-02
+(the model's positions and UVs halved, and every tile outside 8 to 23 on either axis given the collision flag), drawn with
+`AREA_0`, an outdoor area that no zone used, whose
 texture set is the plane's own, lit by the time of day. It has no camera bounds (65535), lets the player fly from it,
 plays Route 1's music and names the place "Debug Island", a place of Gauntlet's added at the end of
 `generated/places.txt` with its name in `res/field/places/debug_island.json`, which needed no code. Pointing it at the

@@ -35,8 +35,9 @@ CONSTANTS = ROOT / "include/constants"
 
 # The game's zones, which the engine counts, 615 being its "no zone"
 ZONE_COUNT = 615
-# The island's ground: one map of 32 by 32 tiles
-ISLAND_TILES = 32
+# The island's ground: one map of 32 by 32 tiles, of which the middle 16 by 16 are the island and the rest blocks
+MAP_TILES = 32
+ISLAND_TILES = range(8, 24)
 # The camera boundary of a zone with none (zone.schema.json)
 NO_CAMERA_BOUND = 65535
 # The tile class and flag that make a tile block the player (field/map/map_attribute.h)
@@ -69,7 +70,7 @@ class TheIsland(unittest.TestCase):
         self.assertEqual(len(zones), ZONE_COUNT)
         self.assertIn(ISLAND, [line.split()[0] for line in zones])
 
-    def test_the_ground_is_one_flat_walkable_plane_of_32_by_32_tiles(self):
+    def test_the_ground_is_one_flat_plane_walkable_on_its_middle_16_by_16_tiles(self):
         matrix = read_json(ROOT / "res/field/matrices" / (self.header["matrix"].removeprefix("MAP_MATRIX_").lower()
                                                            + ".json"))
         self.assertEqual(len(matrix["maps"]), 1)
@@ -78,12 +79,14 @@ class TheIsland(unittest.TestCase):
         with (model / "terrain_0.csv").open() as file:
             tiles = list(csv.DictReader(file))
         self.assertEqual({(int(t["x"]), int(t["z"])) for t in tiles},
-                         {(x, z) for x in range(ISLAND_TILES) for z in range(ISLAND_TILES)})
+                         {(x, z) for x in range(MAP_TILES) for z in range(MAP_TILES)})
         self.assertEqual(len({(t["shape"], t["slope"], t["offset"]) for t in tiles}), 1, "the ground is flat")
         for tile in tiles:
             tile_type = int(tile["tile_type"])
             self.assertNotEqual(tile_type & 0xFFFF, TILE_CLASS_NONE)
-            self.assertFalse((tile_type >> 16) & TILE_FLAG_COLLISION, "every tile is walkable")
+            on_island = int(tile["x"]) in ISLAND_TILES and int(tile["z"]) in ISLAND_TILES
+            self.assertEqual(not (tile_type >> 16) & TILE_FLAG_COLLISION, on_island,
+                             "the middle 16 by 16 tiles are walkable and the rest blocks")
         # The plane's own texture set is the one the area draws with
         area = read_json(ROOT / "res/field/areas" / (self.header["area"].removeprefix("AREA_").lower() + ".json"))
         self.assertTrue(area["exterior"], "an outdoor area, lit by the time of day")
@@ -111,8 +114,8 @@ class TheIsland(unittest.TestCase):
 
     def test_the_start_is_on_the_island(self):
         start = defines("gauntlet_debug_mode.h")
-        self.assertIn(int(start["DEBUG_ISLAND_START_X"]), range(ISLAND_TILES))
-        self.assertIn(int(start["DEBUG_ISLAND_START_Z"]), range(ISLAND_TILES))
+        self.assertIn(int(start["DEBUG_ISLAND_START_X"]), ISLAND_TILES)
+        self.assertIn(int(start["DEBUG_ISLAND_START_Z"]), ISLAND_TILES)
 
     def test_the_island_is_out_of_reach_in_a_group_of_its_own(self):
         groups = [group for group in read_json(OUT_OF_REACH)["groups"] if ISLAND in group["zones"]]
