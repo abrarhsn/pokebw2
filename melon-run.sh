@@ -11,6 +11,7 @@
 # --skip-recruitment-scene, the designer's switch, builds a ROM whose new game starts past the Recruitment scene, in
 # the bedroom with control and in the state the scene leaves, to try a change without sitting through the scene.
 # Without it, a new game plays the scene: each run configures again with the flags it is given and no others.
+# --no-debug-mode builds a ROM for players, whose intro asks no "Enter debug mode?"; the two are independent.
 #
 # melonDS loads the .sav next to the ROM with the same base name. By default the ROM's own .sav is moved aside, to a
 # dated .sav.bak, and nothing takes its place, so the game opens at the title with New Game and no Continue.
@@ -32,7 +33,7 @@ else
         case "$1" in
             --keep-save) save="-" ;;
             --save) [ $# -ge 2 ] || { echo "--save needs a file" >&2; exit 1; }; save="$2"; shift ;;
-            -h|--help) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+            -h|--help) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
             *) flags+=("$1") ;;
         esac
         shift

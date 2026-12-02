@@ -555,6 +555,19 @@ the user accepted for the trainer AI, the lack of catching and running, and the 
 along every way, the battle both won and lost, and, compiling the battle C with clang, checks the opponent it builds
 for each set.
 
+A build for players does not ask the question: `configure.py --no-debug-mode`, off by default, compiles the intro's
+scripts with `GAUNTLET_NO_DEBUG_MODE` (`NO_DEBUG_MODE_SOURCES` in `configure.py`, so that only they compile again when
+the option changes), whose `sScriptStart` then fades in straight to the gender selector as it did before Debug mode.
+No script of the intro leads to `INTRO_SCRIPT_DEBUG_MODE`, so the intro never sets `INTRO_RESULT_DEBUG_MODE`, the new
+game's proc never sets the Debug mode flag, and the first field never reaches the island or the Debug mode setup. The
+island's zone, its files, the Debug mode setup and the Sparring slot stay in the ROM, out of reach. A save of a Debug
+mode game continued on such a ROM would still be on the island with its party, which nothing guards against. The option
+is kept when the build configures itself again, `melon-run.sh` passes it on as it does every flag of `configure.py`,
+and it is independent of the designer's switch: a ROM may be built with either, both or neither.
+`tools/gauntlet/test_no_debug_mode.py` compiles the intro's scripts with clang with and without the define, walks them
+from the opening along every jump and both answers, and checks that the built ROM's intro asks the question only
+without the option. Every test of `tools/gauntlet` passes on a build of either kind; none skips for this option.
+
 `tools/gauntlet/test_debug_mode.py` traces the Debug mode setup in the built script and, compiling the C with clang,
 checks which setup and spawn it chooses by the flag, that starting Debug mode sets that flag alone, that each of the
 table's sets is the spec's, and that a Debug mode game gets the six with Fly for Flygon's Fire Punch and a normal game

@@ -664,12 +664,17 @@ def get_dsd(tools_dir: Path, from_source: bool) -> Path:
     return dsd
 
 
-def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int,
-                skip_recruitment_scene: bool) -> tuple[list[Path], list[str]]:
+# The build option for players removes Debug mode's question, which only the intro's scripts know, so that only they
+# compile again when the option changes; with it, nothing leads to Debug mode (src/demo/intro/intro_script.c)
+NO_DEBUG_MODE_SOURCES = {"src/demo/intro/intro_script.c"}
+
+
+def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int, skip_recruitment_scene: bool,
+                no_debug_mode: bool) -> tuple[list[Path], list[str]]:
     """Adds the build steps of one version. Returns its check targets and dsd config files. Gauntlet's ROM does not
     match the original, so its only targets are the ROM, its archives and the compiled objects, with no SHA1 or module
-    check. The bugs fixed, the code shifted and the Recruitment scene skipped change only the defines and the linker
-    script."""
+    check. The bugs fixed, the code shifted, the Recruitment scene skipped and Debug mode removed change only the
+    defines and the linker script."""
     # The branches for a matching build are kept, unreachable, so that merges from main change as little as possible
     matching = False
     baserom = Path("orig") / f"baserom_{version}.nds"
@@ -738,7 +743,10 @@ def add_version(n: Writer, version: str, dsd: Path, bugfix: bool, shift: int,
             rule = f"mwcc_{LIBRARY_COMPILERS.index(settings.compiler)}" if settings.is_library else "mwcc"
             stripped = source.as_posix() in DEADSTRIP
             compiler_obj = build_dir / "unstripped" / source.with_suffix(".o") if stripped else obj
-            variables = {"defines": defines, "dep": compiler_obj.with_suffix(".d")}
+            source_defines = defines
+            if no_debug_mode and source.as_posix() in NO_DEBUG_MODE_SOURCES:
+                source_defines += " -d GAUNTLET_NO_DEBUG_MODE"
+            variables = {"defines": source_defines, "dep": compiler_obj.with_suffix(".d")}
             variables["flags"] = " ".join(settings.flags)
             n.build([compiler_obj], rule, [source], variables=variables, order_only=["constants_headers"])
             if stripped:
@@ -955,6 +963,9 @@ def main():
     parser.add_argument("--skip-recruitment-scene", action="store_true",
                         help="start a new game past the Recruitment scene, in the state it leaves, for trying changes "
                              "in the emulator; off, a new game plays the scene")
+    parser.add_argument("--no-debug-mode", action="store_true",
+                        help="build for players: the intro asks no question whether to enter Debug mode, and nothing "
+                             "leads to the Debug island; off, the intro asks it")
     args = parser.parse_args()
 
     versions = args.versions or GAUNTLET_VERSIONS
@@ -1067,6 +1078,7 @@ def main():
     # A regeneration keeps the options that chose the tools, so that a build with another dsd keeps it
     configure_args = [*args.versions, *(["--bugfix"] if args.bugfix else []),
                       *(["--skip-recruitment-scene"] if args.skip_recruitment_scene else []),
+                      *(["--no-debug-mode"] if args.no_debug_mode else []),
                       *([f"--shift {args.shift:#x}"] if args.shift else []),
                       *([f"--dsd {shlex.quote(str(args.dsd.resolve()))}"] if args.dsd else []),
                       *(["--dsd-from-source"] if args.dsd_from_source else []),
@@ -1168,7 +1180,7 @@ def main():
     checks, configs = [], []
     for version in versions:
         version_checks, version_configs = add_version(n, version, dsd, args.bugfix, args.shift,
-                                                      args.skip_recruitment_scene)
+                                                      args.skip_recruitment_scene, args.no_debug_mode)
         checks += version_checks
         configs += version_configs
 
@@ -1200,7 +1212,8 @@ def main():
     fixes = ", with the bugs fixed" if args.bugfix else ""
     shifted = f", with the code shifted by {args.shift:#x} bytes" if args.shift else ""
     skipped = ", with a new game starting past the Recruitment scene" if args.skip_recruitment_scene else ""
-    print(f"Wrote build.ninja for {', '.join(versions)}{fixes}{shifted}{skipped}, now run ninja")
+    no_debug = ", with no Debug mode" if args.no_debug_mode else ""
+    print(f"Wrote build.ninja for {', '.join(versions)}{fixes}{shifted}{skipped}{no_debug}, now run ninja")
 
 
 if __name__ == "__main__":

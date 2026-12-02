@@ -53,7 +53,10 @@ sprite and running its own entry of `gauntlet_debug_island.s`, a trainer battle 
 and belongs to no stage. Only Gauntlet's C reaches it, which the reachability check cannot see, so it is on the
 out-of-reach list in a group of its own; flying is its one way out, and nothing leads back to it.
 `tools/gauntlet/test_debug_mode.py` checks its header, its ground, its events and its place on the list, and
-`tools/gauntlet/test_sparring_pokemon.py` its Sparring Pokémon.
+`tools/gauntlet/test_sparring_pokemon.py` its Sparring Pokémon. A ROM built for players, with `configure.py
+--no-debug-mode`, asks no question and goes from the intro's fade-in to the gender selector, so nothing leads to the
+island; its zone and files stay in the ROM, out of reach, and both checks below see them as on any build
+([Scripts](scripts.md)).
 
 ## How travel is kept
 
