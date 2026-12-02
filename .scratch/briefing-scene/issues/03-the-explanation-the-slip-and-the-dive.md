@@ -108,3 +108,14 @@ from white with the music gone, since the map change used to follow the field's 
 (7, 7) reads as the bedside and (8, 5) as by the tank; balloons in the crowded corner by the console at lines 60 to 64;
 the long balloons' line widths with a 7-letter name (lines 54, 55, 23); whether the cut at 41 is dead or clicks;
 whether N's theme suits the explanation and whether the Dreamyard should start at 53 or with the dive.
+
+2026-12-02, review fixes (f24b760be7): Alder's walk back to the window now starts as line 18 shows and is waited on
+after it, rather than finishing before he speaks; the test walk tracks which actors are still moving at each line,
+checks that Alder is at line 18, and stops on any actor moved again before `ActorCommandWait`. For the emulator:
+whether line 18's balloon follows Alder as he walks or its tail is left behind. The texts `DidntKnowWhat` and
+`LookedIntoBurgh` are now `KnewWhatTheydBeAsked` and `LookedIntoQuestion`. `EvCameraShake`'s arguments are named
+(`BRIEFING_SCENE_SHAKE_PERIOD`, `_DECAY_X`, `_DECAY_START`, `_DECAY_INTERVAL`). Reading the engine showed that the
+decay raises the sideways amplitude from 0 to 1, so the shake is mostly vertical, not vertical only. `FadeEx`'s screens
+are now `BRIEFING_SCENE_FADE_MAIN_BLACK`, `_SUB_BLACK` and `_BOTH_WHITE`, which replaces
+`BRIEFING_SCENE_DIVE_FADE_SCREENS`. The comments no longer count the outcome's reads, docs/scripts.md names all three and says the Recruitment scene is
+two map changes, and the lines this scene pushed past the wrap are rewrapped.
