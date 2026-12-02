@@ -38,4 +38,6 @@ GameStart_Text_Empty_15 =                                                       
 GameStart_Text_Empty_16 =           \x{ffff}
 GameStart_Text_Empty_17 =          \x{ffff}
 GameStart_Text_Empty_18 =        \x{ffff}
+GameStart_Text_EnterDebugMode = Enter debug mode?
+GameStart_Text_Debug = Debug
 \pad{28}

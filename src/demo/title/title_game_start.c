@@ -7,6 +7,7 @@
 #include "demo/intro/intro.h"
 #include "demo/title/title_background_save.h"
 #include "demo/title/title_game_start.h"
+#include "gauntlet/gauntlet_debug_mode.h"
 #include "gfl/archive/archive_arc_util.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
@@ -60,6 +61,8 @@ enum {
     NEW_GAME_AFTER_RIVAL_NAMED,
     NEW_GAME_WAIT_INTRO_RIVAL_NAMED,
     NEW_GAME_END,
+    // Gauntlet: Debug mode's player, with no name entry
+    NEW_GAME_DEBUG_MODE,
 };
 
 // The continue's parameters: show the debug screen first, or start with the C-Gear off or on, as the start menu asks
@@ -279,6 +282,11 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *data) {
         if (procResult == PROCMGR_RUNNING) {
             break;
         }
+        // Gauntlet: Yes to the question whether to enter Debug mode skips the name entry and the intro's second run
+        if (work->introParam.result == INTRO_RESULT_DEBUG_MODE) {
+            *state = NEW_GAME_DEBUG_MODE;
+            break;
+        }
         *state = NEW_GAME_NAME_ENTRY;
         break;
     case NEW_GAME_NAME_ENTRY:
@@ -307,8 +315,8 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *data) {
         break;
     case NEW_GAME_AFTER_PLAYER_NAMED:
         // Gauntlet: the intro ends after the player's name, and the rival keeps the default name, Hugh, without a
-        // name entry of his own
-        if (work->introParam.result == INTRO_RESULT_DONE) {
+        // name entry of his own, in a Debug mode game too
+        if (work->introParam.result == INTRO_RESULT_DONE || work->introParam.result == INTRO_RESULT_DEBUG_MODE) {
             messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START, HEAPID_USER);
             name = GFL_MessageDataLoadStringBufferNew(messageData, GameStart_Text_Hugh);
             GFL_StringBufStoreString(name, work->rivalName, NELEMS(work->rivalName));
@@ -359,6 +367,15 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *data) {
         break;
     case NEW_GAME_END:
         return TRUE;
+    case NEW_GAME_DEBUG_MODE:
+        // Gauntlet: the player is named Debug, with the gender that the intro set, a girl's
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START, HEAPID_USER);
+        name = GFL_MessageDataLoadStringBufferNew(messageData, GameStart_Text_Debug);
+        NewGame_SetUpPlayer(work->newPlayerInfo, name, getTrainerGender(work->newPlayerInfo));
+        GFL_StringBufFree(name);
+        GFL_MessageDataFree(messageData);
+        *state = NEW_GAME_AFTER_PLAYER_NAMED;
+        break;
     }
     return FALSE;
 }
@@ -379,6 +396,10 @@ static BOOL NewGame_Exit(GameProc *proc, u32 *state, void *param, void *data) {
     GFL_HeapFree(work->newConfig);
     FreeGameProcManager(work->procManager);
     NewGame_ImportOutsideData(save);
+    // Gauntlet: the save of a Debug mode game says so, which the first field reads back from it
+    if (work->introParam.result == INTRO_RESULT_DEBUG_MODE) {
+        GauntletDebugMode_Start(save);
+    }
     procData = GameSystem_CreateProcData(GAME_ENTRYPOINT_OPENING, 0, &spawnPosition, 0);
     NameEntryParam_Free(work->nameEntryParam);
     GFL_ProcReleaseSubsystem(proc);

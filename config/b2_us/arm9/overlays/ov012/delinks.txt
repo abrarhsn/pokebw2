@@ -71,6 +71,10 @@ src/gauntlet/gauntlet_abyssal_ruins.c:
     complete
     .text       start:0x02153da4 end:0x02153da4
 
+src/gauntlet/gauntlet_debug_mode.c:
+    complete
+    .text       start:0x02153da4 end:0x02153da4
+
 src/field/script/script_work.c:
     complete
     .text       start:0x02153da4 end:0x02154070

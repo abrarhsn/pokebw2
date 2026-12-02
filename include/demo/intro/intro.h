@@ -31,6 +31,8 @@ enum {
     INTRO_RESULT_DONE,
     INTRO_RESULT_ENTER_NAME,
     INTRO_RESULT_ENTER_RIVAL_NAME,
+    // Gauntlet: start a Debug mode game, with no name entry
+    INTRO_RESULT_DEBUG_MODE,
 };
 
 typedef struct {

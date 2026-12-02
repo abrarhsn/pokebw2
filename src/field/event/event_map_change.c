@@ -22,6 +22,7 @@
 #include "field/menu/menu_subscreen.h"
 #include "field/player/player_state.h"
 #include "field/script/script.h"
+#include "gauntlet/gauntlet_debug_mode.h"
 #include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_graphics.h"
@@ -278,7 +279,8 @@ GameEvent *EventFieldFirst_Create(GameSystem *gsys, GameSystemProcData *procData
 
     work->gsys = gsys;
     work->gameData = GSYS_GetGameData(gsys);
-    LoadAspertiaCitySpawnInfo(&work->spawn);
+    // Gauntlet: a Debug mode game starts on the Debug island, as Gauntlet's C chooses (gauntlet/gauntlet_debug_mode.c)
+    GauntletDebugMode_LoadNewGameSpawn(&work->spawn);
 
     GFL_OvlLoad(OVERLAY_NEW_GAME);
     InitDreamRadarFlagSave(GSYS_GetGameData(gsys), HEAPID_USER);

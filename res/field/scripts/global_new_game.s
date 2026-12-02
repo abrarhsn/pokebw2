@@ -5,15 +5,32 @@
     ScriptEntry NewGame_Global_Start
     ScriptEntry NewGame_Global_Continue
     ScriptEntry NewGame_Global_GiveRunningShoes
+    ScriptEntry NewGame_Global_DebugModeStart
     ScriptEntriesEnd
 
 NewGame_Global_Start:
+    VMCall NewGame_Global_CommonStart
+    VMCall NewGame_Global_GauntletRecruitmentScene
+    VMHalt
+
+// What every new game starts with, a Debug mode game's too: vanilla's hidden actors and survey answers, the starting
+// money and Gauntlet's starting state
+NewGame_Global_CommonStart:
     VMCall L_0024
     VMCall L_0324
     FieldSetTeleportZone 18
     MoneyAdd 3000
     VMCall NewGame_Global_GauntletStartingState
-    VMCall NewGame_Global_GauntletRecruitmentScene
+    VMReturn
+
+// A Debug mode game's setup, which Gauntlet's C runs in place of NewGame_Global_Start (gauntlet/gauntlet_debug_mode.c),
+// with the player on the Debug island: what every new game starts with, the placeholder party included until the
+// debug party replaces it, and both scenes left as their ends leave them, as the designer's switch leaves them, so that
+// nothing of either scene starts or lights the field as night. Gauntlet's C has already set the Debug mode flag
+NewGame_Global_DebugModeStart:
+    VMCall NewGame_Global_CommonStart
+    RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY
+    BriefingSceneEndState
     VMHalt
 
 // Gauntlet's starting state, a placeholder until the real starting party is designed: the three Unova starters at

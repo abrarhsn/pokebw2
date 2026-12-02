@@ -77,10 +77,13 @@
             "zones": [ "ZONE_PLASMA_FRIGATE_13" ]
         },
         {
+            "reason": "The Debug island, Gauntlet's: the designer's flat test ground, which only a Debug mode game reaches, by Gauntlet's C choosing it as the new game's spawn (gauntlet/gauntlet_debug_mode.c); flying is its one way out, and nothing leads back to it",
+            "zones": [ "ZONE_DEBUG_ISLAND" ]
+        },
+        {
             "reason": "Unused, left over from Black and White: nothing of the game leads to it (no warp, script, matrix border or Fly place), and its map is a placeholder, the one-room house of MAP_MATRIX_BLACK_CITY_3",
             "zones": [
                 "ZONE_BLACK_CITY_3",
-                "ZONE_BLACK_CITY_4",
                 "ZONE_CHALLENGERS_CAVE",
                 "ZONE_CHALLENGERS_CAVE_2",
                 "ZONE_CHALLENGERS_CAVE_3",

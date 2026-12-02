@@ -127,6 +127,9 @@ enum {
     INTRO_SCRIPT_FINISH,
     // Gauntlet: shown after the name entry only while the save data is still being created
     INTRO_SCRIPT_CREATING_SAVE,
+    // Gauntlet: Yes and No to the question whether to enter Debug mode
+    INTRO_SCRIPT_DEBUG_MODE,
+    INTRO_SCRIPT_NO_DEBUG_MODE,
     INTRO_SCRIPT_COUNT,
 };
 

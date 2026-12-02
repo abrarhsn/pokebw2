@@ -6,6 +6,7 @@
 #include "demo/intro/intro_script.h"
 #include "gfl/graphics/graphics_fade.h"
 #include "nitro/fx.h"
+#include "system/player/player_my_status.h"
 #include "text/system/game_start.h"
 
 // The intro's scripts. The messages are those of the system message file 54, and the professor's sprite changes frames
@@ -17,13 +18,39 @@ static const IntroCommandEntry sScriptBegin[] = {
     { INTRO_COMMAND_GOTO_MODE_SCRIPT },
 };
 
-// Gauntlet: the new game opening fades in straight to the gender selector, which opens during the fade. Juniper's
-// greeting, the Pokémon and "tell me about yourself" are no longer reached
+// Gauntlet: the new game opening fades in and asks whether to enter Debug mode, with nobody on screen and the cursor on
+// Yes; No, or B, goes on to the gender selector. Juniper's greeting, the Pokémon and "tell me about yourself" are no
+// longer reached
 static const IntroCommandEntry sScriptStart[] = {
     { INTRO_COMMAND_SAVE_START },
     { INTRO_COMMAND_BGM_PLAY, { SEQ_BGM_STARTING2 }, TRUE },
     { INTRO_COMMAND_BGM_FADE_IN, { 90 }, TRUE },
-    { INTRO_COMMAND_FADE, { FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 2 }, TRUE },
+    { INTRO_COMMAND_FADE, { FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 16, 0, 2 } },
+    // Enter debug mode?
+    { INTRO_COMMAND_MESSAGE, { GameStart_Text_EnterDebugMode, FALSE } },
+    { INTRO_COMMAND_WAIT, { 1 } },
+    // YES / NO
+    { INTRO_COMMAND_YES_NUMBER, { GameStart_Text_Yes, GameStart_Text_No, TRUE } },
+    { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_DEBUG_MODE } },
+    { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_NO_DEBUG_MODE } },
+};
+
+// Gauntlet: Debug mode's girl, with no gender selector and no name entry. The intro ends as the opening does after
+// the name entry: it waits for the save data, with "Creating save data. Please wait..." if it is not created yet, and
+// fades the music and both screens out
+static const IntroCommandEntry sScriptDebugMode[] = {
+    { INTRO_COMMAND_CLEAR_MESSAGE },
+    { INTRO_COMMAND_SET_GENDER, { GENDER_FEMALE } },
+    { INTRO_COMMAND_SET_RESULT, { INTRO_RESULT_DEBUG_MODE } },
+    { INTRO_COMMAND_SAVE_WAIT },
+    { INTRO_COMMAND_BGM_FADE_OUT, { 60 }, TRUE },
+    { INTRO_COMMAND_FADE, { FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, 0, 16, 6 } },
+    { INTRO_COMMAND_END },
+};
+
+// Gauntlet: the question cleared, the opening goes on as before it
+static const IntroCommandEntry sScriptNoDebugMode[] = {
+    { INTRO_COMMAND_CLEAR_MESSAGE },
     { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_GENDER } },
 };
 
@@ -214,6 +241,8 @@ static const IntroCommandEntry *sScripts[INTRO_SCRIPT_COUNT] = {
     [INTRO_SCRIPT_FAREWELL] = sScriptFarewell,
     [INTRO_SCRIPT_FINISH] = sScriptFinish,
     [INTRO_SCRIPT_CREATING_SAVE] = sScriptCreatingSave,
+    [INTRO_SCRIPT_DEBUG_MODE] = sScriptDebugMode,
+    [INTRO_SCRIPT_NO_DEBUG_MODE] = sScriptNoDebugMode,
 };
 
 const IntroCommandEntry *IntroScript_Get(u32 script) {

@@ -13,6 +13,7 @@
 #include "field/script/script_event.h"
 #include "field/script/script_plugin.h"
 #include "field/script/script_supervisor.h"
+#include "gauntlet/gauntlet_debug_mode.h"
 #include "gauntlet/gauntlet_script.h"
 #include "gfl/archive/archive_arc_tool.h"
 #include "gfl/archive/archive_arc_util.h"
@@ -395,7 +396,8 @@ void FieldScript_ResetMapLocalEvents(EventWork *eventWork) {
 }
 
 void FieldScript_CallPlayerInitSetup(GameSystem *gsys, u32 unused) {
-    FieldScript_Run(gsys, NULL, 0x2580, 2);
+    // Gauntlet: a Debug mode game has a setup of its own, which Gauntlet's C chooses (gauntlet/gauntlet_debug_mode.c)
+    FieldScript_Run(gsys, NULL, GauntletDebugMode_NewGameSetupScript(), 2);
 }
 
 void FieldScript_CallPlayerPostHOFSetup(GameSystem *gsys, u32 unused) {
