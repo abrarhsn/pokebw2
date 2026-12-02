@@ -490,6 +490,37 @@ BRIEFING_SCENE_EXPLANATION_BGM` before line 18, `BGMPlayEx BRIEFING_SCENE_SLIP_B
 line 53. `BGMPlay` itself fades the piece before it out over 6 frames. `tools/gauntlet/test_briefing_scene.py` plays a
 new game through both scenes on the built data, every way through, and asks the compiled music C for the lab's music.
 
+Debug mode is the designer's way into a strong-party test ground, the Debug island ([Stages](stages.md)), and comes
+before both scenes. The intro asks "Enter debug mode?" right after its fade-in, before the gender selector
+(`sScriptStart`, `demo/intro/intro_script.c`): a message with nobody on screen (`INTRO_COMMAND_MESSAGE`) and the
+intro's own yes or no menu (`INTRO_COMMAND_YES_NUMBER`), the cursor on Yes and B meaning No. The question and the
+name "Debug" are the last two lines of the opening's text bank (`GameStart_Text_EnterDebugMode`,
+`GameStart_Text_Debug`), since the dead rival branch of `title_game_start.c` names a line of it by number. No clears
+the message and opens the gender selector as before. Yes sets the gender to a girl's with no selector, sets the result
+`INTRO_RESULT_DEBUG_MODE`, waits for the save data ("Creating save data. Please wait..." only if it isn't created yet)
+and fades the music and both screens out. The new game's proc, on that result, runs neither the name entry nor the
+intro's second run: it names the player Debug, gives the rival the name Hugh as in any new game, and, as it copies the
+player into the save, sets Gauntlet's flag `EVENT_FLAG_GAUNTLET_DEBUG_MODE` (0x6C, renamed in `generated/flags.txt`
+from an unused saved flag after the same search as the works) there (`GauntletDebugMode_Start`). The field's event work
+is that block of the save itself (`GameData_Create` points at it, and only the new game's `SaveControl_InitNewGame`
+clears it), so the flag reaches the first field with nothing carried alongside the game system's start, and it stays
+set for good, saved and continued like any other flag: it is what later debug features test.
+
+The first field asks Gauntlet's C (`src/gauntlet/gauntlet_debug_mode.c`, in overlay 12, which the game keeps loaded
+from boot) twice: where a new game starts, through a `// Gauntlet:` hook in `EventFieldFirst_Create`
+(`field/event/event_map_change.c`), the island's start in `constants/gauntlet_debug_mode.h` for a Debug mode game and
+the bedroom otherwise; and which setup script to run, through one in `FieldScript_CallPlayerInitSetup`
+(`field/script/script_system.c`): `NewGame_Global_Start` (9600) otherwise and `NewGame_Global_DebugModeStart` (9603),
+the fourth entry of `global_new_game.s`, for a Debug mode game. Both run `NewGame_Global_CommonStart`, vanilla's hidden
+actors and survey answers, the starting money and Gauntlet's starting state with the placeholder party, the Running
+Shoes, the menu's Pokémon entry and every Fly destination; the Debug mode setup then leaves both scenes as their ends
+leave them (`RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY` and `BriefingSceneEndState`, as the designer's
+switch does), so neither scene starts nor lights the field as night anywhere it flies. The normal setup is unchanged,
+and the designer's switch is independent of Debug mode. `tools/gauntlet/test_debug_mode.py` traces the Debug mode
+setup in the built script and, compiling the C with clang, checks which setup and spawn it chooses by the flag and
+that starting Debug mode sets that flag alone; the new game's own tests check, unedited, that the normal new game did
+not move.
+
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes
 follow. `FieldScript_CreateVM` asks `GauntletScript_HasEntry` (`src/gauntlet/gauntlet_script.c`) first, which walks

@@ -31,6 +31,22 @@ with control. It gives a placeholder party that knows Fly, Surf, Waterfall, Stre
 destinations (`global_new_game.s`, marked as a placeholder). Nothing blocks the way between places: from the house every
 zone of the game can be reached but the 139 on the out-of-reach list (below).
 
+A new game first asks "Enter debug mode?". Yes starts a Debug mode game on the Debug island instead
+([Scripts](scripts.md)): `ZONE_DEBUG_ISLAND`, which was `ZONE_BLACK_CITY_4`, one of the unused placeholder zones,
+renamed with `rename_constant.py` so that its Gauntlet script file, map script file, text bank and events file are named
+after the island (`gauntlet_debug_island.s`, `init_gauntlet_debug_island.s`,
+`res/text/script/gauntlet_debug_island.txt`, `res/field/events/debug_island.json`), so the game keeps its 615 zones. Its
+header (`res/field/zones/debug_island.json`) names one of the ROM's unused flat grounds, `MAP_MATRIX_M_BBUILL03`: one
+map of 32 by 32 tiles, every tile walkable, with no props, drawn with `AREA_0`, an outdoor area that no zone used, whose
+texture set is the plane's own, lit by the time of day. It has no camera bounds (65535), lets the player fly from it,
+plays Route 1's music and names the place "Debug Island", a place of Gauntlet's added at the end of
+`generated/places.txt` with its name in `res/field/places/debug_island.json`, which needed no code. Pointing it at the
+unused 96 by 96 ground, `MAP_MATRIX_WHITE0301`, is one line of the header. It has no events yet. The player starts near
+its middle, at the tile and facing of `constants/gauntlet_debug_mode.h`. The island is a blank canvas like every zone
+and belongs to no stage. Only Gauntlet's C reaches it, which the reachability check cannot see, so it is on the
+out-of-reach list in a group of its own; flying is its one way out, and nothing leads back to it.
+`tools/gauntlet/test_debug_mode.py` checks its header, its ground, its events and its place on the list.
+
 ## How travel is kept
 
 Travel is every way the vanilla game moves the player, between places and through a place.
@@ -228,7 +244,8 @@ the zone) is listed, since the check cannot follow it.
 `res/gauntlet/out_of_reach.json` (`out_of_reach.schema.json`) is the list of the zones meant to stay out of reach, in
 groups that share a reason: the activity rooms, the flashback and cutscene rooms, White 2's town and White 2's room of
 the Plasma Frigate's pads, the unused zones left over from Black and White, Route 10 and the Day Care, 139 zones in 16
-groups on 2026-12-01. A zone that becomes a place of Gauntlet's leaves the list.
+groups on 2026-12-01; since 2026-12-02 the Debug island, which was one of the unused zones, has a 17th group of its own.
+A zone that becomes a place of Gauntlet's leaves the list.
 
 The build runs it as `reachability_check.py --stamp build/reachability.ok`, beside the stage check, which prints nothing
 and writes the stamp when every zone is reached or listed, and the ROM depends on that stamp too (`configure.py`). So a
