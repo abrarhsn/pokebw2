@@ -469,7 +469,17 @@ the lab's script first darkens every layer but BG1, where a box is drawn, with t
 (`FadeOutWhite`), writes `BriefingSceneEndState` (`asm/gauntlet_briefing_scene.inc`: the work played; the scene's
 actors are ones it creates, so none needs a hide flag), reserves the bedroom's arrival and changes the map to the
 bedroom's tile; the arrival (`GauntletAspertiaCity2_Event_ArriveAfterBriefingScene`) fades in from white and gives the
-player control, with nothing said. The Recruitment scene's outcome is never overwritten. While the scene is to be
+player control, with nothing said. The Recruitment scene's outcome is never overwritten.
+
+The scene creates its cast before the box over black (`ActorNew`, ids from 224 up as the city's part gives them): the
+Musharna 224, the man who announces the player 225, the one who remarks on how they came 226, Alder 227, Burgh 228 and
+Fennel 229, whose sprite is the single value `BRIEFING_SCENE_FENNEL_OBJ_CODE`. Alder, Burgh and Fennel stand in place
+at the fade-in (at the east window with his back to the room, by the desk and at the console). The men, the player and
+the Musharna wait hidden on the stairs' tile, which is not walkable, and come up them one after another, each shown
+there as the one ahead steps off, as anyone arriving by stairs does; the men leave by stepping back onto it, each with
+the stairs' sound (`SEQ_SE_KAIDAN`), and are hidden there. Every line is a balloon on its speaker (the position 0,
+placed by the engine). The outcome is read once, where the arrival and the apology differ; a value that is neither
+outcome counts as went willingly. While the scene is to be
 played the night holds and the lab's music is silence (`BRIEFING_SCENE_LAB_BGM`, `gauntlet/gauntlet_music.c`), and
 afterwards the lab plays the town's theme from its header. `tools/gauntlet/test_briefing_scene.py` plays a new game
 through both scenes on the built data, every way through, and asks the compiled music C for the lab's music.

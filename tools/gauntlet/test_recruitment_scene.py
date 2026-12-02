@@ -266,18 +266,22 @@ class Play:
     # change, ("prop", (prop, x, z, animation)) for a prop's animation, which plays its sound, ("scream", (zone,
     # text)) for a line in the box of a Pokémon's cry, ("bgm", music) when a script plays music, ("bgm fade", frames)
     # when it fades the music out, ("camera", None) when the view moves, ("menu", texts) for a list menu's items, and
-    # ("battle", (trainer, flags)) for a trainer battle, and ("fade", (direction, colour)) when the screen fades
+    # ("battle", (trainer, flags)) for a trainer battle, ("fade", (direction, colour)) when the screen fades, ("actor",
+    # (actor, object code, x, z, direction)) when ActorNew creates an actor, and ("hide", (actor, x, z)) or ("show",
+    # (actor, x, z)) when a movement list sets or clears an actor's hidden flag, on the tile where it stands
     heard: tuple = ()
     # Where each actor the walk has placed stands and faces: (actor, (x, z, direction)) pairs. A map change places the
     # player, ActorNew and ActorSetGPosition an actor, and a movement list moves it
     positions: tuple = ()
-    # Each line shown, and each battle, with where everyone stood: (zone, kind, actor or None, text, positions), the
-    # kind being "balloon" on an actor, "box" on none, "scream" in the box of a cry, or "battle" with the trainer for
-    # the text
+    # The actors whose hidden flag a movement list has set, until one clears it
+    hidden: frozenset = frozenset()
+    # Each line shown, and each battle, with where everyone in view stood (hidden actors left out): (zone, kind, actor
+    # or None, text, positions), the kind being "balloon" on an actor, "box" on none, "scream" in the box of a cry, or
+    # "battle" with the trainer for the text
     said: tuple = ()
     # Each tile an actor steps onto in a movement list, in order: (zone, actor, x, z)
     steps: tuple = ()
-    # Where everyone stood as each map change left a zone: (zone, positions)
+    # Where everyone in view stood as each map change left a zone: (zone, positions)
     departures: tuple = ()
     # The works as each map change reached a zone: (zone, works)
     landings: tuple = ()
@@ -289,8 +293,12 @@ class Play:
         positions = {**dict(self.positions), actor: position}
         return replace(self, positions=tuple(sorted((k, v) for k, v in positions.items() if v is not None)))
 
+    def in_view(self) -> tuple:
+        """Where each actor that isn't hidden stands: (actor, (x, z, direction)) pairs"""
+        return tuple((actor, position) for actor, position in self.positions if actor not in self.hidden)
+
     def saying(self, kind: str, actor: int | None, text: int) -> "Play":
-        return replace(self, said=(*self.said, (self.zone, kind, actor, text, self.positions)))
+        return replace(self, said=(*self.said, (self.zone, kind, actor, text, self.in_view())))
 
     def after_the_answer(self) -> tuple:
         """What the player has seen and heard since the last answer"""
@@ -482,15 +490,19 @@ class NewGame:
                 elif name == "EvCameraMoveTo":
                     play = replace(play, heard=(*play.heard, ("camera", None)))
                 elif name == "ActorNew":
-                    x, z, direction, actor = args[:4]
-                    play = play.with_position(actor, (x, z, direction))
+                    x, z, direction, actor, code = args[:5]
+                    play = replace(play.with_position(actor, (x, z, direction)), hidden=play.hidden - {actor},
+                                   heard=(*play.heard, ("actor", (actor, code, x, z, direction))))
                 elif name == "ActorSetGPosition":
                     actor, x, _, z, direction = args
                     play = play.with_position(actor, (x, z, direction))
                 elif name == "ActorCommandExec":
-                    position, tiles = self.moved(thread.file, args[1], play.at(args[0]))
+                    position, tiles, shown = self.moved(thread.file, args[1], play.at(args[0]))
                     play = replace(play.with_position(args[0], position),
                                    steps=(*play.steps, *((play.zone, args[0], x, z) for x, z in tiles)))
+                    for hides, x, z in shown:
+                        play = replace(play, hidden=play.hidden | {args[0]} if hides else play.hidden - {args[0]},
+                                       heard=(*play.heard, ("hide" if hides else "show", (args[0], x, z))))
                 elif name == "BMCreateHandleByGPosition":
                     thread.handles = (*thread.handles, (args[0], tuple(args[1:4])))
                 elif name == "BMHndAudioVisualAnimPlay":
@@ -518,8 +530,8 @@ class NewGame:
                     if name != "MapChangeCore":
                         raise AssertionError(f"the walk doesn't follow {name}, in {thread.file}")
                     zone = self.zones[args[0]]
-                    play = replace(play, zone=zone, zones=(*play.zones, zone), positions=(),
-                                   departures=(*play.departures, (play.zone, play.positions)),
+                    play = replace(play, zone=zone, zones=(*play.zones, zone), positions=(), hidden=frozenset(),
+                                   departures=(*play.departures, (play.zone, play.in_view())),
                                    landings=(*play.landings, (zone, play.works)),
                                    heard=(*play.heard, ("arrive", (zone, args[1], args[3], args[4]))))
                     play = play.with_position(PLAYER, (args[1], args[3], args[4]))
@@ -527,22 +539,26 @@ class NewGame:
                     raise AssertionError(f"the walk doesn't follow {name}, in {thread.file}")
         return ends
 
-    def moved(self, file: str, movement: int, position: tuple | None) -> tuple[tuple | None, list[tuple[int, int]]]:
-        """Where an actor stands after the movement list at that offset of the file, from where it stood, and each tile
-        it steps onto on the way; an actor the walk hasn't placed stays unplaced. A scripted movement checks no
-        collision, so it goes where it is drawn"""
+    def moved(self, file: str, movement: int, position: tuple | None) -> tuple[tuple | None, list[tuple[int, int]],
+                                                                               list[tuple[bool, int, int]]]:
+        """Where an actor stands after the movement list at that offset of the file, from where it stood, each tile it
+        steps onto on the way, and each time it sets or clears its hidden flag, with where: (hides, x, z). An actor the
+        walk hasn't placed stays unplaced. A scripted movement checks no collision, so it goes where it is drawn"""
         if position is None:
-            return None, []
+            return None, [], []
         data = self.files[file][0].data
         x, z, facing = position
         locked = False
         tiles = []
+        shown = []
         while True:
             action, count = struct.unpack_from("<HH", data, movement)
             movement += 4
             if action == MOVEMENT_END:
-                return (x, z, facing), tiles
-            if action == MOVEMENTS["SET_FACE_DIRECTION_LOCK_FLAG"]:
+                return (x, z, facing), tiles, shown
+            if action in (MOVEMENTS["SET_HIDDEN_FLAG"], MOVEMENTS["CLEAR_HIDDEN_FLAG"]):
+                shown.append((action == MOVEMENTS["SET_HIDDEN_FLAG"], x, z))
+            elif action == MOVEMENTS["SET_FACE_DIRECTION_LOCK_FLAG"]:
                 locked = True
             elif action == MOVEMENTS["CLEAR_FACE_DIRECTION_LOCK_FLAG"]:
                 locked = False
@@ -704,11 +720,13 @@ class RecruitmentScene(unittest.TestCase):
 
     def test_the_player_cries_out_after_the_battle(self):
         # On no, the battle comes between the second man's last line and the player's cry; on yes, nothing follows
-        # the men's two lines
+        # the men's two lines, up to the map change into the lab
         expected = {YES: [FIRST_MAN, SECOND_MAN], NO: [FIRST_MAN, SECOND_MAN, "battle", PLAYER]}
         for end in self.ends:
             with self.subTest(answers=end.answers):
-                after = [event for event in end.after_the_answer() if event[0] in ("line", "battle")]
+                after = end.after_the_answer()
+                after = after[:next((i for i, (kind, _) in enumerate(after) if kind == "arrive"), len(after))]
+                after = [event for event in after if event[0] in ("line", "battle")]
                 self.assertEqual([kind if kind == "battle" else actor for kind, actor in after],
                                  expected[end.answers[0]])
 

@@ -48,6 +48,49 @@ def spec_line(number: int) -> str:
     return match.group(1)
 
 
+def spec_dialogue() -> dict[int, tuple]:
+    """The spec's spoken lines by number, each (F, W or None for both ways, speaker, words); a line wrapped in the
+    spec is joined up"""
+    section = SPEC.read_text().split("The dialogue, as agreed", 1)[1].split("The designer's switch", 1)[0]
+    section = re.sub(r"\n {4}(?=\S)", " ", section)
+    lines = {}
+    for number, only, speaker, words in re.findall(
+            rf"^(\d+)\. (?:([FW])\. )?({'|'.join(SPEAKERS)})[^:]*: (.*)$", section, re.MULTILINE):
+        lines[int(number)] = (only or None, speaker, words)
+    return lines
+
+
+# Who says the spec's lines, by the actor ids that the lab's script gives its actors (docs/scripts.md)
+PLAYER_ID = PLAYER
+MUSHARNA_ACTOR = 224
+FIRST_MAN = 225
+SECOND_MAN = 226
+ALDER = 227
+BURGH = 228
+FENNEL = 229
+SPEAKERS = {"First man": FIRST_MAN, "Second man": SECOND_MAN, "Player": PLAYER_ID, "Alder": ALDER, "Burgh": BURGH,
+            "Fennel": FENNEL, "Musharna": MUSHARNA_ACTOR}
+# The object codes of the cast but the men, whose two are the male clerk's: Fennel's is the scene's single value
+CAST = {ALDER: "OBJ_CODE_ALDER", BURGH: "OBJ_CODE_BURGH", FENNEL: "BRIEFING_SCENE_FENNEL_OBJ_CODE",
+        MUSHARNA_ACTOR: "OBJ_CODE_MUSHARNA"}
+# The sound vanilla plays for stairs
+STAIRS_SOUND = "SEQ_SE_KAIDAN"
+# The last line of the arrival and the apology
+LAST_LINE = 17
+DIALOGUE = spec_dialogue()
+
+
+def code_of(name: str) -> int:
+    """An object code, by its name or the name of the scene's constant that holds it"""
+    if name.startswith("BRIEFING_SCENE_"):
+        return BRIEFING_CONSTANTS[name.removeprefix("BRIEFING_SCENE_")]
+    return value(name, "the test")
+
+
+def distance(a: tuple, b: tuple) -> int:
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+
+
 def zone_bgm(zone: str) -> str:
     return json.loads((ZONES_JSON / f"{zone.removeprefix('ZONE_').lower()}.json").read_text())["bgm"]
 
@@ -159,7 +202,8 @@ class BriefingScene(unittest.TestCase):
                     self.assertIn(value(npc["flag"], LAB), end.flags, "the actor is hidden")
 
     def test_every_tile_an_actor_walks_in_the_lab_is_walkable(self):
-        blocked = blocked_tiles(LAB)
+        # The stairs' own tile is the one exception, which only the men leaving step onto
+        blocked = blocked_tiles(LAB) - {self.stairs()}
         for end in self.ends:
             with self.subTest(answers=end.answers):
                 self.assertEqual({(actor, x, z) for zone, actor, x, z in end.steps
@@ -169,13 +213,213 @@ class BriefingScene(unittest.TestCase):
                         self.assertEqual({who: tile[:2] for who, tile in positions if tile[:2] in blocked}, {},
                                          f"at text {text}")
 
-    def test_the_player_stays_where_they_arrived_in_the_skeleton(self):
-        # Nothing moves the player in the lab yet, so they are where the map change put them when the screen whitens
+    # The arrival and the apology, lines 1 to 17
+
+    def stairs(self) -> tuple[int, int]:
+        (stairs,) = [(warp["grid"]["x"] // WARP_GRID, warp["grid"]["z"] // WARP_GRID)
+                     for warp in self.game.events(LAB)["warps"]]
+        return stairs
+
+    def balloons(self, end: Play) -> list[tuple]:
+        """The lab's balloons, in order: (actor, words, where everyone in view stood)"""
+        bank = text_bank(LAB)
+        return [(actor, bank[text], dict(positions)) for zone, kind, actor, text, positions in end.said
+                if zone == LAB and kind == "balloon"]
+
+    def at_line(self, end: Play, number: int) -> dict:
+        """Where everyone in view stood at the spec's line of that number, the first balloon with its words"""
+        words = DIALOGUE[number][2]
+        return next(positions for _, shown, positions in self.balloons(end) if shown == words)
+
+    def test_the_lines_are_the_spec_s_for_the_way_the_player_came(self):
+        # Lines 1 to 17 open the lab's talk in order, each a balloon on its speaker with the spec's words: the F lines
+        # on taken by force and none of the W lines, the W lines on went willingly and none of the F lines
         for end in self.ends:
             with self.subTest(answers=end.answers):
-                ((_, x, z, direction),) = [arrival for _, arrival in end.arrivals() if arrival[0] == LAB]
-                (positions,) = [dict(positions) for zone, positions in end.departures if zone == LAB]
-                self.assertEqual(positions[PLAYER], (x, z, direction))
+                branch = "F" if end.work(self.scene) == TAKEN_BY_FORCE else "W"
+                expected = [(SPEAKERS[speaker], words) for number, (only, speaker, words) in sorted(DIALOGUE.items())
+                            if 1 <= number <= LAST_LINE and only in (None, branch)]
+                shown = [(actor, words) for actor, words, _ in self.balloons(end)]
+                self.assertEqual(shown[:len(expected)], expected)
+                other = {words for only, _, words in DIALOGUE.values() if only not in (None, branch)}
+                self.assertEqual([words for _, words in shown if words in other], [])
+
+    def test_a_work_that_is_neither_outcome_hears_the_willing_lines(self):
+        (end, *_) = self.ends
+        ((_, script),) = [(zone, script) for zone, script in end.scripts if zone == LAB]
+        for outcome in (0, 255):
+            with self.subTest(outcome=outcome):
+                play = (Play(zone=LAB, reserved=script).with_work(self.briefing, TO_BE_PLAYED)
+                        .with_work(self.scene, outcome).with_position(PLAYER, (BRIEFING_CONSTANTS["LAB_X"],
+                                                                               BRIEFING_CONSTANTS["LAB_Z"],
+                                                                               BRIEFING_CONSTANTS["LAB_DIRECTION"])))
+                (heard,) = self.game.field(play)
+                shown = {words for actor, words, _ in self.balloons(heard)}
+                self.assertIn(DIALOGUE[5][2], shown)
+                self.assertNotIn(DIALOGUE[4][2], shown)
+
+    def test_the_lab_shows_no_box_but_line_0(self):
+        # Every other line is a balloon on its speaker; the skeleton's placeholder is gone
+        bank = text_bank(LAB)
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                boxes = [bank[text] for zone, kind, _, text, _ in end.said if zone == LAB and kind != "balloon"]
+                self.assertEqual(boxes, [spec_line(0)])
+
+    def test_the_text_bank_says_nothing_of_the_player_s_gender(self):
+        for words in text_bank(LAB):
+            self.assertIsNone(re.search(r"\b(boy|girl|lad|lass|son|daughter|young man|young lady)\b", words, re.I),
+                              words)
+
+    def created(self, end: Play) -> dict:
+        """The lab's actors that the scene creates, by id: (object code, x, z, direction)"""
+        return {actor: rest for actor, *rest in (detail for kind, detail in self.lab(end) if kind == "actor")}
+
+    def test_the_scene_creates_its_cast_and_not_the_player(self):
+        expected = sorted(code_of(code) for code in (*CAST.values(), "OBJ_CODE_CLERK_M_67", "OBJ_CODE_CLERK_M_67"))
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                created = self.created(end)
+                self.assertNotIn(PLAYER, created, "the player's own model is the one chosen")
+                self.assertEqual(sorted(code for code, *_ in created.values()), expected)
+                for actor, code in CAST.items():
+                    self.assertEqual(created[actor][0], code_of(code), f"actor {actor}")
+
+    def in_view_at_the_fade_in(self, end: Play) -> set:
+        lab = self.lab(end)
+        fade_in = lab.index(("fade", ("in", "black")))
+        in_view = {PLAYER}
+        for kind, detail in lab[:fade_in]:
+            if kind in ("actor", "show"):
+                in_view.add(detail[0])
+            elif kind == "hide":
+                in_view.discard(detail[0])
+        return in_view
+
+    def test_alder_burgh_and_fennel_are_in_place_when_the_lab_fades_in(self):
+        # Created before the fade-in and in view; everyone else is out of view until they come up the stairs
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                self.assertEqual(self.in_view_at_the_fade_in(end), {ALDER, BURGH, FENNEL})
+
+    def test_nobody_pops_into_view(self):
+        # The player, the Musharna and the men come into view only on the stairs, as they come up them, once each
+        stairs = self.stairs()
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                shown = [detail for kind, detail in self.lab(end) if kind == "show"]
+                self.assertEqual(sorted(actor for actor, _, _ in shown),
+                                 sorted((PLAYER, MUSHARNA_ACTOR, FIRST_MAN, SECOND_MAN)))
+                for actor, x, z in shown:
+                    self.assertEqual((x, z), stairs, f"actor {actor}")
+
+    def test_the_men_bring_the_player_and_the_musharna_in_single_file(self):
+        # At line 1: the first man ahead, the player, the Musharna and the second man behind, each a tile from the
+        # next, in a straight line
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                positions = self.at_line(end, 1)
+                tiles = [positions[actor][:2] for actor in (FIRST_MAN, PLAYER, MUSHARNA_ACTOR, SECOND_MAN)]
+                for (ax, az), (bx, bz) in zip(tiles, tiles[1:]):
+                    self.assertEqual(abs(ax - bx) + abs(az - bz), 1, tiles)
+                self.assertTrue(len({x for x, _ in tiles}) == 1 or len({z for _, z in tiles}) == 1, tiles)
+
+    def test_the_men_leave_by_the_stairs_with_the_stairs_sound(self):
+        # Each is last seen stepping onto the stairs, with the stairs' sound, and is not in view after line 3
+        stairs = self.stairs()
+        kaidan = ("sound", value(STAIRS_SOUND, "the test"))
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                lab = self.lab(end)
+                for man in (FIRST_MAN, SECOND_MAN):
+                    hides = [i for i, (kind, detail) in enumerate(lab) if kind == "hide" and detail[0] == man]
+                    self.assertEqual(lab[hides[-1]][1][1:], stairs)
+                    self.assertEqual([event for event in lab[:hides[-1]] if event[0] == "sound"][-1:], [kaidan])
+                self.assertEqual(lab.count(kaidan), 2)
+                for _, words, positions in self.balloons(end):
+                    if words == DIALOGUE[3][2]:
+                        self.assertTrue({FIRST_MAN, SECOND_MAN} <= positions.keys())
+                for number in (6, 14, 17):
+                    self.assertFalse({FIRST_MAN, SECOND_MAN} & self.at_line(end, number).keys(), f"line {number}")
+
+    def test_alder_does_not_turn_until_the_men_have_gone(self):
+        # His back to the room (facing the east wall, whose window he stands at) through lines 1 to 3
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                (_, x, z, direction) = self.created(end)[ALDER]
+                self.assertEqual(direction, DIRECTIONS["DIR_RIGHT"])
+                self.assertIn((x + 1, z), blocked_tiles(LAB), "Alder stands against the east wall")
+                for number in (1, 3):
+                    self.assertEqual(self.at_line(end, number)[ALDER], (x, z, direction), f"line {number}")
+
+    def test_alder_comes_up_and_the_musharna_shields_the_player(self):
+        # By the player's first line after line 3: Alder is nearer the player than at the window, the player has
+        # stepped away from him, and the Musharna is on the tile beside the player on Alder's side, facing him
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                before, after = self.at_line(end, 3), self.at_line(end, 4 if end.work(self.scene) == TAKEN_BY_FORCE
+                                                                    else 5)
+                px, pz, _ = after[PLAYER]
+                ax, az, _ = after[ALDER]
+                self.assertLess(distance(after[ALDER], before[PLAYER]), distance(before[ALDER], before[PLAYER]))
+                self.assertGreater(distance(after[ALDER], after[PLAYER]), distance(after[ALDER], before[PLAYER]))
+                self.assertEqual(pz, az, "Alder and the player face each other across a row")
+                step = 1 if ax > px else -1
+                self.assertEqual(after[MUSHARNA_ACTOR][:2], (px + step, pz))
+                self.assertEqual(after[ALDER][2], DIRECTIONS["DIR_LEFT" if step > 0 else "DIR_RIGHT"])
+
+    def test_on_taken_by_force_burgh_stands_between_and_fennel_turns_round(self):
+        for end in self.ends:
+            if end.work(self.scene) != TAKEN_BY_FORCE:
+                continue
+            with self.subTest(answers=end.answers):
+                (_, *fennel) = self.created(end)[FENNEL]
+                for number in (9, 10, 11, 14, 17):
+                    positions = self.at_line(end, number)
+                    (px, pz, _), (ax, az, _), (bx, bz, _) = positions[PLAYER], positions[ALDER], positions[BURGH]
+                    self.assertTrue(pz == az == bz and min(px, ax) < bx < max(px, ax), f"line {number}")
+                    self.assertEqual(positions[FENNEL][:2], tuple(fennel[:2]), "Fennel stays at the console")
+                    self.assertNotEqual(positions[FENNEL][2], fennel[2], "Fennel has turned round")
+
+    def test_on_went_willingly_burgh_and_fennel_stay_where_they_are(self):
+        for end in self.ends:
+            if end.work(self.scene) == TAKEN_BY_FORCE:
+                continue
+            with self.subTest(answers=end.answers):
+                created = self.created(end)
+                for number in range(1, LAST_LINE + 1):
+                    if DIALOGUE[number][0] == "F":
+                        continue
+                    positions = self.at_line(end, number)
+                    self.assertEqual(positions[FENNEL], tuple(created[FENNEL][1:]), f"line {number}")
+                    self.assertEqual(positions[BURGH][:2], tuple(created[BURGH][1:3]), f"line {number}")
+                self.assertEqual({actor for zone, actor, _, _ in end.steps if zone == LAB} & {BURGH, FENNEL}, set())
+
+    def test_no_two_actors_stand_on_one_tile(self):
+        # At each line in the lab and as the map changes, everyone in view stands on a tile of their own
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                moments = [positions for zone, _, _, _, positions in end.said if zone == LAB]
+                moments += [positions for zone, positions in end.departures if zone == LAB]
+                for positions in moments:
+                    tiles = [tile[:2] for _, tile in positions]
+                    self.assertEqual(len(tiles), len(set(tiles)), dict(positions))
+
+    def test_only_those_leaving_step_onto_the_stairs(self):
+        # The stairs' own tile is not walkable: the men step onto it to go down and are hidden there at once
+        stairs = self.stairs()
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                onto = [actor for zone, actor, x, z in end.steps if zone == LAB and (x, z) == stairs]
+                self.assertEqual(sorted(onto), [FIRST_MAN, SECOND_MAN])
+
+    def test_the_lab_is_silent_through_the_arrival_and_the_apology(self):
+        # No script plays music in the lab up to line 17; the zone's music is silence (LabMusic)
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                lab = self.lab(end)
+                last = max(i for i, event in enumerate(lab) if event == ("line", PLAYER))
+                self.assertEqual([event for event in lab[:last] if event[0] in ("bgm", "bgm fade")], [])
 
 
 @unittest.skipUnless(NEW_GAME.exists() and EVENTS.exists() and SCRIPTS.exists(), "needs a build of the Black 2 ROM")
