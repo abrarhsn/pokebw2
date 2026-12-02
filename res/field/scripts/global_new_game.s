@@ -31,10 +31,10 @@ NewGame_Global_GauntletStartingState:
 // their bedroom, where a new game starts (LoadAspertiaCitySpawnInfo, system/zone/zone_spawn.c), and has no control
 // until the scene's last part gives it back there. A ROM built with the designer's switch,
 // `configure.py --skip-recruitment-scene`, starts past the scene instead, in the bedroom with control: the new game
-// leaves what the scene's end leaves (asm/gauntlet_recruitment_scene.inc), with the player taken by force
+// leaves what the scene's end leaves (asm/gauntlet_recruitment_scene.inc), with the player gone willingly
 NewGame_Global_GauntletRecruitmentScene:
 #ifdef GAUNTLET_SKIP_RECRUITMENT_SCENE
-    RecruitmentSceneEndState RECRUITMENT_SCENE_TAKEN_BY_FORCE
+    RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY
 #else
     WorkSetConst EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE, RECRUITMENT_SCENE_TO_BE_PLAYED
 #endif
