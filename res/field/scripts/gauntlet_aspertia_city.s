@@ -264,7 +264,8 @@ GauntletAspertiaCity_RecruitmentScene_EscortStart:
     ActorCommandExec 229, GauntletAspertiaCity_Movement_RecruitmentScene_EscortKrookodile_Back
     VMReturn
 
-// Every actor of the escort moves a tile each 8 frames, so the file keeps its spacing; the screen is black as the
+// Every actor of the escort moves a tile each 8 frames and runs three commands that don't move it before each leg (the
+// dragged ones lock their facing there, the others turn), so the file keeps its spacing; the screen is black as the
 // first man reaches the gate's door, 35 tiles on
 GauntletAspertiaCity_RecruitmentScene_EscortEnd:
     VMSleep 270
@@ -471,28 +472,64 @@ GauntletAspertiaCity_Movement_RecruitmentScene_FileKrookodile_Left:
 // from (38, 719) to (53, 711), below the door, and the second from (38, 718) to (53, 712); the file follows from the
 // middle lane, two tiles behind them
 GauntletAspertiaCity_Movement_RecruitmentScene_EscortClerkM67_First:
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 6
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 15
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 14
     MoveEnd
 
 GauntletAspertiaCity_Movement_RecruitmentScene_EscortClerkM67_Second:
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 7
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 15
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 13
     MoveEnd
 
 // The right Krookodile, at the file's head, from (37, 717) to (53, 714)
 GauntletAspertiaCity_Movement_RecruitmentScene_EscortKrookodile_Right:
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 8
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 11
     MoveEnd
 
 // The player, walking, from (37, 716) to (53, 715)
 GauntletAspertiaCity_Movement_RecruitmentScene_EscortPlayer:
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 9
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 10
     MoveEnd
 
@@ -517,15 +554,33 @@ GauntletAspertiaCity_Movement_RecruitmentScene_DragPlayer:
 
 // The left Krookodile, behind the player, from (37, 715) to (53, 716)
 GauntletAspertiaCity_Movement_RecruitmentScene_EscortKrookodile_Left:
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 10
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 9
     MoveEnd
 
 // The Musharna, walking, from (37, 714) to (53, 717)
 GauntletAspertiaCity_Movement_RecruitmentScene_EscortMusharna:
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 11
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd
 
@@ -549,7 +604,16 @@ GauntletAspertiaCity_Movement_RecruitmentScene_DragMusharna:
 
 // The back Krookodile, at the file's tail, from (37, 713) to (53, 718)
 GauntletAspertiaCity_Movement_RecruitmentScene_EscortKrookodile_Back:
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 12
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 16
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 7
     MoveEnd
