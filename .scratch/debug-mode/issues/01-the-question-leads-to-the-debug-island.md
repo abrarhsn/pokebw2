@@ -44,10 +44,55 @@ ground are read from code and not yet seen: the textures, the camera and the edg
 - [ ] The island's ground draws with its texture and the void around it is clean.
 - [ ] The camera follows the player to every edge, and the player cannot step off any of the four.
 - [ ] The time of day is the console's and the island's music plays; no zone is lit as the scenes' night.
-- [ ] The Debug mode flag is set in a Debug mode game and clear in a normal one.
+- [x] The Debug mode flag is set in a Debug mode game and clear in a normal one.
 - [ ] Flying from the island reaches a city, and entering the player's house in Aspertia starts nothing.
 - [ ] Saving on the island, resetting and continuing returns to the same tile.
-- [ ] The game has 615 zones, the stage check and the reachability check pass, and the three tests that play a new
+- [x] The game has 615 zones, the stage check and the reachability check pass, and the three tests that play a new
       game pass unedited.
-- [ ] The build has no compiler warnings.
+- [x] The build has no compiler warnings.
 - [ ] The user has seen the island in the emulator and confirmed the ground, the camera and the edge.
+
+## Comments
+
+**2026-12-02, built (commits cfa21223da and 8d25726fa0).** How Yes reaches the save, settled by reading the code: the
+new game's proc writes the flag into the save it is filling. The field's event work is not a copy: `GameData_Create`
+points `gameData->eventWork` at the save's event work block (`getConstDataBlock`), and nothing between the new game's
+proc and the first field clears that block (only `SaveControl_InitNewGame`, in `NewGame_Init`, does, before the
+intro). So `NewGame_Exit` sets `EVENT_FLAG_GAUNTLET_DEBUG_MODE` (`GauntletDebugMode_Start`) right where it copies the
+player into the save, after the intro has waited for the save data, and `EventFieldFirst_Create` reads it back. Nothing
+travels with the game system's start, and the engine's debug entry point is not used.
+
+What was built: the question in the intro's start, Yes setting a result of its own, the proc naming the player Debug
+(a girl, the rival Hugh); `ZONE_BLACK_CITY_4` renamed `ZONE_DEBUG_ISLAND` and pointed at `MAP_MATRIX_M_BBUILL03` with
+`AREA_0` (an unused outdoor area whose texture set is the plane's own), no camera bounds, `fly_from`, Route 1's music
+(`SEQ_BGM_R_A`); the place name "Debug Island" took only data (a `PLACE_DEBUG_ISLAND` at the end of
+`generated/places.txt` and its JSON), so it is in; the island in its own out-of-reach group; Gauntlet's C in
+`src/gauntlet/gauntlet_debug_mode.c` choosing the spawn (tile 16, 20 facing up) and the setup script
+(`NewGame_Global_DebugModeStart`, entry 3 of `global_new_game.s`, sharing `NewGame_Global_CommonStart` with the normal
+start, then both scenes' end states). `BC_WF_ZONES` names the zone, but only an uncalled static function reads it, so
+the zone stays the island.
+
+Two things that surprised: Gauntlet's C file could not be added to ARM9 main, since any new zero-length entry in its
+`delinks.txt` flips how dsd orders one of the existing zero-length Gauntlet entries against the file at the same address
+("mixed section order"), wherever it goes; it is in overlay 12 beside `gauntlet_script.c`, which the game loads at boot
+and keeps loaded, so the title's new game can call it. And the intro's fade-in now waits to end before the question;
+the gender selector, on No, opens after it rather than during the fade.
+
+Tests: `tools/gauntlet/test_debug_mode.py` (18) checks the island's header, flat walkable 32 by 32 ground, place name,
+music, empty events and out-of-reach group, that the game has 615 zones and that no Fly place is the island; traces the
+built Debug mode setup (both scenes ended, the money, shoes, menu entry and every flag the normal start sets, the
+placeholder party only, no script setting the Debug mode flag); and compiles the C with clang to check the bedroom and
+9600 without the flag, the island's tile and 9603 with it, and that starting Debug mode sets that flag alone. All 202
+tests of `tools/gauntlet` pass, the three new-game tests unedited, and `compile_all.py` shows no warnings.
+
+For the user to check in `./melon-run.sh` (New Game):
+1. The game fades in and asks "Enter debug mode?" with YES and NO, the cursor on YES, readable, with nobody on screen
+   over the gender selector's background (the menu window there has not been seen).
+2. NO, and B, clear the question and lead to the gender selector, the name entry and the Recruitment scene as before.
+3. YES fades the music and the screen out and fades in on the island with control: a girl, "Debug" on the trainer card.
+4. The ground draws with its road texture, no missing or wrong-coloured tiles, and the void around it is clean.
+5. The camera follows to every edge without jumping or stopping, and the player cannot step off any of the four edges.
+6. The time of day is the console's, Route 1's music plays, and the banner names "Debug Island".
+7. Fly from the island reaches a city; entering the player's house in Aspertia starts nothing, and nothing is lit as
+   night by day.
+8. Saving on the island, resetting and continuing returns to the same tile (and the Continue screen names the place).
