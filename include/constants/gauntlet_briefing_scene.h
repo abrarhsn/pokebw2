@@ -41,14 +41,29 @@
 
 // The one shake of the camera as the machine starts, after the Musharna's last cry, tuned by eye: the camera moves
 // up and down by BRIEFING_SCENE_SHAKE_STRENGTH, the smallest of vanilla's shakes (the wall that slides in the Abyssal
-// Ruins), and not sideways, over BRIEFING_SCENE_SHAKE_STEPS swings
+// Ruins), over BRIEFING_SCENE_SHAKE_STEPS swings of BRIEFING_SCENE_SHAKE_PERIOD frames each. The decay is the Abyssal
+// Ruins' own: once BRIEFING_SCENE_SHAKE_DECAY_START swings are done, every BRIEFING_SCENE_SHAKE_DECAY_INTERVAL frames
+// it takes BRIEFING_SCENE_SHAKE_DECAY_X off the sideways amplitude and nothing off the other
+// (field/field_task_manager.c). The sideways amplitude starts at 0, but the engine raises a decayed amplitude to 1,
+// so the camera also moves sideways by 1 after the first decay
 #define BRIEFING_SCENE_SHAKE_STRENGTH 1
+#define BRIEFING_SCENE_SHAKE_PERIOD 3
 #define BRIEFING_SCENE_SHAKE_STEPS 6
+#define BRIEFING_SCENE_SHAKE_DECAY_X 1
+#define BRIEFING_SCENE_SHAKE_DECAY_START 1
+#define BRIEFING_SCENE_SHAKE_DECAY_INTERVAL 5
 
-// The slow fade to white that ends the scene: both screens' master brightness (FADE_ENGINE_A_WHITE and
-// FADE_ENGINE_B_WHITE, gfl/graphics/graphics_fade.h), waiting this many frames between its 16 steps, where the field's
-// own fade to white waits 4
-#define BRIEFING_SCENE_DIVE_FADE_SCREENS 12
+// The screens FadeEx fades, and to which colour: the values of FADE_ENGINE_A_BLACK, FADE_ENGINE_B_BLACK,
+// FADE_ENGINE_A_WHITE and FADE_ENGINE_B_WHITE (gfl/graphics/graphics_fade.h), repeated here because that header
+// declares C and a script cannot include it. The main screen is engine A, the sub screen engine B
+#define BRIEFING_SCENE_FADE_MAIN_BLACK 0x1
+#define BRIEFING_SCENE_FADE_SUB_BLACK 0x2
+#define BRIEFING_SCENE_FADE_MAIN_WHITE 0x4
+#define BRIEFING_SCENE_FADE_SUB_WHITE 0x8
+#define BRIEFING_SCENE_FADE_BOTH_WHITE (BRIEFING_SCENE_FADE_MAIN_WHITE | BRIEFING_SCENE_FADE_SUB_WHITE)
+
+// The slow fade to white that ends the scene, on both screens, waiting this many frames between its 16 steps, where
+// the field's own fade to white waits 4
 #define BRIEFING_SCENE_DIVE_FADE_SLOWNESS 10
 
 #endif // POKEBW2_CONSTANTS_GAUNTLET_BRIEFING_SCENE_H

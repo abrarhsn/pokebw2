@@ -10,21 +10,21 @@
     ScriptEntriesEnd
 
 // The Recruitment scene's second part, in the city, which the house's part reserves: the screen is black, the quiet
-// track starts with the city (Aspertia's own music while the scene is to be played, gauntlet/gauntlet_music.c), and
-// the player stands on the tile of their front door, at (47, 761), hidden until the door opens. The Musharna (224),
-// the two men (225, who talks, and 226, who watches the Musharna) and the men's three Krookodile (227 left, 228 right,
-// 229 behind) are actors the script creates, so that the zone's events hold none of them and the map change at the
-// end leaves none behind; none has a hide flag. The player and the Musharna walk down the middle of the streets to the
-// foot of the outlook's lower stair, the player stopping to think aloud three times on the way, and climb side by side
-// to the rail. The men come up behind; at the first man's call the player walks back to them, out of the wide view
-// that Aspertia's camera gives the rail's top (res/field/cameras/areas/001.json, tiles 32 to 38 by 709 to 715), and the
-// talk happens on the top of the upper stairs, with the field's usual camera. The player says yes or no, and the
-// Krookodile come up either way: on yes they escort the player and the Musharna, walking, to the gate to Route 19; on
-// no they first win a rigged battle against the Musharna alone and drag the two there in the same file. The scene's
-// end state, the outcome, and whatever else the scene leaves (asm/gauntlet_recruitment_scene.inc), is written
-// on the black screen, before the map changes to the lab, so that nothing loads with the scene still to be played,
-// and the lab's arrival, the Briefing scene (GauntletStriatonCity4_Event_BriefingScene), goes on. Every balloon of the talk is at
-// the top of the screen (the position 1), clear of the player, the Musharna and the men below them
+// track starts with the city (Aspertia's own music while the scene is to be played, gauntlet/gauntlet_music.c), and the
+// player stands on the tile of their front door, at (47, 761), hidden until the door opens. The Musharna (224), the two
+// men (225, who talks, and 226, who watches the Musharna) and the men's three Krookodile (227 left, 228 right, 229
+// behind) are actors the script creates, so that the zone's events hold none of them and the map change at the end
+// leaves none behind; none has a hide flag. The player and the Musharna walk down the middle of the streets to the foot
+// of the outlook's lower stair, the player stopping to think aloud three times on the way, and climb side by side to
+// the rail. The men come up behind; at the first man's call the player walks back to them, out of the wide view that
+// Aspertia's camera gives the rail's top (res/field/cameras/areas/001.json, tiles 32 to 38 by 709 to 715), and the talk
+// happens on the top of the upper stairs, with the field's usual camera. The player says yes or no, and the Krookodile
+// come up either way: on yes they escort the player and the Musharna, walking, to the gate to Route 19; on no they
+// first win a rigged battle against the Musharna alone and drag the two there in the same file. The scene's end state,
+// the outcome, and whatever else the scene leaves (asm/gauntlet_recruitment_scene.inc), is written on the black screen,
+// before the map changes to the lab, so that nothing loads with the scene still to be played, and the lab's arrival,
+// the Briefing scene (GauntletStriatonCity4_Event_BriefingScene), goes on. Every balloon of the talk is at the top of
+// the screen (the position 1), clear of the player, the Musharna and the men below them
 GauntletAspertiaCity_Event_RecruitmentScene:
     ActorsPauseAll
     // The player and the Musharna wait behind the door, on its tile, hidden

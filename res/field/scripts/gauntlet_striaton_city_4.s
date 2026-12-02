@@ -49,7 +49,7 @@ GauntletStriatonCity4_Event_BriefingScene:
     // under the master brightness (CallFieldFadeOut with 0, which leaves the master brightness alone), and the main
     // screen's master brightness lifts (FadeEx on the main screen's black, 1), with nothing but the box to show
     CallFieldFadeOut 1, 0
-    FadeEx 1, 16, 0, 0
+    FadeEx BRIEFING_SCENE_FADE_MAIN_BLACK, 16, 0, 0
     FadeExWait
     VMSleep 30
     // "Hours later..."
@@ -59,7 +59,7 @@ GauntletStriatonCity4_Event_BriefingScene:
     VMSleep 30
     // The lab fades in: the sub screen's master brightness lifts (FadeEx on its black, 2), and the blend on both
     // screens fades out with CallFieldFadeIn, which waits for both
-    FadeEx 2, 16, 0, 0
+    FadeEx BRIEFING_SCENE_FADE_SUB_BLACK, 16, 0, 0
     CallFieldFadeIn 1, 0
     VMSleep 30
     // The men walk the player and the Musharna in, in single file down the corridor from the stairs: the first man
@@ -76,8 +76,7 @@ GauntletStriatonCity4_Event_BriefingScene:
     // "Sir. {0100:0},\nand the Musharna.{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_SirAndTheMusharna, 225, 0, 0
     MessageWindowCloseAll
-    // The outcome of the Recruitment scene, read once: taken by force, or anything else, which counts as went
-    // willingly
+    // The outcome of the Recruitment scene: taken by force, or anything else, which counts as went willingly
     WorkCmpConst EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE, RECRUITMENT_SCENE_TAKEN_BY_FORCE
     VMJumpIf CMP_EQ, GauntletStriatonCity4_BriefingScene_TakenByForce
     VMCall GauntletStriatonCity4_BriefingScene_Dismissal
@@ -145,15 +144,15 @@ GauntletStriatonCity4_BriefingScene_WhoAreYou:
     ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_WhyWouldTheChampion, 255, 0, 0
     MessageWindowCloseAll
     // The explanation, lines 18 to 40, the same both ways: its music starts, and Alder turns away and walks back to
-    // the window, (14, 7), where he stands with his back to the room as he talks
+    // the window, (14, 7), as he starts to talk, and stands there with his back to the room
     VMSleep 30
     BGMPlay BRIEFING_SCENE_EXPLANATION_BGM
     VMSleep 30
     ActorCommandExec 227, GauntletStriatonCity4_Movement_BriefingScene_AlderBackToWindow
-    ActorCommandWait
     // "Team Plasma is gathering again.{be01}\nQuietly, for now.\nIt won't stay quiet.{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_PlasmaGathering, 227, 0, 0
     MessageWindowCloseAll
+    ActorCommandWait
     // "I've seen them myself, in the\nsewers under Castelia.{be01}\nMore every week.{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_SeenThemMyself, 228, 0, 0
     MessageWindowCloseAll
@@ -293,7 +292,7 @@ GauntletStriatonCity4_BriefingScene_WhoAreYou:
     ActorCommandExec 228, GauntletStriatonCity4_Movement_BriefingScene_QuestionMark
     ActorCommandWait
     // "...Looked into?{be01}"
-    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_LookedIntoBurgh, 228, 0, 0
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_LookedIntoQuestion, 228, 0, 0
     MessageWindowCloseAll
     // "Help me, and the debt is paid.{be01}\nAll of it, by my own hand.{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_DebtIsPaid, 227, 0, 0
@@ -310,11 +309,11 @@ GauntletStriatonCity4_BriefingScene_WhoAreYou:
     // "Alder.\nBefore anything else.{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_BeforeAnythingElse, 229, 0, 0
     MessageWindowCloseAll
-    // The outcome of the Recruitment scene, read the second and last time
+    // The outcome of the Recruitment scene again, for Fennel's line on consent
     WorkCmpConst EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE, RECRUITMENT_SCENE_TAKEN_BY_FORCE
     VMJumpIf CMP_EQ, GauntletStriatonCity4_BriefingScene_ConsentTakenByForce
     // "I was told {0100:0} knew what\nthey'd be asked.{be01}\nI won't start the machine on\nsomeone who didn't.{be01}"
-    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_DidntKnowWhat, 229, 0, 0
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_KnewWhatTheydBeAsked, 229, 0, 0
     MessageWindowCloseAll
     VMJump GauntletStriatonCity4_BriefingScene_Asking
 
@@ -379,9 +378,11 @@ GauntletStriatonCity4_BriefingScene_Asking:
     MessageWindowCloseAll
     // The machine starts: the room shakes once, and the screen and the music fade slowly to white
     VMSleep 15
-    EvCameraShake 0, BRIEFING_SCENE_SHAKE_STRENGTH, 3, BRIEFING_SCENE_SHAKE_STEPS, 1, 0, 1, 5
+    // EvCameraShake's arguments (field/script/script_command_camera.c): the sideways and up-and-down amplitudes, the
+    // period, the steps, the sideways and up-and-down decays, the step the decay starts at and its interval
+    EvCameraShake 0, BRIEFING_SCENE_SHAKE_STRENGTH, BRIEFING_SCENE_SHAKE_PERIOD, BRIEFING_SCENE_SHAKE_STEPS, BRIEFING_SCENE_SHAKE_DECAY_X, 0, BRIEFING_SCENE_SHAKE_DECAY_START, BRIEFING_SCENE_SHAKE_DECAY_INTERVAL
     VMSleep 15
-    FadeEx BRIEFING_SCENE_DIVE_FADE_SCREENS, 0, 16, BRIEFING_SCENE_DIVE_FADE_SLOWNESS
+    FadeEx BRIEFING_SCENE_FADE_BOTH_WHITE, 0, 16, BRIEFING_SCENE_DIVE_FADE_SLOWNESS
     BGMFadeOut BRIEFING_SCENE_DIVE_BGM_FADE_FRAMES
     FadeExWait
     BriefingSceneEndState

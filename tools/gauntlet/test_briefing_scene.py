@@ -245,6 +245,12 @@ class BriefingScene(unittest.TestCase):
         words = DIALOGUE[number][2]
         return next(positions for _, shown, positions in self.balloons(end) if shown == words)
 
+    def moving_at_line(self, end: Play, number: int) -> frozenset:
+        """The actors still moving at the spec's line of that number, the first balloon with its words"""
+        bank, words = text_bank(LAB), DIALOGUE[number][2]
+        return next(moving for (zone, kind, _, text, _), moving in zip(end.said, end.moving_at_said)
+                    if zone == LAB and kind == "balloon" and bank[text] == words)
+
     def test_the_lines_are_the_spec_s_for_the_way_the_player_came(self):
         # Lines 1 to 17 open the lab's talk in order, each a balloon on its speaker with the spec's words: the F lines
         # on taken by force and none of the W lines, the W lines on went willingly and none of the F lines
@@ -492,11 +498,12 @@ class BriefingScene(unittest.TestCase):
                 self.assertEqual(self.between(end, 52, AGREEMENT, music), [("bgm", dive)])
                 self.assertEqual(self.between(end, AGREEMENT, LAST, music), [])
 
-    def test_alder_walks_back_to_the_window_and_turns_from_it_at_line_41(self):
+    def test_alder_walks_back_to_the_window_as_he_talks_and_turns_from_it_at_line_41(self):
         for end in self.ends:
             with self.subTest(answers=end.answers):
                 (_, wx, wz, back) = self.created(end)[ALDER]
                 before = self.at_line(end, LAST_LINE)[ALDER]
+                self.assertIn(ALDER, self.moving_at_line(end, EXPLANATION), "he walks as he talks")
                 self.assertLess(distance(self.at_line(end, 24)[ALDER], (wx, wz)), distance(before, (wx, wz)))
                 at_40, at_41 = self.at_line(end, 40)[ALDER], self.at_line(end, SLIP)[ALDER]
                 self.assertEqual(at_40[2], back, "his back to the room through the explanation")

@@ -279,10 +279,14 @@ class Play:
     positions: tuple = ()
     # The actors whose hidden flag a movement list has set, until one clears it
     hidden: frozenset = frozenset()
+    # The actors a movement list has been started on since the last ActorCommandWait, still moving
+    moving: frozenset = frozenset()
     # Each line shown, and each battle, with where everyone in view stood (hidden actors left out): (zone, kind, actor
     # or None, text, positions), the kind being "balloon" on an actor, "box" on none, "scream" in the box of a cry, or
     # "battle" with the trainer for the text
     said: tuple = ()
+    # Which actors were still moving as each line of `said` showed, in the same order: one frozenset per line
+    moving_at_said: tuple = ()
     # Each tile an actor steps onto in a movement list, in order: (zone, actor, x, z)
     steps: tuple = ()
     # Where everyone in view stood as each map change left a zone: (zone, positions)
@@ -302,7 +306,8 @@ class Play:
         return tuple((actor, position) for actor, position in self.positions if actor not in self.hidden)
 
     def saying(self, kind: str, actor: int | None, text: int) -> "Play":
-        return replace(self, said=(*self.said, (self.zone, kind, actor, text, self.in_view())))
+        return replace(self, said=(*self.said, (self.zone, kind, actor, text, self.in_view())),
+                       moving_at_said=(*self.moving_at_said, self.moving))
 
     def after_the_answer(self) -> tuple:
         """What the player has seen and heard since the last answer"""
@@ -509,12 +514,16 @@ class NewGame:
                     actor, x, _, z, direction = args
                     play = play.with_position(actor, (x, z, direction))
                 elif name == "ActorCommandExec":
+                    if args[0] in play.moving:
+                        raise AssertionError(f"{thread.file} moves actor {args[0]} again before ActorCommandWait")
                     position, tiles, shown = self.moved(thread.file, args[1], play.at(args[0]))
-                    play = replace(play.with_position(args[0], position),
+                    play = replace(play.with_position(args[0], position), moving=play.moving | {args[0]},
                                    steps=(*play.steps, *((play.zone, args[0], x, z) for x, z in tiles)))
                     for hides, x, z in shown:
                         play = replace(play, hidden=play.hidden | {args[0]} if hides else play.hidden - {args[0]},
                                        heard=(*play.heard, ("hide" if hides else "show", (args[0], x, z))))
+                elif name == "ActorCommandWait":
+                    play = replace(play, moving=frozenset())
                 elif name == "BMCreateHandleByGPosition":
                     thread.handles = (*thread.handles, (args[0], tuple(args[1:4])))
                 elif name == "BMHndAudioVisualAnimPlay":
