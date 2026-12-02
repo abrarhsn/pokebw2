@@ -197,3 +197,31 @@ Not verified (needs the emulator): the battle itself now that it is single (it f
 has played it); the intro "You are challenged by Mysterious Stranger!" with the suited man; whether the men's step
 and the right Krookodile's turn at (38, 717) look natural; that the scene's actors survive the battle; and the fade's
 timing, now that the men arrive 16 frames sooner.
+
+### 2026-12-02, the implementer of the user's third round of emulator changes
+
+Built on `rs-10c` (0642a1f1da), `gauntlet`'s tip already in, not pushed. The spec has a new section, "Amended after
+the user's third emulator run (2026-12-02)".
+
+- **Single file.** After the Krookodile walk up, the file forms on the stairs' middle lane, x 37: the right Krookodile
+  in front of the player, the left one behind, the Musharna, the back Krookodile; the men lead from the east lane.
+  Everyone walks the same 35 tiles (down the stairs, east along z 725 through the lower stair, up x 53), so each
+  steps where the one ahead just was, all the way to the gate.
+- **Three thoughts.** The walk is four legs of 14, 15, 14 and 14 tiles, with a short stop and a thought at (45, 753),
+  (53, 746) and (53, 732). Line 13 is two text lines now (`CantThinkStraight`, `MaybeTheOutlookWillHelp`); the spec
+  numbers the second 13b, so the other lines keep their numbers.
+- **Yes or no.** Yes: lines 30 and 31, the ball, the Krookodile walk up, the escort on foot, "went willingly". No: as
+  before up to the Musharna's cry, then the same file with the player and the Musharna dragged, "taken by force". The
+  Musharna's step back and the men's step aside happen on both answers (they make room for the Krookodile); the
+  player's look left and right and jump are on no only. The switch records "went willingly".
+- **The test** checks both answers and their outcomes, no menu, no battle and one Musharna cry on yes, the file's
+  order step by step, the three thoughts at separate stops a quarter of the walk apart, and walkable tiles for
+  everyone.
+
+Checked: `python3 configure.py && ninja`; compile_all 1797 of 1797 with no warnings; every `tools/gauntlet` test
+passes, 143 with 4 skipped, and with `--skip-recruitment-scene` 3 skipped; then configured again without it and ran
+`ninja`.
+
+Not verified (needs the emulator): whether the dragged player and Musharna fall a few frames behind at the corners
+(their face and flag commands may each take a frame), which would bring the Krookodile behind them a little closer;
+the Musharna's flinch on yes; the stops' feel; the fade's timing.
