@@ -14,4 +14,8 @@ void GauntletBattle_SetPlayerParty(BattleSetup *setup, GameData *gameData, u32 t
 // Whether the battle's party for the player is Gauntlet's, which isn't copied back into the player's party
 BOOL GauntletBattle_KeepsPlayerParty(BattleSetup *setup);
 
+// Allocates a Pokémon of one of Debug mode's sets (DEBUG_SET_*) for the trainer of the ID: the set's species at level
+// 50 with every IV 31, its four moves with full PP, its item, ability, nature and EVs, and its stats from them
+PartyPkm *GauntletBattle_NewDebugSetPkm(u32 set, u32 trainerId, HeapID heapId);
+
 #endif // POKEBW2_GAUNTLET_GAUNTLET_BATTLE_H

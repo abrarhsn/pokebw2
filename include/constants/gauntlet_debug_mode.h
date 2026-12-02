@@ -10,4 +10,14 @@
 #define DEBUG_ISLAND_START_Z 20
 #define DEBUG_ISLAND_START_DIRECTION DIR_UP
 
+// Debug mode's six sets, in the debug party's order, which are the debug party's Pokémon and the Sparring Pokémon
+// both: the table in gauntlet/gauntlet_battle.c
+#define DEBUG_SET_ARCANINE 0
+#define DEBUG_SET_NIDOKING 1
+#define DEBUG_SET_MILOTIC 2
+#define DEBUG_SET_FLYGON 3
+#define DEBUG_SET_SNORLAX 4
+#define DEBUG_SET_SABLEYE 5
+#define DEBUG_SET_COUNT 6
+
 #endif // POKEBW2_CONSTANTS_GAUNTLET_DEBUG_MODE_H

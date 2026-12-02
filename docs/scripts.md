@@ -512,14 +512,30 @@ from boot) twice: where a new game starts, through a `// Gauntlet:` hook in `Eve
 the bedroom otherwise; and which setup script to run, through one in `FieldScript_CallPlayerInitSetup`
 (`field/script/script_system.c`): `NewGame_Global_Start` (9600) otherwise and `NewGame_Global_DebugModeStart` (9603),
 the fourth entry of `global_new_game.s`, for a Debug mode game. Both run `NewGame_Global_CommonStart`, vanilla's hidden
-actors and survey answers, the starting money and Gauntlet's starting state with the placeholder party, the Running
-Shoes, the menu's Pokémon entry and every Fly destination; the Debug mode setup then leaves both scenes as their ends
-leave them (`RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY` and `BriefingSceneEndState`, as the designer's
-switch does), so neither scene starts nor lights the field as night anywhere it flies. The normal setup is unchanged,
-and the designer's switch is independent of Debug mode. `tools/gauntlet/test_debug_mode.py` traces the Debug mode
-setup in the built script and, compiling the C with clang, checks which setup and spawn it chooses by the flag and
-that starting Debug mode sets that flag alone; the new game's own tests check, unedited, that the normal new game did
-not move.
+actors and survey answers, the starting money and Gauntlet's starting state, the Running Shoes, the menu's Pokémon
+entry and every Fly destination. The normal setup then gives the placeholder party
+(`NewGame_Global_GauntletPlaceholderParty`, the three starters and the field moves they know); the Debug mode setup gives
+no Pokémon and leaves both scenes as their ends leave them (`RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY`
+and `BriefingSceneEndState`, as the designer's switch does), so neither scene starts nor lights the field as night
+anywhere it flies. The normal setup is otherwise unchanged, and the designer's switch is independent of Debug mode.
+
+A Debug mode game's party, the debug party, is built in C, since script commands cannot set a nature or EVs: right
+after the setup script, the same hook asks `GauntletDebugMode_GiveNewGameParty`, which for a Debug mode game alone adds
+a Pokémon of each of Debug mode's six sets, in their order (Arcanine, Nidoking, Milotic, Flygon, Snorlax, Sableye), as
+the player's own (their ID and met data, so that they obey), Flygon knowing Fly in place of its set's Fire Punch. The
+six sets are one table in `src/gauntlet/gauntlet_battle.c`, in ARM9 main so that the first field and a battle's setup
+can both reach it, indexed by the `DEBUG_SET_*` of `constants/gauntlet_debug_mode.h`, and
+`GauntletBattle_NewDebugSetPkm` makes a Pokémon of one: level 50, every IV 31, its four moves with full PP, its item,
+its ability set directly by `PKM_PARAM_ABILITY` with `PKM_PARAM_HIDDEN_ABILITY` for a hidden one (Nidoking's Sheer
+Force and Sableye's Prankster), its nature and EVs, and its stats calculated from them. The Sparring Pokémon are made
+by the same function. `gauntlet_battle.c` has a zero-length `.rodata` range in ARM9 main's `delinks.txt` for the table,
+at the start of `ui_text_speed.c`'s: at the start of `battle_setup.c`'s, where its `.text` range was, dsd found a cycle
+in the link order.
+
+`tools/gauntlet/test_debug_mode.py` traces the Debug mode setup in the built script and, compiling the C with clang,
+checks which setup and spawn it chooses by the flag, that starting Debug mode sets that flag alone, that each of the
+table's sets is the spec's, and that a Debug mode game gets the six with Fly for Flygon's Fire Punch and a normal game
+none; the new game's own tests check, unedited, that the normal new game did not move.
 
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's
 start and jumping by the offset it reads there, with no bounds check, so on an empty file it would run whatever bytes

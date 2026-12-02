@@ -10,6 +10,7 @@
 
 NewGame_Global_Start:
     VMCall NewGame_Global_CommonStart
+    VMCall NewGame_Global_GauntletPlaceholderParty
     VMCall NewGame_Global_GauntletRecruitmentScene
     VMHalt
 
@@ -24,25 +25,30 @@ NewGame_Global_CommonStart:
     VMReturn
 
 // A Debug mode game's setup, which Gauntlet's C runs in place of NewGame_Global_Start (gauntlet/gauntlet_debug_mode.c),
-// with the player on the Debug island: what every new game starts with, the placeholder party included until the
-// debug party replaces it, and both scenes left as their ends leave them, as the designer's switch leaves them, so that
-// nothing of either scene starts or lights the field as night. Gauntlet's C has already set the Debug mode flag
+// with the player on the Debug island: what every new game starts with, and both scenes left as their ends leave them,
+// as the designer's switch leaves them, so that nothing of either scene starts or lights the field as night. Gauntlet's
+// C has already set the Debug mode flag, and gives the debug party in place of the placeholder party after this script
 NewGame_Global_DebugModeStart:
     VMCall NewGame_Global_CommonStart
     RecruitmentSceneEndState RECRUITMENT_SCENE_WENT_WILLINGLY
     BriefingSceneEndState
     VMHalt
 
-// Gauntlet's starting state, a placeholder until the real starting party is designed: the three Unova starters at
-// level 5, the Running Shoes and the menu's Pokémon entry. The Pokédex entry stays off.
+// Gauntlet's starting state: every Fly destination, the Running Shoes and the menu's Pokémon entry. The Pokédex entry
+// stays off.
 NewGame_Global_GauntletStartingState:
+    VMCall NewGame_Global_GauntletFlyDestinations
+    GiveRunningShoes
+    FlagSet EVENT_FLAG_FIELD_MENU_HAS_POKEMON
+    VMReturn
+
+// A normal new game's party, a placeholder until the real starting party is designed: the three Unova starters at
+// level 5, which know the field moves between them. A Debug mode game gets the debug party in its place
+NewGame_Global_GauntletPlaceholderParty:
     PokemonPartyAdd 0x8010, SPECIES_SNIVY, 0, 5
     PokemonPartyAdd 0x8010, SPECIES_TEPIG, 0, 5
     PokemonPartyAdd 0x8010, SPECIES_OSHAWOTT, 0, 5
     VMCall NewGame_Global_GauntletFieldMoves
-    VMCall NewGame_Global_GauntletFlyDestinations
-    GiveRunningShoes
-    FlagSet EVENT_FLAG_FIELD_MENU_HAS_POKEMON
     VMReturn
 
 // The story opens on the Recruitment scene, which the player's house starts on the first field: the player is in

@@ -1529,15 +1529,16 @@ src/system/game/game_data.c:
     .rodata     start:0x0209001c end:0x02090060
     .data       start:0x0209a32c end:0x0209a338
 
+src/gauntlet/gauntlet_battle.c:
+    complete
+    .text       start:0x02017bc0 end:0x02017bc0
+    .rodata     start:0x02090060 end:0x02090060
+
 src/system/ui/ui_text_speed.c:
     complete
     .text       start:0x02017bc0 end:0x02017c60
     .rodata     start:0x02090060 end:0x02090068
     .data       start:0x0209a338 end:0x0209a33c
-
-src/gauntlet/gauntlet_battle.c:
-    complete
-    .text       start:0x02017c60 end:0x02017c60
 
 src/system/battle/battle_setup.c:
     complete

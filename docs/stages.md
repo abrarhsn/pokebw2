@@ -44,7 +44,8 @@ texture set is the plane's own, lit by the time of day. It has no camera bounds 
 plays Route 1's music and names the place "Debug Island", a place of Gauntlet's added at the end of
 `generated/places.txt` with its name in `res/field/places/debug_island.json`, which needed no code. Pointing it at the
 unused 96 by 96 ground, `MAP_MATRIX_WHITE0301`, is one line of the header. It has no events yet. The player starts near
-its middle, at the tile and facing of `constants/gauntlet_debug_mode.h`. The island is a blank canvas like every zone
+its middle, at the tile and facing of `constants/gauntlet_debug_mode.h`, with the debug party in place of the
+placeholder party: six level 50 Pokémon on Debug mode's sets, Flygon knowing Fly ([Scripts](scripts.md)). The island is a blank canvas like every zone
 and belongs to no stage. Only Gauntlet's C reaches it, which the reachability check cannot see, so it is on the
 out-of-reach list in a group of its own; flying is its one way out, and nothing leads back to it.
 `tools/gauntlet/test_debug_mode.py` checks its header, its ground, its events and its place on the list.

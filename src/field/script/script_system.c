@@ -396,8 +396,10 @@ void FieldScript_ResetMapLocalEvents(EventWork *eventWork) {
 }
 
 void FieldScript_CallPlayerInitSetup(GameSystem *gsys, u32 unused) {
-    // Gauntlet: a Debug mode game has a setup of its own, which Gauntlet's C chooses (gauntlet/gauntlet_debug_mode.c)
+    // Gauntlet: a Debug mode game has a setup of its own, which Gauntlet's C chooses, and gets its party from
+    // Gauntlet's C, since script commands can't set a nature or EVs (gauntlet/gauntlet_debug_mode.c)
     FieldScript_Run(gsys, NULL, GauntletDebugMode_NewGameSetupScript(), 2);
+    GauntletDebugMode_GiveNewGameParty(GSYS_GetGameData(gsys));
 }
 
 void FieldScript_CallPlayerPostHOFSetup(GameSystem *gsys, u32 unused) {
