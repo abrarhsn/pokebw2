@@ -17,10 +17,48 @@ The spec has the table of sets, word for word, and the reasons (`.scratch/debug-
 
 **Status:** ready-for-agent
 
-- [ ] A Debug mode game's party is the six species in the spec's order, all at level 50, and holds no starter.
+- [x] A Debug mode game's party is the six species in the spec's order, all at level 50, and holds no starter.
 - [ ] Each one's summary shows its set's four moves with full PP, its item, its ability and its nature.
 - [ ] Each one's stats are those of its set at level 50 with its EVs and every IV 31.
-- [ ] Nidoking has Sheer Force.
+- [x] Nidoking has Sheer Force.
 - [ ] Flygon knows Fly in place of Fire Punch, and can fly from the island to a city.
-- [ ] A normal new game still has the placeholder party, and the three tests that play a new game pass unedited.
-- [ ] The build has no compiler warnings and both of its checks pass.
+- [x] A normal new game still has the placeholder party, and the three tests that play a new game pass unedited.
+- [x] The build has no compiler warnings and both of its checks pass.
+
+## Comments
+
+**2026-12-02, built (commit 7d4c538bd5).** The six sets are one table, `sDebugSets` in `src/gauntlet/gauntlet_battle.c`,
+indexed by `DEBUG_SET_ARCANINE` to `DEBUG_SET_SABLEYE` (`constants/gauntlet_debug_mode.h`, usable from the island's
+scripts), and `GauntletBattle_NewDebugSetPkm(set, trainerId, heapId)` makes a Pokémon of one: level 50, IVs packed all
+31 at creation, the four moves by `PokemonParty_SetMove` (full PP), then `PKM_PARAM_ITEM`, `PKM_PARAM_ABILITY` (the
+ability itself, not a slot) and `PKM_PARAM_HIDDEN_ABILITY`, `PKM_PARAM_NATURE`, the six EVs, and
+`PokemonParty_RecalcStats`, which keeps the HP full. It is in ARM9 main, beside the Recruitment scene's Musharna, since
+ticket 03 builds the opponent in the battle setup hook that file already has, and the first field reaches ARM9 main as
+well. `GauntletDebugMode_GiveNewGameParty` (overlay 12) adds the six after the setup script, through the existing
+`// Gauntlet:` hook in `FieldScript_CallPlayerInitSetup`, as the player's own (their ID and met data), Flygon getting
+Fly in slot 3 where its set has Fire Punch; a normal game gets nothing from it. The starters moved out of the shared
+start into `NewGame_Global_GauntletPlaceholderParty`, which only `NewGame_Global_Start` calls.
+
+Surprises: Sableye's Prankster is a hidden ability too in this generation (its data lists Keen Eye and Stall, hidden
+Prankster), so it gets the hidden mark as Nidoking's Sheer Force does; the spec names only Nidoking's, but the set is
+built the same way and nothing in it changes. The table needed a zero-length `.rodata` range in ARM9 main's
+`delinks.txt`: at `battle_setup.c`'s start, where the file's `.text` range was, dsd found a link-order cycle, so the
+entry moved to the start of `ui_text_speed.c`'s, which builds. clang compiles the battle file for the test only with
+`-D__thumb`, which takes `nitro/math.h`'s C inline in place of its ARM asm block.
+
+Tests: `test_debug_mode` (23, from 18) compiles both Gauntlet files with clang, the Pokémon functions stubbed, and
+checks each of the six sets against the spec's table (species, level, IVs, moves, item, ability and its hidden mark
+against the species' data, nature, EVs, stats calculated last), that a Debug mode game gets the six in order as the
+player's with Fly for Flygon's Fire Punch and no other field move, that a normal game gets none, and that the Debug
+mode setup's built script gives no Pokémon and teaches no move. All 207 tests of `tools/gauntlet` pass, the three
+new-game tests unedited, and `compile_all.py` shows no warnings.
+
+For the user to check in `./melon-run.sh` (New Game, Yes):
+1. The party is Arcanine, Nidoking, Milotic, Flygon, Snorlax and Sableye, all level 50, full HP, no starter.
+2. Each one's summary shows its set's four moves with full PP, its item, ability and nature (Flygon: Outrage,
+   Earthquake, U-turn, Fly).
+3. The stats match the set at level 50 with its EVs and 31 IVs (for example Arcanine Adamant, 72 HP / 252 Atk / 8 SpD
+   / 176 Spe; a calculator gives the figures).
+4. Nidoking shows Sheer Force and Sableye Prankster.
+5. Flygon can fly from the island to a city.
+6. NO still gives the three starters.
