@@ -29,7 +29,11 @@ LAB = "ZONE_STRIATON_CITY_4"
 TOWN = "ZONE_STRIATON_CITY"
 BRIEFING = "EVENT_WORK_GAUNTLET_BRIEFING_SCENE"
 # The scene's constants, which its scripts and Gauntlet's C share
-BRIEFING_CONSTANTS = defines(ROOT / "include/constants/gauntlet_briefing_scene.h", "BRIEFING_SCENE_", DIRECTIONS)
+BRIEFING_HEADER = ROOT / "include/constants/gauntlet_briefing_scene.h"
+BRIEFING_CONSTANTS = defines(BRIEFING_HEADER, "BRIEFING_SCENE_", DIRECTIONS)
+# The same, each as the header writes it, for the music named by its sequence
+BRIEFING_CONSTANTS_NAMES = dict(re.findall(r"^#define BRIEFING_SCENE_(\w+) (\w+)$", BRIEFING_HEADER.read_text(),
+                                           re.MULTILINE))
 NOT_IN_PLAY = BRIEFING_CONSTANTS["NOT_IN_PLAY"]
 TO_BE_PLAYED = BRIEFING_CONSTANTS["TO_BE_PLAYED"]
 PLAYED = BRIEFING_CONSTANTS["PLAYED"]
@@ -75,9 +79,19 @@ CAST = {ALDER: "OBJ_CODE_ALDER", BURGH: "OBJ_CODE_BURGH", FENNEL: "BRIEFING_SCEN
         MUSHARNA_ACTOR: "OBJ_CODE_MUSHARNA"}
 # The sound vanilla plays for stairs
 STAIRS_SOUND = "SEQ_SE_KAIDAN"
-# The last line of the arrival and the apology
+# The last line of the arrival and the apology, the first of the explanation, of the slip and of the agreement, and
+# the scene's last
 LAST_LINE = 17
+EXPLANATION = 18
+SLIP = 41
+AGREEMENT = 53
+LAST = 64
 DIALOGUE = spec_dialogue()
+# The room's furniture that the scene stages round, from the spec's room grid: the bed, whose head is its north row,
+# the machine at its head and the console beside it
+BED = {(5, 6), (6, 6), (5, 7), (6, 7)}
+MACHINE = {(5, 4), (6, 4), (7, 4), (8, 4), (4, 5), (5, 5), (6, 5), (7, 5)}
+CONSOLE = (7, 6)
 
 
 def code_of(name: str) -> int:
@@ -393,7 +407,10 @@ class BriefingScene(unittest.TestCase):
                     positions = self.at_line(end, number)
                     self.assertEqual(positions[FENNEL], tuple(created[FENNEL][1:]), f"line {number}")
                     self.assertEqual(positions[BURGH][:2], tuple(created[BURGH][1:3]), f"line {number}")
-                self.assertEqual({actor for zone, actor, _, _ in end.steps if zone == LAB} & {BURGH, FENNEL}, set())
+                # Through the arrival and the apology: they move only from the explanation on
+                positions = self.at_line(end, EXPLANATION)
+                self.assertEqual(positions[FENNEL][:2], tuple(created[FENNEL][1:3]))
+                self.assertEqual(positions[BURGH][:2], tuple(created[BURGH][1:3]))
 
     def test_no_two_actors_stand_on_one_tile(self):
         # At each line in the lab and as the map changes, everyone in view stands on a tile of their own
@@ -418,8 +435,149 @@ class BriefingScene(unittest.TestCase):
         for end in self.ends:
             with self.subTest(answers=end.answers):
                 lab = self.lab(end)
-                last = max(i for i, event in enumerate(lab) if event == ("line", PLAYER))
+                last = self.line_index(end, LAST_LINE)
                 self.assertEqual([event for event in lab[:last] if event[0] in ("bgm", "bgm fade")], [])
+
+    # The explanation, the slip and the dive, lines 18 to 64
+
+    def line_index(self, end: Play, number: int) -> int:
+        """Where the spec's line of that number is in what the player saw and heard in the lab, its first balloon"""
+        lab = self.lab(end)
+        lines = [i for i, (kind, _) in enumerate(lab) if kind == "line"]
+        words = DIALOGUE[number][2]
+        return lines[next(k for k, (_, shown, _) in enumerate(self.balloons(end)) if shown == words)]
+
+    def between(self, end: Play, first: int, last: int | None, kinds: tuple) -> list:
+        """What of those kinds the player saw or heard in the lab after line `first` and before line `last` (the end
+        of the lab when None)"""
+        lab = self.lab(end)
+        stop = len(lab) if last is None else self.line_index(end, last)
+        return [event for event in lab[self.line_index(end, first) + 1:stop] if event[0] in kinds]
+
+    def test_lines_18_to_64_are_the_spec_s_for_the_way_the_player_came(self):
+        # Every balloon of the lab is a line of 1 to 64 for the way the player came, on its speaker with the spec's
+        # words, in order: 54 only on taken by force and 55 only on went willingly
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                branch = "F" if end.work(self.scene) == TAKEN_BY_FORCE else "W"
+                expected = [(SPEAKERS[speaker], words) for number, (only, speaker, words) in sorted(DIALOGUE.items())
+                            if 1 <= number <= LAST and only in (None, branch)]
+                shown = [(actor, words) for actor, words, _ in self.balloons(end)]
+                self.assertEqual(shown, expected)
+                self.assertEqual(DIALOGUE[54][0], "F")
+                self.assertEqual(DIALOGUE[55][0], "W")
+                self.assertIn(DIALOGUE[54 if branch == "F" else 55][2], [words for _, words in shown])
+                self.assertNotIn(DIALOGUE[55 if branch == "F" else 54][2], [words for _, words in shown])
+
+    def test_the_scene_offers_no_choice(self):
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                self.assertEqual([event for event in self.lab(end) if event[0] in ("answer", "menu")], [])
+
+    def test_the_music_changes_at_lines_18_41_and_53_and_nowhere_else(self):
+        # The explanation's piece starts after line 17; the music is cut dead to silence after line 40; the last piece
+        # starts after line 52; the only other change is the slow fade with the white
+        music = ("bgm", "bgm fade")
+        explanation = value(BRIEFING_CONSTANTS_NAMES["EXPLANATION_BGM"], "the test")
+        dive = value(BRIEFING_CONSTANTS_NAMES["DIVE_BGM"], "the test")
+        self.assertEqual(BRIEFING_CONSTANTS_NAMES["EXPLANATION_BGM"], "SEQ_BGM_E_N_SWAN")
+        self.assertEqual(BRIEFING_CONSTANTS_NAMES["DIVE_BGM"], "SEQ_BGM_D_01")
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                self.assertEqual(self.between(end, LAST_LINE, EXPLANATION, music), [("bgm", explanation)])
+                self.assertEqual(self.between(end, EXPLANATION, 40, music), [])
+                self.assertEqual(self.between(end, 40, SLIP, music),
+                                 [("bgm fade", 0), ("bgm", value(SILENCE, "the test"))])
+                self.assertEqual(self.between(end, SLIP, 52, music), [])
+                self.assertEqual(self.between(end, 52, AGREEMENT, music), [("bgm", dive)])
+                self.assertEqual(self.between(end, AGREEMENT, LAST, music), [])
+
+    def test_alder_walks_back_to_the_window_and_turns_from_it_at_line_41(self):
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                (_, wx, wz, back) = self.created(end)[ALDER]
+                before = self.at_line(end, LAST_LINE)[ALDER]
+                self.assertLess(distance(self.at_line(end, 24)[ALDER], (wx, wz)), distance(before, (wx, wz)))
+                at_40, at_41 = self.at_line(end, 40)[ALDER], self.at_line(end, SLIP)[ALDER]
+                self.assertEqual(at_40[2], back, "his back to the room through the explanation")
+                self.assertEqual(at_40[:2], at_41[:2])
+                player = self.at_line(end, SLIP)[PLAYER]
+                self.assertEqual(at_41[2], DIRECTIONS["DIR_LEFT" if player[0] < at_41[0] else "DIR_RIGHT"],
+                                 "he turns to the room")
+
+    def test_fennel_walks_to_the_musharna_which_backs_off_with_its_cry_and_stays(self):
+        cry = ("cry", value("SPECIES_MUSHARNA", "the test"))
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                (_, *console) = self.created(end)[FENNEL]
+                self.assertEqual(self.at_line(end, 27)[FENNEL][:2], tuple(console[:2]), "she speaks from the console")
+                before, shying = self.at_line(end, 27), self.at_line(end, 28)
+                self.assertEqual(distance(before[MUSHARNA_ACTOR], shying[MUSHARNA_ACTOR]), 1, "it backs off a tile")
+                self.assertGreater(distance(shying[MUSHARNA_ACTOR], shying[FENNEL]),
+                                   distance(before[MUSHARNA_ACTOR], shying[FENNEL]), "away from her")
+                self.assertEqual(self.between(end, 27, 28, ("cry",)), [cry])
+                self.assertEqual(distance(self.at_line(end, 30)[FENNEL], self.at_line(end, 30)[MUSHARNA_ACTOR]), 1)
+                for number in range(29, AGREEMENT):
+                    self.assertEqual(self.at_line(end, number)[MUSHARNA_ACTOR][:2], shying[MUSHARNA_ACTOR][:2],
+                                     f"it stays, line {number}")
+
+    def test_at_the_slip_burgh_goes_to_alder_s_side_and_fennel_back_to_the_console(self):
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                created = self.created(end)
+                positions = self.at_line(end, 43)
+                self.assertEqual(distance(positions[BURGH], positions[ALDER]), 1)
+                for number in range(47, AGREEMENT):
+                    self.assertEqual(self.at_line(end, number)[FENNEL], tuple(created[FENNEL][1:]),
+                                     f"at the console and facing it, line {number}")
+
+    def test_the_player_steps_forward_by_themselves_before_line_57(self):
+        # The player has not moved since line 17, and is a tile further into the room at line 57
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                still = self.at_line(end, LAST_LINE)[PLAYER][:2]
+                for number in range(EXPLANATION, 57):
+                    if DIALOGUE[number][0] in (None, "F" if end.work(self.scene) == TAKEN_BY_FORCE else "W"):
+                        self.assertEqual(self.at_line(end, number)[PLAYER][:2], still, f"line {number}")
+                stepped = self.at_line(end, 57)[PLAYER]
+                self.assertEqual(distance(stepped, still), 1)
+                self.assertGreater(stepped[0], still[0], "toward the room")
+
+    def test_the_dive_puts_everyone_in_place_and_nobody_on_the_bed(self):
+        # From line 61 to the end: the player beside the bed, the Musharna beside the machine, Fennel beside the
+        # console and facing it, Alder and Burgh further from the bed than the player
+        blocked = blocked_tiles(LAB)
+        self.assertTrue(BED | MACHINE | {CONSOLE} <= blocked, "the furniture is not walkable")
+        console_side = {(CONSOLE[0] + dx, CONSOLE[1] + dz): direction for (dx, dz), direction in
+                        (((1, 0), "DIR_LEFT"), ((-1, 0), "DIR_RIGHT"), ((0, 1), "DIR_UP"), ((0, -1), "DIR_DOWN"))}
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                for number in range(61, LAST + 1):
+                    positions = self.at_line(end, number)
+                    bedside = min(distance(positions[PLAYER], tile) for tile in BED)
+                    self.assertEqual(bedside, 1, f"line {number}")
+                    self.assertEqual(min(distance(positions[MUSHARNA_ACTOR], tile) for tile in MACHINE), 1)
+                    self.assertEqual(DIRECTIONS[console_side[positions[FENNEL][:2]]], positions[FENNEL][2])
+                    for actor in (ALDER, BURGH):
+                        self.assertGreater(min(distance(positions[actor], tile) for tile in BED), bedside + 1)
+                for zone, actor, x, z in end.steps:
+                    if zone == LAB:
+                        self.assertNotIn((x, z), BED, f"actor {actor}")
+
+    def test_the_musharna_cries_the_room_shakes_once_and_all_fades_to_white(self):
+        # After line 64, the Musharna's cry: one shake, then the screen fades to white with the music fading
+        # alongside, before the map changes
+        cry = ("cry", value("SPECIES_MUSHARNA", "the test"))
+        for end in self.ends:
+            with self.subTest(answers=end.answers):
+                self.assertEqual(self.between(end, 63, LAST, ("cry",)), [cry])
+                after = self.between(end, LAST, None, ("shake", "fade", "bgm fade", "bgm", "line"))
+                self.assertEqual([kind for kind, _ in after], ["shake", "fade", "bgm fade"])
+                (_, shake), (_, fade), (_, frames) = after
+                self.assertEqual(shake[1], BRIEFING_CONSTANTS["SHAKE_STRENGTH"])
+                self.assertEqual(fade, ("out", "white"))
+                self.assertGreater(frames, 0)
+                self.assertEqual(len([event for event in self.lab(end) if event[0] == "shake"]), 1)
 
 
 @unittest.skipUnless(NEW_GAME.exists() and EVENTS.exists() and SCRIPTS.exists(), "needs a build of the Black 2 ROM")

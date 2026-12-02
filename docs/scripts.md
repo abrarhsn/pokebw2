@@ -465,8 +465,10 @@ later...", is a box over black: the city's fade is the master brightness of both
 the lab's script first darkens every layer but BG1, where a box is drawn, with the field's brightness blend
 (`CallFieldFadeOut 1, 0`, which leaves the master brightness alone), then lifts the main screen's master brightness
 (`FadeEx 1, 16, 0, 0`), as vanilla's Route 21 shows its gangplank's line over that blend; the lab then fades in with
-`FadeEx 2` for the sub screen and `CallFieldFadeIn 1, 0` for the blend. The scene ends on a white screen
-(`FadeOutWhite`), writes `BriefingSceneEndState` (`asm/gauntlet_briefing_scene.inc`: the work played; the scene's
+`FadeEx 2` for the sub screen and `CallFieldFadeIn 1, 0` for the blend. The scene ends, after the Musharna's last
+cry, with one shake of the camera (`EvCameraShake`, vertical only, its strength `BRIEFING_SCENE_SHAKE_STRENGTH`) and a
+slow fade of both screens' master brightness to white (`FadeEx` with `BRIEFING_SCENE_DIVE_FADE_SLOWNESS`) with the
+music fading out alongside (`BGMFadeOut`). On the white screen it writes `BriefingSceneEndState` (`asm/gauntlet_briefing_scene.inc`: the work played; the scene's
 actors are ones it creates, so none needs a hide flag), reserves the bedroom's arrival and changes the map to the
 bedroom's tile; the arrival (`GauntletAspertiaCity2_Event_ArriveAfterBriefingScene`) fades in from white and gives the
 player control, with nothing said. The Recruitment scene's outcome is never overwritten.
@@ -478,10 +480,15 @@ at the fade-in (at the east window with his back to the room, by the desk and at
 the Musharna wait hidden on the stairs' tile, which is not walkable, and come up them one after another, each shown
 there as the one ahead steps off, as anyone arriving by stairs does; the men leave by stepping back onto it, each with
 the stairs' sound (`SEQ_SE_KAIDAN`), and are hidden there. Every line is a balloon on its speaker (the position 0,
-placed by the engine). The outcome is read once, where the arrival and the apology differ; a value that is neither
-outcome counts as went willingly. While the scene is to be
-played the night holds and the lab's music is silence (`BRIEFING_SCENE_LAB_BGM`, `gauntlet/gauntlet_music.c`), and
-afterwards the lab plays the town's theme from its header. `tools/gauntlet/test_briefing_scene.py` plays a new game
+placed by the engine), and the Musharna's two cries are balloons on it with its cry (`PVPlay`). The outcome is read
+twice, where the arrival and the apology differ and for Fennel's line about consent (54 or 55); a value that is
+neither outcome counts as went willingly. There is no yes or no window and no menu. While the scene is to be played
+the night holds and the lab's music is silence (`BRIEFING_SCENE_LAB_BGM`, `gauntlet/gauntlet_music.c`), and afterwards
+the lab plays the town's theme from its header. Within the scene the script changes the music three times, each piece
+a single value of the same header: `BGMPlay BRIEFING_SCENE_EXPLANATION_BGM` before line 18, `BGMPlayEx
+BRIEFING_SCENE_SLIP_BGM, BRIEFING_SCENE_SLIP_FADE_FRAMES` (silence over a fade of no frames, so the music stops dead)
+before line 41, and `BGMPlay BRIEFING_SCENE_DIVE_BGM` before line 53. `BGMPlay` itself fades the piece before it out
+over 6 frames. `tools/gauntlet/test_briefing_scene.py` plays a new game
 through both scenes on the built data, every way through, and asks the compiled music C for the lab's music.
 
 Starting a script that its file doesn't have runs nothing. The game finds a script by adding its index to the file's

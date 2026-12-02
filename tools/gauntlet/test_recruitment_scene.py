@@ -153,6 +153,8 @@ FADES = {"FadeOutBlackQ": ("out", "black"), "FadeOutBlack": ("out", "black"), "F
          "FadeInBlack": ("in", "black"), "FadeOutWhiteQ": ("out", "white"), "FadeOutWhite": ("out", "white"),
          "FadeInWhiteQ": ("in", "white"), "FadeInWhite": ("in", "white"), "CallFieldFadeOut": ("out", "black"),
          "CallFieldFadeIn": ("in", "black")}
+# FadeEx's screens that fade to white (FADE_ENGINE_A_WHITE and FADE_ENGINE_B_WHITE, gfl/graphics/graphics_fade.h)
+FADE_EX_WHITE = 0x4 | 0x8
 
 # The variables from which a script's own begin, which the walk doesn't know until the script sets them
 LOCAL_VARS_START = 0x8000
@@ -265,7 +267,9 @@ class Play:
     # ("sound", sound effect), ("cry", species), ("answer", answer), ("arrive", (zone, x, z, direction)) on a map
     # change, ("prop", (prop, x, z, animation)) for a prop's animation, which plays its sound, ("scream", (zone,
     # text)) for a line in the box of a Pokémon's cry, ("bgm", music) when a script plays music, ("bgm fade", frames)
-    # when it fades the music out, ("camera", None) when the view moves, ("menu", texts) for a list menu's items, and
+    # when it fades the music out (then plays silence), ("bgm fade", frames) and ("bgm", music) for a script that fades
+    # the music out over those frames into a piece (BGMPlayEx), ("camera", None) when the view moves, ("shake",
+    # arguments) when the camera shakes, ("menu", texts) for a list menu's items, and
     # ("battle", (trainer, flags)) for a trainer battle, ("fade", (direction, colour)) when the screen fades, ("actor",
     # (actor, object code, x, z, direction)) when ActorNew creates an actor, and ("hide", (actor, x, z)) or ("show",
     # (actor, x, z)) when a movement list sets or clears an actor's hidden flag, on the tile where it stands
@@ -487,8 +491,16 @@ class NewGame:
                     play = replace(play, heard=(*play.heard, ("bgm", args[0])))
                 elif name == "BGMFadeOut":
                     play = replace(play, heard=(*play.heard, ("bgm fade", args[0])))
+                elif name == "BGMPlayEx":
+                    play = replace(play, heard=(*play.heard, ("bgm fade", args[1]), ("bgm", args[0])))
                 elif name == "EvCameraMoveTo":
                     play = replace(play, heard=(*play.heard, ("camera", None)))
+                elif name == "EvCameraShake":
+                    play = replace(play, heard=(*play.heard, ("shake", tuple(args))))
+                elif name == "FadeEx" and args[0] & FADE_EX_WHITE:
+                    # FadeEx's fades of the master brightness to or from white; its black ones lift a black that
+                    # another fade put down, which the walk leaves to that fade
+                    play = replace(play, heard=(*play.heard, ("fade", ("out" if args[1] < args[2] else "in", "white"))))
                 elif name == "ActorNew":
                     x, z, direction, actor, code = args[:5]
                     play = replace(play.with_position(actor, (x, z, direction)), hidden=play.hidden - {actor},
@@ -823,7 +835,9 @@ class RecruitmentScene(unittest.TestCase):
         shown = ("line", "message", "scream")
         for end in self.ends:
             with self.subTest(answers=end.answers):
-                cries = [i for i, event in enumerate(end.heard) if event == musharna]
+                # The scene's own, before the map change that leaves the city for the Briefing scene's lab
+                left = next((i for i, (zone, *_) in end.arrivals() if zone not in (HOUSE, CITY)), len(end.heard))
+                cries = [i for i, event in enumerate(end.heard[:left]) if event == musharna]
                 self.assertEqual(len(cries), 2 if end.answers == (NO,) else 1)
                 house_cry, *city_cries = [next(event for event in end.heard[i + 1:] if event[0] in shown)
                                           for i in cries]

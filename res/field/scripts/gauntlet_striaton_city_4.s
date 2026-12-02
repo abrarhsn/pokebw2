@@ -23,7 +23,10 @@
 // turned to it. The men, the player and the Musharna wait out of view on the stairs, at (10, 2), whose own tile is
 // not walkable, and come up them one after another into the corridor, as anyone arriving by stairs steps off them;
 // the men leave by stepping back onto the stairs, with the stairs' sound, and are hidden there. Every balloon is on
-// its speaker with no name, placed by the engine (the position 0)
+// its speaker with no name, placed by the engine (the position 0). After the apology Alder walks back to the window,
+// Fennel crosses to the Musharna and back to the console, Burgh goes to Alder's side, and the dive ends with the player
+// at the bedside, (7, 7), the Musharna at the machine, (8, 5), and Fennel at the console; nobody stands on the bed,
+// and the white comes before anyone would lie in it
 GauntletStriatonCity4_Event_BriefingScene:
     ActorsPauseAll
     // On the black screen: Alder, Burgh and Fennel in place, and the men, the player and the Musharna hidden on the
@@ -141,9 +144,246 @@ GauntletStriatonCity4_BriefingScene_WhoAreYou:
     // "The Champion...?{be01}\nNo. Why would the Champion\nneed me?{be01}"
     ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_WhyWouldTheChampion, 255, 0, 0
     MessageWindowCloseAll
+    // The explanation, lines 18 to 40, the same both ways: its music starts, and Alder turns away and walks back to
+    // the window, (14, 7), where he stands with his back to the room as he talks
     VMSleep 30
-    FadeOutWhite
-    FadeWait
+    BGMPlay BRIEFING_SCENE_EXPLANATION_BGM
+    VMSleep 30
+    ActorCommandExec 227, GauntletStriatonCity4_Movement_BriefingScene_AlderBackToWindow
+    ActorCommandWait
+    // "Team Plasma is gathering again.{be01}\nQuietly, for now.\nIt won't stay quiet.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_PlasmaGathering, 227, 0, 0
+    MessageWindowCloseAll
+    // "I've seen them myself, in the\nsewers under Castelia.{be01}\nMore every week.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_SeenThemMyself, 228, 0, 0
+    MessageWindowCloseAll
+    // "They were stopped once.\nI was there.{be01}\nI know how it was done.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_StoppedOnce, 227, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 227, GauntletStriatonCity4_Movement_BriefingScene_Ellipsis
+    ActorCommandWait
+    // "...I knew.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_IKnew, 227, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, GauntletStriatonCity4_Movement_BriefingScene_QuestionMark
+    ActorCommandWait
+    // "What do you mean, you knew?{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_WhatDoYouMean, 255, 0, 0
+    MessageWindowCloseAll
+    // "My memory is going, {0100:0}.{be01}\nNot all at once.{be01}\nA name. A road.\nThen a whole year.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_MemoryIsGoing, 227, 0, 0
+    MessageWindowCloseAll
+    // "How Plasma was stopped is\nalready gone.{be01}\nI reach for it, and there is\nnothing there.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_AlreadyGone, 227, 0, 0
+    MessageWindowCloseAll
+    // "Nobody else knows.{be01}\nIf Unova heard its Champion's\nmind was failing,{be01}\nPlasma would march
+    // tomorrow.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_NobodyElseKnows, 228, 0, 0
+    MessageWindowCloseAll
+    // "...I'm sorry.{be01}\nBut what does any of that\nhave to do with me?{be01}\nOr my Musharna?{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_WhatToDoWithMe, 255, 0, 0
+    MessageWindowCloseAll
+    // Fennel turns from the console, if she has not already, and speaks
+    ActorCommandExec 229, GauntletStriatonCity4_Movement_BriefingScene_FennelTurnsRound
+    ActorCommandWait
+    // "That part is mine to explain.{be01}\nI'm Fennel. I study dreams.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_ImFennel, 229, 0, 0
+    MessageWindowCloseAll
+    // She walks over to the Musharna, to (11, 7), below it; it turns to her and backs off a tile, to (11, 5), with
+    // its cry, and then holds still as she steps up beside it, to (11, 6)
+    ActorCommandExec 229, GauntletStriatonCity4_Movement_BriefingScene_FennelToMusharna
+    ActorCommandWait
+    ActorCommandExec 224, GauntletStriatonCity4_Movement_BriefingScene_MusharnaShies
+    ActorCommandWait
+    PVPlay SPECIES_MUSHARNA, 0
+    // "Munnaa...!"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_MusharnaShies, 224, 0, 0
+    PVWait
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    // "I won't hurt it. May I?{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_WontHurtIt, 229, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 229, GauntletStriatonCity4_Movement_BriefingScene_FennelStepsUp
+    ActorCommandWait
+    // "Every Musharna's mist shows\ndreams.{be01}\nYou watch them like pictures\non a wall.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_EveryMusharna, 229, 0, 0
+    MessageWindowCloseAll
+    // "Yours is different.{be01}\nIts mist doesn't show a dream.\nIt opens one,{be01}\nand a person can walk in\nwide
+    // awake.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_YoursIsDifferent, 229, 0, 0
+    MessageWindowCloseAll
+    // "I have looked for one like it\nfor years.{be01}\nI had begun to think there\nwasn't one.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_LookedForYears, 229, 0, 0
+    MessageWindowCloseAll
+    // "Walk in... to what?{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_WalkInToWhat, 255, 0, 0
+    MessageWindowCloseAll
+    // "To his memories.{be01}\nEach place he remembers is a\nmemory you can walk through.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_ToHisMemories, 229, 0, 0
+    MessageWindowCloseAll
+    // "Its broken pieces will stand\nin your way, as trainers.{be01}\nBeat enough of them and the\nmemory mends.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_BrokenPieces, 229, 0, 0
+    MessageWindowCloseAll
+    // "A mended memory leaves a\nshard.{be01}\nBring it back, and that piece\nof him comes back with it.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_Shard, 229, 0, 0
+    MessageWindowCloseAll
+    // "If all your Pokémon fall,\nthe memory collapses{be01}\nand starts over.{be01}\nYou wake at its
+    // edge,\nunharmed.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_StartsOver, 229, 0, 0
+    MessageWindowCloseAll
+    // "You won't be him.{be01}\nYou'll be walking where he\nwalked.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_WontBeHim, 229, 0, 0
+    MessageWindowCloseAll
+    // "Your Musharna stays here with\nme. It can't go in.{be01}\nIt's what holds the door open.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_MusharnaStays, 229, 0, 0
+    MessageWindowCloseAll
+    // "You expect me to believe this?{be01}\nThat a Champion just...\nforgets?{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_ExpectMeToBelieve, 255, 0, 0
+    MessageWindowCloseAll
+    VMSleep 30
+    // The slip, lines 41 to 52: the music cut dead to silence, and Alder turns from the window to the room
+    BGMPlayEx BRIEFING_SCENE_SLIP_BGM, BRIEFING_SCENE_SLIP_FADE_FRAMES
+    VMSleep 30
+    ActorCommandExec 227, GauntletStriatonCity4_Movement_BriefingScene_FaceLeft
+    ActorCommandWait
+    VMSleep 15
+    // "...Burgh.\nWho's the youngster?{be01}\nHave they come about the\nmachine?{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_WhosTheYoungster, 227, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 255, GauntletStriatonCity4_Movement_BriefingScene_QuestionMark
+    ActorCommandWait
+    // "...What?{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_What, 255, 0, 0
+    MessageWindowCloseAll
+    // Burgh goes to Alder's side, to (13, 7), from wherever he stood, and faces him
+    WorkCmpConst EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE, RECRUITMENT_SCENE_TAKEN_BY_FORCE
+    VMCallIf CMP_EQ, GauntletStriatonCity4_BriefingScene_BurghFromBetween
+    VMCallIf CMP_NE, GauntletStriatonCity4_BriefingScene_BurghFromTheDesk
+    // "This is {0100:0}, Alder.\nYou sent for them.{be01}\nWe've been talking a while\nnow.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_YouSentForThem, 228, 0, 0
+    MessageWindowCloseAll
+    // "...{0100:0}.\nYes. Of course.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_OfCourse, 227, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 227, GauntletStriatonCity4_Movement_BriefingScene_Ellipsis
+    ActorCommandWait
+    // "...It happened again,\ndidn't it.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_HappenedAgain, 227, 0, 0
+    MessageWindowCloseAll
+    // Fennel goes back to the console, round below the player, and faces it
+    ActorCommandExec 229, GauntletStriatonCity4_Movement_BriefingScene_FennelBackToConsole
+    ActorCommandWait
+    ActorCommandExec 228, GauntletStriatonCity4_Movement_BriefingScene_FaceLeft
+    ActorCommandWait
+    // "That's the third time tonight.{be01}\nLast month it was once a\nweek.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_ThirdTimeTonight, 228, 0, 0
+    MessageWindowCloseAll
+    // "...I didn't know.\nI'm sorry.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_IDidntKnow, 255, 0, 0
+    MessageWindowCloseAll
+    // "Your men knew about my\nparents.{be01}\nThe notices. The house.\nHow?{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_YourMenKnew, 255, 0, 0
+    MessageWindowCloseAll
+    // "I had your family looked into.{be01}\nI'm not proud of it.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_LookedInto, 227, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 228, GauntletStriatonCity4_Movement_BriefingScene_FaceRight
+    ActorCommandWait
+    ActorCommandExec 228, GauntletStriatonCity4_Movement_BriefingScene_QuestionMark
+    ActorCommandWait
+    // "...Looked into?{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_LookedIntoBurgh, 228, 0, 0
+    MessageWindowCloseAll
+    // "Help me, and the debt is paid.{be01}\nAll of it, by my own hand.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_DebtIsPaid, 227, 0, 0
+    MessageWindowCloseAll
+    // "That's a promise.{be01}\nI have few enough left that I\ncan still keep.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_APromise, 227, 0, 0
+    MessageWindowCloseAll
+    VMSleep 30
+    // The agreement, lines 53 to 59: the last piece of music, and Fennel turns from the console to Alder and then to
+    // the player, both east of her
+    BGMPlay BRIEFING_SCENE_DIVE_BGM
+    ActorCommandExec 229, GauntletStriatonCity4_Movement_BriefingScene_FennelTurnsRound
+    ActorCommandWait
+    // "Alder.\nBefore anything else.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_BeforeAnythingElse, 229, 0, 0
+    MessageWindowCloseAll
+    // The outcome of the Recruitment scene, read the second and last time
+    WorkCmpConst EVENT_WORK_GAUNTLET_RECRUITMENT_SCENE, RECRUITMENT_SCENE_TAKEN_BY_FORCE
+    VMJumpIf CMP_EQ, GauntletStriatonCity4_BriefingScene_ConsentTakenByForce
+    // "I was told {0100:0} knew what\nthey'd be asked.{be01}\nI won't start the machine on\nsomeone who didn't.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_DidntKnowWhat, 229, 0, 0
+    MessageWindowCloseAll
+    VMJump GauntletStriatonCity4_BriefingScene_Asking
+
+GauntletStriatonCity4_BriefingScene_ConsentTakenByForce:
+    // "I was told {0100:0} had agreed\nto this.{be01}\nI won't start the machine on\nsomeone who was dragged
+    // here.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_WasDraggedHere, 229, 0, 0
+    MessageWindowCloseAll
+GauntletStriatonCity4_BriefingScene_Asking:
+    VMSleep 15
+    // "So I'm asking, since nobody\nelse did.{be01}\nIf you say no, I'll see you\nhome myself.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_SoImAsking, 229, 0, 0
+    MessageWindowCloseAll
+    VMSleep 30
+    // The player steps forward, to (11, 6), the first movement they make by themselves
+    ActorCommandExec 255, GauntletStriatonCity4_Movement_BriefingScene_PlayerStepsForward
+    ActorCommandWait
+    VMSleep 15
+    // "...My parents can't lose the\nhouse.{be01}\nAnd he really doesn't\nremember.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_CantLoseTheHouse, 255, 0, 0
+    MessageWindowCloseAll
+    // "...All right. I'll do it.{be01}\nTell me what to do.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_IllDoIt, 255, 0, 0
+    MessageWindowCloseAll
+    // "Thank you.{be01}\nI won't forget...{be01}\nI'll try not to forget this.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_WontForget, 227, 0, 0
+    MessageWindowCloseAll
+    // "Stand by the bed.{be01}\nMusharna, up here by the\ntank, please.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_StandByTheBed, 229, 0, 0
+    MessageWindowCloseAll
+    // The dive, lines 60 to 64: the player round to the bedside, at (7, 7) on the bed's east side below the console,
+    // facing the bed; the Musharna along to (8, 5), at the machine beside the bed's head and above Fennel, the tile
+    // nearest the tank that the room's walkable floor gives it from where it floats; Fennel back to the console; Alder
+    // and Burgh stand back where they are, Burgh watching the player
+    ActorCommandExec 255, GauntletStriatonCity4_Movement_BriefingScene_PlayerToBedside
+    ActorCommandExec 224, GauntletStriatonCity4_Movement_BriefingScene_MusharnaToTank
+    ActorCommandExec 229, GauntletStriatonCity4_Movement_BriefingScene_FaceLeft
+    ActorCommandExec 228, GauntletStriatonCity4_Movement_BriefingScene_FaceLeft
+    ActorCommandWait
+    VMSleep 15
+    // "{0100:0}.{be01}\nWhatever you find in there,\nbring it back as it was.{be01}\nAll of it.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_BringItBack, 227, 0, 0
+    MessageWindowCloseAll
+    // Burgh turns to Alder and holds it a moment, then back to the player
+    ActorCommandExec 228, GauntletStriatonCity4_Movement_BriefingScene_FaceRight
+    ActorCommandWait
+    VMSleep 45
+    ActorCommandExec 228, GauntletStriatonCity4_Movement_BriefingScene_FaceLeft
+    ActorCommandWait
+    // "Go carefully.{be01}\nAnd come back and tell me\nwhat it looks like.{be01}\nI'd like to paint it.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_GoCarefully, 228, 0, 0
+    MessageWindowCloseAll
+    // "Starting now.\nBreathe slowly.{be01}\nDon't fight the mist.{be01}"
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_StartingNow, 229, 0, 0
+    MessageWindowCloseAll
+    VMSleep 15
+    PVPlay SPECIES_MUSHARNA, 0
+    // "Munnaa..."
+    ActorMessage MSGFILE_SCRIPT, GauntletStriatonCity4_Text_MusharnaGoesUnder, 224, 0, 0
+    PVWait
+    MessageWaitAdvance
+    MessageWindowCloseAll
+    // The machine starts: the room shakes once, and the screen and the music fade slowly to white
+    VMSleep 15
+    EvCameraShake 0, BRIEFING_SCENE_SHAKE_STRENGTH, 3, BRIEFING_SCENE_SHAKE_STEPS, 1, 0, 1, 5
+    VMSleep 15
+    FadeEx BRIEFING_SCENE_DIVE_FADE_SCREENS, 0, 16, BRIEFING_SCENE_DIVE_FADE_SLOWNESS
+    BGMFadeOut BRIEFING_SCENE_DIVE_BGM_FADE_FRAMES
+    FadeExWait
     BriefingSceneEndState
     RTReserveScript SCRIPT_ID(GauntletAspertiaCity2_Event_ArriveAfterBriefingScene)
     MapChangeCore ZONE_ASPERTIA_CITY_2, RECRUITMENT_SCENE_BEDROOM_X, 0, RECRUITMENT_SCENE_BEDROOM_Z, RECRUITMENT_SCENE_BEDROOM_DIRECTION
@@ -184,6 +424,18 @@ GauntletStriatonCity4_BriefingScene_Dismissal:
     ActorCommandExec 224, GauntletStriatonCity4_Movement_BriefingScene_MusharnaShields
     ActorCommandWait
     VMSleep 15
+    VMReturn
+
+// Burgh to Alder's side, (13, 7): from between Alder and the player, (12, 6), on taken by force
+GauntletStriatonCity4_BriefingScene_BurghFromBetween:
+    ActorCommandExec 228, GauntletStriatonCity4_Movement_BriefingScene_BurghFromBetween
+    ActorCommandWait
+    VMReturn
+
+// From the desk, (13, 8), on went willingly
+GauntletStriatonCity4_BriefingScene_BurghFromTheDesk:
+    ActorCommandExec 228, GauntletStriatonCity4_Movement_BriefingScene_BurghFromTheDesk
+    ActorCommandWait
     VMReturn
 
 // Both ways: Alder's word
@@ -304,4 +556,76 @@ GauntletStriatonCity4_Movement_BriefingScene_BurghStepsBetween:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
+    MoveEnd
+
+GauntletStriatonCity4_Movement_BriefingScene_FaceLeft:
+    Move MOVEMENT_FACE_LEFT, 1
+    MoveEnd
+
+GauntletStriatonCity4_Movement_BriefingScene_Ellipsis:
+    Move MOVEMENT_ELLIPSIS, 1
+    MoveEnd
+
+// Alder from (13, 6) back to the window, (14, 7), at a slow walk, and turns his back to the room
+GauntletStriatonCity4_Movement_BriefingScene_AlderBackToWindow:
+    Move MOVEMENT_WALK_RIGHT_16F, 1
+    Move MOVEMENT_WALK_DOWN_16F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    MoveEnd
+
+// Fennel from the console, (8, 6), round to (11, 7), below the Musharna, and faces it
+GauntletStriatonCity4_Movement_BriefingScene_FennelToMusharna:
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_FACE_UP, 1
+    MoveEnd
+
+// The Musharna turns to her and backs off a tile, from (11, 6) to (11, 5), still facing her
+GauntletStriatonCity4_Movement_BriefingScene_MusharnaShies:
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_UP_4F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    MoveEnd
+
+// Fennel steps up beside it, to (11, 6), slowly
+GauntletStriatonCity4_Movement_BriefingScene_FennelStepsUp:
+    Move MOVEMENT_WALK_UP_16F, 1
+    MoveEnd
+
+GauntletStriatonCity4_Movement_BriefingScene_BurghFromBetween:
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    MoveEnd
+
+GauntletStriatonCity4_Movement_BriefingScene_BurghFromTheDesk:
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    MoveEnd
+
+// Fennel from (11, 6) round below the player, (10, 6), back to the console, (8, 6), and faces it
+GauntletStriatonCity4_Movement_BriefingScene_FennelBackToConsole:
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    MoveEnd
+
+// The player steps forward a tile, from (10, 6) to (11, 6), slowly
+GauntletStriatonCity4_Movement_BriefingScene_PlayerStepsForward:
+    Move MOVEMENT_WALK_RIGHT_16F, 1
+    MoveEnd
+
+// The player from (11, 6) round to the bedside, (7, 7), and faces the bed
+GauntletStriatonCity4_Movement_BriefingScene_PlayerToBedside:
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 4
+    Move MOVEMENT_FACE_LEFT, 1
+    MoveEnd
+
+// The Musharna from (11, 5) along to (8, 5), at the machine, and faces it, a step behind the player
+GauntletStriatonCity4_Movement_BriefingScene_MusharnaToTank:
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_WALK_LEFT_16F, 3
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd

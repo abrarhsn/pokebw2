@@ -29,4 +29,26 @@
 // in place of the town's theme: the arrival and the apology are in silence
 #define BRIEFING_SCENE_LAB_BGM SEQ_BGM_SILENCE_FIELD
 
+// The scene's music after the apology, each piece a provisional pick for the designer to judge by ear: the
+// explanation's from line 18 (vanilla's N in his castle; the alternative is SEQ_BGM_E_CHAMPION, Alder's own theme),
+// the silence that cuts it dead at line 41 over a fade of no frames, and the agreement's and the dive's from line 53
+// (vanilla's Dreamyard), which fades out with the white over BRIEFING_SCENE_DIVE_BGM_FADE_FRAMES
+#define BRIEFING_SCENE_EXPLANATION_BGM SEQ_BGM_E_N_SWAN
+#define BRIEFING_SCENE_SLIP_BGM SEQ_BGM_SILENCE_FIELD
+#define BRIEFING_SCENE_SLIP_FADE_FRAMES 0
+#define BRIEFING_SCENE_DIVE_BGM SEQ_BGM_D_01
+#define BRIEFING_SCENE_DIVE_BGM_FADE_FRAMES 150
+
+// The one shake of the camera as the machine starts, after the Musharna's last cry, tuned by eye: the camera moves
+// up and down by BRIEFING_SCENE_SHAKE_STRENGTH, the smallest of vanilla's shakes (the wall that slides in the Abyssal
+// Ruins), and not sideways, over BRIEFING_SCENE_SHAKE_STEPS swings
+#define BRIEFING_SCENE_SHAKE_STRENGTH 1
+#define BRIEFING_SCENE_SHAKE_STEPS 6
+
+// The slow fade to white that ends the scene: both screens' master brightness (FADE_ENGINE_A_WHITE and
+// FADE_ENGINE_B_WHITE, gfl/graphics/graphics_fade.h), waiting this many frames between its 16 steps, where the field's
+// own fade to white waits 4
+#define BRIEFING_SCENE_DIVE_FADE_SCREENS 12
+#define BRIEFING_SCENE_DIVE_FADE_SLOWNESS 10
+
 #endif // POKEBW2_CONSTANTS_GAUNTLET_BRIEFING_SCENE_H
