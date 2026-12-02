@@ -283,8 +283,9 @@ GameEvent *EventTrainerBattleCall_Create(GameSystem *gsys, Field *field, u32 sty
     records = GameData_GetRecords(gameData);
     setup = BattleSetup_Create(4);
     BattleSetup_SetTrainerLocal(encounterSystem, setup, style, partnerId, trainerId, trainerId2, 4);
-    // Gauntlet: a party of Gauntlet's own for the player, such as the Recruitment scene's Musharna alone
-    GauntletBattle_SetPlayerParty(setup, gameData, trainerId, HEAPID_GAME_EVENT);
+    // Gauntlet: a party of Gauntlet's own for either side, such as the Recruitment scene's Musharna alone or a Sparring
+    // Pokémon of Debug mode
+    GauntletBattle_SetParties(setup, gameData, trainerId, HEAPID_GAME_EVENT);
     adjustPkmLvForChallengeKeys(setup, gameData, Field_GetPlayerStateZoneID(field));
     EventBattleCall_BroadcastTrainerBattle(trainerId, BATTLE_BEACON_START);
     RecordAddOne(records, 6);

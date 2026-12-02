@@ -1,0 +1,1 @@
+GauntletDebugIsland_Text_Fight = Fight {0101:0}?

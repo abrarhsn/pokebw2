@@ -130,9 +130,10 @@ class TheIsland(unittest.TestCase):
     def test_the_music_is_a_calm_route_s(self):
         self.assertEqual(self.header["bgm"], read_json(ROOT / "res/field/zones/route_1.json")["bgm"])
 
-    def test_the_island_has_no_events(self):
+    def test_the_island_has_no_events_but_the_sparring_pokemon(self):
+        # The six Sparring Pokémon are its NPCs, which test_sparring_pokemon checks
         events = read_json(EVENTS)
-        for kind in ("bg_events", "npcs", "warps", "triggers", "init_scripts"):
+        for kind in ("bg_events", "warps", "triggers", "init_scripts"):
             self.assertEqual(events[kind], [], kind)
 
     def test_the_start_is_on_the_island(self):
@@ -160,6 +161,7 @@ STUBS = r"""
 #include <stdlib.h>
 #include "constants/flags.h"
 #include "constants/gauntlet_debug_mode.h"
+#include "constants/vars.h"
 #include "gauntlet/gauntlet_battle.h"
 #include "gauntlet/gauntlet_debug_mode.h"
 #include "pml/pml_met_data.h"
@@ -209,9 +211,11 @@ void PokemonParty_SetupMetData(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo, 
     printf("met\n");
 }
 
+// The party that a battle's setup gives the opponent, which the stubs name apart (test_sparring_pokemon)
+static PokemonParty *opponentParty;
+
 void PokemonParty_Init(PokemonParty *party) {
-    (void)party;
-    printf("party init\n");
+    printf(party != NULL && party == opponentParty ? "party init opponent\n" : "party init\n");
 }
 
 BOOL PokemonParty_AddPkm(PokemonParty *party, PartyPkm *pkm) {
@@ -252,6 +256,19 @@ void EventWork_FlagSet(EventWork *eventWork, u16 flag) {
 
 SaveControl *SaveControl_GetInstance(void) {
     return NULL;
+}
+
+// The set that a Sparring Pokémon's script leaves in its work for a battle's setup (test_sparring_pokemon)
+static u16 sparringSet;
+
+EventWork *GameData_GetEventWork(GameData *gameData) {
+    (void)gameData;
+    return NULL;
+}
+
+u16 *EventWork_GetWorkPtr(EventWork *eventWork, u16 work) {
+    (void)eventWork;
+    return work == EVENT_WORK_GAUNTLET_SPARRING_SET ? &sparringSet : NULL;
 }
 
 EventWork *getConstDataBlock(SaveControl *save) {

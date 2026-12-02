@@ -6,11 +6,13 @@
 #include "system/battle/battle_setup.h"
 #include "system/game/game_data.h"
 
-// The battles that Gauntlet gives a party of its own in place of the player's (gauntlet_battle.c)
+// The trainer battles that Gauntlet gives a party of its own, in place of the player's or the trainer's
+// (gauntlet_battle.c)
 
-// Gives the battle against the trainer its own party for the player, if Gauntlet has one: the Recruitment scene's
-// Musharna alone against the stranger
-void GauntletBattle_SetPlayerParty(BattleSetup *setup, GameData *gameData, u32 trainerId, HeapID heapId);
+// Gives the battle against the trainer its own party for either side, if Gauntlet has one: the Recruitment scene's
+// Musharna alone for the player against the stranger, and the Sparring trainer the one Pokémon of the Debug mode set
+// in EVENT_WORK_GAUNTLET_SPARRING_SET
+void GauntletBattle_SetParties(BattleSetup *setup, GameData *gameData, u32 trainerId, HeapID heapId);
 // Whether the battle's party for the player is Gauntlet's, which isn't copied back into the player's party
 BOOL GauntletBattle_KeepsPlayerParty(BattleSetup *setup);
 

@@ -532,6 +532,29 @@ by the same function. `gauntlet_battle.c` has a zero-length `.rodata` range in A
 at the start of `ui_text_speed.c`'s: at the start of `battle_setup.c`'s, where its `.text` range was, dsd found a cycle
 in the link order.
 
+The Sparring Pokémon are what there is to fight on the island ([Stages](stages.md)): six NPCs, one of each set, each
+running its entry of `gauntlet_debug_island.s`, which puts its set's index (`DEBUG_SET_*`) and its species in the
+script's own variables 0x8000 and 0x8001 and goes on to one shared script. That plays the species' cry, asks "Fight
+{species}?" (`GauntletDebugIsland_Text_Fight`, the species' name by `WordSetPokemonSpecies`) with a yes or no question,
+and on No ends with nothing changed. On Yes it copies the set's index into a sixth work of Gauntlet's,
+`EVENT_WORK_GAUNTLET_SPARRING_SET` (0x4055, renamed in `generated/vars.txt` from an unused saved work after the same
+search as the works above), and fights `CallTrainerBattle TRAINER_GAUNTLET_SPARRING, 0, 1`, the flag 1 losing without
+whiting out or losing money, then `CallTrainerBattleEnd` and `PokemonPartyRecoverAll`, which heals the party's HP,
+status and PP with no animation, won or lost; the player stays on their tile. The script sets and tests no defeated
+flag, so the same fight starts again at once, and never moves or hides the NPC. The Sparring trainer is a trainer slot
+of Gauntlet's, `TRAINER_GAUNTLET_SPARRING`, renamed from the unused `TRAINER_NO_DATA_617`
+(`res/trainers/data/gauntlet_sparring.json`): named "Sparring", an Ace Trainer, a single battle with no items, no
+prize money (`money` 0) and no reward, and the Champion's AI flags (basic, attack evaluation and expert), with a
+stand-in party of one level 50 Arcanine. Gauntlet's battle C replaces that party: the setup hook in
+`EventTrainerBattleCall_Create` asks `GauntletBattle_SetParties`, which for this trainer reads the work and gives the
+trainer's side the one Pokémon `GauntletBattle_NewDebugSetPkm` makes of that set, so the Sparring Flygon keeps Fire
+Punch. The player's party is the player's own and is copied back after the battle as after any; Gauntlet gives no EXP
+and no EVs anywhere. The battle opens as a trainer's does, with "Ace Trainer Sparring would like to battle!", which
+the user accepted for the trainer AI, the lack of catching and running, and the no-whiteout flag that it brings.
+`tools/gauntlet/test_sparring_pokemon.py` reads the island's built events and plays each Sparring Pokémon's built script
+along every way, the battle both won and lost, and, compiling the battle C with clang, checks the opponent it builds
+for each set.
+
 `tools/gauntlet/test_debug_mode.py` traces the Debug mode setup in the built script and, compiling the C with clang,
 checks which setup and spawn it chooses by the flag, that starting Debug mode sets that flag alone, that each of the
 table's sets is the spec's, and that a Debug mode game gets the six with Fly for Flygon's Fire Punch and a normal game

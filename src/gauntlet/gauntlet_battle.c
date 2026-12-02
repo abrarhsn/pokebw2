@@ -1,7 +1,10 @@
-// The battles that Gauntlet gives a party of its own in place of the player's. The Recruitment scene's rigged battle,
-// against the stranger's three Krookodile (res/field/scripts/gauntlet_aspertia_city.s), is fought by the player's
-// Musharna alone, which the player's party doesn't hold: the battle gets a party of just the Musharna, and its party
-// isn't copied back into the player's afterwards, so the player's real party is never touched. Asked by two
+// The trainer battles that Gauntlet gives a party of its own, in place of the player's or the trainer's. The
+// Recruitment scene's rigged battle, against the stranger's three Krookodile
+// (res/field/scripts/gauntlet_aspertia_city.s), is fought by the player's Musharna alone, which the player's party
+// doesn't hold: the battle gets a party of just the Musharna, and its party isn't copied back into the player's
+// afterwards, so the player's real party is never touched. A Sparring Pokémon's battle, on the Debug island
+// (res/field/scripts/gauntlet_debug_island.s), is fought against one Pokémon of Debug mode's sets, the one whose index
+// the script left in EVENT_WORK_GAUNTLET_SPARRING_SET, in place of the Sparring trainer's stand-in party. Asked by two
 // `// Gauntlet:` hooks: in EventTrainerBattleCall_Create (field/event/event_battle.c), after the battle is set up, and
 // in the battle's return (battle/battle_event_battle_return.c), where a trainer battle's party is copied back.
 //
@@ -19,11 +22,13 @@
 #include "constants/pokemon.h"
 #include "constants/species.h"
 #include "constants/trainers.h"
+#include "constants/vars.h"
 #include "gauntlet/gauntlet_battle.h"
 #include "pml/pml_met_data.h"
 #include "pml/pml_pokemon_party.h"
 #include "system/battle/battle_setup.h"
 #include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
 #include "system/player/player_my_status.h"
 
 // The player's Musharna's level, as the spec gives it
@@ -121,16 +126,12 @@ static BOOL GauntletBattle_IsRecruitmentScene(u32 trainerId) {
     return trainerId == TRAINER_GAUNTLET_RECRUITMENT_SCENE_STRANGER;
 }
 
-void GauntletBattle_SetPlayerParty(BattleSetup *setup, GameData *gameData, u32 trainerId, HeapID heapId) {
-    PlayerInfo *playerInfo;
-    PartyPkm *pkm;
+// The Recruitment scene's party for the player: the player's own Musharna, by their ID and name, so that it obeys
+// them, with the spec's four moves
+static void GauntletBattle_SetMusharnaParty(BattleSetup *setup, GameData *gameData, HeapID heapId) {
+    PlayerInfo *playerInfo = GetGameDataPlayerInfo(gameData);
+    PartyPkm *pkm = PokemonParty_NewTempPkm(SPECIES_MUSHARNA, MUSHARNA_LEVEL, getIDAsUInt(playerInfo), heapId);
 
-    if (!GauntletBattle_IsRecruitmentScene(trainerId)) {
-        return;
-    }
-    // The player's own Pokémon, by their ID and name, so that it obeys them, with the spec's four moves
-    playerInfo = GetGameDataPlayerInfo(gameData);
-    pkm = PokemonParty_NewTempPkm(SPECIES_MUSHARNA, MUSHARNA_LEVEL, getIDAsUInt(playerInfo), heapId);
     PokemonParty_SetupMetData(pkm, 0, playerInfo, 0, heapId);
     PokemonParty_SetMove(pkm, MOVE_PSYCHIC, 0);
     PokemonParty_SetMove(pkm, MOVE_REST, 1);
@@ -139,6 +140,24 @@ void GauntletBattle_SetPlayerParty(BattleSetup *setup, GameData *gameData, u32 t
     PokemonParty_Init(setup->party[0]);
     PokemonParty_AddPkm(setup->party[0], pkm);
     GFL_HeapFree(pkm);
+}
+
+// The Sparring trainer's party: the one Pokémon of the set that the Sparring Pokémon's script chose
+static void GauntletBattle_SetSparringParty(BattleSetup *setup, GameData *gameData, HeapID heapId) {
+    u16 set = *EventWork_GetWorkPtr(GameData_GetEventWork(gameData), EVENT_WORK_GAUNTLET_SPARRING_SET);
+    PartyPkm *pkm = GauntletBattle_NewDebugSetPkm(set, 0, heapId);
+
+    PokemonParty_Init(setup->party[1]);
+    PokemonParty_AddPkm(setup->party[1], pkm);
+    GFL_HeapFree(pkm);
+}
+
+void GauntletBattle_SetParties(BattleSetup *setup, GameData *gameData, u32 trainerId, HeapID heapId) {
+    if (GauntletBattle_IsRecruitmentScene(trainerId)) {
+        GauntletBattle_SetMusharnaParty(setup, gameData, heapId);
+    } else if (trainerId == TRAINER_GAUNTLET_SPARRING) {
+        GauntletBattle_SetSparringParty(setup, gameData, heapId);
+    }
 }
 
 BOOL GauntletBattle_KeepsPlayerParty(BattleSetup *setup) {

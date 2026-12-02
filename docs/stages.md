@@ -43,12 +43,17 @@ map of 32 by 32 tiles with no props, whose plane is only its middle 16 by 16 til
 texture set is the plane's own, lit by the time of day. It has no camera bounds (65535), lets the player fly from it,
 plays Route 1's music and names the place "Debug Island", a place of Gauntlet's added at the end of
 `generated/places.txt` with its name in `res/field/places/debug_island.json`, which needed no code. Pointing it at the
-unused 96 by 96 ground, `MAP_MATRIX_WHITE0301`, is one line of the header. It has no events yet. The player starts near
-its middle, at the tile and facing of `constants/gauntlet_debug_mode.h`, with the debug party in place of the
-placeholder party: six level 50 Pokémon on Debug mode's sets, Flygon knowing Fly ([Scripts](scripts.md)). The island is a blank canvas like every zone
+unused 96 by 96 ground, `MAP_MATRIX_WHITE0301`, is one line of the header. The player starts near its middle, at the
+tile and facing of `constants/gauntlet_debug_mode.h`, with the debug party in place of the placeholder party: six level
+50 Pokémon on Debug mode's sets, Flygon knowing Fly ([Scripts](scripts.md)). Its only events are the six Sparring
+Pokémon, NPCs standing still in a row three tiles ahead of the start (row 17, every other tile from 11 to 21), facing
+the player, with no hide flag: Arcanine, Nidoking, Milotic, Flygon, Snorlax and Sableye, each with its species' field
+sprite and running its own entry of `gauntlet_debug_island.s`, a trainer battle against the Sparring trainer slot
+([Scripts](scripts.md)). It has no warps, signs, triggers or map scripts. The island is a blank canvas like every zone
 and belongs to no stage. Only Gauntlet's C reaches it, which the reachability check cannot see, so it is on the
 out-of-reach list in a group of its own; flying is its one way out, and nothing leads back to it.
-`tools/gauntlet/test_debug_mode.py` checks its header, its ground, its events and its place on the list.
+`tools/gauntlet/test_debug_mode.py` checks its header, its ground, its events and its place on the list, and
+`tools/gauntlet/test_sparring_pokemon.py` its Sparring Pokémon.
 
 ## How travel is kept
 
