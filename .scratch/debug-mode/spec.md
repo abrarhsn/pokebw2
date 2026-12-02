@@ -4,8 +4,8 @@ Status: ready-for-agent
 
 Agreed with the user on 2026-12-02, in a grilling session of 21 questions. Terms are those of `GLOSSARY.md`, where
 **Debug mode**, **Debug island** and **Sparring Pokémon** were added in the same session. The **New game opening**
-keeps its definition: the debug question comes before it and is absent from a build for players. No ticket is written
-yet; the user asked for the spec first.
+keeps its definition: the debug question comes before it and is absent from a build for players. Its four tickets are
+in `issues/`, written the same day at the user's request; nothing is built yet.
 
 ## Problem Statement
 
@@ -364,7 +364,6 @@ the emulator checklists of `.scratch/new-game-opening/` and `.scratch/briefing-s
 - The title screen, Continue, and the name entry screen.
 - Removing the island's zone or files from a release build. Only the question goes.
 - White 2.
-- Tickets. None is written until the user asks.
 
 ## Further Notes
 
