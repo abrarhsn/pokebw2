@@ -115,3 +115,24 @@ _Avoid_: Gym leader (one kind of boss), final trainer
 **Hidden challenge trainer**:
 A secret trainer, harder than the rest of the **Stage**, who guards a reward. Never a **Required trainer**.
 _Avoid_: Secret boss, optional trainer
+
+**Trainer variant**:
+The way a trainer fights: one recognisable behaviour with one way to beat it, such as a Rusher or a Wall. It sits
+alongside the trainer's tier and has nothing to do with a **Move variant**.
+_Avoid_: Variant (alone), fight style, enemy type
+
+### Moves
+
+**Move Maestro**:
+The service NPC who teaches a move directly to one Pokémon for Heart Scales, as a **Base move** or as one of its
+**Move variants**.
+_Avoid_: Move tutor, move relearner, move reminder (vanilla's NPCs), move shop
+
+**Base move**:
+A move as it is with no **Move variant** applied. It is the "before" of every comparison with a **Move variant**.
+_Avoid_: Original move, normal move, vanilla move (a base move may itself differ from **Vanilla**)
+
+**Move variant**:
+One altered version of a **Base move**, such as more power for less accuracy, chosen when the move is learned. Each
+move has its own list of them, which may be shorter than another's.
+_Avoid_: Variant (alone), move upgrade, alternate move
