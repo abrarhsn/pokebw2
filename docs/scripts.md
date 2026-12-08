@@ -555,6 +555,27 @@ the user accepted for the trainer AI, the lack of catching and running, and the 
 along every way, the battle both won and lost, and, compiling the battle C with clang, checks the opponent it builds
 for each set.
 
+The Move Maestro's prototype stands on the island too (`.scratch/move-maestro-prototype/spec.md`), a seventh NPC
+with Alder's field sprite as a stand-in, running `GauntletDebugIsland_Npc_MoveMaestro`: he turns to the player and
+says "Let me show you what a move can become." (`GauntletDebugIsland_Text_MoveMaestroHello`), the box closes, and
+`FieldSubscreenChange SCRIPTED_SUBSCREEN_GAUNTLET_MOVE_MAESTRO` (1, in `constants/gauntlet_move_maestro.h`) fades the
+bottom screen to his menu while the island stays on the top screen; then `FieldSubscreenReturn` fades it back to
+the field's default bottom screen and he says "Come back when you've decided." (`..._MoveMaestroGoodbye`). Both lines
+are placeholders. The script sets, gives and changes nothing, so he can be talked to again at once. His menu is a
+fourteenth screen of the field's bottom-screen table, `FIELD_SUBSCREEN_ID_GAUNTLET_MOVE_MAESTRO`, after the game's
+thirteen so that each keeps its number, and the second entry of `SCRIPTED_SUBSCREEN_LUT`, the list that
+`FieldSubscreenChange`'s index chooses from, whose first, the save report, keeps its 0; there is no new script
+command. `FieldSubscreenChange` returns once the new screen has faded in, so one hook marked as Gauntlet's in its
+event, `EventFieldSubscreenChange_Callback`, waits until `FieldSubscreen_GauntletMoveMaestro_IsOpen` says the menu is
+closed: the script, and so the player, stay put meanwhile, nothing in the save is used for it, and every other
+change of the screen is as before. The screen's code is `src/gauntlet/gauntlet_move_maestro_screen.c`, in overlay 36
+with the table, which calls it through three small functions of `menu_subscreen.c`, so it loads no overlay; it takes
+the buttons only once the bottom screen has faded in, and closes on B with the cancel sound. It shows the Fire
+background drifting up for now; the rest of the menu is the spec's later tickets'. `tools/gauntlet/test_move_maestro.py`
+reads the island's built events and plays his built script along every way: a seventh NPC with Alder's sprite where
+the spec puts him, a message, the change to his screen, its return and a second message in that order, and nothing
+but talking and the screen's two commands, so no battle, item, Pokémon, flag, work or map change.
+
 A build for players does not ask the question: `configure.py --no-debug-mode`, off by default, compiles the intro's
 scripts with `GAUNTLET_NO_DEBUG_MODE` (`GAUNTLET_NO_DEBUG_MODE_SOURCES` in `configure.py`, so that only they compile again when
 the option changes), whose `sScriptStart` then fades in straight to the gender selector as it did before Debug mode.

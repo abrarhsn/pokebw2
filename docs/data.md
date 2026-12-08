@@ -1531,6 +1531,19 @@ member packs as the game's own bytes. An edited one keeps the game's header with
 change size, which a sized image's character position section follows, and a palette its number of colors, unless it
 has a PCMP section. A new member is the next number's file: a PNG becomes a sized character resource, 8bpp where its
 palette has more than 16 colors and 4bpp otherwise, a `.pal` a palette, and the rest go in as they are.
+
+Gauntlet's first new graphics, the Move Maestro's screen's, went in that way: eight members appended to the field
+menu's archive, `res/graphics/field_menu/` (`ARCID_FIELD_MENU`, `a/0/7/0`), as 43 to 50 after the game's 43, rather
+than an archive of Gauntlet's own, which would need a new file in the ROM's file system and in the game's table of
+archives. `generated/narc_field_menu.txt` names them, so their files are `gauntlet_move_maestro_*.png`, `.pal` and
+`.nscr`, and the build generates `constants/narc_field_menu.h` from it, whose `NARC_FIELD_MENU_GAUNTLET_MOVE_MAESTRO_*`
+the C loads them by (`GFL_BGSystemLoadArcNCGRStatic`, `GFL_G2DIOLoadArcNCLRDefault`, `GFL_G2DIOLoadNSCRSync`).
+Three things that it taught: a new PNG becomes characters in tile order, which a BG takes as they are, its tiles
+numbered left to right in rows of its sheet as a screen names them; every file of an archive's directory is a member,
+so a file that is not one (the screen's `panels.json`, the panels' layout) lives elsewhere
+(`res/gauntlet/move_maestro/`); and the members are numbered without a gap, so the next is always 51. The art is drawn
+by `tools/gauntlet/move_maestro_art.py`, which writes these files.
+
 `tools/data/graphics_archive.py dump ARCID_TITLE` writes an archive's directory again from both versions' files,
 replacing it and any edits.
 

@@ -45,17 +45,20 @@ plays Route 1's music and names the place "Debug Island", a place of Gauntlet's 
 `generated/places.txt` with its name in `res/field/places/debug_island.json`, which needed no code. Pointing it at the
 unused 96 by 96 ground, `MAP_MATRIX_WHITE0301`, is one line of the header. The player starts near its middle, at the
 tile and facing of `constants/gauntlet_debug_mode.h`, with the debug party in place of the placeholder party: six level
-50 Pokémon on Debug mode's sets, Flygon knowing Fly ([Scripts](scripts.md)). Its only events are the six Sparring
-Pokémon, NPCs standing still in a row three tiles ahead of the start (row 17, every other tile from 11 to 21), facing
+50 Pokémon on Debug mode's sets, Flygon knowing Fly ([Scripts](scripts.md)). Its only events are seven NPCs. The six
+Sparring Pokémon stand still in a row three tiles ahead of the start (row 17, every other tile from 11 to 21), facing
 the player, with no hide flag: Arcanine, Nidoking, Milotic, Flygon, Snorlax and Sableye, each with its species' field
 sprite and running its own entry of `gauntlet_debug_island.s`, a trainer battle against the Sparring trainer slot
-([Scripts](scripts.md)). It has no warps, signs, triggers or map scripts. The island is a blank canvas like every zone
+([Scripts](scripts.md)). The seventh is the Move Maestro's prototype, with Alder's field sprite as a stand-in, standing
+still two tiles to the left of the start, at (14, 20), facing it, with no hide flag; his entry opens his menu on the
+bottom screen and changes nothing ([Scripts](scripts.md)). It has no warps, signs, triggers or map scripts. The island is a blank canvas like every zone
 and belongs to no stage. Only Gauntlet's C reaches it, which the reachability check cannot see, so it is on the
 out-of-reach list in a group of its own; flying is its one way out, and nothing leads back to it.
 `tools/gauntlet/test_debug_mode.py` checks its header, its ground, its events and its place on the list, and
-`tools/gauntlet/test_sparring_pokemon.py` its Sparring Pokémon. A ROM built for players, with `configure.py
---no-debug-mode`, asks no question and goes from the intro's fade-in to the gender selector, so nothing leads to the
-island; its zone and files stay in the ROM, out of reach, and both checks below see them as on any build
+`tools/gauntlet/test_sparring_pokemon.py` its Sparring Pokémon and `tools/gauntlet/test_move_maestro.py` its Move
+Maestro. A ROM built for players, with `configure.py --no-debug-mode`, asks no question and goes from the intro's
+fade-in to the gender selector, so nothing leads to the island; its zone and files, the Move Maestro among them, stay
+in the ROM, out of reach, and both checks below see them as on any build
 ([Scripts](scripts.md)).
 
 ## How travel is kept
