@@ -586,7 +586,7 @@ target ("One target", "All adjacent") and side effect ("Burn 10%", or "None"), a
 `TEXT_BANK_MOVE_DESCRIPTIONS` across the bottom. The labels, the targets', conditions' and numbers' lines and "None" are
 lines of the island's text bank, `gauntlet_debug_island.txt`, loaded from C as `SCRIPT_TEXT_GAUNTLET_DEBUG_ISLAND`. The
 D-pad moves the cursor through the game's `CursorMove` with `SEQ_SE_SELECT1`, on presses and repeats, and stops at both
-ends as the field's lists do; touching a row highlights it the same way; A chooses nothing yet. Behind the panels the
+ends as the field's lists do; touching a row highlights it the same way and chooses it as A does. Behind the panels the
 highlighted move's type drifts, flames up for Fire and waves across for Water, and a change of type cross-fades: the
 old background is copied to BG3 where it was and the new one comes in on BG2 over it with the sub engine's alpha blend,
 in 16 steps over 8 of the field's frames, about a quarter of a second. The screen's four layers share their tiles from
@@ -595,6 +595,30 @@ windows the next 608, and the four screens the last 8 KB of the field's 32 KB. `
 compiles `gauntlet_move_maestro.c` for this computer against move data stubbed from `res/moves` and checks the moves on
 offer and their numbers, and checks the screen's layout constants, text colours, panel tiles and Back button against
 the approved mock-ups (`tools/gauntlet/move_maestro_mockup.py`) and `res/gauntlet/move_maestro/panels.json`.
+
+A on a move, with `SEQ_SE_DECIDE1`, opens its Move variants, which `sVariants` in the same file lists, the one table of
+them: the spec's seven placeholder examples, four for Flamethrower and three for Surf, which inflicts nothing and so has
+no Effect variant. A Move variant names its move, its kind (`GAUNTLET_MOVE_MAESTRO_KIND_*`), the Base move's numbers it
+changes as bits of `changes` (power, accuracy, PP, priority, the condition's chance) with their new values, what it does
+to the user's HP in percent (`userHp`, lost below 0 and healed above), its description, a line of the island's text
+bank, and its price in Heart Scales; a number it does not name stays the Base move's, read from the move data. The
+list then holds the kinds' names, with the cursor on the first, and the price panel under it; the move's name, its icons
+and its background stay. `GauntletMoveMaestro_CompareVariant` is the comparison, apart from any drawing: from the Base
+move and a Move variant it gives the Move variant's numbers and a verdict for each row of the panel
+(`GAUNTLET_MOVE_MAESTRO_ROW_*`), unchanged, better or worse for the player. More power, accuracy, PP and priority and a
+higher chance of the condition are better, a move that never misses beats any chance, and HP given to the user is better
+and HP taken worse; no Move variant changes the type, the category, the target or the condition. The panel draws only
+what it says: an unchanged row is one value in the normal colour, and a changed one the Base move's value, an arrow and
+the Move variant's value, green where better and red where worse (colours of the screen's own palette), the effect's new
+value its chance alone ("Burn 10% → 50%"). The user effect is a line of its own under the rows, "User loses 10% HP" in
+red or "User heals 10% HP" in green, and the Move variant's description replaces the game's. The price reads "Price"
+and "×3" beside the Heart Scale's own item icon, loaded from the item icon archive as the game's menus load an item's,
+to the sub engine's fourth OBJ palette. A on a Move variant plays `SEQ_SE_DECIDE1` and does nothing else; B, with
+`SEQ_SE_CANCEL1`, goes back to the moves with the cursor on the move it left, and B there closes the menu. The price's
+window brings the text layer's windows to 581 of their 608 tiles. `test_move_maestro_menu.py` runs the comparison on
+the seven examples with the moves' real values and checks each row's verdict, the prices, the kinds and how many each
+move has, that every Move variant changes a row, that the verdicts follow the move data, and that the Move variants'
+words are the mock-ups'.
 
 New Gauntlet files in overlay 36 are zero-length ranges of its `delinks.txt`, and dsd's sort of the link order is
 fragile around them: a second such range beside the screen's, or at most other boundaries where `.text` and `.rodata`
