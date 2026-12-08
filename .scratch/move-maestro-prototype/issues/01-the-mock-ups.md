@@ -28,18 +28,22 @@ event of the menu is written here.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] There is an image of the list of moves on Flamethrower, over the Fire background, with the Base move's full
+- [x] There is an image of the list of moves on Flamethrower, over the Fire background, with the Base move's full
       data in the panel.
-- [ ] There is an image of the list of moves on Surf, over the Water background, with "All adjacent" as its target
+- [x] There is an image of the list of moves on Surf, over the Water background, with "All adjacent" as its target
       and no side effect.
-- [ ] There is an image of a Move variant of each move against its Base move, with changed rows as before, arrow and
+- [x] There is an image of a Move variant of each move against its Base move, with changed rows as before, arrow and
       after, a green value and a red value among them, a user effect line, a description and a price.
-- [ ] Every image is 256 by 192 pixels and uses the game's font and its type and category icons.
-- [ ] The backgrounds repeat without a seam in the direction they will drift, and the text is readable over them.
-- [ ] The red and the green are easy to tell apart, in brightness as well as hue.
-- [ ] The art fits tiles of 8 by 8 pixels and palettes of 16 colours, and the layers and the blend it needs are said.
-- [ ] The Back button, the cursor and the price have their place, and the game's descriptions of both moves fit.
-- [ ] The user has approved the look, and what they asked to change is changed.
-- [ ] The approved tiles and palettes are in the repository, ready for the build to pack.
+- [x] Every image is 256 by 192 pixels and uses the game's font and its type and category icons.
+- [x] The backgrounds repeat without a seam in the direction they will drift, and the text is readable over them.
+- [x] The red and the green are easy to tell apart, in brightness as well as hue.
+- [x] The art fits tiles of 8 by 8 pixels and palettes of 16 colours, and the layers and the blend it needs are said.
+- [x] The Back button, the cursor and the price have their place, and the game's descriptions of both moves fit.
+- [x] The user has approved the look, and what they asked to change is changed.
+- [x] The approved tiles and palettes are in the repository, ready for the build to pack.
+
+## Comments
+
+- 2026-12-08: built. Mock-ups rendered by `tools/gauntlet/move_maestro_mockup.py` from the art in `res/gauntlet/move_maestro/`; opaque panels, so the change of type is a cross-fade. The user approved the look ("it's a fine go").
