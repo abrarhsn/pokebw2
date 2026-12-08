@@ -28,6 +28,7 @@ MOVE_MAESTRO_C = ROOT / "src/gauntlet/gauntlet_move_maestro.c"
 MOVE_MAESTRO_H = ROOT / "include/gauntlet/gauntlet_move_maestro.h"
 SCREEN_C = ROOT / "src/gauntlet/gauntlet_move_maestro_screen.c"
 PANELS = ROOT / "res/gauntlet/move_maestro/panels.json"
+ISLAND_TEXT = ROOT / "res/text/script/gauntlet_debug_island.txt"
 MOVES = ROOT / "res/moves"
 
 # What the stub of PML_MoveGetParam knows of each move, in the order of its table's fields
@@ -331,6 +332,10 @@ class TheScreenAsApproved(unittest.TestCase):
             "DESCRIPTION_X": mockup.DESCRIPTION_PANEL[0], "DESCRIPTION_Y": mockup.DESCRIPTION_PANEL[1],
             "DESCRIPTION_WIDTH": mockup.DESCRIPTION_PANEL[2], "DESCRIPTION_HEIGHT": mockup.DESCRIPTION_PANEL[3],
             "DESCRIPTION_TEXT_X": mockup.DESCRIPTION_X, "DESCRIPTION_TEXT_Y": mockup.DESCRIPTION_Y,
+            "PRICE_X": mockup.PRICE_PANEL[0], "PRICE_Y": mockup.PRICE_PANEL[1], "PRICE_WIDTH": mockup.PRICE_PANEL[2],
+            "PRICE_HEIGHT": mockup.PRICE_PANEL[3], "PRICE_LABEL_X": mockup.PRICE_LABEL_X,
+            "PRICE_TEXT_Y": mockup.PRICE_TEXT_Y, "PRICE_ICON_X": mockup.PRICE_ICON_X,
+            "PRICE_ICON_Y": mockup.PRICE_ICON_Y, "PRICE_VALUE_X": mockup.PRICE_X,
         }
         self.assertEqual({name: self.defines.get("MOVE_MAESTRO_" + name) for name in expected}, expected)
 
@@ -338,6 +343,20 @@ class TheScreenAsApproved(unittest.TestCase):
         names = ("text", "text_shadow", "red", "red_shadow", "green", "green_shadow", "white", "dark_shadow", "label")
         colors = {name: self.defines.get("MOVE_MAESTRO_COLOR_" + name.upper()) for name in names}
         self.assertEqual(colors, {name: art.SCREEN[name] for name in names})
+
+    def test_the_move_variants_words_are_the_mock_ups(self):
+        # The kinds' names, the arrow, the price's sign and the seven descriptions, as the approved mock-ups show them
+        lines = dict(re.findall(r"^GauntletDebugIsland_Text_MoveMaestro(\w+) = (.*)$", ISLAND_TEXT.read_text(),
+                                re.MULTILINE))
+        kinds = [lines["Kind" + kind.title().replace(" ", "")] for kind in ("Power", "Effect", "Priority",
+                                                                           "User effect")]
+        self.assertEqual(kinds, ["Power", "Effect", "Priority", "User effect"])
+        self.assertEqual(lines["Arrow"], "→")
+        self.assertEqual(lines["PriceHeartScales"], "×{0202:0}")
+        for move, variants in mockup.VARIANTS.items():
+            for variant in variants:
+                name = move.title() + variant["kind"].title().replace(" ", "")
+                self.assertEqual(lines[name].replace("\\n", "\n"), variant["description"], name)
 
     def test_the_panels_tiles_are_the_approved_art_s(self):
         names = json.loads(PANELS.read_text())["tiles"]

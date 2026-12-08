@@ -8,8 +8,14 @@
 // cursor on the first. A panel shows the highlighted move as a Base move: its name, type and category icons, power,
 // accuracy, PP, priority, target and side effect, read from the game's move data each time it is drawn, and the
 // game's description. Behind it the highlighted move's type drifts, flames up for Fire and waves across for Water,
-// and a change of type cross-fades from the one background to the other. The D-pad moves the cursor and stops at the
-// ends of the list, as the field's lists do; B closes the screen. Its art is members of the field menu's archive
+// and a change of type cross-fades from the one background to the other. A, or a touch of its row, opens the move's
+// Move variants, each row named by its kind, with the cursor on the first; the panel then shows the Base move against
+// the highlighted Move variant, as gauntlet_move_maestro.c compares them: a changed row reads as the Base move's value,
+// an arrow and the Move variant's in green where it is better for the player and red where it is worse, the user
+// effect a line of its own in the same colors, then the Move variant's description and its price beside the Heart
+// Scale's icon. The move's name and background stay. A on a Move variant plays the confirm sound and does nothing
+// else; B goes back to the moves with the cursor on the move it left, and closes the screen from there. The D-pad moves
+// the cursor and stops at the ends of a list, as the field's lists do. Its art is members of the field menu's archive
 // (NARC_FIELD_MENU_GAUNTLET_MOVE_MAESTRO_*, drawn by tools/gauntlet/move_maestro_art.py), its layout the approved
 // mock-ups' (tools/gauntlet/move_maestro_mockup.py, which tools/gauntlet/test_move_maestro_menu.py checks it
 // against), and its words lines of the Debug island's text bank.
@@ -17,6 +23,7 @@
 #include "types.h"
 #include "constants/arc.h"
 #include "constants/battle.h"
+#include "constants/items.h"
 #include "constants/narc_field_menu.h"
 #include "constants/script_text_banks.h"
 #include "constants/sound.h"
@@ -36,6 +43,7 @@
 #include "gfl/text/text_string_buffer.h"
 #include "nitro/gx.h"
 #include "nitro/hw.h"
+#include "pml/pml_item.h"
 #include "pml/pml_move_tool.h"
 #include "system/sound/sound_system.h"
 #include "system/ui/ui_app_menu_common.h"
@@ -90,6 +98,8 @@ enum {
 #define MOVE_MAESTRO_PRINT_SAME PRINT_COLOR(MOVE_MAESTRO_COLOR_TEXT, MOVE_MAESTRO_COLOR_TEXT_SHADOW, 0)
 #define MOVE_MAESTRO_PRINT_LABEL PRINT_COLOR(MOVE_MAESTRO_COLOR_LABEL, MOVE_MAESTRO_COLOR_TEXT_SHADOW, 0)
 #define MOVE_MAESTRO_PRINT_HEADER PRINT_COLOR(MOVE_MAESTRO_COLOR_WHITE, MOVE_MAESTRO_COLOR_DARK_SHADOW, 0)
+#define MOVE_MAESTRO_PRINT_BETTER PRINT_COLOR(MOVE_MAESTRO_COLOR_GREEN, MOVE_MAESTRO_COLOR_GREEN_SHADOW, 0)
+#define MOVE_MAESTRO_PRINT_WORSE PRINT_COLOR(MOVE_MAESTRO_COLOR_RED, MOVE_MAESTRO_COLOR_RED_SHADOW, 0)
 
 // The panels' tiles, as res/gauntlet/move_maestro/panels.json names them
 #define MOVE_MAESTRO_TILE_BLANK 0
@@ -123,6 +133,16 @@ enum {
 #define MOVE_MAESTRO_ROW_HEIGHT 2
 // The rows of the list that fit above the price panel
 #define MOVE_MAESTRO_MAX_ROWS 4
+// The price panel under the list in step two: its label, the Heart Scale's icon and the price
+#define MOVE_MAESTRO_PRICE_X 0
+#define MOVE_MAESTRO_PRICE_Y 13
+#define MOVE_MAESTRO_PRICE_WIDTH 15
+#define MOVE_MAESTRO_PRICE_HEIGHT 4
+#define MOVE_MAESTRO_PRICE_LABEL_X 12
+#define MOVE_MAESTRO_PRICE_TEXT_Y 112
+#define MOVE_MAESTRO_PRICE_ICON_X 47
+#define MOVE_MAESTRO_PRICE_ICON_Y 107
+#define MOVE_MAESTRO_PRICE_VALUE_X 72
 // The panel of the move's data: a label and a value a row, the value right-aligned, or in step two the Base move's
 // value, an arrow and the Move variant's
 #define MOVE_MAESTRO_DATA_X 15
@@ -149,6 +169,7 @@ enum {
     MOVE_MAESTRO_WINDOW_LIST,
     MOVE_MAESTRO_WINDOW_DATA,
     MOVE_MAESTRO_WINDOW_DESCRIPTION,
+    MOVE_MAESTRO_WINDOW_PRICE,
     MOVE_MAESTRO_WINDOW_COUNT,
 };
 
@@ -166,20 +187,14 @@ static const MoveMaestroWindow sWindows[MOVE_MAESTRO_WINDOW_COUNT] = {
     { MOVE_MAESTRO_DATA_LABEL_X / 8, MOVE_MAESTRO_DATA_Y, 15, 13 },
     { MOVE_MAESTRO_DESCRIPTION_X + 1, MOVE_MAESTRO_DESCRIPTION_Y, MOVE_MAESTRO_DESCRIPTION_WIDTH - 2,
       MOVE_MAESTRO_DESCRIPTION_HEIGHT },
+    { MOVE_MAESTRO_PRICE_X + 1, MOVE_MAESTRO_PRICE_TEXT_Y / 8, MOVE_MAESTRO_PRICE_WIDTH - 4, 2 },
 };
 
-// The panel's rows of a move's data
-enum {
-    MOVE_MAESTRO_ROW_POWER,
-    MOVE_MAESTRO_ROW_ACCURACY,
-    MOVE_MAESTRO_ROW_PP,
-    MOVE_MAESTRO_ROW_PRIORITY,
-    MOVE_MAESTRO_ROW_TARGET,
-    MOVE_MAESTRO_ROW_EFFECT,
-    MOVE_MAESTRO_ROW_COUNT,
-};
+// The panel's rows of a move's data (GAUNTLET_MOVE_MAESTRO_ROW_*) that have a label: all but the user effect, which
+// is a line of its own under them
+#define MOVE_MAESTRO_LABELLED_ROWS (GAUNTLET_MOVE_MAESTRO_ROW_EFFECT + 1)
 
-static const u16 sRowLabels[MOVE_MAESTRO_ROW_COUNT] = {
+static const u16 sRowLabels[MOVE_MAESTRO_LABELLED_ROWS] = {
     GauntletDebugIsland_Text_MoveMaestroPower,  GauntletDebugIsland_Text_MoveMaestroAccuracy,
     GauntletDebugIsland_Text_MoveMaestroPP,     GauntletDebugIsland_Text_MoveMaestroPriority,
     GauntletDebugIsland_Text_MoveMaestroTarget, GauntletDebugIsland_Text_MoveMaestroEffect,
@@ -205,6 +220,20 @@ static const MoveMaestroName sConditionNames[] = {
     { CONDITION_CONFUSION, GauntletDebugIsland_Text_MoveMaestroConfusion },
 };
 
+// The names of the kinds of Move variant, by GAUNTLET_MOVE_MAESTRO_KIND_*
+static const u16 sKindNames[] = {
+    GauntletDebugIsland_Text_MoveMaestroKindPower,
+    GauntletDebugIsland_Text_MoveMaestroKindEffect,
+    GauntletDebugIsland_Text_MoveMaestroKindPriority,
+    GauntletDebugIsland_Text_MoveMaestroKindUserEffect,
+};
+
+// The menu's two steps: the moves on offer, then the highlighted move's Move variants
+enum {
+    MOVE_MAESTRO_STEP_MOVES,
+    MOVE_MAESTRO_STEP_VARIANTS,
+};
+
 // The highest accuracy a move's data gives as a chance; above it, and at 0, a move never misses
 #define MOVE_MAESTRO_MAX_ACCURACY 100
 // The digits a number of the panel is printed with
@@ -223,10 +252,12 @@ static const MoveMaestroEntry sBackButton[MOVE_MAESTRO_BACK_WIDTH * MOVE_MAESTRO
     { 17, FALSE, FALSE }, { 18, FALSE, FALSE }, { 19, FALSE, FALSE }, { 20, FALSE, FALSE }, { 17, TRUE, FALSE },
 };
 
-// The sprites: the header's type and category icons, then a type icon a row of the list
+// The sprites: the header's type and category icons, the price panel's Heart Scale, then a type icon a row of the list
+// of moves
 enum {
     MOVE_MAESTRO_ACTOR_TYPE,
     MOVE_MAESTRO_ACTOR_CATEGORY,
+    MOVE_MAESTRO_ACTOR_PRICE,
     MOVE_MAESTRO_ACTOR_LIST_TYPE,
     MOVE_MAESTRO_ACTOR_COUNT = MOVE_MAESTRO_ACTOR_LIST_TYPE + MOVE_MAESTRO_MAX_ROWS,
 };
@@ -238,6 +269,9 @@ enum {
 // A type or category icon is 32 by 16 pixels, and its cell is centred on its position
 #define MOVE_MAESTRO_ICON_HALF_WIDTH 16
 #define MOVE_MAESTRO_ICON_HALF_HEIGHT 8
+// An item's icon is 32 by 32 pixels, centred too, and its palette goes to the OBJ palette after the type icons'
+#define MOVE_MAESTRO_ITEM_ICON_HALF_SIZE 16
+#define MOVE_MAESTRO_ITEM_ICON_PALETTE MOVE_MAESTRO_ICON_PALETTES
 // The common menu archive's cells come in one file for each OBJ VRAM mapping
 enum {
     MOVE_MAESTRO_MAPPING_32K,
@@ -282,9 +316,13 @@ static const MoveMaestroBackground sBackgrounds[] = {
 struct GauntletMoveMaestroScreen {
     HeapID heapId;
     BOOL open;
-    // The moves on offer that the list shows, and the one the cursor is on
-    u8 rowCount;
+    // The step shown, the moves on offer that the first lists and the one highlighted, the rows of the list shown, and
+    // in step two the highlighted Move variant of the highlighted move
+    u8 step;
+    u8 offerCount;
     u8 moveCursor;
+    u8 rowCount;
+    u8 variantCursor;
     // The background shown and how far it has drifted, in sixteenths of a pixel, and while the type changes, the
     // background it fades from, how far that one has drifted, and how far the fade has gone, out of
     // MOVE_MAESTRO_FADE_STEPS
@@ -312,6 +350,10 @@ struct GauntletMoveMaestroScreen {
     u32 categoryChars[MOVE_MAESTRO_CATEGORY_COUNT];
     u32 iconPalette;
     u32 iconCellAnims;
+    // The Heart Scale's icon, the game's item icon
+    u32 priceChars;
+    u32 pricePalette;
+    u32 priceCellAnims;
 };
 
 typedef struct {
@@ -417,12 +459,15 @@ static u8 GauntletMoveMaestroScreen_GetRowY(u32 row) {
     return MOVE_MAESTRO_LIST_Y + 1 + row * MOVE_MAESTRO_ROW_HEIGHT;
 }
 
-// Draws the panels that stay as they are, the Back button, and the list's frame
-static void GauntletMoveMaestroScreen_DrawPanels(GauntletMoveMaestroScreen *screen) {
+// The row of the list that the cursor is on: the highlighted move's, or in step two the highlighted Move variant's
+static u32 GauntletMoveMaestroScreen_GetCursorRow(GauntletMoveMaestroScreen *screen) {
+    return screen->step == MOVE_MAESTRO_STEP_MOVES ? screen->moveCursor : screen->variantCursor;
+}
+
+// Draws the panels that stay as they are and the Back button
+static void GauntletMoveMaestroScreen_DrawPanels(void) {
     u32 i;
 
-    GauntletMoveMaestroScreen_DrawFrame(MOVE_MAESTRO_LIST_X, MOVE_MAESTRO_LIST_Y, MOVE_MAESTRO_LIST_WIDTH,
-                                        2 + screen->rowCount * MOVE_MAESTRO_ROW_HEIGHT);
     GauntletMoveMaestroScreen_DrawFrame(MOVE_MAESTRO_DATA_X, MOVE_MAESTRO_DATA_Y, MOVE_MAESTRO_DATA_WIDTH,
                                         MOVE_MAESTRO_DATA_HEIGHT);
     GauntletMoveMaestroScreen_DrawFrame(MOVE_MAESTRO_DESCRIPTION_X, MOVE_MAESTRO_DESCRIPTION_Y,
@@ -441,14 +486,29 @@ static void GauntletMoveMaestroScreen_DrawPanels(GauntletMoveMaestroScreen *scre
     }
 }
 
-// Draws the list's rows, the cursor's on the highlighted move
+// Draws the list's rows, the cursor's on the highlighted one
 static void GauntletMoveMaestroScreen_DrawRows(GauntletMoveMaestroScreen *screen) {
+    u32 cursorRow = GauntletMoveMaestroScreen_GetCursorRow(screen);
     u32 i;
 
     for (i = 0; i < screen->rowCount; i++) {
-        GauntletMoveMaestroScreen_DrawRow(GauntletMoveMaestroScreen_GetRowY(i), i == screen->moveCursor);
+        GauntletMoveMaestroScreen_DrawRow(GauntletMoveMaestroScreen_GetRowY(i), i == cursorRow);
     }
     GFL_BGSystemQueueScriptLoad(MOVE_MAESTRO_BG_PANELS);
+}
+
+// Draws the step's list, its frame as long as its rows, and in step two the price panel under it, over what the other
+// step left there, which the background shows through
+static void GauntletMoveMaestroScreen_DrawListPanels(GauntletMoveMaestroScreen *screen) {
+    GauntletMoveMaestroScreen_FillPanel(MOVE_MAESTRO_TILE_BLANK, MOVE_MAESTRO_LIST_X, MOVE_MAESTRO_LIST_Y,
+                                        MOVE_MAESTRO_LIST_WIDTH, MOVE_MAESTRO_DESCRIPTION_Y - MOVE_MAESTRO_LIST_Y);
+    GauntletMoveMaestroScreen_DrawFrame(MOVE_MAESTRO_LIST_X, MOVE_MAESTRO_LIST_Y, MOVE_MAESTRO_LIST_WIDTH,
+                                        2 + screen->rowCount * MOVE_MAESTRO_ROW_HEIGHT);
+    if (screen->step == MOVE_MAESTRO_STEP_VARIANTS) {
+        GauntletMoveMaestroScreen_DrawFrame(MOVE_MAESTRO_PRICE_X, MOVE_MAESTRO_PRICE_Y, MOVE_MAESTRO_PRICE_WIDTH,
+                                            MOVE_MAESTRO_PRICE_HEIGHT);
+    }
+    GauntletMoveMaestroScreen_DrawRows(screen);
 }
 
 static const MoveMaestroBackground *GauntletMoveMaestroScreen_GetBackground(u32 type) {
@@ -617,24 +677,24 @@ static void GauntletMoveMaestroScreen_LoadValue(GauntletMoveMaestroScreen *scree
     u32 message;
 
     switch (row) {
-    case MOVE_MAESTRO_ROW_POWER:
+    case GAUNTLET_MOVE_MAESTRO_ROW_POWER:
         if (data->power == 0) {
             GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroNoNumber, 0);
         } else {
             GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroNumber, data->power);
         }
         break;
-    case MOVE_MAESTRO_ROW_ACCURACY:
+    case GAUNTLET_MOVE_MAESTRO_ROW_ACCURACY:
         if (data->accuracy == 0 || data->accuracy > MOVE_MAESTRO_MAX_ACCURACY) {
             GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroNoNumber, 0);
         } else {
             GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroNumber, data->accuracy);
         }
         break;
-    case MOVE_MAESTRO_ROW_PP:
+    case GAUNTLET_MOVE_MAESTRO_ROW_PP:
         GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroNumber, data->pp);
         break;
-    case MOVE_MAESTRO_ROW_PRIORITY:
+    case GAUNTLET_MOVE_MAESTRO_ROW_PRIORITY:
         if (data->priority > 0) {
             GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroPlusNumber, data->priority);
         } else if (data->priority < 0) {
@@ -644,12 +704,12 @@ static void GauntletMoveMaestroScreen_LoadValue(GauntletMoveMaestroScreen *scree
             GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroNumber, 0);
         }
         break;
-    case MOVE_MAESTRO_ROW_TARGET:
+    case GAUNTLET_MOVE_MAESTRO_ROW_TARGET:
         message = GauntletMoveMaestroScreen_FindName(sTargetNames, NELEMS(sTargetNames), data->target,
                                                      GauntletDebugIsland_Text_MoveMaestroOtherTarget);
         GauntletMoveMaestroScreen_LoadLine(screen, message, 0);
         break;
-    case MOVE_MAESTRO_ROW_EFFECT:
+    case GAUNTLET_MOVE_MAESTRO_ROW_EFFECT:
         if (data->condition == CONDITION_NONE) {
             GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroNoEffect, 0);
         } else {
@@ -661,26 +721,121 @@ static void GauntletMoveMaestroScreen_LoadValue(GauntletMoveMaestroScreen *scree
     }
 }
 
-// Prints the list's moves, each its name beside its type's icon
+// Prints the step's list: the moves on offer, each its name beside its type's icon, or the highlighted move's Move
+// variants, each named by its kind
 static void GauntletMoveMaestroScreen_PrintList(GauntletMoveMaestroScreen *screen) {
     u32 i;
 
+    GFL_BitmapFill(BmpWindow_GetBitmap(screen->windows[MOVE_MAESTRO_WINDOW_LIST]), 0);
     for (i = 0; i < screen->rowCount; i++) {
-        GFL_MessageDataLoadStringBuffer(screen->moveNames, GauntletMoveMaestro_GetOfferedMove(i), screen->text);
-        GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_LIST, MOVE_MAESTRO_LIST_NAME_X,
-                                        GauntletMoveMaestroScreen_GetRowY(i) * 8, MOVE_MAESTRO_PRINT_SAME, FALSE);
+        int y = GauntletMoveMaestroScreen_GetRowY(i) * 8;
+
+        if (screen->step == MOVE_MAESTRO_STEP_MOVES) {
+            GFL_MessageDataLoadStringBuffer(screen->moveNames, GauntletMoveMaestro_GetOfferedMove(i), screen->text);
+            GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_LIST, MOVE_MAESTRO_LIST_NAME_X, y,
+                                            MOVE_MAESTRO_PRINT_SAME, FALSE);
+        } else {
+            const GauntletMoveMaestroVariant *variant = GauntletMoveMaestro_GetVariant(screen->moveCursor, i);
+
+            GFL_MessageDataLoadStringBuffer(screen->messages, sKindNames[variant->kind], screen->text);
+            GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_LIST, MOVE_MAESTRO_LIST_KIND_X, y,
+                                            MOVE_MAESTRO_PRINT_SAME, FALSE);
+        }
     }
     BmpWindow_Transfer(screen->windows[MOVE_MAESTRO_WINDOW_LIST]);
 }
 
-// Draws the panel of the highlighted move as a Base move, read from the game's move data and text banks
-static void GauntletMoveMaestroScreen_DrawBaseMove(GauntletMoveMaestroScreen *screen) {
+// The colors of a Move variant's value: green where it is better for the player, red where it is worse
+static u16 GauntletMoveMaestroScreen_GetVerdictColor(u8 verdict) {
+    switch (verdict) {
+    case GAUNTLET_MOVE_MAESTRO_VERDICT_BETTER:
+        return MOVE_MAESTRO_PRINT_BETTER;
+    case GAUNTLET_MOVE_MAESTRO_VERDICT_WORSE:
+        return MOVE_MAESTRO_PRINT_WORSE;
+    default:
+        return MOVE_MAESTRO_PRINT_SAME;
+    }
+}
+
+// Prints a labelled row of the panel: its label and its value, or, where the Move variant changes it, the Base move's
+// value, an arrow, and the Move variant's value in its verdict's color
+static void GauntletMoveMaestroScreen_PrintRow(GauntletMoveMaestroScreen *screen, u32 row,
+                                               const GauntletMoveMaestroMoveData *base,
+                                               const GauntletMoveMaestroMoveData *after, u8 verdict) {
+    int y = MOVE_MAESTRO_DATA_TEXT_Y + MOVE_MAESTRO_DATA_PITCH * row;
+
+    GFL_MessageDataLoadStringBuffer(screen->messages, sRowLabels[row], screen->text);
+    GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_DATA, MOVE_MAESTRO_DATA_LABEL_X, y,
+                                    MOVE_MAESTRO_PRINT_LABEL, FALSE);
+    GauntletMoveMaestroScreen_LoadValue(screen, row, base);
+    if (verdict == GAUNTLET_MOVE_MAESTRO_VERDICT_UNCHANGED) {
+        GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_DATA, MOVE_MAESTRO_DATA_VALUE_RIGHT, y,
+                                        MOVE_MAESTRO_PRINT_SAME, TRUE);
+        return;
+    }
+    GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_DATA, MOVE_MAESTRO_DATA_BEFORE_RIGHT, y,
+                                    MOVE_MAESTRO_PRINT_SAME, TRUE);
+    GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroArrow, 0);
+    GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_DATA, MOVE_MAESTRO_DATA_ARROW_X, y,
+                                    MOVE_MAESTRO_PRINT_SAME, FALSE);
+    // No Move variant changes the condition, so the effect's new value is its chance alone
+    if (row == GAUNTLET_MOVE_MAESTRO_ROW_EFFECT) {
+        GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroPercent, after->conditionChance);
+    } else {
+        GauntletMoveMaestroScreen_LoadValue(screen, row, after);
+    }
+    GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_DATA, MOVE_MAESTRO_DATA_VALUE_RIGHT, y,
+                                    GauntletMoveMaestroScreen_GetVerdictColor(verdict), TRUE);
+}
+
+// Prints a Move variant's own lines: what it does to the user, a line of its own in its verdict's color, its
+// description, and its price beside the Heart Scale's icon
+static void GauntletMoveMaestroScreen_PrintVariant(GauntletMoveMaestroScreen *screen,
+                                                   const GauntletMoveMaestroVariant *variant,
+                                                   const GauntletMoveMaestroMoveData *after, const u8 *verdicts) {
+    if (after->userHp > 0) {
+        GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroUserHealsHP, after->userHp);
+    } else if (after->userHp < 0) {
+        GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroUserLosesHP, -after->userHp);
+    }
+    if (after->userHp != 0) {
+        GauntletMoveMaestroScreen_Print(
+            screen, MOVE_MAESTRO_WINDOW_DATA, MOVE_MAESTRO_DATA_LABEL_X,
+            MOVE_MAESTRO_DATA_TEXT_Y + MOVE_MAESTRO_DATA_PITCH * GAUNTLET_MOVE_MAESTRO_ROW_USER_EFFECT,
+            GauntletMoveMaestroScreen_GetVerdictColor(verdicts[GAUNTLET_MOVE_MAESTRO_ROW_USER_EFFECT]), FALSE);
+    }
+    GFL_MessageDataLoadStringBuffer(screen->messages, variant->description, screen->text);
+    GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_DESCRIPTION, MOVE_MAESTRO_DESCRIPTION_TEXT_X,
+                                    MOVE_MAESTRO_DESCRIPTION_TEXT_Y, MOVE_MAESTRO_PRINT_SAME, FALSE);
+    GFL_MessageDataLoadStringBuffer(screen->messages, GauntletDebugIsland_Text_MoveMaestroPrice, screen->text);
+    GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_PRICE, MOVE_MAESTRO_PRICE_LABEL_X,
+                                    MOVE_MAESTRO_PRICE_TEXT_Y, MOVE_MAESTRO_PRINT_LABEL, FALSE);
+    GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroPriceHeartScales, variant->price);
+    GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_PRICE, MOVE_MAESTRO_PRICE_VALUE_X,
+                                    MOVE_MAESTRO_PRICE_TEXT_Y, MOVE_MAESTRO_PRINT_SAME, FALSE);
+}
+
+// Draws the panel of the highlighted move: in step one as a Base move, read from the game's move data and text banks,
+// and in step two against the highlighted Move variant, as GauntletMoveMaestro_CompareVariant judges each row
+static void GauntletMoveMaestroScreen_DrawPanel(GauntletMoveMaestroScreen *screen) {
     u16 move = GauntletMoveMaestro_GetOfferedMove(screen->moveCursor);
+    const GauntletMoveMaestroVariant *variant = NULL;
     GauntletMoveMaestroMoveData data;
+    GauntletMoveMaestroMoveData after;
+    u8 verdicts[GAUNTLET_MOVE_MAESTRO_ROW_COUNT];
     NNSG2dImageProxy proxy;
     u32 i;
 
     GauntletMoveMaestro_ReadBaseMove(move, &data);
+    if (screen->step == MOVE_MAESTRO_STEP_VARIANTS) {
+        variant = GauntletMoveMaestro_GetVariant(screen->moveCursor, screen->variantCursor);
+        GauntletMoveMaestro_CompareVariant(&data, variant, &after, verdicts);
+    } else {
+        after = data;
+        for (i = 0; i < GAUNTLET_MOVE_MAESTRO_ROW_COUNT; i++) {
+            verdicts[i] = GAUNTLET_MOVE_MAESTRO_VERDICT_UNCHANGED;
+        }
+    }
     for (i = 0; i < MOVE_MAESTRO_WINDOW_COUNT; i++) {
         if (i != MOVE_MAESTRO_WINDOW_LIST) {
             GFL_BitmapFill(BmpWindow_GetBitmap(screen->windows[i]), 0);
@@ -689,19 +844,16 @@ static void GauntletMoveMaestroScreen_DrawBaseMove(GauntletMoveMaestroScreen *sc
     GFL_MessageDataLoadStringBuffer(screen->moveNames, move, screen->text);
     GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_HEADER, MOVE_MAESTRO_NAME_X, MOVE_MAESTRO_NAME_Y,
                                     MOVE_MAESTRO_PRINT_HEADER, FALSE);
-    for (i = 0; i < MOVE_MAESTRO_ROW_COUNT; i++) {
-        int y = MOVE_MAESTRO_DATA_TEXT_Y + MOVE_MAESTRO_DATA_PITCH * i;
-
-        GFL_MessageDataLoadStringBuffer(screen->messages, sRowLabels[i], screen->text);
-        GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_DATA, MOVE_MAESTRO_DATA_LABEL_X, y,
-                                        MOVE_MAESTRO_PRINT_LABEL, FALSE);
-        GauntletMoveMaestroScreen_LoadValue(screen, i, &data);
-        GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_DATA, MOVE_MAESTRO_DATA_VALUE_RIGHT, y,
-                                        MOVE_MAESTRO_PRINT_SAME, TRUE);
+    for (i = 0; i < MOVE_MAESTRO_LABELLED_ROWS; i++) {
+        GauntletMoveMaestroScreen_PrintRow(screen, i, &data, &after, verdicts[i]);
     }
-    GFL_MessageDataLoadStringBuffer(screen->moveDescriptions, move, screen->text);
-    GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_DESCRIPTION, MOVE_MAESTRO_DESCRIPTION_TEXT_X,
-                                    MOVE_MAESTRO_DESCRIPTION_TEXT_Y, MOVE_MAESTRO_PRINT_SAME, FALSE);
+    if (variant != NULL) {
+        GauntletMoveMaestroScreen_PrintVariant(screen, variant, &after, verdicts);
+    } else {
+        GFL_MessageDataLoadStringBuffer(screen->moveDescriptions, move, screen->text);
+        GauntletMoveMaestroScreen_Print(screen, MOVE_MAESTRO_WINDOW_DESCRIPTION, MOVE_MAESTRO_DESCRIPTION_TEXT_X,
+                                        MOVE_MAESTRO_DESCRIPTION_TEXT_Y, MOVE_MAESTRO_PRINT_SAME, FALSE);
+    }
     for (i = 0; i < MOVE_MAESTRO_WINDOW_COUNT; i++) {
         if (i != MOVE_MAESTRO_WINDOW_LIST) {
             BmpWindow_Transfer(screen->windows[i]);
@@ -749,6 +901,31 @@ static CellActor *GauntletMoveMaestroScreen_CreateIcon(GauntletMoveMaestroScreen
     return actor;
 }
 
+// The price panel's Heart Scale, the item's own icon as the game's menus load an item's, shown in step two only
+static void GauntletMoveMaestroScreen_CreatePriceIcon(GauntletMoveMaestroScreen *screen) {
+    ArcTool *arc = GFL_ArcSystemCreateFileHandle(PML_ItemGetIconArcID(), screen->heapId);
+    CellActorSetup setup;
+
+    screen->pricePalette = CellActorSystem_LoadPlttRange(
+        arc, GetItemGraphicsDataID(ITEM_HEART_SCALE, ITEM_FILE_ICON_PLTT), CELL_ACTOR_VRAM_SUB,
+        MOVE_MAESTRO_ITEM_ICON_PALETTE * MOVE_MAESTRO_PALETTE_SIZE, 0, 1, screen->heapId);
+    screen->priceChars = CellActorSystem_LoadChars(arc, GetItemGraphicsDataID(ITEM_HEART_SCALE, ITEM_FILE_ICON_CHAR),
+                                                   FALSE, CELL_ACTOR_VRAM_SUB, screen->heapId);
+    screen->priceCellAnims =
+        CellActorSystem_LoadCellAnims(arc, PML_ItemGetIconCellDataID(), PML_ItemGetIconAnimDataID(), screen->heapId);
+    GFL_ArcToolFree(arc);
+    setup.x = MOVE_MAESTRO_PRICE_ICON_X + MOVE_MAESTRO_ITEM_ICON_HALF_SIZE;
+    setup.y = MOVE_MAESTRO_PRICE_ICON_Y + MOVE_MAESTRO_ITEM_ICON_HALF_SIZE;
+    setup.sequence = 0;
+    setup.priority = 0;
+    setup.bgPriority = 0;
+    screen->actors[MOVE_MAESTRO_ACTOR_PRICE] =
+        CellActor_Create(screen->actorUnit, screen->priceChars, screen->pricePalette, screen->priceCellAnims, &setup,
+                         CELL_ACTOR_SURFACE_SUB, screen->heapId);
+    CellActor_SetAutoAnim(screen->actors[MOVE_MAESTRO_ACTOR_PRICE], FALSE);
+    CellActor_SetVisible(screen->actors[MOVE_MAESTRO_ACTOR_PRICE], FALSE);
+}
+
 static void GauntletMoveMaestroScreen_CreateIcons(GauntletMoveMaestroScreen *screen) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(getUINarcIdx(), screen->heapId);
     u32 mapping = GauntletMoveMaestroScreen_GetObjMapping();
@@ -764,7 +941,7 @@ static void GauntletMoveMaestroScreen_CreateIcons(GauntletMoveMaestroScreen *scr
         screen->categoryChars[i] = CellActorSystem_LoadChars(arc, AppMenuCommon_GetCategoryIconCharFile(i), FALSE,
                                                              CELL_ACTOR_VRAM_SUB, screen->heapId);
     }
-    for (i = 0; i < screen->rowCount; i++) {
+    for (i = 0; i < screen->offerCount; i++) {
         u32 type = PML_MoveGetParam(GauntletMoveMaestro_GetOfferedMove(i), MOVE_PARAM_TYPE);
 
         screen->typeChars[i] = CellActorSystem_LoadChars(arc, AppMenuCommon_GetTypeIconCharFile(type), FALSE,
@@ -779,6 +956,7 @@ static void GauntletMoveMaestroScreen_CreateIcons(GauntletMoveMaestroScreen *scr
         screen, screen->typeChars[0], 0, MOVE_MAESTRO_TYPE_ICON_X, MOVE_MAESTRO_ICON_Y);
     screen->actors[MOVE_MAESTRO_ACTOR_CATEGORY] = GauntletMoveMaestroScreen_CreateIcon(
         screen, screen->categoryChars[0], 0, MOVE_MAESTRO_CATEGORY_ICON_X, MOVE_MAESTRO_ICON_Y);
+    GauntletMoveMaestroScreen_CreatePriceIcon(screen);
     GFL_BGSystemSetBGEnabledB(GX_PLANEMASK_OBJ, TRUE);
 }
 
@@ -787,7 +965,11 @@ static void GauntletMoveMaestroScreen_FreeIcons(GauntletMoveMaestroScreen *scree
 
     CellActor_Delete(screen->actors[MOVE_MAESTRO_ACTOR_TYPE]);
     CellActor_Delete(screen->actors[MOVE_MAESTRO_ACTOR_CATEGORY]);
-    for (i = 0; i < screen->rowCount; i++) {
+    CellActor_Delete(screen->actors[MOVE_MAESTRO_ACTOR_PRICE]);
+    CellActorSystem_FreeChars(screen->priceChars);
+    CellActorSystem_FreeCellAnims(screen->priceCellAnims);
+    CellActorSystem_FreePltt(screen->pricePalette);
+    for (i = 0; i < screen->offerCount; i++) {
         CellActor_Delete(screen->actors[MOVE_MAESTRO_ACTOR_LIST_TYPE + i]);
         CellActorSystem_FreeChars(screen->typeChars[i]);
     }
@@ -802,13 +984,20 @@ static void GauntletMoveMaestroScreen_FreeIcons(GauntletMoveMaestroScreen *scree
 
 // The cursor
 
-// Highlights a move of the list: its row takes the cursor, the panel shows it, and the background takes its type
-static void GauntletMoveMaestroScreen_HighlightMove(GauntletMoveMaestroScreen *screen, u32 row) {
-    screen->moveCursor = row;
+// Highlights a row of the list: it takes the cursor and the panel shows it, a move as a Base move, and its type the
+// background, or in step two a Move variant against its Base move, over the background its move left
+static void GauntletMoveMaestroScreen_HighlightRow(GauntletMoveMaestroScreen *screen, u32 row) {
+    if (screen->step == MOVE_MAESTRO_STEP_VARIANTS) {
+        screen->variantCursor = row;
+    } else {
+        screen->moveCursor = row;
+    }
     GauntletMoveMaestroScreen_DrawRows(screen);
-    GauntletMoveMaestroScreen_DrawBaseMove(screen);
-    GauntletMoveMaestroScreen_ShowBackground(
-        screen, PML_MoveGetParam(GauntletMoveMaestro_GetOfferedMove(row), MOVE_PARAM_TYPE));
+    GauntletMoveMaestroScreen_DrawPanel(screen);
+    if (screen->step == MOVE_MAESTRO_STEP_MOVES) {
+        GauntletMoveMaestroScreen_ShowBackground(
+            screen, PML_MoveGetParam(GauntletMoveMaestro_GetOfferedMove(row), MOVE_PARAM_TYPE));
+    }
 }
 
 static void GauntletMoveMaestroScreen_OnCursorIdle(void *work, int pos, int previousPosition) {
@@ -816,12 +1005,12 @@ static void GauntletMoveMaestroScreen_OnCursorIdle(void *work, int pos, int prev
 
 static void GauntletMoveMaestroScreen_OnCursorMove(void *work, int pos, int previousPosition) {
     GFL_SoundSEPlay(SEQ_SE_SELECT1);
-    GauntletMoveMaestroScreen_HighlightMove(work, pos);
+    GauntletMoveMaestroScreen_HighlightRow(work, pos);
 }
 
-// A touched row is highlighted as if the cursor had moved to it
+// A touched row is highlighted as if the cursor had moved to it, and then chosen as with A
 static void GauntletMoveMaestroScreen_OnCursorTouch(void *work, int pos, int previousPosition) {
-    GauntletMoveMaestroScreen_HighlightMove(work, pos);
+    GauntletMoveMaestroScreen_HighlightRow(work, pos);
 }
 
 static const CursorMoveCallbacks sCursorCallbacks = {
@@ -853,8 +1042,36 @@ static void GauntletMoveMaestroScreen_CreateCursor(GauntletMoveMaestroScreen *sc
         position->rect.right = (MOVE_MAESTRO_LIST_X + MOVE_MAESTRO_LIST_WIDTH) * 8 - 1;
     }
     screen->positions[screen->rowCount].rect.top = TOUCH_RECT_END;
-    screen->cursor =
-        CursorMove_Create(screen->positions, &sCursorCallbacks, screen, TRUE, screen->moveCursor, screen->heapId);
+    screen->cursor = CursorMove_Create(screen->positions, &sCursorCallbacks, screen, TRUE,
+                                       GauntletMoveMaestroScreen_GetCursorRow(screen), screen->heapId);
+}
+
+// Shows a step: its list, the cursor on the move highlighted in step one, which it keeps from the other step, or on
+// the first Move variant in step two, the panel, and the icons the step has
+static void GauntletMoveMaestroScreen_ShowStep(GauntletMoveMaestroScreen *screen, u32 step) {
+    u32 i;
+
+    screen->step = step;
+    if (step == MOVE_MAESTRO_STEP_VARIANTS) {
+        screen->rowCount = GauntletMoveMaestro_GetVariantCount(screen->moveCursor);
+        screen->variantCursor = 0;
+    } else {
+        screen->rowCount = screen->offerCount;
+    }
+    if (screen->rowCount > MOVE_MAESTRO_MAX_ROWS) {
+        screen->rowCount = MOVE_MAESTRO_MAX_ROWS;
+    }
+    for (i = 0; i < screen->offerCount; i++) {
+        CellActor_SetVisible(screen->actors[MOVE_MAESTRO_ACTOR_LIST_TYPE + i], step == MOVE_MAESTRO_STEP_MOVES);
+    }
+    CellActor_SetVisible(screen->actors[MOVE_MAESTRO_ACTOR_PRICE], step == MOVE_MAESTRO_STEP_VARIANTS);
+    GauntletMoveMaestroScreen_DrawListPanels(screen);
+    GauntletMoveMaestroScreen_PrintList(screen);
+    GauntletMoveMaestroScreen_DrawPanel(screen);
+    if (screen->cursor != NULL) {
+        CursorMove_Delete(screen->cursor);
+    }
+    GauntletMoveMaestroScreen_CreateCursor(screen);
 }
 
 GauntletMoveMaestroScreen *GauntletMoveMaestroScreen_Create(HeapID heapId) {
@@ -865,9 +1082,9 @@ GauntletMoveMaestroScreen *GauntletMoveMaestroScreen_Create(HeapID heapId) {
 
     screen->heapId = heapId;
     screen->open = TRUE;
-    screen->rowCount = GauntletMoveMaestro_GetOfferCount();
-    if (screen->rowCount > MOVE_MAESTRO_MAX_ROWS) {
-        screen->rowCount = MOVE_MAESTRO_MAX_ROWS;
+    screen->offerCount = GauntletMoveMaestro_GetOfferCount();
+    if (screen->offerCount > MOVE_MAESTRO_MAX_ROWS) {
+        screen->offerCount = MOVE_MAESTRO_MAX_ROWS;
     }
     G2S_BlendNone();
     GauntletMoveMaestroScreen_CreateLayers(heapId);
@@ -878,12 +1095,12 @@ GauntletMoveMaestroScreen *GauntletMoveMaestroScreen_Create(HeapID heapId) {
     GFL_BGSystemLoadArcNCGRStatic(arc, NARC_FIELD_MENU_GAUNTLET_MOVE_MAESTRO_PANELS_NCGR, MOVE_MAESTRO_BG_PANELS,
                                   MOVE_MAESTRO_PANEL_TILES, 0, FALSE, heapId);
     GFL_ArcToolFree(arc);
-    GauntletMoveMaestroScreen_DrawPanels(screen);
+    GauntletMoveMaestroScreen_DrawPanels();
     GauntletMoveMaestroScreen_CreateText(screen);
     GauntletMoveMaestroScreen_CreateIcons(screen);
-    GauntletMoveMaestroScreen_PrintList(screen);
-    GauntletMoveMaestroScreen_HighlightMove(screen, 0);
-    GauntletMoveMaestroScreen_CreateCursor(screen);
+    GauntletMoveMaestroScreen_ShowStep(screen, MOVE_MAESTRO_STEP_MOVES);
+    GauntletMoveMaestroScreen_ShowBackground(
+        screen, PML_MoveGetParam(GauntletMoveMaestro_GetOfferedMove(screen->moveCursor), MOVE_PARAM_TYPE));
     for (i = 0; i < NELEMS(sLayers); i++) {
         GFL_BGSystemLoadScript(sLayers[i].bg);
     }
@@ -910,11 +1127,25 @@ void GauntletMoveMaestroScreen_Update(GauntletMoveMaestroScreen *screen, BOOL ac
     if (!screen->open || !acceptsInput) {
         return;
     }
-    // A, and the row a touch returns, choose nothing yet
+    // A, or a touch of a row, chooses it: a move opens its Move variants, and a Move variant is acknowledged and
+    // nothing more, since nothing is taught. B goes back to the moves from the Move variants, and closes the screen
+    // from the moves
     result = CursorMove_Update(screen->cursor);
-    if (result == CURSOR_MOVE_CANCEL) {
+    if (result >= 0) {
+        if (screen->step == MOVE_MAESTRO_STEP_VARIANTS) {
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+        } else if (GauntletMoveMaestro_GetVariantCount(screen->moveCursor) != 0) {
+            // What a move with no Move variants shows is not decided; no move on offer has none
+            GFL_SoundSEPlay(SEQ_SE_DECIDE1);
+            GauntletMoveMaestroScreen_ShowStep(screen, MOVE_MAESTRO_STEP_VARIANTS);
+        }
+    } else if (result == CURSOR_MOVE_CANCEL) {
         GFL_SoundSEPlay(SEQ_SE_CANCEL1);
-        screen->open = FALSE;
+        if (screen->step == MOVE_MAESTRO_STEP_VARIANTS) {
+            GauntletMoveMaestroScreen_ShowStep(screen, MOVE_MAESTRO_STEP_MOVES);
+        } else {
+            screen->open = FALSE;
+        }
     }
 }
 
