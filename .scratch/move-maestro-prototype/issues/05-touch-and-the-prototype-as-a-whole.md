@@ -18,19 +18,70 @@ for what comes after the prototype. The spec's status is the user's to change.
 
 **Blocked by:** 04 (comparing Move variants).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Touching a move opens its Move variants, and touching a Move variant shows its comparison with the confirm
-      sound.
-- [ ] The Back button goes from the Move variants to the list of moves with the cursor on the move it left, and from
-      the list of moves closes the menu.
-- [ ] The D-pad, A and B work as before, and buttons and touch can be mixed freely.
-- [ ] A touch or a press while the screen fades in or out does nothing.
-- [ ] The code review's findings are fixed, and the changed C passes the style check and clang-format.
-- [ ] The documents describe the menu as built: the Move Maestro, his script, the bottom screen, the table of Move
-      variants and the new graphics.
-- [ ] A ROM built with the option for players has no way to the Move Maestro.
-- [ ] Every automated test of the prototype and of Debug mode passes, and the three tests that play a new game pass
+- [x] Touching a move opens its Move variants, and touching a Move variant shows its comparison with the confirm
+      sound. (From the code: `CursorMove_Update` returns a touched row as A's result, after the touch callback has
+      highlighted it.)
+- [x] The Back button goes from the Move variants to the list of moves with the cursor on the move it left, and from
+      the list of moves closes the menu. (From the code.)
+- [x] The D-pad, A and B work as before, and buttons and touch can be mixed freely. (From the code: one cursor serves
+      both, and the Back button's position has no D-pad links.)
+- [x] A touch or a press while the screen fades in or out does nothing. (From the code: the bottom-screen table passes
+      `acceptsInput` only when idle and does not update the screen while it fades out, and a closed screen ignores
+      input.)
+- [ ] The code review's findings are fixed, and the changed C passes the style check and clang-format. (The changed C
+      passes both; the review is the orchestrator's, run after this ticket's implementer.)
+- [x] The documents describe the menu as built: the Move Maestro, his script, the bottom screen, the table of Move
+      variants and the new graphics. (`docs/scripts.md`, `docs/stages.md`, `docs/data.md`.)
+- [x] A ROM built with the option for players has no way to the Move Maestro. (See the Comments.)
+- [x] Every automated test of the prototype and of Debug mode passes, and the three tests that play a new game pass
       unedited.
-- [ ] The build has no compiler warnings in any file and passes its stage check and its reachability check.
-- [ ] The user has run the spec's emulator checklist, and each of its 19 points is ticked or has a note.
+- [x] The build has no compiler warnings in any file and passes its stage check and its reachability check.
+- [ ] The user has run the spec's emulator checklist, and each of its 19 points is ticked or has a note. (Pending: the
+      user waived the emulator looks while the prototype was built.)
+
+## Comments
+
+**2026-12-08, the implementer.** Built in `move-maestro-prototype-05`. The user waived the emulator looks, so nothing
+here has been seen running; the checklist says which criteria come from the code alone. The code review is the
+orchestrator's, run after this, so its criterion stays open, and the spec's emulator checklist is left for the user.
+
+What was built:
+
+- Touch on the rows was already there from ticket 03 and is unchanged: the game's `CursorMove_Touch` calls the touch
+  callback, which highlights the row as a move of the cursor would, and returns the row, which `Update` treats as A.
+- The Back button is one more position of the `CursorMove`, after the list's rows (the positions array grows to
+  `MOVE_MAESTRO_MAX_ROWS + 2`), its rectangle the button's tiles (`MOVE_MAESTRO_BACK_*`) and all four links
+  `CURSOR_MOVE_NO_LINK`, so the D-pad never lands on it. The touch callback highlights nothing for it, and `Update`
+  treats it as B in one branch: the cancel sound, then back to the moves from the Move variants (the cursor recreated on
+  the move it left) or the screen closed from the moves. The cursor's position is left on the button only when the
+  screen closes, after which it takes no input.
+- Fades: nothing new was needed. `menu_subscreen.c` calls the screen with `acceptsInput` only in its idle state (false
+  while the new screen fades in) and does not call it at all while it fades out, and a closed screen returns before
+  reading input. `GFL_HIDGetTouchPressedRect` takes a new touch only, so a touch held through the fade-in does nothing
+  after it.
+- `docs/scripts.md` now says touch and the Back button where it describes A and B; `docs/stages.md` and
+  `docs/data.md` already described the island, the Move Maestro and the new graphics as built.
+
+Decisions:
+
+- No new automated test for touch or the Back button. The spec's three agreed seams leave the screen's look and input
+  to the user's checklist (point 14), the Back button's tiles are already checked against the mock-ups, and testing
+  the input would mean either stubbing the whole screen for the host or pulling its decisions out into a function only
+  for a test.
+- The Back button shares B's branch of `Update` rather than a function of its own, since the two are the same
+  condition.
+
+The build for players: `python3 configure.py --no-debug-mode && ninja` built with its stage and reachability checks,
+and `test_no_debug_mode`, `test_reachability_check`, `test_move_maestro` and `test_debug_mode` passed on it. The way to
+the Move Maestro is the island alone: the only `FieldSubscreenChange` of his screen
+(`SCRIPTED_SUBSCREEN_GAUNTLET_MOVE_MAESTRO`) is his own entry in `gauntlet_debug_island.s`, which `test_move_maestro`
+checks, the island is on the reachability check's out-of-reach list with nothing leading to it, and
+`test_no_debug_mode` checks that the players' intro never asks the question that leads to Debug mode and so to the
+island. The build was then configured back to the default; there, `ninja`, `compile_all.py --version b2_us`
+(1800 of 1800, no warnings) and the 282 tests of `tools/gauntlet` (5 skipped, as before) pass, and the changed C passes
+`check_style.py` and clang-format.
+
+Unverified (emulator first): the Back button's touch rectangle against the drawn button, and everything ticket 04
+listed.
