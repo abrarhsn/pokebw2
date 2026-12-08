@@ -418,6 +418,11 @@ src/field/actor/actor_g3d_obj.c:
     .rodata     start:0x021cf364 end:0x021cf374
     .data       start:0x021d4d60 end:0x021d4d74
 
+src/gauntlet/gauntlet_move_maestro.c:
+    complete
+    .text       start:0x02195378 end:0x02195378
+    .rodata     start:0x021cf374 end:0x021cf374
+
 src/field/actor/actor_rail_actor.c:
     complete
     .text       start:0x02195378 end:0x02195590
