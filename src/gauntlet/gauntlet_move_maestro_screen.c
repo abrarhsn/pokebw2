@@ -13,12 +13,13 @@
 // the highlighted Move variant, as gauntlet_move_maestro.c compares them: a changed row reads as the Base move's value,
 // an arrow and the Move variant's in green where it is better for the player and red where it is worse, the user
 // effect a line of its own in the same colors, then the Move variant's description and its price beside the Heart
-// Scale's icon. The move's name and background stay. A on a Move variant plays the confirm sound and does nothing
-// else; B goes back to the moves with the cursor on the move it left, and closes the screen from there. The D-pad moves
-// the cursor and stops at the ends of a list, as the field's lists do. Its art is members of the field menu's archive
-// (NARC_FIELD_MENU_GAUNTLET_MOVE_MAESTRO_*, drawn by tools/gauntlet/move_maestro_art.py), its layout the approved
-// mock-ups' (tools/gauntlet/move_maestro_mockup.py, which tools/gauntlet/test_move_maestro_menu.py checks it
-// against), and its words lines of the Debug island's text bank.
+// Scale's icon. The move's name and background stay. A, or a touch, on a Move variant plays the confirm sound and does
+// nothing else; B, or the Back button, goes back to the moves with the cursor on the move it left, and closes the
+// screen from there. The D-pad moves the cursor and stops at the ends of a list, as the field's lists do, and buttons
+// and touch go through the game's CursorMove together; neither does anything while the screen fades. Its art is members
+// of the field menu's archive (NARC_FIELD_MENU_GAUNTLET_MOVE_MAESTRO_*, drawn by tools/gauntlet/move_maestro_art.py),
+// its layout the approved mock-ups' (tools/gauntlet/move_maestro_mockup.py, which
+// tools/gauntlet/test_move_maestro_menu.py checks it against), and its words lines of the Debug island's text bank.
 
 #include "types.h"
 #include "constants/arc.h"
@@ -331,9 +332,10 @@ struct GauntletMoveMaestroScreen {
     const MoveMaestroBackground *previousBackground;
     u32 previousDrift;
     u32 fade;
-    // The cursor over the list's rows, from the D-pad and from touch, and its positions, ended by TOUCH_RECT_END
+    // The cursor over the list's rows, from the D-pad and from touch, and its positions: the rows, then the Back
+    // button, which only touch reaches, ended by TOUCH_RECT_END
     CursorMove *cursor;
-    CursorMoveData positions[MOVE_MAESTRO_MAX_ROWS + 1];
+    CursorMoveData positions[MOVE_MAESTRO_MAX_ROWS + 2];
     // The text: the island's text bank for the screen's own words, and the game's move names and descriptions
     Font *font;
     MessageData *messages;
@@ -1008,9 +1010,14 @@ static void GauntletMoveMaestroScreen_OnCursorMove(void *work, int pos, int prev
     GauntletMoveMaestroScreen_HighlightRow(work, pos);
 }
 
-// A touched row is highlighted as if the cursor had moved to it, and then chosen as with A
+// A touched row is highlighted as if the cursor had moved to it, and then chosen as with A; the Back button, the
+// position after the rows, highlights nothing and does what B does
 static void GauntletMoveMaestroScreen_OnCursorTouch(void *work, int pos, int previousPosition) {
-    GauntletMoveMaestroScreen_HighlightRow(work, pos);
+    GauntletMoveMaestroScreen *screen = work;
+
+    if (pos < screen->rowCount) {
+        GauntletMoveMaestroScreen_HighlightRow(screen, pos);
+    }
 }
 
 static const CursorMoveCallbacks sCursorCallbacks = {
@@ -1020,8 +1027,10 @@ static const CursorMoveCallbacks sCursorCallbacks = {
     GauntletMoveMaestroScreen_OnCursorTouch,
 };
 
-// Makes the cursor's positions the list's rows, linked up and down and stopping at both ends, each touched on its row
+// Makes the cursor's positions the list's rows, linked up and down and stopping at both ends, each touched on its row,
+// and after them the Back button, touched on its tiles and linked to nothing, so that the D-pad never reaches it
 static void GauntletMoveMaestroScreen_CreateCursor(GauntletMoveMaestroScreen *screen) {
+    CursorMoveData *back;
     u32 i;
 
     for (i = 0; i < screen->rowCount; i++) {
@@ -1041,7 +1050,20 @@ static void GauntletMoveMaestroScreen_CreateCursor(GauntletMoveMaestroScreen *sc
         position->rect.left = MOVE_MAESTRO_LIST_X * 8;
         position->rect.right = (MOVE_MAESTRO_LIST_X + MOVE_MAESTRO_LIST_WIDTH) * 8 - 1;
     }
-    screen->positions[screen->rowCount].rect.top = TOUCH_RECT_END;
+    back = &screen->positions[screen->rowCount];
+    back->x = MOVE_MAESTRO_BACK_X;
+    back->y = MOVE_MAESTRO_BACK_Y;
+    back->width = MOVE_MAESTRO_BACK_WIDTH;
+    back->height = MOVE_MAESTRO_BACK_HEIGHT;
+    back->up = CURSOR_MOVE_NO_LINK;
+    back->down = CURSOR_MOVE_NO_LINK;
+    back->left = CURSOR_MOVE_NO_LINK;
+    back->right = CURSOR_MOVE_NO_LINK;
+    back->rect.top = MOVE_MAESTRO_BACK_Y * 8;
+    back->rect.bottom = (MOVE_MAESTRO_BACK_Y + MOVE_MAESTRO_BACK_HEIGHT) * 8 - 1;
+    back->rect.left = MOVE_MAESTRO_BACK_X * 8;
+    back->rect.right = (MOVE_MAESTRO_BACK_X + MOVE_MAESTRO_BACK_WIDTH) * 8 - 1;
+    screen->positions[screen->rowCount + 1].rect.top = TOUCH_RECT_END;
     screen->cursor = CursorMove_Create(screen->positions, &sCursorCallbacks, screen, TRUE,
                                        GauntletMoveMaestroScreen_GetCursorRow(screen), screen->heapId);
 }
@@ -1128,23 +1150,23 @@ void GauntletMoveMaestroScreen_Update(GauntletMoveMaestroScreen *screen, BOOL ac
         return;
     }
     // A, or a touch of a row, chooses it: a move opens its Move variants, and a Move variant is acknowledged and
-    // nothing more, since nothing is taught. B goes back to the moves from the Move variants, and closes the screen
-    // from the moves
+    // nothing more, since nothing is taught. B, or a touch of the Back button, goes back to the moves from the Move
+    // variants, and closes the screen from the moves
     result = CursorMove_Update(screen->cursor);
-    if (result >= 0) {
+    if (result == screen->rowCount || result == CURSOR_MOVE_CANCEL) {
+        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
+        if (screen->step == MOVE_MAESTRO_STEP_VARIANTS) {
+            GauntletMoveMaestroScreen_ShowStep(screen, MOVE_MAESTRO_STEP_MOVES);
+        } else {
+            screen->open = FALSE;
+        }
+    } else if (result >= 0) {
         if (screen->step == MOVE_MAESTRO_STEP_VARIANTS) {
             GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         } else if (GauntletMoveMaestro_GetVariantCount(screen->moveCursor) != 0) {
             // What a move with no Move variants shows is not decided; no move on offer has none
             GFL_SoundSEPlay(SEQ_SE_DECIDE1);
             GauntletMoveMaestroScreen_ShowStep(screen, MOVE_MAESTRO_STEP_VARIANTS);
-        }
-    } else if (result == CURSOR_MOVE_CANCEL) {
-        GFL_SoundSEPlay(SEQ_SE_CANCEL1);
-        if (screen->step == MOVE_MAESTRO_STEP_VARIANTS) {
-            GauntletMoveMaestroScreen_ShowStep(screen, MOVE_MAESTRO_STEP_MOVES);
-        } else {
-            screen->open = FALSE;
         }
     }
 }
