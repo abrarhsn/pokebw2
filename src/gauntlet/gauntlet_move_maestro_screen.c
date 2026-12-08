@@ -156,7 +156,8 @@ enum {
 #define MOVE_MAESTRO_DATA_VALUE_RIGHT 247
 #define MOVE_MAESTRO_DATA_TEXT_Y 28
 #define MOVE_MAESTRO_DATA_PITCH 14
-// The description, across the bottom
+// The description, across the bottom, printed in one call, so that its lines are the game's renderer's 16 pixels apart
+// as in the mock-ups (move_maestro_mockup.DESCRIPTION_PITCH)
 #define MOVE_MAESTRO_DESCRIPTION_X 0
 #define MOVE_MAESTRO_DESCRIPTION_Y 17
 #define MOVE_MAESTRO_DESCRIPTION_WIDTH 32
@@ -235,8 +236,6 @@ enum {
     MOVE_MAESTRO_STEP_VARIANTS,
 };
 
-// The highest accuracy a move's data gives as a chance; above it, and at 0, a move never misses
-#define MOVE_MAESTRO_MAX_ACCURACY 100
 // The digits a number of the panel is printed with
 #define MOVE_MAESTRO_NUMBER_DIGITS 3
 
@@ -416,7 +415,8 @@ static void GauntletMoveMaestroScreen_ReleaseLayers(void) {
     }
 }
 
-// Fills a rectangle of the panels' layer with one of the panels' tiles, flipped by flips
+// Fills a rectangle of the panels' layer with one of the panels' tiles, flipped by the MOVE_MAESTRO_HFLIP and
+// MOVE_MAESTRO_VFLIP bits OR'd into tile
 static void GauntletMoveMaestroScreen_FillPanel(u16 tile, u8 x, u8 y, u8 width, u8 height) {
     GFL_BGSystemFillScriptArea(MOVE_MAESTRO_BG_PANELS, MOVE_MAESTRO_PANEL_TILES + tile, x, y, width, height,
                                MOVE_MAESTRO_SCREEN_PALETTE);
@@ -687,7 +687,7 @@ static void GauntletMoveMaestroScreen_LoadValue(GauntletMoveMaestroScreen *scree
         }
         break;
     case GAUNTLET_MOVE_MAESTRO_ROW_ACCURACY:
-        if (data->accuracy == 0 || data->accuracy > MOVE_MAESTRO_MAX_ACCURACY) {
+        if (GauntletMoveMaestro_NeverMisses(data->accuracy)) {
             GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroNoNumber, 0);
         } else {
             GauntletMoveMaestroScreen_LoadLine(screen, GauntletDebugIsland_Text_MoveMaestroNumber, data->accuracy);

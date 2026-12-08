@@ -79,6 +79,8 @@ u32 GauntletMoveMaestro_GetOfferCount(void);
 u16 GauntletMoveMaestro_GetOfferedMove(u32 index);
 // Reads a move's numbers from the game's move data, as a Base move has them
 void GauntletMoveMaestro_ReadBaseMove(u16 move, GauntletMoveMaestroMoveData *data);
+// Whether a move of this accuracy never misses: the move data's 0, and anything above 100, are not a chance
+BOOL GauntletMoveMaestro_NeverMisses(u8 accuracy);
 // The Move variants of a move on offer, by the offer's index, in the order his menu lists them
 u32 GauntletMoveMaestro_GetVariantCount(u32 offer);
 const GauntletMoveMaestroVariant *GauntletMoveMaestro_GetVariant(u32 offer, u32 index);

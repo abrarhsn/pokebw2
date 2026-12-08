@@ -47,6 +47,9 @@ static const StubMove sMoves[] = {
 @MOVES@
 };
 
+// The accuracies of the test of GauntletMoveMaestro_NeverMisses
+static const u8 sAccuracies[] = { 0, 1, 85, 100, 101, 255 };
+
 s32 PML_MoveGetParam(u16 move, u32 param) {
     const StubMove *data = &sMoves[move];
 
@@ -105,6 +108,12 @@ int main(void) {
             printf("\n");
         }
     }
+    // Then whether a move of each of these accuracies never misses
+    printf("never-misses");
+    for (i = 0; i < sizeof(sAccuracies) / sizeof(sAccuracies[0]); i++) {
+        printf(" %d", GauntletMoveMaestro_NeverMisses(sAccuracies[i]));
+    }
+    printf("\n");
     return 0;
 }
 """
@@ -152,7 +161,8 @@ def run_menu(changes: dict[tuple[str, str], int] | None = None) -> list[list[int
         build = Path(directory)
         (build / "driver.c").write_text(DRIVER.replace("@MOVES@", "\n".join(stub_rows(changes or {}))))
         output = compile_and_run(build)
-    return [[int(number) for number in line.split()] for line in output.splitlines() if not line.startswith("variant")]
+    return [[int(number) for number in line.split()] for line in output.splitlines()
+            if not line.startswith(("variant", "never-misses"))]
 
 
 # The rows of the panel that a comparison judges, and its verdicts, as the header names them
@@ -303,6 +313,14 @@ class ComparingMoveVariants(unittest.TestCase):
         verdicts = [name.lower() for name in header_enum("GAUNTLET_MOVE_MAESTRO_VERDICT_")]
         self.assertEqual(verdicts[int(line.split()[12])], "worse")
 
+    def test_a_move_of_accuracy_0_or_above_100_never_misses_and_one_of_1_to_100_can(self):
+        with tempfile.TemporaryDirectory() as directory:
+            build = Path(directory)
+            (build / "driver.c").write_text(DRIVER.replace("@MOVES@", "\n".join(stub_rows({}))))
+            line = next(line for line in compile_and_run(build).splitlines() if line.startswith("never-misses"))
+        # For the accuracies 0, 1, 85, 100, 101 and 255
+        self.assertEqual([int(number) for number in line.split()[1:]], [1, 0, 0, 0, 1, 1])
+
 
 def c_defines(path: Path) -> dict[str, int]:
     return {name: int(number, 0) for name, number in
@@ -338,6 +356,13 @@ class TheScreenAsApproved(unittest.TestCase):
             "PRICE_ICON_Y": mockup.PRICE_ICON_Y, "PRICE_VALUE_X": mockup.PRICE_X,
         }
         self.assertEqual({name: self.defines.get("MOVE_MAESTRO_" + name) for name in expected}, expected)
+
+    def test_the_description_s_lines_are_as_far_apart_as_the_game_s_renderer_puts_them(self):
+        # The screen prints a description in one call, so its lines are the renderer's newline apart
+        renderer = (ROOT / "src/system/ui/ui_print_system.c").read_text()
+        newline = re.search(r"case CHAR_NEWLINE:\s+str\+\+;\s+renderer->x = renderer->startX;\s+renderer->y \+= (\d+);",
+                            renderer)
+        self.assertEqual(mockup.DESCRIPTION_PITCH, int(newline.group(1)))
 
     def test_the_text_s_colors_are_the_approved_palette_s(self):
         names = ("text", "text_shadow", "red", "red_shadow", "green", "green_shadow", "white", "dark_shadow", "label")

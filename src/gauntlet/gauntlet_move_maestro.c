@@ -108,9 +108,13 @@ static u8 GauntletMoveMaestro_JudgeMore(int before, int after) {
     return GAUNTLET_MOVE_MAESTRO_VERDICT_UNCHANGED;
 }
 
+BOOL GauntletMoveMaestro_NeverMisses(u8 accuracy) {
+    return accuracy == 0 || accuracy > MOVE_MAESTRO_MAX_ACCURACY;
+}
+
 // An accuracy as a number of which more is better, a move that never misses above every chance
 static int GauntletMoveMaestro_GetHitChance(u8 accuracy) {
-    if (accuracy == 0 || accuracy > MOVE_MAESTRO_MAX_ACCURACY) {
+    if (GauntletMoveMaestro_NeverMisses(accuracy)) {
         return MOVE_MAESTRO_NEVER_MISSES;
     }
     return accuracy;

@@ -63,6 +63,19 @@ class FitTest(unittest.TestCase):
                 self.assertLessEqual(len(lines), 3)
                 self.assertLessEqual(max(font.width(line) for line in lines), mockup.DESCRIPTION_WIDTH)
 
+    def test_every_description_s_last_line_stays_above_the_panel_s_bottom_border(self):
+        screen = mockup.Screen()
+        top = mockup.DESCRIPTION_PANEL[1] * 8
+        x = mockup.WIDTH // 2
+        for name, state in mockup.MOCKUPS.items():
+            with self.subTest(name):
+                panels, rows = screen.panels(state)
+                text = screen.text_layer(state, rows)
+                fill = panels[(top + 8) * mockup.WIDTH + x]
+                border = next(y for y in range(top + 8, mockup.HEIGHT) if panels[y * mockup.WIDTH + x] != fill)
+                ink = max(i // mockup.WIDTH for i in range(top * mockup.WIDTH, len(text)) if text[i])
+                self.assertLess(ink, border)
+
     def test_every_move_name_fits_its_row_beside_its_icon(self):
         font = mockup.Font()
         for move in mockup.VARIANTS:
