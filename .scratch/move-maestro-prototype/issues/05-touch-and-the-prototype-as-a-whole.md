@@ -30,8 +30,8 @@ for what comes after the prototype. The spec's status is the user's to change.
 - [x] A touch or a press while the screen fades in or out does nothing. (From the code: the bottom-screen table passes
       `acceptsInput` only when idle and does not update the screen while it fades out, and a closed screen ignores
       input.)
-- [ ] The code review's findings are fixed, and the changed C passes the style check and clang-format. (The changed C
-      passes both; the review is the orchestrator's, run after this ticket's implementer.)
+- [x] The code review's findings are fixed, and the changed C passes the style check and clang-format. (See the
+      review's Comments entry.)
 - [x] The documents describe the menu as built: the Move Maestro, his script, the bottom screen, the table of Move
       variants and the new graphics. (`docs/scripts.md`, `docs/stages.md`, `docs/data.md`.)
 - [x] A ROM built with the option for players has no way to the Move Maestro. (See the Comments.)
@@ -85,3 +85,29 @@ island. The build was then configured back to the default; there, `ninja`, `comp
 
 Unverified (emulator first): the Back button's touch rectangle against the drawn button, and everything ticket 04
 listed.
+
+**2026-12-08, the code review.** Fixed in `move-maestro-prototype-review`:
+
+- `FillPanel`'s comment spoke of a `flips` parameter it doesn't have; it now says the flips are `MOVE_MAESTRO_HFLIP`
+  and `MOVE_MAESTRO_VFLIP` OR'd into its tile.
+- The rule that a move of accuracy 0 or above 100 never misses was written twice, with a `MOVE_MAESTRO_MAX_ACCURACY` in
+  each of `gauntlet_move_maestro.c` and the screen. It is now `GauntletMoveMaestro_NeverMisses`, declared in
+  `gauntlet_move_maestro.h` and used by the comparison and the panel, with a host test in `test_move_maestro_menu`.
+- `FIELD_SUBSCREEN_ID_NONE` was the literal 14, which the Move Maestro's screen had made equal to
+  `FIELD_SUBSCREEN_ID_COUNT`, itself the "no forced screen" of `FieldSubscreen_GetOverrideScreen`. It is now
+  `FIELD_SUBSCREEN_ID_COUNT + 1` under a Gauntlet comment, and the enum points to it. Nothing changes in behaviour: the
+  screens' inits compare the previous screen only with real screens, and nothing compares a previous screen with
+  `FIELD_SUBSCREEN_ID_COUNT`.
+- The mock-ups drew the description's lines 15 pixels apart, but the screen prints it in one call, and the game's
+  renderer moves 16 pixels at a newline. The mock-up now uses 16, with a test that reads the renderer's value and one
+  that every mock-up's last line stays above the panel's bottom border (lowest ink at y 186, the border from y 188).
+- The file-local names without the Gauntlet prefix (`MOVE_MAESTRO_*`, `MoveMaestroWindow`) stay: neither
+  `docs/code-standards.md` nor `docs/code-organization.md` asks for a prefix on a file's own names.
+
+Accepted as they are: `MoveMaestroOffer` as a one-field struct, the layout's values in the C, the mock-up and
+`panels.json` (cross-checked by tests), the mock-up restating the Move variants (tested), the sound before his first
+line, `GFL_NetSetIconScreen(FALSE)` as vanilla's `menu.c` has it, and the Gauntlet functions declared in
+`menu_subscreen.h`.
+
+After the fixes, `ninja` and `compile_all.py --version b2_us` (1800 of 1800, no warnings) pass, the changed C passes
+`check_style.py` and clang-format, and the 285 tests of `tools/gauntlet` pass (5 skipped, as before).

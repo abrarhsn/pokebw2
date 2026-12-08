@@ -4,7 +4,8 @@ Status: ready-for-agent
 
 Agreed with the user on 2026-12-04, in a grilling session of 17 questions. Terms are those of `GLOSSARY.md`, where
 **Move Maestro**, **Base move**, **Move variant** and **Trainer variant** were added in the same session. Its five
-tickets are in `issues/`, written the same day and approved by the user; nothing is built yet.
+tickets are in `issues/`, written the same day and approved by the user; all five are built and reviewed, and await
+the user's run of the emulator checklist below.
 
 ## Problem Statement
 
