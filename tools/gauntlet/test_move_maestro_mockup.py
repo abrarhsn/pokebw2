@@ -68,6 +68,8 @@ class FitTest(unittest.TestCase):
         top = mockup.DESCRIPTION_PANEL[1] * 8
         x = mockup.WIDTH // 2
         for name, state in mockup.MOCKUPS.items():
+            if state.kind is None:
+                continue
             with self.subTest(name):
                 panels, rows = screen.panels(state)
                 text = screen.text_layer(state, rows)
@@ -76,12 +78,66 @@ class FitTest(unittest.TestCase):
                 ink = max(i // mockup.WIDTH for i in range(top * mockup.WIDTH, len(text)) if text[i])
                 self.assertLess(ink, border)
 
-    def test_every_move_name_fits_its_row_beside_its_icon(self):
+    def test_every_move_name_fits_its_card(self):
         font = mockup.Font()
-        for move in mockup.VARIANTS:
+        moves = set(mockup.VARIANTS) | set(mockup.MOCKUPS["alt_eight_moves"].moves)
+        for move in sorted(moves):
             with self.subTest(move):
-                self.assertLessEqual(mockup.LIST_NAME_X + font.width(mockup.base_move(move)["name"]),
-                                     mockup.LIST_TEXT_RIGHT)
+                self.assertLessEqual(mockup.CARD_NAME_X + font.width(mockup.base_move(move)["name"]),
+                                     mockup.CARD_TEXT_RIGHT)
+
+    def test_eight_cards_fit_the_screen_below_the_header(self):
+        last = mockup.card_rectangle(mockup.MAX_CARDS - 1)
+        self.assertLessEqual(last[1] + last[3], mockup.HEIGHT)
+        self.assertGreaterEqual(mockup.card_rectangle(0)[1], art.HEADER_HEIGHT)
+
+
+def inside(x, y, rectangle):
+    left, top, width, height = rectangle
+    return left <= x < left + width and top <= y < top + height
+
+
+class StepOneTest(unittest.TestCase):
+    """Step one is the moves alone, each a card of its name, its type icon and its category icon"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.screen = mockup.Screen()
+        cls.state = mockup.State("flamethrower")
+        cls.panels, cls.rows = cls.screen.panels(cls.state)
+
+    def test_its_text_is_the_title_and_the_cards_names_and_nothing_else(self):
+        text = self.screen.text_layer(self.state, self.rows)
+        cards = [mockup.card_rectangle(i) for i in range(len(self.rows))]
+        for i, pixel in enumerate(text):
+            if not pixel:
+                continue
+            x, y = i % mockup.WIDTH, i // mockup.WIDTH
+            self.assertTrue(y < art.HEADER_HEIGHT or any(inside(x, y, card) for card in cards), (x, y))
+        self.assertNotIn(art.SCREEN["label"], text)
+
+    def test_each_card_holds_its_move_s_type_icon_and_category_icon_and_no_other_sprite_shows(self):
+        sprites = self.screen.sprites(self.state, self.rows)
+        self.assertEqual(len(sprites), 2 * len(self.rows))
+        for i in range(len(self.rows)):
+            with self.subTest(self.rows[i]):
+                held = [s for s in sprites if inside(s.x, s.y, mockup.card_rectangle(i))
+                        and inside(s.x + s.width - 1, s.y + len(s.pixels) // s.width - 1, mockup.card_rectangle(i))]
+                self.assertEqual(len(held), 2)
+
+    def test_no_panel_is_drawn_but_the_cards_and_the_back_button(self):
+        cards = [mockup.card_rectangle(i) for i in range(len(self.rows))]
+        for i, pixel in enumerate(self.panels):
+            if pixel is None:
+                continue
+            x, y = i % mockup.WIDTH, i // mockup.WIDTH
+            self.assertTrue(y < art.HEADER_HEIGHT or any(inside(x, y, card) for card in cards), (x, y))
+
+    def test_each_card_takes_its_move_s_type_s_colors(self):
+        colors = set(self.panels)
+        for name in ("fire", "water"):
+            with self.subTest(name):
+                self.assertIn(mockup.color5(art.CARD_COLORS[name]["card_fill"]), colors)
 
 
 class ScreenTest(unittest.TestCase):

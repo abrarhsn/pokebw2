@@ -31,12 +31,20 @@ ICON_PALETTES = ROOT / "src/system/ui/ui_app_menu_common.c"
 TYPE_ICON_PALETTE_FILE, TYPE_ICON_FILE, CATEGORY_ICON_FILE = 0x21, 0x22, 0x38
 HEART_SCALE = ROOT / "res/items/heart_scale"
 
-# The layout, in pixels or, for panels, in tiles (x, y, width, height)
+# The layout, in pixels or, for panels, in tiles (x, y, width, height). The header holds the title in step one and the
+# move's name and icons in step two, and the Back button in both
 NAME_X, NAME_Y = 8, 4
+TITLE = "Choose a move."
 TYPE_ICON_X, CATEGORY_ICON_X, ICON_Y = 140, 176, 4
 BACK_TILE = (27, 0)
+# Step one: a card a move, CARD_COLUMNS to a row under the header, the first at tile (CARD_X, CARD_Y), each CARD_WIDTH
+# by CARD_HEIGHT tiles; inside it, in pixels from its corner, the move's name and below it its type and category icons
+CARD_X, CARD_Y, CARD_WIDTH, CARD_HEIGHT, CARD_COLUMNS, MAX_CARDS = 1, 3, 15, 5, 2, 8
+CARD_NAME_X, CARD_NAME_Y, CARD_TYPE_ICON_X, CARD_CATEGORY_ICON_X, CARD_ICON_Y = 10, 5, 10, 46, 19
+CARD_TEXT_RIGHT = CARD_WIDTH * 8 - 8
+# Step two: the list of the move's Move variants
 LIST_PANEL = (0, 3, 15)
-LIST_ICON_X, LIST_NAME_X, LIST_KIND_X, LIST_TEXT_RIGHT = 7, 42, 12, 114
+LIST_KIND_X = 12
 PRICE_PANEL = (0, 13, 15, 4)
 PRICE_LABEL_X, PRICE_TEXT_Y, PRICE_ICON_X, PRICE_ICON_Y, PRICE_X = 12, 112, 47, 107, 72
 DATA_PANEL = (15, 3, 17, 14)
@@ -80,6 +88,17 @@ def base_move(move):
 
 def variant(move, kind):
     return next(v for v in VARIANTS[move] if v["kind"] == kind)
+
+
+def card_tile(index):
+    """The tile (x, y) of the corner of the card of the index-th move"""
+    return CARD_X + index % CARD_COLUMNS * CARD_WIDTH, CARD_Y + index // CARD_COLUMNS * CARD_HEIGHT
+
+
+def card_rectangle(index):
+    """The pixels (x, y, width, height) of the card of the index-th move, its tiles"""
+    x, y = card_tile(index)
+    return x * 8, y * 8, CARD_WIDTH * 8, CARD_HEIGHT * 8
 
 
 @dataclass
@@ -181,13 +200,15 @@ def icon(path, colors, bank, x, y):
 @dataclass
 class State:
     """What the screen shows: the move under the cursor, the Move variant under it in step two, how far the background
-    has drifted, a cross-fade from the move it came from, fade sixteenths of the way through, and see-through panels."""
+    has drifted, a cross-fade from the move it came from, fade sixteenths of the way through, see-through panels, and
+    the moves on offer, the prototype's two unless it names others."""
     move: str
     kind: str | None = None
     drift: int = 0
     fade_from: str | None = None
     fade: int = 0
     see_through: bool = False
+    moves: tuple[str, ...] = tuple(VARIANTS)
 
 
 def type_name(move):
@@ -213,27 +234,39 @@ class Screen:
         return [colors[layer[((y + dy) % 256) * 256 + (x + dx) % 256]] for y in range(HEIGHT) for x in range(WIDTH)]
 
     def panels(self, state):
+        """The panels' layer, each pixel its color or None where it is clear, and the rows of the step's list: the
+        moves' cards in step one, each in its type's palette, and in step two the list of Move variants, the price,
+        the data and the description, in the screen's palette."""
         names = self.layout["tiles"]
         entries = {}
-        moves = list(VARIANTS)
-        rows = moves if state.kind is None else [v["kind"] for v in VARIANTS[state.move]]
-        cursor = moves.index(state.move) if state.kind is None else rows.index(state.kind)
-        x, y, width = LIST_PANEL
-        entries.update(art.panel_entries(names, x, y, width, 2 + 2 * len(rows)))
-        for i in range(len(rows)):
-            entries.update(art.row_entries(names, x, y + 1 + 2 * i, width, i == cursor))
-        if state.kind is not None:
-            entries.update(art.panel_entries(names, *PRICE_PANEL))
-        entries.update(art.panel_entries(names, *DATA_PANEL))
-        entries.update(art.panel_entries(names, *DESCRIPTION_PANEL))
+        screen_colors = self.screen_colors
+        if state.kind is None:
+            rows = list(state.moves)
+            for i, move in enumerate(rows):
+                colors = read_palette(art.art_file(self.directory, f"{type_name(move)}.pal"))
+                card = art.card_entries(names, *card_tile(i), CARD_WIDTH, CARD_HEIGHT, move == state.move)
+                entries.update({tile: (entry, colors) for tile, entry in card.items()})
+        else:
+            rows = [v["kind"] for v in VARIANTS[state.move]]
+            cursor = rows.index(state.kind)
+            x, y, width = LIST_PANEL
+            panels = art.panel_entries(names, x, y, width, 2 + 2 * len(rows))
+            for i in range(len(rows)):
+                panels.update(art.row_entries(names, x, y + 1 + 2 * i, width, i == cursor))
+            for panel in (PRICE_PANEL, DATA_PANEL, DESCRIPTION_PANEL):
+                panels.update(art.panel_entries(names, *panel))
+            entries.update({tile: (entry, screen_colors) for tile, entry in panels.items()})
         button = self.layout["back_button"]
         for i, entry in enumerate(button["entries"]):
-            entries[(BACK_TILE[0] + i % button["width"], BACK_TILE[1] + i // button["width"])] = tuple(entry)
-        layer = bytearray(WIDTH * HEIGHT)
-        for (tx, ty), (index, hflip, vflip) in entries.items():
+            tile = (BACK_TILE[0] + i % button["width"], BACK_TILE[1] + i // button["width"])
+            entries[tile] = (tuple(entry), screen_colors)
+        layer = [None] * (WIDTH * HEIGHT)
+        for (tx, ty), ((index, hflip, vflip), colors) in entries.items():
             tile = art.flip(self.panel_tiles[index], hflip, vflip)
             for py in range(8):
-                layer[(ty * 8 + py) * WIDTH + tx * 8:(ty * 8 + py) * WIDTH + tx * 8 + 8] = tile[py * 8:py * 8 + 8]
+                for px in range(8):
+                    if tile[py * 8 + px]:
+                        layer[(ty * 8 + py) * WIDTH + tx * 8 + px] = color5(colors[tile[py * 8 + px]])
         return layer, rows
 
     def text(self, layer, x, y, text, colors, right=False):
@@ -242,36 +275,42 @@ class Screen:
             x -= self.font.width(text)
         self.font.draw(layer, x, y, text, letter, shadow)
 
-    def sprites(self, state, rows):
-        base = base_move(state.move)
+    def move_icons(self, move, x, type_x, category_x, y):
+        """A move's type icon and category icon, at type_x and category_x from x"""
+        base = base_move(move)
         type_, category = value(base["type"], "type"), value(base["category"], "category")
-        sprites = [
-            icon(ICONS / f"{TYPE_ICON_FILE + type_:03}.png", self.icon_colors, self.type_banks[type_], TYPE_ICON_X,
-                 ICON_Y),
+        return [
+            icon(ICONS / f"{TYPE_ICON_FILE + type_:03}.png", self.icon_colors, self.type_banks[type_], x + type_x, y),
             icon(ICONS / f"{CATEGORY_ICON_FILE + category:03}.png", self.icon_colors, self.category_banks[category],
-                 CATEGORY_ICON_X, ICON_Y),
+                 x + category_x, y),
         ]
+
+    def sprites(self, state, rows):
+        """The icons: each card's in step one, and in step two the header's and the price's Heart Scale"""
         if state.kind is None:
+            sprites = []
             for i, move in enumerate(rows):
-                move_type = value(base_move(move)["type"], "type")
-                sprites.append(icon(ICONS / f"{TYPE_ICON_FILE + move_type:03}.png", self.icon_colors,
-                                    self.type_banks[move_type], LIST_ICON_X, (LIST_PANEL[1] + 1 + 2 * i) * 8))
-        else:
-            sprites.append(icon(HEART_SCALE / "icon.png", read_palette(HEART_SCALE / "icon.pal"), 0, PRICE_ICON_X,
-                                PRICE_ICON_Y))
+                x, y, _, _ = card_rectangle(i)
+                sprites += self.move_icons(move, x, CARD_TYPE_ICON_X, CARD_CATEGORY_ICON_X, y + CARD_ICON_Y)
+            return sprites
+        sprites = self.move_icons(state.move, 0, TYPE_ICON_X, CATEGORY_ICON_X, ICON_Y)
+        sprites.append(icon(HEART_SCALE / "icon.png", read_palette(HEART_SCALE / "icon.pal"), 0, PRICE_ICON_X,
+                            PRICE_ICON_Y))
         return sprites
 
     def text_layer(self, state, rows):
         layer = bytearray(WIDTH * HEIGHT)
+        if state.kind is None:
+            self.text(layer, NAME_X, NAME_Y, TITLE, "header")
+            for i, move in enumerate(rows):
+                x, y, _, _ = card_rectangle(i)
+                self.text(layer, x + CARD_NAME_X, y + CARD_NAME_Y, base_move(move)["name"], "same")
+            return layer
         base = base_move(state.move)
         self.text(layer, NAME_X, NAME_Y, base["name"], "header")
         for i, row in enumerate(rows):
-            y = (LIST_PANEL[1] + 1 + 2 * i) * 8
-            if state.kind is None:
-                self.text(layer, LIST_NAME_X, y, base_move(row)["name"], "same")
-            else:
-                self.text(layer, LIST_KIND_X, y, row, "same")
-        changes = variant(state.move, state.kind) if state.kind else None
+            self.text(layer, LIST_KIND_X, (LIST_PANEL[1] + 1 + 2 * i) * 8, row, "same")
+        changes = variant(state.move, state.kind)
         for i, row in enumerate(panel_rows(base, changes)):
             y = DATA_Y + DATA_PITCH * i
             if not row.label:
@@ -284,12 +323,10 @@ class Screen:
                 self.text(layer, DATA_BEFORE_RIGHT, y, row.before, "same", right=True)
                 self.text(layer, DATA_ARROW_X, y, "→", "same")
                 self.text(layer, DATA_VALUE_RIGHT, y, row.after, row.verdict, right=True)
-        description = changes["description"] if changes else base["description"]
-        for i, line in enumerate(description.split("\n")):
+        for i, line in enumerate(changes["description"].split("\n")):
             self.text(layer, DESCRIPTION_X, DESCRIPTION_Y + DESCRIPTION_PITCH * i, line, "same")
-        if changes:
-            self.text(layer, PRICE_LABEL_X, PRICE_TEXT_Y, "Price", "label")
-            self.text(layer, PRICE_X, PRICE_TEXT_Y, f"×{changes['price']}", "same")
+        self.text(layer, PRICE_LABEL_X, PRICE_TEXT_Y, "Price", "label")
+        self.text(layer, PRICE_X, PRICE_TEXT_Y, f"×{changes['price']}", "same")
         return layer
 
     def render(self, state):
@@ -306,7 +343,7 @@ class Screen:
             x, y = i % WIDTH, i // WIDTH
             pixel = background[i]
             if panels[i]:
-                pixel = blend(colors[panels[i]], pixel, 11, 5) if state.see_through else colors[panels[i]]
+                pixel = blend(panels[i], pixel, 11, 5) if state.see_through else panels[i]
             for sprite in sprites:
                 sx, sy = x - sprite.x, y - sprite.y
                 if 0 <= sx < sprite.width and 0 <= sy < len(sprite.pixels) // sprite.width:
@@ -349,8 +386,8 @@ def write_mockup(directory, name, state):
 
 
 MOCKUPS = {
-    "1_list_flamethrower": State("flamethrower"),
-    "2_list_surf": State("surf"),
+    "1_moves_flamethrower": State("flamethrower"),
+    "2_moves_surf": State("surf"),
     "3_flamethrower_power": State("flamethrower", "Power"),
     "4_surf_user_effect": State("surf", "User effect"),
     "5_flamethrower_effect": State("flamethrower", "Effect"),
@@ -358,10 +395,13 @@ MOCKUPS = {
     "7_flamethrower_user_effect": State("flamethrower", "User effect"),
     "8_surf_power": State("surf", "Power"),
     "9_surf_priority": State("surf", "Priority"),
-    "10_list_fading_to_surf": State("surf", fade_from="flamethrower", fade=8),
-    "11_list_flamethrower_drifted": State("flamethrower", drift=40),
-    "12_list_surf_drifted": State("surf", drift=40),
+    "10_moves_fading_to_surf": State("surf", fade_from="flamethrower", fade=8),
+    "11_moves_flamethrower_drifted": State("flamethrower", drift=40),
+    "12_moves_surf_drifted": State("surf", drift=40),
     "alt_see_through_panels": State("flamethrower", "Power", see_through=True),
+    # Room for more moves: eight cards, the most the screen holds, of moves of the two types drawn
+    "alt_eight_moves": State("heat_wave", moves=("flamethrower", "surf", "fire_blast", "hydro_pump", "heat_wave",
+                                                 "scald", "overheat", "waterfall")),
 }
 
 

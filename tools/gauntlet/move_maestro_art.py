@@ -13,12 +13,14 @@ layout, which is no member, is res/gauntlet/move_maestro/panels.json.
 
 - screen.pal, the screen's own palette: the panels, the cursor, and the text's colors, the red and the green among
   them (SCREEN names each index). The panels' layer and the text's layer both use it.
-- panels.png, the tiles of the panels, the list rows, the cursor and the Back button, tile 0 empty, and panels.json,
-  which tile is which. The menu's code places them; panel_entries and the others below say how.
+- panels.png, the tiles of the panels, the list rows, the cursor, the moves' cards and the Back button, tile 0 empty,
+  and panels.json, which tile is which and where the Back button's plate is. The menu's code places them;
+  panel_entries and the others below say how. The cards' tiles index a type's palette (CARD), the others the screen's.
 - fire.png and fire.nscr, water.png and water.nscr: a type's background, its tiles and a whole 32 by 32 screen of them
   that repeats a 64 by 64 motif, so that the layer wraps without a seam as it scrolls; and fire.pal, water.pal, its
-  colors. A background's indices go from dark (1) to light (4), and it uses no 0, so its layer is opaque. Its screen
-  names palette 1; the layer that shows it may use another bank and load the type's palette there.
+  colors, then its cards' (CARD_COLORS and CURSOR_COLORS). A background's indices go from dark (1) to light (4), and
+  it uses no 0, so its layer is opaque. Its screen names palette 1; the layer that shows it may use another bank and
+  load the type's palette there, as each card does.
 
 Only the standard library.
 """
@@ -68,6 +70,18 @@ BACKGROUND_COLORS = {
 }
 DRIFT = {"fire": "vertical", "water": "horizontal"}
 MOTIF = 64
+
+# A move's card in step one, a plate of its type's colors like the game's own move buttons, and the cursor's border on
+# the highlighted one. They are the type's palette's colors after its background's (CARD names each index), so that
+# each card is drawn in the palette of its move's type whatever the highlighted move's background is
+CARD_COLORS = {
+    "fire": {"card_border": (140, 33, 16), "card_light": (255, 239, 222), "card_fill": (255, 206, 165),
+             "card_shade": (239, 165, 115)},
+    "water": {"card_border": (24, 57, 132), "card_light": (231, 243, 255), "card_fill": (181, 214, 247),
+              "card_shade": (123, 173, 230)},
+}
+CURSOR_COLORS = {"card_cursor": (247, 140, 24), "card_cursor_light": (255, 239, 132)}
+CARD = {name: index for index, name in enumerate([*CARD_COLORS["fire"], *CURSOR_COLORS], start=5)}
 
 
 # Tiles and screens
@@ -292,43 +306,81 @@ PANEL_TILES = {
     "cursor_middle": pattern(["33333333", "55555555"] + ["66666666"] * 6),
 }
 
-BUTTON_WIDTH, BUTTON_HEIGHT = 40, 24
+
+# A move's card is a plate 2 pixels inside its tiles: a dark border, light at the top, its fill, and shaded at the
+# bottom over a border twice as thick, so that it stands out like the game's own move buttons. Its right half is its
+# left one flipped. The cursor's card has the cursor's border all round, a ring of its light color inside it
+CARD_ROWS = {
+    "corner": ["........", "........", "....5555", "...56666", "..566666", "..566666", "..566666", "..566666"],
+    "top": ["........", "........", "55555555"] + ["66666666"] * 5,
+    "side": ["..567777"] * 8,
+    "bottom_corner": ["..567777", "..568888", "..568888", "..568888", "...55555", "....5555", "........",
+                      "........"],
+    "bottom": ["77777777", "88888888", "88888888", "88888888", "55555555", "55555555", "........", "........"],
+}
+CURSOR_ROWS = {
+    "corner": ["........", "........", "....9999", "...9aaaa", "..9aaaaa", "..9aa666", "..9aa666", "..9aa666"],
+    "top": ["........", "........", "99999999", "aaaaaaaa", "aaaaaaaa"] + ["66666666"] * 3,
+    "side": ["..9aa777"] * 8,
+    "bottom_corner": ["..9aa777", "..9aa888", "..9aaaaa", "..9aaaaa", "...99999", "....9999", "........",
+                      "........"],
+    "bottom": ["77777777", "88888888", "aaaaaaaa", "aaaaaaaa", "99999999", "99999999", "........", "........"],
+}
+CARD_TILES = {f"card_{name}": pattern(rows) for name, rows in CARD_ROWS.items()}
+CARD_TILES["card_fill"] = pattern(["77777777"] * 8)
+CARD_TILES.update({f"card_cursor_{name}": pattern(rows) for name, rows in CURSOR_ROWS.items()})
+PANEL_TILES.update(CARD_TILES)
+# The panels' tiles before the Back button's, which must fit before the backgrounds' (the screen's
+# MOVE_MAESTRO_BACKGROUND_TILES)
+PANEL_TILE_LIMIT = 32
+
+# The header, the band of the screen's top three tiles that holds the title or the move's name, its icons and the Back
+# button
+HEADER_HEIGHT = 24
+
+# The Back button: its tiles, BUTTON_WIDTH by BUTTON_HEIGHT pixels, and inside them its plate (x, y, width, height),
+# as high as a type icon and level with the header's icons, which is what draws and what touch takes
+BUTTON_WIDTH, BUTTON_HEIGHT = 32, HEADER_HEIGHT
+BUTTON_PLATE = (2, 4, 28, 16)
+# The arrow that turns back: the hook's centre and radius, its top and bottom lines' left ends and its head's tip
+ARROW_CENTRE, ARROW_RADIUS, ARROW_TOP_LEFT, ARROW_BOTTOM_LEFT, ARROW_TIP = (18, 12), 3, 11, 13, 9
 
 
 def back_button():
-    """The Back button, BUTTON_WIDTH by BUTTON_HEIGHT pixels: a raised plate of the label's color with a white arrow
-    that turns back to the left."""
+    """The Back button, BUTTON_WIDTH by BUTTON_HEIGHT pixels: a small raised plate of the label's color, BUTTON_PLATE,
+    with a white arrow that turns back to the left."""
     border, fill, light, white, shade = SCREEN["border"], SCREEN["label"], SCREEN["inner"], SCREEN["white"], \
         SCREEN["dark_shadow"]
     w, h = BUTTON_WIDTH, BUTTON_HEIGHT
     pixels = bytearray(w * h)
-    left, top, right, bottom = 2, 2, w - 3, h - 3
+    px, py, pw, ph = BUTTON_PLATE
+    left, top, right, bottom = px, py, px + pw - 1, py + ph - 1
     for y in range(top, bottom + 1):
         for x in range(left, right + 1):
             corner = min(x - left, right - x) + min(y - top, bottom - y)
-            if corner < 2:
+            if corner < 1:
                 continue
-            edge = x in (left, right) or y in (top, bottom) or corner == 2
+            edge = x in (left, right) or y in (top, bottom) or corner == 1
             pixels[y * w + x] = border if edge else fill
     for x in range(left + 2, right - 1):
         pixels[(top + 1) * w + x] = light
-    # The arrow: a hook from the right going up and over to the left, and its head pointing left
+    # The arrow: a hook from the bottom going right, up and over to the left, and its head pointing left
     arrow = set()
-    cx, cy, radius = 23, 11, 5
+    cx, cy = ARROW_CENTRE
+    radius = ARROW_RADIUS
     for y in range(h):
         for x in range(w):
             distance = math.hypot(x + 0.5 - cx, y + 0.5 - cy)
-            if radius - 1 <= distance <= radius + 1 and x + 0.5 >= cx:
+            if radius - 0.5 <= distance <= radius + 1 and x + 0.5 >= cx:
                 arrow.add((x, y))
-    for x in range(14, 24):
-        for y in (cy - radius - 1, cy - radius):
-            arrow.add((x, y))
-    for i in range(5):
+    for x in range(ARROW_TOP_LEFT, cx):
+        arrow.add((x, cy - radius - 1))
+        arrow.add((x, cy - radius))
+    for x in range(ARROW_BOTTOM_LEFT, cx):
+        arrow.add((x, cy + radius))
+    for i in range(3):
         for y in range(cy - radius - 1 - i, cy - radius + 1 + i):
-            arrow.add((13 - 4 + i, y))
-    for x in range(17, 24):
-        for y in (cy + radius, cy + radius + 1):
-            arrow.add((x, y))
+            arrow.add((ARROW_TIP + i, y))
     for x, y in arrow:
         if (x + 1, y + 1) not in arrow:
             pixels[(y + 1) * w + x + 1] = shade
@@ -351,7 +403,7 @@ def panel_sheet():
         remap.append(known[tile])
     button = [[remap[index], hflip, vflip] for index, hflip, vflip in button_entries]
     return tiles, {"tiles": names, "back_button": {"width": BUTTON_WIDTH // 8, "height": BUTTON_HEIGHT // 8,
-                                                   "entries": button}}
+                                                   "plate": list(BUTTON_PLATE), "entries": button}}
 
 
 # Where the menu's code puts the panels' tiles, as screen entries (index, hflip, vflip) by tile position
@@ -366,6 +418,27 @@ def panel_entries(names, x, y, width, height):
             edge_x, edge_y = tx in (0, width - 1), ty in (0, height - 1)
             index = corner if edge_x and edge_y else top if edge_y else side if edge_x else fill
             entries[(x + tx, y + ty)] = (index, hflip and edge_x, vflip and edge_y)
+    return entries
+
+
+def card_entries(names, x, y, width, height, cursor):
+    """A move's card of width by height tiles at tile (x, y), the cursor's if cursor; its entries are drawn in the
+    palette of the move's type."""
+    prefix = "card_cursor_" if cursor else "card_"
+    corner, top, side, bottom_corner, bottom = (names[prefix + n] for n in ("corner", "top", "side", "bottom_corner",
+                                                                            "bottom"))
+    fill = names["card_fill"]
+    entries = {}
+    for ty in range(height):
+        for tx in range(width):
+            edge_x = tx in (0, width - 1)
+            if ty == 0:
+                index = corner if edge_x else top
+            elif ty == height - 1:
+                index = bottom_corner if edge_x else bottom
+            else:
+                index = side if edge_x else fill
+            entries[(x + tx, y + ty)] = (index, edge_x and tx == width - 1, False)
     return entries
 
 
@@ -395,7 +468,7 @@ def write_art(directory, layout_path):
                                                                     screen_colors))
     layout_path.write_text(json.dumps(layout, indent=4) + "\n")
     for name, colors in BACKGROUND_COLORS.items():
-        colors = palette16([(0, 0, 0)] + colors)
+        colors = palette16([(0, 0, 0)] + colors + list(CARD_COLORS[name].values()) + list(CURSOR_COLORS.values()))
         tiles, screen = background(name)
         sheet = tile_sheet(tiles)
         art_file(directory, f"{name}.pal").write_text(write_palette(colors))

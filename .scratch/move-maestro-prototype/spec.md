@@ -4,8 +4,9 @@ Status: ready-for-agent
 
 Agreed with the user on 2026-12-04, in a grilling session of 17 questions. Terms are those of `GLOSSARY.md`, where
 **Move Maestro**, **Base move**, **Move variant** and **Trainer variant** were added in the same session. Its five
-tickets are in `issues/`, written the same day and approved by the user; all five are built and reviewed, and await
-the user's run of the emulator checklist below.
+tickets are in `issues/`, written the same day and approved by the user; all five are built and reviewed. The user
+ran the menu in melonDS on 2026-12-08 and asked for two changes, now made (ticket 05's Comments): a smaller Back button,
+and a step one of move cards alone. The emulator checklist below awaits a run of the changed menu.
 
 ## Problem Statement
 
@@ -73,11 +74,12 @@ The designer, choosing a move:
 16. As the designer, I want the menu to open on a list of moves, so that the first choice is which move.
 17. As the designer, I want the list to hold Flamethrower and Surf, so that I see one move with a side effect and one
     without, of two types.
-18. As the designer, I want each move's row to show its name and its type's icon, so that the list is readable at a
-    glance.
-19. As the designer, I want the cursor to start on the first move, so that the panel is never empty.
-20. As the designer, I want the panel to show the highlighted Base move's full data, so that I know what I would be
-    changing.
+18. As the designer, I want each move to be a card in the style of the game's own move buttons, showing its name, its
+    type's icon and its category's icon, so that the list is readable at a glance.
+19. As the designer, I want the cursor to start on the first move, so that a move is always highlighted and the
+    background always has a type.
+20. As the designer, I want the list of moves to show the moves and nothing else, with no numbers, description or
+    panel, and a move's full data only once I have chosen it, so that choosing a move is uncluttered.
 21. As the designer, I want A to open the highlighted move's Move variants, so that choosing a move leads to choosing
     how it is learned.
 22. As the designer, I want B on the list of moves to close the menu, so that leaving costs one press.
@@ -120,7 +122,7 @@ The designer, reading the panel:
 41. As the designer, I want a move with no side effect to show that plainly, so that an empty row is not mistaken for
     a mistake.
 42. As the designer, I want the Base move's description to be the game's own text, so that it is the description
-    players already know.
+    players already know. (Not shown since 2026-12-08, when step one lost its panel; see "The menu's two steps".)
 43. As the designer, I want each Move variant to have a description of its own, so that I see how much text a variant
     needs.
 44. As the designer, I want each Move variant to show a price in Heart Scales, so that the layout has room for a
@@ -239,12 +241,18 @@ The menu as a bottom screen:
 
 The menu's two steps:
 
-- **Step one, the moves.** A list of the moves on offer, each row with the move's name and type icon. The cursor
-  starts on the first. The panel shows the highlighted move as a Base move, one value per row.
+- **Step one, the moves, and nothing else.** Under the title "Choose a move.", each move on offer is a card in the
+  style of the game's own move buttons, in its type's colours, showing only the move's name, its type icon and its
+  category icon: no PP, no power, no other number, no description and no panel. The cards are two to a row, up to
+  eight, so more moves fit later. The cursor starts on the first, drawn as the card's orange border, and the D-pad
+  moves it across a row and up and down a column. (Changed on 2026-12-08 from the user's run in the emulator: step
+  one first showed a list of rows beside the highlighted Base move's full panel.)
 - **Step two, the Move variants.** A opens the highlighted move's list of Move variants, each row named by its kind,
-  with the cursor on the first. The panel shows the Base move against the highlighted Move variant.
-- **Back.** B in step two returns to step one with the cursor on the move it left. B in step one closes the menu. An
-  on-screen Back button does the same as B in both steps.
+  with the cursor on the first. Only now do the move's name and icons take the header, and the panel shows the Base
+  move against the highlighted Move variant.
+- **Back.** B in step two returns to the cards with the cursor on the move it left. B in step one closes the menu. An
+  on-screen Back button does the same as B in both steps: a small plate in the top right corner, as high as the
+  header's icons and level with them, touched exactly where it is drawn.
 - **A in step two** plays the confirm sound and changes nothing.
 - **Touch.** Touching a row is the same as moving the cursor to it and pressing A. In step two that shows the row's
   comparison and plays the sound.
@@ -252,9 +260,9 @@ The menu's two steps:
 
 The panel:
 
-- **What it shows,** for a Base move and for a Move variant alike: the move's name, its type icon, its category icon,
-  and rows for power, accuracy, PP, priority, target and effect, then the description, and for a Move variant its
-  price in Heart Scales.
+- **It is step two's alone.** It shows the Base move against the highlighted Move variant; step one has no panel.
+- **What it shows:** the move's name, its type icon and its category icon in the header, and rows for power,
+  accuracy, PP, priority, target and effect, then the Move variant's description and its price in Heart Scales.
 - **A row that the Move variant changes** reads as the Base move's value, an arrow, and the Move variant's value. The
   Move variant's value is green when the change is better for the player and red when it is worse. The Base move's
   value and the arrow are in the normal colour.
@@ -266,8 +274,8 @@ The panel:
   effect is a line of its own beside it ("User loses 10% HP", "User heals 10% HP"), coloured as a whole.
 - **The target row** is "One target" or "All adjacent". No example changes it.
 - **Type and category** are never changed by these examples, so they are the icons alone.
-- **The description** is the game's own text for a Base move, and a hand-written line of Gauntlet's for each Move
-  variant.
+- **The description** is a hand-written line of Gauntlet's for each Move variant. The game's own description of a
+  Base move was shown in step one's panel until that panel went, and is not shown now.
 - **The price** is a placeholder number per Move variant, shown with the Heart Scale's item icon if that loads as the
   other icons do and as text if not. No balance is read, shown or checked.
 
@@ -308,15 +316,30 @@ The look:
   the panels as the mock-ups have them, it is an instant change.
 - **Only Fire and Water are drawn.** The art and the code take a type as their key, so a third type is a new motif and
   a new palette and nothing else.
-- **The panels, the rows, the cursor and the Back button are new art,** drawn for this screen in the style of Black
-  2's own menus. The fonts and the type and category icons are the game's.
+- **The panels, the rows, the moves' cards, the cursor and the Back button are new art,** drawn for this screen in the
+  style of Black 2's own menus. A card's colours are its type's, kept in the type's palette after its background's, so
+  a third type's cards are its palette and nothing else. The fonts and the type and category icons are the game's.
 - **The red and the green are colours of this screen's own palette,** chosen against the panel's colour, not the
   game's font palette's.
-- **The starting layout,** which the mock-ups settle:
+- **The layout,** which the mock-ups settle (`tools/gauntlet/move_maestro_mockup.py`; the second version, after the
+  user's run in the emulator, rendered to `.claude/move-maestro-notes/mockups-v2/`). Step one, the cards, up to eight:
 
   ```
   ┌──────────────────────────────────────────┐
-  │ FLAMETHROWER            [FIRE] [SPECIAL] │
+  │ Choose a move.                     [↩]   │
+  │ ╔══════════════════╗ ┌──────────────────┐ │
+  │ ║ Flamethrower     ║ │ Surf             │ │
+  │ ║ [FIRE] [SPECIAL] ║ │ [WATER] [SPECIAL]│ │
+  │ ╚══════════════════╝ └──────────────────┘ │
+  │   (room for three more rows of two)      │
+  └──────────────────────────────────────────┘
+  ```
+
+  Step two, a move's Move variants:
+
+  ```
+  ┌──────────────────────────────────────────┐
+  │ Flamethrower      [FIRE] [SPECIAL]  [↩]  │
   │ ┌─────────────┐ ┌──────────────────────┐ │
   │ │▶Power       │ │ Power      95 → 115  │ │
   │ │ Effect      │ │ Accuracy  100 →  85  │ │
@@ -325,7 +348,7 @@ The look:
   │ └─────────────┘ │ Target   One target  │ │
   │  Price  3       │ Effect   Burn 10%    │ │
   │                 └──────────────────────┘ │
-  │ A description of up to three lines.  [↩] │
+  │ A description of up to three lines.      │
   └──────────────────────────────────────────┘
   ```
 
@@ -378,12 +401,15 @@ Three seams, all of which exist, agreed with the user:
      where they were.
   2. Talking to him turns him to the player and shows his first line.
   3. The bottom screen fades to the menu; the top screen still shows the island with no message box.
-  4. The menu opens on Flamethrower with a Fire background of flames, drifting upward, with no seam, flicker or
-     wrong-coloured tile.
-  5. The panel shows Flamethrower's name, type icon, category icon, 95 power, 100 accuracy, 15 PP, priority 0, one
-     target, a 10% burn and the game's description.
-  6. Moving to Surf fades the background to Water with waves, drifting sideways; the panel shows Surf's data, all
-     adjacent as its target and no side effect.
+  4. The menu opens on "Choose a move." and two cards, Flamethrower's and Surf's, with the cursor on Flamethrower and a
+     Fire background of flames, drifting upward, with no seam, flicker or wrong-coloured tile.
+  5. Each card shows only its move's name, its type icon and its category icon, in its type's colours (Flamethrower's
+     orange, Surf's blue); no number, description or panel is on the screen. The Back button is a small plate in the
+     top right corner, level with the header and no taller than an icon.
+  6. Moving to Surf moves the cursor's orange border to its card and fades the background to Water with waves,
+     drifting sideways. A on a move shows its data for the first time, in step two: its name and icons in the header,
+     95 power, 100 accuracy, 15 PP, priority 0, the target (one target, or all adjacent for Surf) and the side effect
+     (a 10% burn, or none for Surf).
   7. A on Flamethrower lists Power, Effect, Priority and User effect; A on Surf lists Power, Priority and User
      effect.
   8. On each of the seven, the changed rows read before, arrow, after, with green and red as the table of examples

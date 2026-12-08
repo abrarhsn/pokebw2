@@ -581,14 +581,16 @@ The menu opens on the moves on offer, which `sOffers` in `src/gauntlet/gauntlet_
 then Surf, and which nothing else names: that file, with no graphics in it, says what is on offer and reads a Base
 move's numbers (`GauntletMoveMaestro_ReadBaseMove`: type, category, power, accuracy, PP, priority, target, and the
 condition inflicted with its chance) from the game's move data with `PML_MoveGetParam` each time the panel is drawn.
-Each row of the list is the move's name, from `TEXT_BANK_MOVE_NAMES`, beside the game's type icon, a sprite of the
-common menu archive; the row under the cursor is drawn with the cursor's tiles. A panel shows the highlighted move: its
-name in the header with its type and category icons, a label and a value a row for power, accuracy, PP, priority,
-target ("One target", "All adjacent") and side effect ("Burn 10%", or "None"), and the game's description from
-`TEXT_BANK_MOVE_DESCRIPTIONS` across the bottom. The labels, the targets', conditions' and numbers' lines and "None" are
-lines of the island's text bank, `gauntlet_debug_island.txt`, loaded from C as `SCRIPT_TEXT_GAUNTLET_DEBUG_ISLAND`. The
-D-pad moves the cursor through the game's `CursorMove` with `SEQ_SE_SELECT1`, on presses and repeats, and stops at both
-ends as the field's lists do; touching a row highlights it the same way and chooses it as A does. Behind the panels the
+Step one shows the moves and nothing else: under the title "Choose a move." (`..._MoveMaestroChooseMove`), each move
+is a card like the game's own move buttons, two to a row and up to eight, holding only the move's name, from
+`TEXT_BANK_MOVE_NAMES`, and the game's type and category icons, sprites of the common menu archive. A card is drawn in
+its move's type's colours: the cards' tiles index colours 5 to 10 of the type's background palette, which the screen
+loads to one sub BG palette bank a card from bank 3, and the card under the cursor is drawn with the cursor's tiles,
+an orange border with a yellow ring inside it. The D-pad moves the cursor through the game's `CursorMove` with
+`SEQ_SE_SELECT1`, on presses and repeats, across a row of cards and up and down their columns, and stops at the ends as
+the field's lists do; touching a card highlights it the same way and chooses it as A does. No number, description or
+panel is shown until a move is chosen. The step's text windows are made for each step, since step two's fill the text
+layer: step one's are the header's and one a card, 120 tiles for two cards. Behind the cards the
 highlighted move's type drifts, flames up for Fire and waves across for Water, and a change of type cross-fades: the
 old background is copied to BG3 where it was and the new one comes in on BG2 over it with the sub engine's alpha blend,
 in 16 steps over 8 of the field's frames, about a quarter of a second. The screen's four layers share their tiles from
@@ -603,9 +605,13 @@ them: the spec's seven placeholder examples, four for Flamethrower and three for
 no Effect variant. A Move variant names its move, its kind (`GAUNTLET_MOVE_MAESTRO_KIND_*`), the Base move's numbers it
 changes as bits of `changes` (power, accuracy, PP, priority, the condition's chance) with their new values, what it does
 to the user's HP in percent (`userHp`, lost below 0 and healed above), its description, a line of the island's text
-bank, and its price in Heart Scales; a number it does not name stays the Base move's, read from the move data. The
-list then holds the kinds' names, with the cursor on the first, and the price panel under it; the move's name, its icons
-and its background stay. `GauntletMoveMaestro_CompareVariant` is the comparison, apart from any drawing: from the Base
+bank, and its price in Heart Scales; a number it does not name stays the Base move's, read from the move data. Step two
+replaces the cards with a list of the kinds' names, with the cursor on the first, the price panel under it, the move's
+name in the header with its type and category icons, and the panel of its data: a label and a value a row for power,
+accuracy, PP, priority, target ("One target", "All adjacent") and side effect ("Burn 10%", or "None"), and the Move
+variant's description across the bottom. The labels, the targets', conditions' and numbers' lines and "None" are lines
+of the island's text bank, `gauntlet_debug_island.txt`, loaded from C as `SCRIPT_TEXT_GAUNTLET_DEBUG_ISLAND`. The
+background stays the move's. `GauntletMoveMaestro_CompareVariant` is the comparison, apart from any drawing: from the Base
 move and a Move variant it gives the Move variant's numbers and a verdict for each row of the panel
 (`GAUNTLET_MOVE_MAESTRO_ROW_*`), unchanged, better or worse for the player. More power, accuracy, PP and priority and a
 higher chance of the condition are better, a move that never misses beats any chance, and HP given to the user is better
@@ -613,14 +619,15 @@ and HP taken worse; no Move variant changes the type, the category, the target o
 what it says: an unchanged row is one value in the normal colour, and a changed one the Base move's value, an arrow and
 the Move variant's value, green where better and red where worse (colours of the screen's own palette), the effect's new
 value its chance alone ("Burn 10% → 50%"). The user effect is a line of its own under the rows, "User loses 10% HP" in
-red or "User heals 10% HP" in green, and the Move variant's description replaces the game's. The price reads "Price"
+red or "User heals 10% HP" in green. The price reads "Price"
 and "×3" beside the Heart Scale's own item icon, loaded from the item icon archive as the game's menus load an item's,
 to the sub engine's fourth OBJ palette. A, or a touch, on a Move variant plays `SEQ_SE_DECIDE1` and does nothing else;
-B, with `SEQ_SE_CANCEL1`, goes back to the moves with the cursor on the move it left, and B there closes the menu. The
-Back button in the top right corner does what B does in both steps: it is one more position of the `CursorMove`, after
-the list's rows, touched on the button's tiles and linked to nothing, so the D-pad never lands on it, and the buttons
-and touch can be mixed freely since they drive the one cursor. The price's
-window brings the text layer's windows to 581 of their 608 tiles. `test_move_maestro_menu.py` runs the comparison on
+B, with `SEQ_SE_CANCEL1`, goes back to the cards with the cursor on the move it left, and B there closes the menu. The
+Back button in the top right corner does what B does in both steps: a small plate as high as the header's icons and
+level with them, inside the header's band, it is one more position of the `CursorMove`, after the step's cards or rows,
+touched on the plate it draws (`MOVE_MAESTRO_BACK_PLATE_*`, the plate of `panels.json`) and linked to nothing, so the
+D-pad never lands on it, and the buttons and touch can be mixed freely since they drive the one cursor. Step two's
+windows take 581 of the text layer's 608 tiles. `test_move_maestro_menu.py` runs the comparison on
 the seven examples with the moves' real values and checks each row's verdict, the prices, the kinds and how many each
 move has, that every Move variant changes a row, that the verdicts follow the move data, and that the Move variants'
 words are the mock-ups'.

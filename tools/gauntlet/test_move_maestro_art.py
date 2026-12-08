@@ -102,6 +102,19 @@ class CommittedArtTest(unittest.TestCase):
         self.assertGreaterEqual(art.contrast(red, panel), 3)
         self.assertGreaterEqual(art.contrast(green, panel), 3)
 
+    def test_each_type_s_palette_holds_its_cards_colors_after_its_background_s(self):
+        for name, colors in art.CARD_COLORS.items():
+            with self.subTest(name):
+                palette = read_palette(art.art_file(self.directory, f"{name}.pal"))
+                self.assertGreater(min(art.CARD.values()), len(art.BACKGROUND_COLORS[name]))
+                self.assertEqual({key: palette[index] for key, index in art.CARD.items()},
+                                 {key: colors.get(key, art.CURSOR_COLORS.get(key)) for key in art.CARD})
+
+    def test_a_card_s_name_reads_on_its_fill(self):
+        for name, colors in art.CARD_COLORS.items():
+            with self.subTest(name):
+                self.assertGreaterEqual(art.contrast(art.SCREEN_COLORS["text"], colors["card_fill"]), 4.5)
+
     def test_the_committed_art_is_what_the_generator_writes(self):
         with tempfile.TemporaryDirectory() as directory:
             layout = Path(directory) / "layout" / art.LAYOUT.name
@@ -112,6 +125,25 @@ class CommittedArtTest(unittest.TestCase):
                 with self.subTest(name):
                     self.assertEqual((Path(directory) / name).read_bytes(), (self.directory / name).read_bytes())
             self.assertEqual(layout.read_bytes(), (ROOT / art.LAYOUT).read_bytes())
+
+    def test_the_back_button_s_plate_is_what_its_tiles_draw(self):
+        # Its touch rectangle is the plate's, so the plate must be exactly the button's drawn pixels
+        button = art.panel_sheet()[1]["back_button"]
+        pixels = art.back_button()
+        width = button["width"] * 8
+        drawn = [(i % width, i // width) for i, pixel in enumerate(pixels) if pixel]
+        xs, ys = [x for x, _ in drawn], [y for _, y in drawn]
+        self.assertEqual(button["plate"], [min(xs), min(ys), max(xs) - min(xs) + 1, max(ys) - min(ys) + 1])
+
+    def test_the_panels_tiles_fit_before_the_backgrounds(self):
+        tiles, _ = art.panel_sheet()
+        self.assertLessEqual(len(tiles), art.PANEL_TILE_LIMIT)
+
+    def test_the_back_button_sits_in_the_header_no_taller_than_a_type_icon(self):
+        button = art.panel_sheet()[1]["back_button"]
+        x, y, width, height = button["plate"]
+        self.assertLessEqual(height, 16)
+        self.assertLessEqual(button["height"] * 8, art.HEADER_HEIGHT)
 
     def test_every_member_is_named_in_the_archive_s_constants(self):
         names = {name for name in member_names(self.directory).values() if name.startswith(art.PREFIX)}

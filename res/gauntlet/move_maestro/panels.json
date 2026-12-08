@@ -8,84 +8,86 @@
         "row_end": 5,
         "row_middle": 6,
         "cursor_end": 7,
-        "cursor_middle": 8
+        "cursor_middle": 8,
+        "card_corner": 9,
+        "card_top": 10,
+        "card_side": 11,
+        "card_bottom_corner": 12,
+        "card_bottom": 13,
+        "card_fill": 14,
+        "card_cursor_corner": 15,
+        "card_cursor_top": 16,
+        "card_cursor_side": 17,
+        "card_cursor_bottom_corner": 18,
+        "card_cursor_bottom": 19
     },
     "back_button": {
-        "width": 5,
+        "width": 4,
         "height": 3,
+        "plate": [
+            2,
+            4,
+            28,
+            16
+        ],
         "entries": [
-            [
-                9,
-                false,
-                false
-            ],
-            [
-                10,
-                false,
-                false
-            ],
-            [
-                11,
-                false,
-                false
-            ],
-            [
-                12,
-                false,
-                false
-            ],
-            [
-                9,
-                true,
-                false
-            ],
-            [
-                13,
-                false,
-                false
-            ],
-            [
-                14,
-                false,
-                false
-            ],
-            [
-                15,
-                false,
-                false
-            ],
-            [
-                16,
-                false,
-                false
-            ],
-            [
-                13,
-                true,
-                false
-            ],
-            [
-                17,
-                false,
-                false
-            ],
-            [
-                18,
-                false,
-                false
-            ],
-            [
-                19,
-                false,
-                false
-            ],
             [
                 20,
                 false,
                 false
             ],
             [
-                17,
+                21,
+                false,
+                false
+            ],
+            [
+                22,
+                false,
+                false
+            ],
+            [
+                20,
+                true,
+                false
+            ],
+            [
+                23,
+                false,
+                false
+            ],
+            [
+                24,
+                false,
+                false
+            ],
+            [
+                25,
+                false,
+                false
+            ],
+            [
+                23,
+                true,
+                false
+            ],
+            [
+                26,
+                false,
+                false
+            ],
+            [
+                27,
+                false,
+                false
+            ],
+            [
+                28,
+                false,
+                false
+            ],
+            [
+                26,
                 true,
                 false
             ]

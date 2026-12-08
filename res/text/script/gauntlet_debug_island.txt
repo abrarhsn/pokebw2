@@ -39,3 +39,4 @@ GauntletDebugIsland_Text_MoveMaestroFlamethrowerUserEffect = Fiercer flames that
 GauntletDebugIsland_Text_MoveMaestroSurfPower = A towering wave that hits harder, but\nis harder to aim.
 GauntletDebugIsland_Text_MoveMaestroSurfPriority = A sudden wave that strikes first, with\nless power behind it.
 GauntletDebugIsland_Text_MoveMaestroSurfUserEffect = A gentler wave that washes back over\nthe user and restores some of its HP.
+GauntletDebugIsland_Text_MoveMaestroChooseMove = Choose a move.

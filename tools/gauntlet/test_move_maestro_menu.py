@@ -340,8 +340,13 @@ class TheScreenAsApproved(unittest.TestCase):
             "NAME_X": mockup.NAME_X, "NAME_Y": mockup.NAME_Y, "TYPE_ICON_X": mockup.TYPE_ICON_X,
             "CATEGORY_ICON_X": mockup.CATEGORY_ICON_X, "ICON_Y": mockup.ICON_Y,
             "BACK_X": mockup.BACK_TILE[0], "BACK_Y": mockup.BACK_TILE[1],
+            "CARD_X": mockup.CARD_X, "CARD_Y": mockup.CARD_Y, "CARD_WIDTH": mockup.CARD_WIDTH,
+            "CARD_HEIGHT": mockup.CARD_HEIGHT, "CARD_COLUMNS": mockup.CARD_COLUMNS, "MAX_CARDS": mockup.MAX_CARDS,
+            "CARD_NAME_X": mockup.CARD_NAME_X, "CARD_NAME_Y": mockup.CARD_NAME_Y,
+            "CARD_TYPE_ICON_X": mockup.CARD_TYPE_ICON_X, "CARD_CATEGORY_ICON_X": mockup.CARD_CATEGORY_ICON_X,
+            "CARD_ICON_Y": mockup.CARD_ICON_Y,
             "LIST_X": mockup.LIST_PANEL[0], "LIST_Y": mockup.LIST_PANEL[1], "LIST_WIDTH": mockup.LIST_PANEL[2],
-            "LIST_ICON_X": mockup.LIST_ICON_X, "LIST_NAME_X": mockup.LIST_NAME_X, "LIST_KIND_X": mockup.LIST_KIND_X,
+            "LIST_KIND_X": mockup.LIST_KIND_X,
             "DATA_X": mockup.DATA_PANEL[0], "DATA_Y": mockup.DATA_PANEL[1], "DATA_WIDTH": mockup.DATA_PANEL[2],
             "DATA_HEIGHT": mockup.DATA_PANEL[3], "DATA_LABEL_X": mockup.DATA_LABEL_X,
             "DATA_BEFORE_RIGHT": mockup.DATA_BEFORE_RIGHT, "DATA_ARROW_X": mockup.DATA_ARROW_X,
@@ -377,6 +382,7 @@ class TheScreenAsApproved(unittest.TestCase):
                                                                            "User effect")]
         self.assertEqual(kinds, ["Power", "Effect", "Priority", "User effect"])
         self.assertEqual(lines["Arrow"], "→")
+        self.assertEqual(lines["ChooseMove"], mockup.TITLE)
         self.assertEqual(lines["PriceHeartScales"], "×{0202:0}")
         for move, variants in mockup.VARIANTS.items():
             for variant in variants:
@@ -396,6 +402,16 @@ class TheScreenAsApproved(unittest.TestCase):
         entries = [(int(index), hflip == "TRUE", vflip == "TRUE") for index, hflip, vflip in
                    re.findall(r"\{ (\d+), (TRUE|FALSE), (TRUE|FALSE) \}", table)]
         self.assertEqual(entries, [tuple(entry) for entry in button["entries"]])
+
+    def test_the_back_button_is_touched_on_its_drawn_plate(self):
+        button = json.loads(PANELS.read_text())["back_button"]
+        plate = [self.defines.get("MOVE_MAESTRO_BACK_PLATE_" + name) for name in ("X", "Y", "WIDTH", "HEIGHT")]
+        self.assertEqual(plate, button["plate"])
+        # The touch rectangle is the plate's pixels, from the button's tile
+        self.assertIn("back->rect.left = MOVE_MAESTRO_BACK_X * 8 + MOVE_MAESTRO_BACK_PLATE_X;", self.source)
+        self.assertIn("back->rect.top = MOVE_MAESTRO_BACK_Y * 8 + MOVE_MAESTRO_BACK_PLATE_Y;", self.source)
+        self.assertIn("back->rect.right = back->rect.left + MOVE_MAESTRO_BACK_PLATE_WIDTH - 1;", self.source)
+        self.assertIn("back->rect.bottom = back->rect.top + MOVE_MAESTRO_BACK_PLATE_HEIGHT - 1;", self.source)
 
 
 if __name__ == "__main__":

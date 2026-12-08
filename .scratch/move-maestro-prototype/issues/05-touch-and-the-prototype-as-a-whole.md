@@ -111,3 +111,36 @@ line, `GFL_NetSetIconScreen(FALSE)` as vanilla's `menu.c` has it, and the Gauntl
 
 After the fixes, `ninja` and `compile_all.py --version b2_us` (1800 of 1800, no warnings) pass, the changed C passes
 `check_style.py` and clang-format, and the 285 tests of `tools/gauntlet` pass (5 skipped, as before).
+
+**2026-12-08, the user's run in melonDS.** The user ran the menu and said it looks good, with two changes:
+
+1. The Back button was too big and stuck out of the header. It is now a 28 by 16 plate, as high as a type icon and
+   level with the header's icons, inside the header's three tiles (4 by 3 tiles at (27, 0) on the panels' layer, the
+   plate drawn 2 pixels in and 4 down), with a smaller arrow. Its touch rectangle is the plate itself
+   (`MOVE_MAESTRO_BACK_PLATE_*`, the `plate` of `panels.json`), not its tiles, and it still does what B does.
+2. Step one is the moves alone. It showed the highlighted Base move's full panel beside a list of rows; it now shows
+   the title "Choose a move." and a card a move, in the style of the game's own move buttons and in the move's type's
+   colours, each holding only the move's name, its type icon and its category icon. The cards are two to a row, up to
+   eight (`MOVE_MAESTRO_MAX_CARDS`), so more moves fit; the D-pad moves across a row and up and down a column. The
+   panel, the header's name and icons, the description and the price are step two's alone, as before, and B or Back
+   there returns to the cards with the cursor on the move it left. The background still follows the highlighted move,
+   with the cross-fade.
+
+How: the mock-ups came first (`move_maestro_art.py`, `move_maestro_mockup.py`, rendered to
+`.claude/move-maestro-notes/mockups-v2/`, with an `alt_eight_moves` mock-up of eight cards). A card's colours are
+indices 5 to 10 of its type's background palette, so the cards need no new archive member: the screen loads each
+offered move's type's palette to a sub BG palette bank from 3, and the cards' eleven tiles, which share `panels.png`,
+draw in it. The cursor's card has its own tiles, an orange border with a yellow ring inside it, after a first try with
+the card's border alone in orange was too faint on the fire cards. The panels' tiles are now 29 of the 32 before the
+backgrounds'. The text windows are made for each step, since step two's take 581 of the 608 tiles: step one has the
+header's and one per card's name (120 tiles for two cards). The game's description of a Base move is no longer shown
+anywhere, so the move descriptions' text bank is no longer loaded; the spec's story 42 says so.
+
+Tests: the mock-up's tests check that step one's text and panels lie only in the header and the cards, that each card
+holds its move's two icons and no other sprite shows, that the cards take their types' colours, that every name fits
+its card and that eight cards fit; the art's, that the Back button's plate is exactly its drawn pixels and no taller
+than an icon inside the header, that the cards' colours are in the types' palettes and the name reads on them
+(contrast at least 4.5), and that the panels' tiles fit before the backgrounds'; and the screen's, that the C's card
+layout, title, tiles, Back button entries and touch rectangle are the mock-ups' and the art's. The spec's two steps,
+the panel, the layout sketches, stories 18 to 20 and checklist points 4 to 6 describe the new step one, and so does
+`docs/scripts.md`. Not yet seen in the emulator.
