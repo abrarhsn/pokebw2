@@ -22,7 +22,7 @@ enum FieldSubscreenID {
     // inf_dungeon_retire.c's menu for leaving the dungeon, which swan calls FLD_SUBSCREEN_ID_12
     FIELD_SUBSCREEN_ID_INFINITY_DUNGEON_RETIRE,
     // Gauntlet: the Move Maestro's menu (gauntlet/gauntlet_move_maestro_screen.h), after the game's screens so that
-    // each keeps its number
+    // each keeps its number. menu_subscreen.c's FIELD_SUBSCREEN_ID_NONE follows FIELD_SUBSCREEN_ID_COUNT
     FIELD_SUBSCREEN_ID_GAUNTLET_MOVE_MAESTRO,
     FIELD_SUBSCREEN_ID_COUNT,
 };

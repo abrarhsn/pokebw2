@@ -41,10 +41,12 @@
 #include "system/zone/zone_data.h"
 #include "tournament/world_tournament/world_tournament_subscreen.h"
 
-// The previous screen that FieldSubscreen_Create gives the first screen's init. It is no screen, past the game's
-// FIELD_SUBSCREEN_ID_COUNT (Gauntlet's screen after them makes it FIELD_SUBSCREEN_ID_COUNT), so it stays out of swan's
-// FieldSubscreenID
-#define FIELD_SUBSCREEN_ID_NONE 14
+// The previous screen that FieldSubscreen_Create gives the first screen's init. It is no screen, past
+// FIELD_SUBSCREEN_ID_COUNT, so it stays out of swan's FieldSubscreenID. The inits only compare it with real screens,
+// and FIELD_SUBSCREEN_ID_COUNT itself means "no forced screen" (FieldSubscreen_GetOverrideScreen)
+// Gauntlet: one past FIELD_SUBSCREEN_ID_COUNT, the game's 14, so that it stays clear of the real screens and of that
+// other meaning as Gauntlet adds screens
+#define FIELD_SUBSCREEN_ID_NONE (FIELD_SUBSCREEN_ID_COUNT + 1)
 
 // The steps of changing the screen, swan's FieldSubscreenState. swan has no step 3, which nothing sets, and so numbers
 // the last two one lower. FIELD_SUBSCREEN_STATE_UNUSED is ours
