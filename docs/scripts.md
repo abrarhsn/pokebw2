@@ -570,11 +570,37 @@ event, `EventFieldSubscreenChange_Callback`, waits until `FieldSubscreen_Gauntle
 closed: the script, and so the player, stay put meanwhile, nothing in the save is used for it, and every other
 change of the screen is as before. The screen's code is `src/gauntlet/gauntlet_move_maestro_screen.c`, in overlay 36
 with the table, which calls it through three small functions of `menu_subscreen.c`, so it loads no overlay; it takes
-the buttons only once the bottom screen has faded in, and closes on B with the cancel sound. It shows the Fire
-background drifting up for now; the rest of the menu is the spec's later tickets'. `tools/gauntlet/test_move_maestro.py`
+the buttons only once the bottom screen has faded in, and closes on B with the cancel sound. `tools/gauntlet/test_move_maestro.py`
 reads the island's built events and plays his built script along every way: a seventh NPC with Alder's sprite where
 the spec puts him, a message, the change to his screen, its return and a second message in that order, and nothing
 but talking and the screen's two commands, so no battle, item, Pokémon, flag, work or map change.
+
+The menu opens on the moves on offer, which `sOffers` in `src/gauntlet/gauntlet_move_maestro.c` lists, Flamethrower
+then Surf, and which nothing else names: that file, with no graphics in it, says what is on offer and reads a Base
+move's numbers (`GauntletMoveMaestro_ReadBaseMove`: type, category, power, accuracy, PP, priority, target, and the
+condition inflicted with its chance) from the game's move data with `PML_MoveGetParam` each time the panel is drawn.
+Each row of the list is the move's name, from `TEXT_BANK_MOVE_NAMES`, beside the game's type icon, a sprite of the
+common menu archive; the row under the cursor is drawn with the cursor's tiles. A panel shows the highlighted move: its
+name in the header with its type and category icons, a label and a value a row for power, accuracy, PP, priority,
+target ("One target", "All adjacent") and side effect ("Burn 10%", or "None"), and the game's description from
+`TEXT_BANK_MOVE_DESCRIPTIONS` across the bottom. The labels, the targets', conditions' and numbers' lines and "None" are
+lines of the island's text bank, `gauntlet_debug_island.txt`, loaded from C as `SCRIPT_TEXT_GAUNTLET_DEBUG_ISLAND`. The
+D-pad moves the cursor through the game's `CursorMove` with `SEQ_SE_SELECT1`, on presses and repeats, and stops at both
+ends as the field's lists do; touching a row highlights it the same way; A chooses nothing yet. Behind the panels the
+highlighted move's type drifts, flames up for Fire and waves across for Water, and a change of type cross-fades: the
+old background is copied to BG3 where it was and the new one comes in on BG2 over it with the sub engine's alpha blend,
+in 16 steps over 8 of the field's frames, about a quarter of a second. The screen's four layers share their tiles from
+0: the panels' and the backgrounds' take the first 160 tiles, which the text layer's windows are kept out of, the
+windows the next 608, and the four screens the last 8 KB of the field's 32 KB. `tools/gauntlet/test_move_maestro_menu.py`
+compiles `gauntlet_move_maestro.c` for this computer against move data stubbed from `res/moves` and checks the moves on
+offer and their numbers, and checks the screen's layout constants, text colours, panel tiles and Back button against
+the approved mock-ups (`tools/gauntlet/move_maestro_mockup.py`) and `res/gauntlet/move_maestro/panels.json`.
+
+New Gauntlet files in overlay 36 are zero-length ranges of its `delinks.txt`, and dsd's sort of the link order is
+fragile around them: a second such range beside the screen's, or at most other boundaries where `.text` and `.rodata`
+meet, gives a link-order cycle or a "mixed section order" error elsewhere. `gauntlet_move_maestro.c` sits between
+`actor_g3d_obj.c` and `actor_rail_actor.c`, one of the boundaries where dsd accepts it; trying each boundary in turn with
+`dsd json delinks` is how it was found.
 
 A build for players does not ask the question: `configure.py --no-debug-mode`, off by default, compiles the intro's
 scripts with `GAUNTLET_NO_DEBUG_MODE` (`GAUNTLET_NO_DEBUG_MODE_SOURCES` in `configure.py`, so that only they compile again when
