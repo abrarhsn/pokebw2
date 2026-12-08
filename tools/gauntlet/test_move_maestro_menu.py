@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from dataclasses import dataclass
 from pathlib import Path
 
 from tools.data.datajson import value
@@ -24,6 +25,7 @@ from tools.gauntlet.test_debug_mode import GENERATED
 
 ROOT = Path(__file__).resolve().parents[2]
 MOVE_MAESTRO_C = ROOT / "src/gauntlet/gauntlet_move_maestro.c"
+MOVE_MAESTRO_H = ROOT / "include/gauntlet/gauntlet_move_maestro.h"
 SCREEN_C = ROOT / "src/gauntlet/gauntlet_move_maestro_screen.c"
 PANELS = ROOT / "res/gauntlet/move_maestro/panels.json"
 MOVES = ROOT / "res/moves"
@@ -72,7 +74,11 @@ s32 PML_MoveGetParam(u16 move, u32 param) {
 
 int main(void) {
     GauntletMoveMaestroMoveData data;
+    GauntletMoveMaestroMoveData after;
+    u8 verdicts[GAUNTLET_MOVE_MAESTRO_ROW_COUNT];
     u32 i;
+    u32 j;
+    u32 row;
 
     for (i = 0; i < GauntletMoveMaestro_GetOfferCount(); i++) {
         u16 move = GauntletMoveMaestro_GetOfferedMove(i);
@@ -80,6 +86,23 @@ int main(void) {
         GauntletMoveMaestro_ReadBaseMove(move, &data);
         printf("%u %d %d %d %d %d %d %d %d %d\n", move, data.type, data.category, data.power, data.accuracy, data.pp,
                data.priority, data.target, data.condition, data.conditionChance);
+    }
+    // Then a line per Move variant: the offer, its kind, price and description, the values it gives the rows, and the
+    // verdict of each row
+    for (i = 0; i < GauntletMoveMaestro_GetOfferCount(); i++) {
+        GauntletMoveMaestro_ReadBaseMove(GauntletMoveMaestro_GetOfferedMove(i), &data);
+        for (j = 0; j < GauntletMoveMaestro_GetVariantCount(i); j++) {
+            const GauntletMoveMaestroVariant *variant = GauntletMoveMaestro_GetVariant(i, j);
+
+            GauntletMoveMaestro_CompareVariant(&data, variant, &after, verdicts);
+            printf("variant %u %d %d %d %d %d %d %d %d %d %d", i, variant->kind, variant->price, variant->description,
+                   after.power, after.accuracy, after.pp, after.priority, after.target, after.conditionChance,
+                   after.userHp);
+            for (row = 0; row < GAUNTLET_MOVE_MAESTRO_ROW_COUNT; row++) {
+                printf(" %d", verdicts[row]);
+            }
+            printf("\n");
+        }
     }
     return 0;
 }
@@ -96,10 +119,8 @@ def move_data(directory: Path) -> dict[str, int]:
             "chance": data["inflicts"]["chance"]}
 
 
-def run_menu(changes: dict[tuple[str, str], int] | None = None) -> list[list[int]]:
-    """Compiles Gauntlet's menu C against the move data of res/moves, with changes {(MOVE_X, field): number} made to
-    it, and returns a line per move on offer: the move and FIELDS as the menu read them."""
-    changes = changes or {}
+def stub_rows(changes: dict[tuple[str, str], int]) -> list[str]:
+    """The stub's table of every move's FIELDS from res/moves, with changes {(MOVE_X, field): number} made to it"""
     rows = []
     for move in ordered_names("moves"):
         directory = MOVES / move.removeprefix("MOVE_").lower()
@@ -108,18 +129,68 @@ def run_menu(changes: dict[tuple[str, str], int] | None = None) -> list[list[int
             if changed == move:
                 data[field] = number
         rows.append("    { " + ", ".join(str(data[field]) for field in FIELDS) + " },")
+    return rows
+
+
+def compile_and_run(build: Path) -> str:
+    """Compiles build/driver.c with Gauntlet's menu C and returns what it prints"""
+    includes = [arg for d in ("include", "lib/nitro/include", "lib/nnsys/include", GENERATED)
+                for arg in ("-iquote", ROOT / d)]
+    # __thumb takes nitro/math.h's C inline in place of its ARM asm block, which clang can't compile
+    result = subprocess.run(["clang", "-std=c99", "-Wno-macro-redefined", "-D__thumb", *includes, "-o",
+                             build / "driver", build / "driver.c", MOVE_MAESTRO_C], capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"compiling the Move Maestro's menu failed:\n{result.stderr}")
+    return subprocess.run([str(build / "driver")], capture_output=True, text=True, check=True).stdout
+
+
+def run_menu(changes: dict[tuple[str, str], int] | None = None) -> list[list[int]]:
+    """Compiles Gauntlet's menu C against the move data of res/moves, with changes {(MOVE_X, field): number} made to
+    it, and returns a line per move on offer: the move and FIELDS as the menu read them."""
     with tempfile.TemporaryDirectory() as directory:
         build = Path(directory)
-        (build / "driver.c").write_text(DRIVER.replace("@MOVES@", "\n".join(rows)))
-        includes = [arg for d in ("include", "lib/nitro/include", "lib/nnsys/include", GENERATED)
-                    for arg in ("-iquote", ROOT / d)]
-        # __thumb takes nitro/math.h's C inline in place of its ARM asm block, which clang can't compile
-        result = subprocess.run(["clang", "-std=c99", "-Wno-macro-redefined", "-D__thumb", *includes, "-o",
-                                 build / "driver", build / "driver.c", MOVE_MAESTRO_C], capture_output=True, text=True)
-        if result.returncode != 0:
-            raise RuntimeError(f"compiling the Move Maestro's menu failed:\n{result.stderr}")
-        output = subprocess.run([str(build / "driver")], capture_output=True, text=True, check=True).stdout
-    return [[int(number) for number in line.split()] for line in output.splitlines()]
+        (build / "driver.c").write_text(DRIVER.replace("@MOVES@", "\n".join(stub_rows(changes or {}))))
+        output = compile_and_run(build)
+    return [[int(number) for number in line.split()] for line in output.splitlines() if not line.startswith("variant")]
+
+
+# The rows of the panel that a comparison judges, and its verdicts, as the header names them
+ROWS = ("power", "accuracy", "pp", "priority", "target", "effect", "user_effect")
+VERDICTS = ("unchanged", "better", "worse")
+
+
+@dataclass
+class Variant:
+    """A Move variant as the menu has it: the move on offer, its kind, price and description, the values it gives
+    the panel's rows, and each row's verdict against the Base move"""
+    offer: int
+    kind: int
+    price: int
+    description: int
+    after: dict[str, int]
+    verdicts: dict[str, str]
+
+
+def run_variants() -> list[Variant]:
+    """Compiles Gauntlet's menu C as run_menu does and returns its Move variants, compared with their Base moves"""
+    with tempfile.TemporaryDirectory() as directory:
+        build = Path(directory)
+        (build / "driver.c").write_text(DRIVER.replace("@MOVES@", "\n".join(stub_rows({}))))
+        output = compile_and_run(build)
+    variants = []
+    for line in output.splitlines():
+        if not line.startswith("variant"):
+            continue
+        numbers = [int(number) for number in line.split()[1:]]
+        offer, kind, price, description = numbers[:4]
+        after = dict(zip(("power", "accuracy", "pp", "priority", "target", "chance", "user_hp"), numbers[4:11]))
+        rows = [name.lower() for name in header_enum("GAUNTLET_MOVE_MAESTRO_ROW_") if name != "COUNT"]
+        names = [name.lower() for name in header_enum("GAUNTLET_MOVE_MAESTRO_VERDICT_")]
+        if sorted(rows) != sorted(ROWS) or sorted(names) != sorted(VERDICTS):
+            raise RuntimeError(f"the header's rows {rows} or verdicts {names} are not the test's")
+        verdicts = {row: names[verdict] for row, verdict in zip(rows, numbers[11:])}
+        variants.append(Variant(offer, kind, price, description, after, verdicts))
+    return variants
 
 
 def constant(name: str) -> int:
@@ -152,6 +223,84 @@ class TheMovesOnOffer(unittest.TestCase):
         self.assertEqual(lines[0][3], 42)
         self.assertEqual(lines[1][6], -3)
         self.assertEqual(lines[1][8:], [constant("CONDITION_PARALYSIS"), 30])
+
+
+def header_enum(prefix: str) -> list[str]:
+    """The names of an enum of the menu's header that start with prefix, in order, which are its values from 0"""
+    return re.findall(r"^\s+" + prefix + r"(\w+),$", MOVE_MAESTRO_H.read_text(), re.MULTILINE)
+
+
+def kind(name: str) -> int:
+    return header_enum("GAUNTLET_MOVE_MAESTRO_KIND_").index(name)
+
+
+@unittest.skipUnless(shutil.which("clang"), "needs clang")
+@unittest.skipUnless((GENERATED / "constants/moves.h").exists(), "needs the generated headers of a build")
+class ComparingMoveVariants(unittest.TestCase):
+    """Step two of the menu: each move's Move variants, the spec's seven examples, and the verdict of each of the
+    panel's rows against the Base move, read from the game's move data"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.variants = run_variants()
+
+    def of(self, offer: int) -> list[Variant]:
+        return [variant for variant in self.variants if variant.offer == offer]
+
+    def assert_variant(self, variant: Variant, changed: dict[str, int], better: set[str], worse: set[str]):
+        """The variant gives the rows of changed their numbers, with the Base move's elsewhere, and its verdicts are
+        better for better, worse for worse and unchanged for the rest"""
+        self.assertEqual({row: variant.after[row] for row in changed}, changed)
+        expected = {row: "better" if row in better else "worse" if row in worse else "unchanged" for row in ROWS}
+        self.assertEqual(variant.verdicts, expected)
+
+    def test_flamethrower_has_four_move_variants_power_effect_priority_and_user_effect(self):
+        self.assertEqual([variant.kind for variant in self.of(0)],
+                         [kind("POWER"), kind("EFFECT"), kind("PRIORITY"), kind("USER_EFFECT")])
+
+    def test_surf_has_three_move_variants_and_no_effect_variant(self):
+        self.assertEqual([variant.kind for variant in self.of(1)],
+                         [kind("POWER"), kind("PRIORITY"), kind("USER_EFFECT")])
+
+    def test_flamethrower_s_power_variant_trades_accuracy_for_power(self):
+        self.assert_variant(self.of(0)[0], {"power": 115, "accuracy": 85, "pp": 15, "priority": 0, "chance": 10},
+                            {"power"}, {"accuracy"})
+
+    def test_flamethrower_s_effect_variant_trades_power_for_the_burn_s_chance(self):
+        self.assert_variant(self.of(0)[1], {"power": 70, "accuracy": 100, "chance": 50}, {"effect"}, {"power"})
+
+    def test_flamethrower_s_priority_variant_trades_power_for_priority(self):
+        self.assert_variant(self.of(0)[2], {"power": 60, "priority": 1, "chance": 10}, {"priority"}, {"power"})
+
+    def test_flamethrower_s_user_effect_variant_costs_the_user_10_percent_hp_for_power(self):
+        self.assert_variant(self.of(0)[3], {"power": 110, "user_hp": -10}, {"power"}, {"user_effect"})
+
+    def test_surf_s_power_variant_trades_accuracy_for_power(self):
+        self.assert_variant(self.of(1)[0], {"power": 115, "accuracy": 85, "chance": 0}, {"power"}, {"accuracy"})
+
+    def test_surf_s_priority_variant_trades_power_for_priority(self):
+        self.assert_variant(self.of(1)[1], {"power": 60, "priority": 1}, {"priority"}, {"power"})
+
+    def test_surf_s_user_effect_variant_heals_the_user_10_percent_hp_for_power(self):
+        self.assert_variant(self.of(1)[2], {"power": 80, "user_hp": 10}, {"user_effect"}, {"power"})
+
+    def test_the_prices_are_the_spec_s(self):
+        self.assertEqual([variant.price for variant in self.variants], [3, 3, 4, 4, 3, 4, 4])
+
+    def test_every_move_variant_changes_a_row_and_has_a_description_of_its_own(self):
+        for variant in self.variants:
+            self.assertNotEqual(set(variant.verdicts.values()), {"unchanged"})
+        self.assertEqual(len({variant.description for variant in self.variants}), len(self.variants))
+
+    def test_a_move_variant_compares_with_the_game_s_move_data_and_not_a_table_of_gauntlet_s(self):
+        # With Flamethrower at 120 power in the move data, its Power variant's 115 is worse, not better
+        with tempfile.TemporaryDirectory() as directory:
+            build = Path(directory)
+            (build / "driver.c").write_text(
+                DRIVER.replace("@MOVES@", "\n".join(stub_rows({("MOVE_FLAMETHROWER", "power"): 120}))))
+            line = next(line for line in compile_and_run(build).splitlines() if line.startswith("variant 0"))
+        verdicts = [name.lower() for name in header_enum("GAUNTLET_MOVE_MAESTRO_VERDICT_")]
+        self.assertEqual(verdicts[int(line.split()[12])], "worse")
 
 
 def c_defines(path: Path) -> dict[str, int]:
