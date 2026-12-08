@@ -570,7 +570,9 @@ event, `EventFieldSubscreenChange_Callback`, waits until `FieldSubscreen_Gauntle
 closed: the script, and so the player, stay put meanwhile, nothing in the save is used for it, and every other
 change of the screen is as before. The screen's code is `src/gauntlet/gauntlet_move_maestro_screen.c`, in overlay 36
 with the table, which calls it through three small functions of `menu_subscreen.c`, so it loads no overlay; it takes
-the buttons only once the bottom screen has faded in, and closes on B with the cancel sound. `tools/gauntlet/test_move_maestro.py`
+buttons and touch only once the bottom screen has faded in (the table calls it with `acceptsInput` only when it is
+idle, and not at all while it fades out), and closes on B or its Back button with the cancel sound.
+`tools/gauntlet/test_move_maestro.py`
 reads the island's built events and plays his built script along every way: a seventh NPC with Alder's sprite where
 the spec puts him, a message, the change to his screen, its return and a second message in that order, and nothing
 but talking and the screen's two commands, so no battle, item, Pokémon, flag, work or map change.
@@ -613,8 +615,11 @@ the Move variant's value, green where better and red where worse (colours of the
 value its chance alone ("Burn 10% → 50%"). The user effect is a line of its own under the rows, "User loses 10% HP" in
 red or "User heals 10% HP" in green, and the Move variant's description replaces the game's. The price reads "Price"
 and "×3" beside the Heart Scale's own item icon, loaded from the item icon archive as the game's menus load an item's,
-to the sub engine's fourth OBJ palette. A on a Move variant plays `SEQ_SE_DECIDE1` and does nothing else; B, with
-`SEQ_SE_CANCEL1`, goes back to the moves with the cursor on the move it left, and B there closes the menu. The price's
+to the sub engine's fourth OBJ palette. A, or a touch, on a Move variant plays `SEQ_SE_DECIDE1` and does nothing else;
+B, with `SEQ_SE_CANCEL1`, goes back to the moves with the cursor on the move it left, and B there closes the menu. The
+Back button in the top right corner does what B does in both steps: it is one more position of the `CursorMove`, after
+the list's rows, touched on the button's tiles and linked to nothing, so the D-pad never lands on it, and the buttons
+and touch can be mixed freely since they drive the one cursor. The price's
 window brings the text layer's windows to 581 of their 608 tiles. `test_move_maestro_menu.py` runs the comparison on
 the seven examples with the moves' real values and checks each row's verdict, the prices, the kinds and how many each
 move has, that every Move variant changes a row, that the verdicts follow the move data, and that the Move variants'
