@@ -130,8 +130,9 @@ class TheIsland(unittest.TestCase):
     def test_the_music_is_a_calm_route_s(self):
         self.assertEqual(self.header["bgm"], read_json(ROOT / "res/field/zones/route_1.json")["bgm"])
 
-    def test_the_island_has_no_events_but_the_sparring_pokemon(self):
-        # The six Sparring Pokémon are its NPCs, which test_sparring_pokemon checks
+    def test_the_island_has_no_events_but_the_sparring_pokemon_and_the_move_maestro(self):
+        # The six Sparring Pokémon and the Move Maestro are its NPCs, which test_sparring_pokemon and test_move_maestro
+        # check
         events = read_json(EVENTS)
         for kind in ("bg_events", "warps", "triggers", "init_scripts"):
             self.assertEqual(events[kind], [], kind)

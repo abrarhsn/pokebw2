@@ -21,6 +21,9 @@ enum FieldSubscreenID {
     FIELD_SUBSCREEN_ID_PWT,
     // inf_dungeon_retire.c's menu for leaving the dungeon, which swan calls FLD_SUBSCREEN_ID_12
     FIELD_SUBSCREEN_ID_INFINITY_DUNGEON_RETIRE,
+    // Gauntlet: the Move Maestro's menu (gauntlet/gauntlet_move_maestro_screen.h), after the game's screens so that
+    // each keeps its number
+    FIELD_SUBSCREEN_ID_GAUNTLET_MOVE_MAESTRO,
     FIELD_SUBSCREEN_ID_COUNT,
 };
 
@@ -56,5 +59,8 @@ void FieldSubscreen_UpdateAltFrame(FieldSubscreen *subscreen);
 GameEvent *FieldSubscreen_CheckGameEvents(FieldSubscreen *subscreen, BOOL enabled);
 // The C-Gear while it is the current screen, or NULL
 CGearSw *FieldSubscreen_GetCGear(FieldSubscreen *subscreen);
+// Gauntlet: whether the Move Maestro's menu is the current screen and not yet closed, which a script's change of the
+// screen waits on
+BOOL FieldSubscreen_GauntletMoveMaestro_IsOpen(FieldSubscreen *subscreen);
 
 #endif // POKEBW2_FIELD_MENU_MENU_SUBSCREEN_H

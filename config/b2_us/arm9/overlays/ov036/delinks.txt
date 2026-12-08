@@ -173,6 +173,12 @@ src/field/effect/effect_funfest_sparkle.c:
     .rodata     start:0x021d07d0 end:0x021d0820
     .data       start:0x021d5118 end:0x021d5138
 
+src/gauntlet/gauntlet_move_maestro_screen.c:
+    complete
+    .text       start:0x021a5d2c end:0x021a5d2c
+    .rodata     start:0x021d0820 end:0x021d0820
+    .data       start:0x021d5138 end:0x021d5138
+
 src/field/event/event_trainer_eye.c:
     complete
     .text       start:0x021a5d2c end:0x021a6668

@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from tools.data.graphics_archive import member_names
 from tools.data.nitro_2d import read_indexed_png, read_palette
 from tools.gauntlet import move_maestro_art as art
 
@@ -65,19 +66,19 @@ class SeamTest(unittest.TestCase):
 
 
 class CommittedArtTest(unittest.TestCase):
-    """The art in res/gauntlet/move_maestro, as the build will pack it."""
+    """The art in res/graphics/field_menu, as the build packs it."""
 
     directory = ROOT / art.ART
 
     def test_every_image_is_whole_tiles_of_16_colors(self):
-        for path in sorted(self.directory.glob("*.png")):
+        for path in sorted(self.directory.glob(art.PREFIX + "*.png")):
             with self.subTest(path.name):
                 width, height, pixels, _ = read_indexed_png(path)
                 self.assertEqual((width % 8, height % 8), (0, 0))
                 self.assertLess(max(pixels), 16)
 
     def test_every_palette_has_16_colors(self):
-        for path in sorted(self.directory.glob("*.pal")):
+        for path in sorted(self.directory.glob(art.PREFIX + "*.pal")):
             with self.subTest(path.name):
                 self.assertEqual(len(read_palette(path)), 16)
 
@@ -95,7 +96,7 @@ class CommittedArtTest(unittest.TestCase):
                 self.assertNotIn(0, layer)
 
     def test_the_red_and_the_green_differ_in_brightness_and_read_on_the_panel(self):
-        colors = read_palette(self.directory / "screen.pal")
+        colors = read_palette(art.art_file(self.directory, "screen.pal"))
         red, green, panel = (colors[art.SCREEN[name]] for name in ("red", "green", "panel"))
         self.assertGreater(abs(art.luminance(green) - art.luminance(red)), 0.1)
         self.assertGreaterEqual(art.contrast(red, panel), 3)
@@ -103,10 +104,19 @@ class CommittedArtTest(unittest.TestCase):
 
     def test_the_committed_art_is_what_the_generator_writes(self):
         with tempfile.TemporaryDirectory() as directory:
-            art.write_art(Path(directory))
-            for path in sorted(self.directory.iterdir()):
-                with self.subTest(path.name):
-                    self.assertEqual((Path(directory) / path.name).read_bytes(), path.read_bytes())
+            layout = Path(directory) / "layout" / art.LAYOUT.name
+            art.write_art(Path(directory), layout)
+            written = sorted(path.name for path in Path(directory).glob(art.PREFIX + "*"))
+            self.assertEqual(written, sorted(path.name for path in self.directory.glob(art.PREFIX + "*")))
+            for name in written:
+                with self.subTest(name):
+                    self.assertEqual((Path(directory) / name).read_bytes(), (self.directory / name).read_bytes())
+            self.assertEqual(layout.read_bytes(), (ROOT / art.LAYOUT).read_bytes())
+
+    def test_every_member_is_named_in_the_archive_s_constants(self):
+        names = {name for name in member_names(self.directory).values() if name.startswith(art.PREFIX)}
+        self.assertEqual(names, {path.name for path in self.directory.glob(art.PREFIX + "*")})
+        self.assertTrue(names)
 
 
 if __name__ == "__main__":

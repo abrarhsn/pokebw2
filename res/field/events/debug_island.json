@@ -115,6 +115,25 @@
                 "z": 17,
                 "y": 0
             }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_ALDER",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "GauntletDebugIsland_Npc_MoveMaestro",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 14,
+                "z": 20,
+                "y": 0
+            }
         }
     ],
     "warps": [],

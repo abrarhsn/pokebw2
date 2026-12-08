@@ -1,12 +1,15 @@
 """The art of the Move Maestro's screen, the bottom screen of his menu: its backgrounds, one per type, and its panels,
 rows, cursor and Back button, as the build will pack them into a graphics archive.
 
-    .venv/bin/python tools/gauntlet/move_maestro_art.py        # writes res/gauntlet/move_maestro/ again
+    .venv/bin/python tools/gauntlet/move_maestro_art.py        # writes the art again
 
 The art is drawn here, from shapes, so that a change of the look is a change of a number; the files it writes are what
-the build packs and what move_maestro_mockup.py draws the mock-ups from. Each is in the form a new member of a graphics
-archive takes (docs/data.md): an indexed PNG of 8 by 8 tiles, 4bpp, which becomes a character resource, a JASC
-palette of 16 colors, which becomes a palette resource, and a screen (NSCR), which goes in as it is.
+the build packs and what move_maestro_mockup.py draws the mock-ups from. They are members of the field menu's graphics
+archive, ARCID_FIELD_MENU (res/graphics/field_menu/), after the game's own, named gauntlet_move_maestro_* by
+generated/narc_field_menu.txt, whose constants the screen's C loads them by. Each is in the form a new member of a
+graphics archive takes (docs/data.md): an indexed PNG of 8 by 8 tiles, 4bpp, which becomes a character resource, a
+JASC palette of 16 colors, which becomes a palette resource, and a screen (NSCR), which goes in as it is. The panels'
+layout, which is no member, is res/gauntlet/move_maestro/panels.json.
 
 - screen.pal, the screen's own palette: the panels, the cursor, and the text's colors, the red and the green among
   them (SCREEN names each index). The panels' layer and the text's layer both use it.
@@ -29,7 +32,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.data.nitro_2d import read_indexed_png, write_indexed_png, write_palette  # noqa: E402
 
-ART = Path("res/gauntlet/move_maestro")
+# Where the archive's members go, each named PREFIX and the name this script gives it, and where the layout goes
+ART = Path("res/graphics/field_menu")
+PREFIX = "gauntlet_move_maestro_"
+LAYOUT = Path("res/gauntlet/move_maestro/panels.json")
 SHEET_COLUMNS = 16
 SCREEN_SIZE = 256
 BACKGROUND_BANK = 1
@@ -134,10 +140,15 @@ def sheet_tiles(width, height, pixels):
             for ty in range(0, height, 8) for tx in range(0, width, 8)]
 
 
+def art_file(directory, name):
+    """The path of one of the art's files in the archive's directory, by the name this script gives it."""
+    return directory / (PREFIX + name)
+
+
 def background_layer(directory, name):
     """Returns the 256 by 256 layer that a type's background fills, from its files."""
-    width, height, pixels, _ = read_indexed_png(directory / f"{name}.png")
-    entries, _ = read_screen((directory / f"{name}.nscr").read_bytes())
+    width, height, pixels, _ = read_indexed_png(art_file(directory, f"{name}.png"))
+    entries, _ = read_screen(art_file(directory, f"{name}.nscr").read_bytes())
     return SCREEN_SIZE, SCREEN_SIZE, draw_screen(sheet_tiles(width, height, pixels), entries, SCREEN_SIZE, SCREEN_SIZE)
 
 
@@ -371,27 +382,31 @@ def row_entries(names, x, y, width, cursor):
 
 # Writing the files
 
-def write_art(directory):
+def write_art(directory, layout_path):
+    """Writes the archive's members into directory and the panels' layout to layout_path."""
     directory.mkdir(parents=True, exist_ok=True)
+    layout_path.parent.mkdir(parents=True, exist_ok=True)
     screen_colors = list(SCREEN_COLORS.values())
-    (directory / "screen.pal").write_text(write_palette(screen_colors))
+    art_file(directory, "screen.pal").write_text(write_palette(screen_colors))
     tiles, layout = panel_sheet()
     sheet = tile_sheet(tiles)
-    (directory / "panels.png").write_bytes(write_indexed_png(SHEET_COLUMNS * 8, len(sheet) // (SHEET_COLUMNS * 8),
-                                                             sheet, screen_colors))
-    (directory / "panels.json").write_text(json.dumps(layout, indent=4) + "\n")
+    art_file(directory, "panels.png").write_bytes(write_indexed_png(SHEET_COLUMNS * 8,
+                                                                    len(sheet) // (SHEET_COLUMNS * 8), sheet,
+                                                                    screen_colors))
+    layout_path.write_text(json.dumps(layout, indent=4) + "\n")
     for name, colors in BACKGROUND_COLORS.items():
         colors = palette16([(0, 0, 0)] + colors)
         tiles, screen = background(name)
         sheet = tile_sheet(tiles)
-        (directory / f"{name}.pal").write_text(write_palette(colors))
-        (directory / f"{name}.png").write_bytes(write_indexed_png(SHEET_COLUMNS * 8,
-                                                                  len(sheet) // (SHEET_COLUMNS * 8), sheet, colors))
-        (directory / f"{name}.nscr").write_bytes(screen_resource(screen, BACKGROUND_BANK, 32, 32))
+        art_file(directory, f"{name}.pal").write_text(write_palette(colors))
+        art_file(directory, f"{name}.png").write_bytes(write_indexed_png(SHEET_COLUMNS * 8,
+                                                                         len(sheet) // (SHEET_COLUMNS * 8), sheet,
+                                                                         colors))
+        art_file(directory, f"{name}.nscr").write_bytes(screen_resource(screen, BACKGROUND_BANK, 32, 32))
 
 
 def main():
-    write_art(ROOT / ART)
+    write_art(ROOT / ART, ROOT / LAYOUT)
     for name in BACKGROUND_COLORS:
         tiles, _ = background(name)
         print(f"{name}: {len(tiles)} unique tiles")

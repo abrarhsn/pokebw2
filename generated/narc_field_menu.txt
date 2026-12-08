@@ -1,0 +1,14 @@
+# Members of the field menu's archive, ARCID_FIELD_MENU (a/0/7/0), named once the code shows what they are. Black 2
+# only: Gauntlet builds no White 2.
+
+# Gauntlet: the Move Maestro's screen (gauntlet/gauntlet_move_maestro_screen.c), new members after the game's 43, which
+# tools/gauntlet/move_maestro_art.py draws: the screen's palette and its panels' tiles, then each type's background,
+# its tiles, its palette and its screen
+NARC_FIELD_MENU_GAUNTLET_MOVE_MAESTRO_SCREEN_NCLR = 43
+NARC_FIELD_MENU_GAUNTLET_MOVE_MAESTRO_PANELS_NCGR = 44
+NARC_FIELD_MENU_GAUNTLET_MOVE_MAESTRO_FIRE_NCGR = 45
+NARC_FIELD_MENU_GAUNTLET_MOVE_MAESTRO_FIRE_NCLR = 46
+NARC_FIELD_MENU_GAUNTLET_MOVE_MAESTRO_FIRE_NSCR = 47
+NARC_FIELD_MENU_GAUNTLET_MOVE_MAESTRO_WATER_NCGR = 48
+NARC_FIELD_MENU_GAUNTLET_MOVE_MAESTRO_WATER_NCLR = 49
+NARC_FIELD_MENU_GAUNTLET_MOVE_MAESTRO_WATER_NSCR = 50

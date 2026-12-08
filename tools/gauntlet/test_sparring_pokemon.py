@@ -36,6 +36,8 @@ ZONE_SIZE = 48
 ZONE_SCRIPTS = 6
 ZONE_EVENTS = 0x16
 
+# The Move Maestro's stand-in sprite, the island's one NPC that is no Sparring Pokémon
+MAESTRO_MODEL = "OBJ_CODE_ALDER"
 SPARRING = "TRAINER_GAUNTLET_SPARRING"
 SPARRING_DATA = ROOT / "res/trainers/data/gauntlet_sparring.json"
 # The trainer whose AI flags are the game's strongest trainers', the Champion's
@@ -151,7 +153,8 @@ def walk(script: ScriptFile, start: int) -> list[Way]:
 
 @unittest.skipUnless(ZONE_HEADERS.exists() and EVENTS.exists() and SCRIPTS.exists(), "needs a build of the Black 2 ROM")
 class TheSparringPokemon(unittest.TestCase):
-    """The island's six Sparring Pokémon, from its built events and scripts"""
+    """The island's six Sparring Pokémon, from its built events and scripts. What a script of theirs may do is limited
+    here; the Move Maestro's is test_move_maestro's"""
 
     @classmethod
     def setUpClass(cls):
@@ -165,15 +168,18 @@ class TheSparringPokemon(unittest.TestCase):
         data = read_narc(SCRIPTS.read_bytes())[header(ZONE_SCRIPTS)]
         entries, _, _ = script_header(data)
         script = ScriptFile(data, load_commands()[0], None)
-        cls.npcs = cls.events["npcs"]
+        # The Move Maestro is the island's other NPC, whose script test_move_maestro checks
+        cls.npcs = [npc for npc in cls.events["npcs"] if npc["model"] != MAESTRO_MODEL]
+        cls.others = [npc for npc in cls.events["npcs"] if npc["model"] == MAESTRO_MODEL]
         cls.species = [species_of(npc["model"]) for npc in cls.npcs]
         cls.ways = [walk(script, entries[npc["script"] - 1]) for npc in cls.npcs]
 
-    def test_six_npcs_with_six_different_pokemon_sprites_and_no_other_event(self):
+    def test_six_sparring_pokemon_with_six_different_sprites_and_the_move_maestro_and_no_other_event(self):
         self.assertEqual(len(self.npcs), 6)
         models = [npc["model"] for npc in self.npcs]
         self.assertTrue(all(model.startswith("OBJ_CODE_POKEMON_") for model in models), models)
         self.assertEqual(len(set(models)), 6)
+        self.assertEqual(len(self.others), 1)
         for kind in ("warps", "bg_events", "triggers"):
             self.assertEqual(self.events[kind], [], kind)
 

@@ -24,6 +24,7 @@
 #include "field/menu/menu.h"
 #include "field/menu/menu_subscreen.h"
 #include "field/player/player_state.h"
+#include "gauntlet/gauntlet_move_maestro_screen.h"
 #include "gfl/archive/archive_arc_tool.h"
 #include "gfl/archive/archive_arc_util.h"
 #include "gfl/graphics/graphics_bg_system.h"
@@ -40,8 +41,9 @@
 #include "system/zone/zone_data.h"
 #include "tournament/world_tournament/world_tournament_subscreen.h"
 
-// The previous screen that FieldSubscreen_Create gives the first screen's init. It is no screen, past
-// FIELD_SUBSCREEN_ID_COUNT, so it stays out of swan's FieldSubscreenID
+// The previous screen that FieldSubscreen_Create gives the first screen's init. It is no screen, past the game's
+// FIELD_SUBSCREEN_ID_COUNT (Gauntlet's screen after them makes it FIELD_SUBSCREEN_ID_COUNT), so it stays out of swan's
+// FieldSubscreenID
 #define FIELD_SUBSCREEN_ID_NONE 14
 
 // The steps of changing the screen, swan's FieldSubscreenState. swan has no step 3, which nothing sets, and so numbers
@@ -129,6 +131,9 @@ static void FieldSubscreen_CGearPowerOnOff_Terminate(FieldSubscreen *subscreen);
 static void FieldSubscreen_InfinityDungeonRetire_Init(FieldSubscreen *subscreen, u32 previousScreenId);
 static void FieldSubscreen_InfinityDungeonRetire_Update(FieldSubscreen *subscreen, BOOL active);
 static void FieldSubscreen_InfinityDungeonRetire_Terminate(FieldSubscreen *subscreen);
+static void FieldSubscreen_GauntletMoveMaestro_Init(FieldSubscreen *subscreen, u32 previousScreenId);
+static void FieldSubscreen_GauntletMoveMaestro_Update(FieldSubscreen *subscreen, BOOL active);
+static void FieldSubscreen_GauntletMoveMaestro_Terminate(FieldSubscreen *subscreen);
 
 static const BGSetup sFieldMenuBGSetup = {
     0,
@@ -175,6 +180,9 @@ static const FieldSubscreenDef sFieldSubscreenDefs[FIELD_SUBSCREEN_ID_COUNT] = {
       FieldSubscreen_WorldTournament_Terminate, FieldSubscreen_WorldTournament_Draw },
     { FIELD_SUBSCREEN_ID_INFINITY_DUNGEON_RETIRE, FieldSubscreen_InfinityDungeonRetire_Init,
       FieldSubscreen_InfinityDungeonRetire_Update, NULL, NULL, FieldSubscreen_InfinityDungeonRetire_Terminate, NULL },
+    // Gauntlet
+    { FIELD_SUBSCREEN_ID_GAUNTLET_MOVE_MAESTRO, FieldSubscreen_GauntletMoveMaestro_Init,
+      FieldSubscreen_GauntletMoveMaestro_Update, NULL, NULL, FieldSubscreen_GauntletMoveMaestro_Terminate, NULL },
 };
 
 FieldSubscreen *FieldSubscreen_Create(u32 heapId, Field *field, u32 mode) {
@@ -702,4 +710,25 @@ static void FieldSubscreen_InfinityDungeonRetire_Update(FieldSubscreen *subscree
 
 static void FieldSubscreen_InfinityDungeonRetire_Terminate(FieldSubscreen *subscreen) {
     InfinityDungeonRetire_Free(subscreen->work);
+}
+
+// Gauntlet: the Move Maestro's menu, whose code is in overlay 36 with this file, so it loads no overlay. It takes its
+// input while the script that opened it waits, whatever active says
+static void FieldSubscreen_GauntletMoveMaestro_Init(FieldSubscreen *subscreen, u32 previousScreenId) {
+    subscreen->work = GauntletMoveMaestroScreen_Create(subscreen->heapId);
+}
+
+static void FieldSubscreen_GauntletMoveMaestro_Update(FieldSubscreen *subscreen, BOOL active) {
+    GauntletMoveMaestroScreen_Update(subscreen->work, subscreen->state == FIELD_SUBSCREEN_STATE_IDLE);
+}
+
+static void FieldSubscreen_GauntletMoveMaestro_Terminate(FieldSubscreen *subscreen) {
+    GauntletMoveMaestroScreen_Free(subscreen->work);
+}
+
+BOOL FieldSubscreen_GauntletMoveMaestro_IsOpen(FieldSubscreen *subscreen) {
+    if (subscreen->screenId == FIELD_SUBSCREEN_ID_GAUNTLET_MOVE_MAESTRO) {
+        return GauntletMoveMaestroScreen_IsOpen(subscreen->work);
+    }
+    return FALSE;
 }

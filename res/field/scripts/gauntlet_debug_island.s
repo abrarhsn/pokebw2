@@ -1,5 +1,6 @@
 #include "asm/field_script.inc"
 #include "constants/gauntlet_debug_mode.h"
+#include "constants/gauntlet_move_maestro.h"
 #include "text/script/gauntlet_debug_island.h"
 
     ScriptEntry GauntletDebugIsland_Npc_SparringArcanine
@@ -8,6 +9,7 @@
     ScriptEntry GauntletDebugIsland_Npc_SparringFlygon
     ScriptEntry GauntletDebugIsland_Npc_SparringSnorlax
     ScriptEntry GauntletDebugIsland_Npc_SparringSableye
+    ScriptEntry GauntletDebugIsland_Npc_MoveMaestro
     ScriptEntriesEnd
 
 // The six Sparring Pokémon, one of each of Debug mode's sets. Each says which set it is and its species, in the
@@ -64,6 +66,29 @@ GauntletDebugIsland_Sparring:
     CallTrainerBattleEnd
     PokemonPartyRecoverAll
 GauntletDebugIsland_Sparring_End:
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
+
+// The Move Maestro's prototype, with Alder's sprite as a stand-in (.scratch/move-maestro-prototype/spec.md): he turns
+// to the player and says one line, and the bottom screen fades to his menu (gauntlet/gauntlet_move_maestro_screen.c)
+// while the island stays on the top screen. FieldSubscreenChange waits until the menu is closed, then
+// FieldSubscreenReturn fades the bottom screen back and he says a second line. Nothing is set, given or changed, so he
+// can be talked to again at once
+GauntletDebugIsland_Npc_MoveMaestro:
+    ActorsPauseAll
+    SEPlay SEQ_SE_MESSAGE
+    ActorSetEyeToEye
+    // "Let me show you what a move can become."
+    ParentActorMessage MSGFILE_SCRIPT, GauntletDebugIsland_Text_MoveMaestroHello, 0, 0
+    LastKeyWait
+    ActorMessageClose
+    FieldSubscreenChange SCRIPTED_SUBSCREEN_GAUNTLET_MOVE_MAESTRO
+    FieldSubscreenReturn
+    // "Come back when you've decided."
+    ParentActorMessage MSGFILE_SCRIPT, GauntletDebugIsland_Text_MoveMaestroGoodbye, 0, 0
+    LastKeyWait
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

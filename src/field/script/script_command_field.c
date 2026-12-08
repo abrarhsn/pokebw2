@@ -19,7 +19,10 @@ typedef struct {
     BOOL looped;
 } FieldAmbientSound;
 
-static const u32 SCRIPTED_SUBSCREEN_LUT[1] = { FIELD_SUBSCREEN_ID_SAVE_REPORT };
+// Gauntlet: the Move Maestro's menu is the second, SCRIPTED_SUBSCREEN_GAUNTLET_MOVE_MAESTRO of
+// constants/gauntlet_move_maestro.h
+static const u32 SCRIPTED_SUBSCREEN_LUT[2] = { FIELD_SUBSCREEN_ID_SAVE_REPORT,
+                                               FIELD_SUBSCREEN_ID_GAUNTLET_MOVE_MAESTRO };
 
 static const FieldAmbientSound FIELD_AMBIENT_SOUNDS[] = {
     { SEQ_SE_FLD_25, TRUE },   { SEQ_SE_FLD_31, TRUE },         { SEQ_SE_FLD_32, TRUE },   { SEQ_SE_FLD_33, FALSE },
@@ -54,7 +57,9 @@ static GameEventReturnCode EventFieldSubscreenChange_Callback(GameEvent *event, 
         }
         break;
     case SUBSCREEN_CHANGE_STATE_WAIT:
-        if (FieldSubscreen_IsReady(change->subscreen)) {
+        // Gauntlet: the script also waits for the Move Maestro's menu to be closed
+        if (FieldSubscreen_IsReady(change->subscreen) &&
+            !FieldSubscreen_GauntletMoveMaestro_IsOpen(change->subscreen)) {
             return GAMEEVENT_DONE;
         }
         break;

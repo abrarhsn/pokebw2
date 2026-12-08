@@ -1,1 +1,3 @@
 GauntletDebugIsland_Text_Fight = Fight {0101:0}?
+GauntletDebugIsland_Text_MoveMaestroHello = Let me show you what\na move can become.
+GauntletDebugIsland_Text_MoveMaestroGoodbye = Come back when you've decided.

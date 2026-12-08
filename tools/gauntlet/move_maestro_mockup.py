@@ -1,5 +1,5 @@
-"""Mock-ups of the Move Maestro's screen, the bottom screen of his menu, drawn as the DS would draw it from the art in
-res/gauntlet/move_maestro, the game's font and the game's type, category and item icons.
+"""Mock-ups of the Move Maestro's screen, the bottom screen of his menu, drawn as the DS would draw it from the art that
+move_maestro_art.py writes (the gauntlet_move_maestro_* members of res/graphics/field_menu), the game's font and the game's type, category and item icons.
 
     .venv/bin/python tools/gauntlet/move_maestro_mockup.py OUT_DIRECTORY
 
@@ -198,17 +198,17 @@ class Screen:
     def __init__(self):
         self.directory = ROOT / art.ART
         self.font = Font()
-        self.screen_colors = read_palette(self.directory / "screen.pal")
-        width, height, pixels, _ = read_indexed_png(self.directory / "panels.png")
+        self.screen_colors = read_palette(art.art_file(self.directory, "screen.pal"))
+        width, height, pixels, _ = read_indexed_png(art.art_file(self.directory, "panels.png"))
         self.panel_tiles = art.sheet_tiles(width, height, pixels)
-        self.layout = json.loads((self.directory / "panels.json").read_text())
+        self.layout = json.loads((ROOT / art.LAYOUT).read_text())
         self.icon_colors = read_palette(ICONS / f"{TYPE_ICON_PALETTE_FILE:03}.pal")
         self.type_banks, self.category_banks = icon_palette_banks()
 
     def background(self, name, drift):
         """The type's background layer as the screen shows it, drifted as its type drifts."""
         _, _, layer = art.background_layer(self.directory, name)
-        colors = read_palette(self.directory / f"{name}.pal")
+        colors = read_palette(art.art_file(self.directory, f"{name}.pal"))
         dx, dy = (drift, 0) if art.DRIFT[name] == "horizontal" else (0, drift)
         return [colors[layer[((y + dy) % 256) * 256 + (x + dx) % 256]] for y in range(HEIGHT) for x in range(WIDTH)]
 
