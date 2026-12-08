@@ -18,6 +18,7 @@ from pathlib import Path
 
 from tools.data.datajson import value
 from tools.data.gen_constants import ordered_names
+from tools.gauntlet import move_maestro_art as art
 from tools.gauntlet import move_maestro_mockup as mockup
 from tools.gauntlet.test_debug_mode import GENERATED
 
@@ -183,6 +184,11 @@ class TheScreenAsApproved(unittest.TestCase):
             "DESCRIPTION_TEXT_X": mockup.DESCRIPTION_X, "DESCRIPTION_TEXT_Y": mockup.DESCRIPTION_Y,
         }
         self.assertEqual({name: self.defines.get("MOVE_MAESTRO_" + name) for name in expected}, expected)
+
+    def test_the_text_s_colors_are_the_approved_palette_s(self):
+        names = ("text", "text_shadow", "red", "red_shadow", "green", "green_shadow", "white", "dark_shadow", "label")
+        colors = {name: self.defines.get("MOVE_MAESTRO_COLOR_" + name.upper()) for name in names}
+        self.assertEqual(colors, {name: art.SCREEN[name] for name in names})
 
     def test_the_panels_tiles_are_the_approved_art_s(self):
         names = json.loads(PANELS.read_text())["tiles"]
